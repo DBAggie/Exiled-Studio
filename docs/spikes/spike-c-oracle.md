@@ -149,3 +149,28 @@ On Linux, run `oracle-run` inside `unshare -rn` for no network.
 - Confirm the decision `FEASIBLE_WITH_ADAPTATION` (by merging this PR).
 - Post the upstream PoB issue (draft `local/upstream-issue-pob-vaal-variant.md`, on the workstation).
 - From Spike B: the ADR-015 clarification on typed resolutions (`docs/spikes/spike-b-resolution.md` section 7) was accepted by the maintainer 2026-11-10 and written as ADR-015 Amendment 1 (PR #40).
+
+## Addendum: the v2.69.0 pin (2026-11-28)
+
+The oracle moved from v2.67.2 to v2.69.0 (`5606cc64fa9f15694e69001a52b90aa968d01a86`) for 1.0's data run on PoE1 3.30.0.1. The decision and its reasons are in `docs/parity/oracle-pins.md`. `FEASIBLE_WITH_ADAPTATION` was re-proved to this spike's own standard on the maintainer's workstation, from branch `feat/data-run-3-30` at `6170e946` plus the pin's changes, which are uncommitted in that tree:
+- The manifest's pin.
+- The opaque key `sourceSkill`.
+- The shim citations.
+
+**Runtime.** The LuaJIT pin is unchanged (`2460b3ff`, `PRNG=0`), as are luautf8 and zlib. Acquired by `acquire.ps1` on Windows (MSVC 19.51) and `acquire.sh` on WSL 2 Ubuntu 24.04 (gcc 13.3); `oracle-verify` passes on both.
+
+**The adapter's one change.** v2.69.0's `output.ReqStrItem`, `ReqDexItem`, and `ReqIntItem` hold `sourceSkill`, the whole active skill. Encoded as data, the Smite aura build's output grew from 27 KB to 1.6 GB. `sourceSkill` joins `sourceGem` as an opaque key, and outputs are back to 25 to 31 KB. Adapter protocol 4 is unchanged; opaque keys are manifest data.
+
+**The shims** (section 10), checked against v2.69.0's code (`docs/parity/oracle-pins.md`):
+- `inflate`: the stub moved to `_SimpleGraphic.def.lua` and still returns `""`.
+- `variant_order`: `SkillsTab:Load`'s lookup is unchanged at lines 467 to 479.
+- `write_guard`: unchanged.
+
+All three are still needed and installed.
+
+**Determinism:**
+- **Public fixtures, Windows:** 750 fixtures, 3 runs each. 749 `ok` with 3/3 identical; `malformed.xml` fails with `ORACLE_IMPORT` as expected. The shims were used as follows:
+  - `inflate` ran in 33 fixtures and refused 28 writes, PoB's jewel cache files;
+  - `variant_order` ordered one fixture.
+- **Corpus, Windows and Linux** (`unshare -rn`, no network): 21 builds `ok`, 3/3 each on both. `oracle-compare` Windows against Linux: 21 identical, 0 differences. This replaces `docs/spikes/spike-c/corpus-{windows,linux,compare}-*` (the v2.67.2 records are in git at `0fb7d855`).
+- **Public fixtures, Linux:** CI's `oracle` jobs run every fixture 3 times on `ubuntu-latest` and `windows-latest` and compare the platforms (`oracle-compare`), under the label `oracle-full` on this branch's PR.

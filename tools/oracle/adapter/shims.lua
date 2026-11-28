@@ -1,9 +1,11 @@
 -- loom oracle adapter: headless shims (Spike C, PR C2b).
 -- Original code of this project (MIT); not part of Path of Building.
 --
--- PoB v2.67.2's HeadlessWrapper.lua stubs `Inflate` (it returns ""), so
--- timeless jewel data (zlib streams in src/Data/TimelessJewelData/) would
--- load empty: a harness artifact, not PoB behavior. And PoB's jewel loader
+-- PoB's headless wrapper stubs `Inflate` (it returns ""): v2.67.2 in
+-- HeadlessWrapper.lua, v2.69.0 in _SimpleGraphic.def.lua line 374, which
+-- the wrapper loads with dofile. So timeless and abyss jewel data (zlib
+-- streams in src/Data/TimelessJewelData/, read only once a build loads)
+-- would load empty: a harness artifact, not PoB behavior. And PoB's jewel loader
 -- caches the inflated data as a .bin file inside the checkout. oracle.lua
 -- uses this module for three named shims, recorded in every output document
 -- (variant_order is described at its functions below):
@@ -149,11 +151,11 @@ function M.writeGuard(open, refused)
 	end
 end
 
--- variant_order (PR C3b). PoB v2.67.2 resolves a saved gem without a
+-- variant_order (PR C3b). PoB resolves a saved gem without a
 -- variantId (the save format before 3.23) by its gemId and skillId:
 -- SkillsTab:Load loops `pairs(data.gemsByGameId[gemId])` and takes the
 -- first variant whose grantedEffectId is the skillId (Classes/SkillsTab.lua
--- 446-451). Data.lua adds an AltX and AltY copy of every Vaal gem that has
+-- 446-451 at v2.67.2; the same code at 467-479 in v2.69.0). Data.lua adds an AltX and AltY copy of every Vaal gem that has
 -- transfigured variants, with the base gem's grantedEffectId, so three
 -- variants match and the first one in `pairs` order wins. LuaJIT orders a
 -- string key by its string ID, which depends on the run (reseeded from
