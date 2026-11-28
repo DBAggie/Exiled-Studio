@@ -16,8 +16,13 @@ use crate::error::{AppError, Code};
 /// The passive tree version of each bundle the project has evidence for,
 /// by game and Steam build (`docs/phase-3/calc-scope-poe1.json`; a test
 /// keeps the two in step). Another bundle calculates without one, which
-/// the engine reports (`unchecked-tree-version`).
-pub const TREE_VERSIONS: &[(Game, u64, &str)] = &[(Game::Poe1, 26_530_219, "3_29")];
+/// the engine reports (`unchecked-tree-version`). Build 26856720 (3.30.0.1)
+/// is the 1.0 data run's (`dev/active/data-run-3-30/`); 26530219 stays for
+/// the bundles made from it.
+pub const TREE_VERSIONS: &[(Game, u64, &str)] = &[
+    (Game::Poe1, 26_530_219, "3_29"),
+    (Game::Poe1, 26_856_720, "3_30"),
+];
 
 /// The tree version for a data version, if the table has it.
 #[must_use]
