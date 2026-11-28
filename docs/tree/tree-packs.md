@@ -166,3 +166,15 @@ All four packs match PoB, with no differences. The run used the chained bundle a
 - Editing an older spec on its own tree. The editor converts it to the data's version instead (T5b; `docs/tree/editor.md`, "Converting a tree").
 - Packs for versions before 3_25.
 - The signed bundle with packs. The maintainer makes it, with the commands above and then the release's bundle signing.
+
+## 3.30: the bundle's tree moves, and 3_29 becomes a pack (2026-11-28)
+
+1.0's data run (`dev/active/data-run-3-30/`, step D3). The bundle's own tree is now 3_30, from Steam build 26856720.
+- **The pin.** `tools/tree/manifest.json`'s `export` is GGG's tag `3.30.0` (`550fb34ae7fca9ec4d760a2ac845bb2ba1032ec3`). 3.29.1 (`8bd138b3…`) joins `versions` as `3_29`.
+- **`tree-layout`** on the 3.30 export: 3,059 nodes with art, which is every node of the game's graph. 315 `icons_without_sprite` are left, the masteries' plain icons, as for 3.29.
+- **Link markup.** GGG's exports write links from 3.29 on (3 lines in 3_29, 86 in 3_30, such as `[BifurcatedCrit|Bifurcates]`). `tree-pack` reads a line as shown, with each link reduced to its text, as the descriptions' templates are. Before this, those lines did not read.
+- **Read against 3.30's descriptions, every older pack is over the 1% rule:** 3_29 has 109 of 5,479 lines unread, 3_28 114 of 5,376, and 3_25 117 of 5,093. Against 3.29 the older packs had 26 to 46. Most of the new ones are lines 3.30 reworded from "nearby" to "within N metres". The 3.30.0 notes call that a description change only: "Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres" (General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). `tree-pack` cannot learn these pairs, since the new line adds a number. Six learned candidates are unreviewed:
+  - Four differ only in the letter case of "faster".
+  - Two are mechanic changes the notes list: Master Alchemist's "Removes Elemental Ailments" became "Removes Ailments", and Master Surgeon's "Life Recovery from Flasks" became "Life Flask Recovery Rate".
+
+  How the packs ship is the maintainer's decision; until then no pack is built for 3_30 bundles.

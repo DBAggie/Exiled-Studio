@@ -2,8 +2,8 @@
   "format": 2,
   "export": {
     "repository": "https://github.com/grindinggear/skilltree-export.git",
-    "tag": "3.29.1",
-    "commit": "8bd138b32ea2631455cac5935bfab089f826094f"
+    "tag": "3.30.0",
+    "commit": "550fb34ae7fca9ec4d760a2ac845bb2ba1032ec3"
   },
   "versions": {
     "3_25": {
@@ -21,6 +21,10 @@
     "3_28": {
       "tag": "3.28.0",
       "commit": "648e492b17d49d7213c63f4c1e0aa561617d5ad1"
+    },
+    "3_29": {
+      "tag": "3.29.1",
+      "commit": "8bd138b32ea2631455cac5935bfab089f826094f"
     }
   }
 }

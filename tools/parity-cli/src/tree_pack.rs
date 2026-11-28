@@ -461,7 +461,7 @@ fn points_line(n: i64) -> String {
 /// are its `skill_points`, not a stat.
 fn node_lines(n: &Value) -> Vec<String> {
     let points = int(&n["grantedPassivePoints"]).unwrap_or(0);
-    texts(&n["stats"])
+    stat_texts(&n["stats"])
         .into_iter()
         .filter(|t| !(points > 0 && *t == points_line(points)))
         .collect()
@@ -484,6 +484,18 @@ fn texts(v: &Value) -> Vec<String> {
                 .collect()
         })
         .unwrap_or_default()
+}
+
+/// A node's or mastery effect's lines as shown: link markup
+/// (`[BifurcatedCrit|Bifurcates]`) reduced to its shown text, as the
+/// descriptions' templates are (`loom_data::stat_desc::template::strip_markup`).
+/// GGG's exports write links from 3.29 on (3 lines in 3_29, 86 in 3_30); a
+/// line whose markup does not close is kept as written.
+fn stat_texts(v: &Value) -> Vec<String> {
+    texts(v)
+        .into_iter()
+        .map(|t| loom_data::stat_desc::template::strip_markup(&t).unwrap_or(t))
+        .collect()
 }
 
 /// The reviewed rewordings (`tools/tree/rewordings.json`).
@@ -572,7 +584,7 @@ pub fn convert(
         pairs.extend(reader.pair(&node_lines(n), row.map(|r| r.stats.as_slice())));
         for e in n["masteryEffects"].as_array().into_iter().flatten() {
             let known = int(&e["effect"]).and_then(|h| known_effects.get(&h).copied());
-            pairs.extend(reader.pair(&texts(&e["stats"]), known));
+            pairs.extend(reader.pair(&stat_texts(&e["stats"]), known));
         }
     }
     let (strict, loose) = rewordings(&pairs);
@@ -658,7 +670,7 @@ pub fn convert(
                     continue;
                 }
                 let (stats, unread) =
-                    reader.read(&texts(&e["stats"]), known_effects.get(&hash).copied());
+                    reader.read(&stat_texts(&e["stats"]), known_effects.get(&hash).copied());
                 unresolved.extend(unread.into_iter().map(|(text, reason)| PackLine {
                     node: hash,
                     mastery_effect: true,
