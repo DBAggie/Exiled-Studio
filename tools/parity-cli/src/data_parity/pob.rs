@@ -1,5 +1,5 @@
-//! The PoB data export (`tools/oracle/data/pob_data.lua`, format 1): the
-//! values PoB v2.67.2 holds after startup, as PoB holds them. The reader is
+//! The PoB data export (`tools/oracle/data/pob_data.lua`): the
+//! values the pinned PoB (v2.69.0 since 2026-11-28) holds after startup, as PoB holds them. The reader is
 //! strict: an unknown field or a missing one fails the run, so a changed
 //! script cannot be compared silently.
 
@@ -9,7 +9,7 @@ use serde::de::{self, IgnoredAny};
 use serde::{Deserialize, Deserializer};
 
 /// The export format this reader understands.
-pub const FORMAT: u32 = 16;
+pub const FORMAT: u32 = 17;
 
 /// The whole export.
 #[derive(Debug, Deserialize)]
@@ -46,6 +46,13 @@ pub struct Export {
     /// value as written)` in file order.
     #[serde(deserialize_with = "map_of_lists")]
     pub minion_mods: BTreeMap<String, Vec<(String, String, String)>>,
+    /// The keys PoB's data files define twice (format 17, PoB v2.69.0). The
+    /// export keeps the last definition, as Lua does in `data.minions`.
+    #[expect(
+        dead_code,
+        reason = "read so the export is checked whole; the export file itself lists them (data_parity::NOT_COMPARED)"
+    )]
+    pub duplicates: Duplicates,
     #[expect(
         dead_code,
         reason = "read so the export is checked whole; `pob-minions` generates the engine's table from it (data_parity::NOT_COMPARED)"
@@ -768,6 +775,25 @@ pub struct MinionTemplate {
     /// Each `#mod`, in order.
     #[serde(deserialize_with = "list")]
     pub mods: Vec<TemplateMod>,
+    /// `#flags` words, such as `recommendedSpectre` (format 17, PoB
+    /// v2.69.0; a hint for PoB's spectre list).
+    #[serde(deserialize_with = "list")]
+    pub flags: Vec<String>,
+}
+
+/// Keys that PoB's data files define twice (format 17).
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+#[expect(dead_code, reason = "read so the export is checked whole")]
+pub struct Duplicates {
+    /// Minion keys with two mod lists in `Data/Minions.lua` or
+    /// `Data/Spectres.lua`, once per repeat.
+    #[serde(deserialize_with = "list")]
+    pub mod_lists: Vec<String>,
+    /// Template names emitted twice by `Export/Minions/*.txt`, once per
+    /// repeat.
+    #[serde(deserialize_with = "list")]
+    pub templates: Vec<String>,
 }
 
 /// One `#mod` directive.

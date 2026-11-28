@@ -1,10 +1,10 @@
 {
   "format": 1,
   "game": "poe1",
-  "steam_build": 26530219,
+  "steam_build": 26856720,
   "status": "confirmed",
-  "tree_version": "3_29",
-  "tree_evidence": "P3-2 (docs/phase-3/data-parity.md): data-parity compared every passive and mastery effect of this bundle with PoB v2.67.2's TreeData/3_29/tree.lua (latestTreeVersion, tools/oracle/data/pob_data.lua); every difference is categorized (none uncategorized), and none is a node or mastery the tree file lacks. 3_29_ruthless is the Ruthless tree, another game mode. PoB computes a build of another tree version with that version's tree file (Classes/PassiveSpec.lua Init: main:LoadTree(treeVersion); it converts only when the user asks), which the bundle does not hold.",
+  "tree_version": "3_30",
+  "tree_evidence": "P3-2 (docs/phase-3/data-parity.md), redone for Steam build 26856720 against PoB v2.69.0 (data-run-3-30, D2a; docs/release/data-run-3-30.md): data-parity compared every passive and mastery effect of this bundle with PoB v2.69.0's TreeData/3_30/tree.lua (latestTreeVersion, tools/oracle/data/pob_data.lua); every difference is categorized (none uncategorized), and none is a node or mastery the tree file lacks. 3_30_ruthless is the Ruthless tree, another game mode. PoB computes a build of another tree version with that version's tree file (Classes/PassiveSpec.lua line 41, Init: main:LoadTree(treeVersion); it converts only when the user asks), which the bundle holds as a tree pack (docs/tree/tree-packs.md) or not at all.",
   "minimum_per_skill": 3,
   "skills": {
     "spell": "IceNova",

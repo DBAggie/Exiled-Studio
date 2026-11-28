@@ -58,7 +58,7 @@ if type(data) ~= "table" or type(data.skills) ~= "table" then
 	die("PoB startup did not define data.skills")
 end
 
-local FORMAT = 16
+local FORMAT = 17
 local treeVersion = treeArgument or latestTreeVersion
 
 -- A list that encodes as a JSON array even when empty is not possible with
@@ -391,6 +391,11 @@ end
 -- mods. Keyed as `minions`; each entry is { mod ID, stat, value as PoB
 -- wrote it }, in file order.
 local minionMods = {}
+-- A key PoB's data files define twice (format 17): v2.69.0's Spectres.txt
+-- lists Metadata/Monsters/CrabMonsters/CrabNimble_ on lines 495 and 503, so
+-- its Spectres.lua defines that minion twice. Lua keeps the last definition
+-- in data.minions, so the export keeps the last one too, and lists the key.
+local duplicates = { mod_lists = {}, templates = {} }
 for _, path in ipairs({ "Data/Minions.lua", "Data/Spectres.lua" }) do
 	local file = openFile(path, "r")
 	if not file then
@@ -402,7 +407,7 @@ for _, path in ipairs({ "Data/Minions.lua", "Data/Spectres.lua" }) do
 		if key then
 			local id = minionVariety[key] or key
 			if minionMods[id] then
-				die("two mod lists for " .. id)
+				table.insert(duplicates.mod_lists, id)
 			end
 			current = {}
 			minionMods[id] = current
@@ -437,14 +442,14 @@ for _, file in ipairs({ "Minions", "Spectres" }) do
 	if not template then
 		die(path .. " not found")
 	end
-	local state = { mods = {}, skills = {} }
+	local state = { mods = {}, skills = {}, flags = {} }
 	local number = 0
 	local function emit()
 		if not state.name then
 			die(path .. ":" .. number .. ": #emit before #monster")
 		end
 		if minionTemplates[state.name] then
-			die("two templates for " .. state.name)
+			table.insert(duplicates.templates, state.name)
 		end
 		minionTemplates[state.name] = {
 			file = file,
@@ -454,13 +459,14 @@ for _, file in ipairs({ "Minions", "Spectres" }) do
 			hostile = state.hostile,
 			skills = list(state.skills),
 			mods = list(state.mods),
+			flags = list(state.flags),
 		}
 	end
 	for line in template:lines() do
 		number = number + 1
 		local spec, args = line:match("#(%a+) ?(.*)")
 		if spec == "monster" or spec == "spectre" then
-			state = { line = number, mods = {}, skills = {} }
+			state = { line = number, mods = {}, skills = {}, flags = {} }
 			for arg in args:gmatch("%S+") do
 				if state.variety == nil then
 					state.variety = arg
@@ -483,6 +489,13 @@ for _, file in ipairs({ "Minions", "Spectres" }) do
 			table.insert(state.mods, { line = number, text = args })
 		elseif spec == "skill" then
 			table.insert(state.skills, args)
+		elseif spec == "flags" then
+			-- v2.69.0 (format 17): words PoB's exporter copies into the minion's
+			-- data (Export/Scripts/minions.lua 128 to 133), such as
+			-- recommendedSpectre, a hint for PoB's spectre list.
+			for flag in args:gmatch("%S+") do
+				table.insert(state.flags, flag)
+			end
 		elseif spec == "emit" then
 			emit()
 		elseif spec then
@@ -793,6 +806,7 @@ local document = {
 	flasks = flasks,
 	minions = minions,
 	minion_mods = minionMods,
+	duplicates = { mod_lists = list(duplicates.mod_lists), templates = list(duplicates.templates) },
 	minion_templates = minionTemplates,
 	mods = itemMods,
 	monster_tables = monsterTables,

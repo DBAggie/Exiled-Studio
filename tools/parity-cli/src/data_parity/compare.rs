@@ -1511,8 +1511,12 @@ fn compare_minions(out: &mut Comparison, bundle: &Bundle, export: &Export) {
         let k = id.as_str();
         out.check(T, k, "name", json!(v.name), json!(pob.name));
         out.check(T, k, "life", over(v.life, 100.0), num(pob.life));
+        // v2.69.0's exporter writes `EnergyShield / 100` and its calculation
+        // applies the game constant `EnergyShieldRatioOfLife` (40):
+        // `Export/Scripts/minions.lua` 293-294, `CalcPerform.lua` 1206.
+        // v2.67.2 wrote `0.4 * EnergyShield / 100`.
         #[expect(clippy::cast_precision_loss, reason = "small integers")]
-        let es = opt(ty.energy_shield, 0.4 * ty.energy_shield as f64 / 100.0);
+        let es = opt(ty.energy_shield, ty.energy_shield as f64 / 100.0);
         out.check(T, k, "energyShield", es, json!(pob.energy_shield.map(num)));
         #[expect(clippy::cast_precision_loss, reason = "small integers")]
         let (arm, eva) = (

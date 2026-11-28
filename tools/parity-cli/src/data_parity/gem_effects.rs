@@ -1897,7 +1897,7 @@ mod tests {
             "tree_version": "3_29",
             "skill_types": {},
             "skills": {"Precision": skill},
-            "gems": {}, "bases": {}, "base_requirements": {}, "flasks": {}, "minions": {}, "minion_mods": {}, "minion_templates": {}, "mods": {},
+            "gems": {}, "bases": {}, "base_requirements": {}, "flasks": {}, "minions": {}, "minion_mods": {}, "minion_templates": {}, "duplicates": {"mod_lists": {}, "templates": {}}, "mods": {},
             "monster_tables": {}, "game_constants": {},
             "character_constants": {}, "monster_constants": {}, "bosses": {}, "pantheons": {}, "jewel_radii": {}, "flavour_text": {},
             "cluster_jewels": {"jewels": {}, "notable_sort_order": {}, "keystones": {}, "orbit_offsets": {}},

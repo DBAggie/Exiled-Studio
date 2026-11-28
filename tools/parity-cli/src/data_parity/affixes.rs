@@ -107,10 +107,12 @@ pub fn compare_base_requirements(
             .item_class
             .as_deref()
             .is_some_and(|c| c.ends_with("Flask"));
+        // v2.69.0 gives a tincture a flask's level rule (bases.lua:284).
+        let tincture = base.item_class.as_deref() == Some("Tincture");
         let level = required_level(
             base.drop_level.unwrap_or(0),
             weapon_or_armour.contains(base.id.as_str()),
-            flask,
+            flask || tincture,
             base.implicits
                 .iter()
                 .filter_map(|m| mod_levels.get(m.as_str()).copied()),

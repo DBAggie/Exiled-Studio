@@ -79,7 +79,7 @@ pub const UNCATEGORIZED: &str = "uncategorized";
 
 /// What the export and the comparison leave out on purpose, with the
 /// reason, for the report.
-pub const NOT_COMPARED: [(&str, &str, &str); 13] = [
+pub const NOT_COMPARED: [(&str, &str, &str); 14] = [
     (
         "mod_affixes",
         "bundle mods PoB does not export; PoB's crafted mods (data.masterMods); prefix or suffix kind, group, weights, lines",
@@ -144,6 +144,11 @@ pub const NOT_COMPARED: [(&str, &str, &str); 13] = [
         "minions",
         "PoB's template directives: #limit, #hostile, extra skills, #mod extras (export minion_templates)",
         "PoB's own template, not game data; `pob-minions` writes them into the engine's table, each #mod cited by its line (P6-7b1)",
+    ),
+    (
+        "minions",
+        "keys PoB's data files define twice (export duplicates, format 17), and #flags such as recommendedSpectre",
+        "the export keeps the last definition, as Lua does in data.minions, and lists each key; #flags are hints for PoB's spectre list",
     ),
 ];
 
