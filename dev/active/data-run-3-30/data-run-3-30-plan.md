@@ -13,7 +13,7 @@ The installed game is Steam build **26856720**, PoE1 **3.30.0.1**. Every earlier
 
 ADR-001 pins v2.67.2 "initially" and ADR-006 asks that the tag be recorded on every run, so no amendment is needed. The decision is recorded in `docs/parity/oracle-pins.md` (D1), and ACTION-PLAN's 1.0 item 2 points to it.
 
-**Branch and PRs.** Branch `feat/data-run-3-30` from `dev` at `4b088d54` (#188 merged), a commit per step (ADR-012 Amendment 1). D0 and D1 go first as their own PR, so the riskiest question, whether the oracle still works, is answered early. D2 onward continue on a second PR from `dev` once the first merges.
+**Branch and PRs.** Branch `feat/data-run-3-30` from `dev` at `4b088d54` (#188 merged), a commit per step (ADR-012 Amendment 1); PR #189. D0 and D1 go first as their own PR, so the riskiest question, whether the oracle still works, is answered early. D2 onward continue on a second PR from `dev` once the first merges.
 
 ## Current state (2026-11-28)
 - **Extraction of 26856720:** a clean run needed two changes.
