@@ -152,7 +152,7 @@ On Linux, run `oracle-run` inside `unshare -rn` for no network.
 
 ## Addendum: the v2.69.0 pin (2026-11-28)
 
-The oracle moved from v2.67.2 to v2.69.0 (`5606cc64fa9f15694e69001a52b90aa968d01a86`) for 1.0's data run on PoE1 3.30.0.1. The decision and its reasons are in `docs/parity/oracle-pins.md`. `FEASIBLE_WITH_ADAPTATION` was re-proved to this spike's own standard on the maintainer's workstation, from branch `feat/data-run-3-30` at `6170e946` plus the pin's changes, which are uncommitted in that tree:
+The oracle moved from v2.67.2 to v2.69.0 (`5606cc64fa9f15694e69001a52b90aa968d01a86`) for 1.0's data run on PoE1 3.30.0.1. The decision and its reasons are in `docs/parity/oracle-pins.md`. `FEASIBLE_WITH_ADAPTATION` was re-proved to this spike's own standard on the maintainer's workstation, from branch `feat/data-run-3-30`; the corpus records are from the clean commit `c10c8179` (D1), which carries:
 - The manifest's pin.
 - The opaque key `sourceSkill`.
 - The shim citations.
