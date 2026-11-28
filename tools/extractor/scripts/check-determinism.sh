@@ -35,7 +35,8 @@ bin="$root/target/release/loom-extractor"
 
 for run in 1 2; do
   "$bin" extract "$install" --game "$game" --out "$work/run$run" "$@" > "$work/run$run.log"
-  (cd "$work/run$run" && find . -type f | LC_ALL=C sort | xargs sha256sum) > "$work/run$run.sha256"
+  # NUL-separated: 3.30.0.1 has paths with spaces ("labyrinth/boss objectives").
+  (cd "$work/run$run" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$work/run$run.sha256"
 done
 
 if ! diff -r -q "$work/run1" "$work/run2"; then

@@ -133,15 +133,18 @@ pub fn stat_description_stats(text: &str) -> Keys {
 
 /// Passive node IDs (`PassiveSkillGraphId`) in a tree file
 /// (`src/TreeData/<version>/tree.lua`): `["skill"]= <n>` (PoE1) or
-/// `skill=<n>` (PoE2), one per line.
+/// `skill=<n>` (PoE2), one per line. PoB writes PoE1's 3_30 file with a space
+/// on each side of `=` (`["skill"] = <n>`, v2.69.0), so spaces there are
+/// allowed.
 #[must_use]
 pub fn tree_nodes(text: &str) -> Keys {
     let mut out = Keys::default();
     for (i, line) in text.lines().enumerate() {
         let t = line.trim();
         let Some(rest) = t
-            .strip_prefix("[\"skill\"]=")
-            .or_else(|| t.strip_prefix("skill="))
+            .strip_prefix("[\"skill\"]")
+            .or_else(|| t.strip_prefix("skill"))
+            .and_then(|r| r.trim_start().strip_prefix('='))
         else {
             continue;
         };
@@ -645,6 +648,14 @@ mod tests {
             tree_nodes("\t\t[\"skill\"]= 28609,\n\t\tskill=4\n\tskillsPerOrbit= {\n\tskill=x\n");
         assert_eq!(keys.keys, ["28609", "4"]);
         assert_eq!(keys.unparsed.len(), 1);
+    }
+
+    #[test]
+    fn tree_nodes_should_read_spaces_around_the_equals_sign() {
+        // PoB v2.69.0's 3_30 tree file; `skillsPerOrbit` is not a node.
+        let keys = tree_nodes("\t\t\t[\"skill\"] = 10016,\n\t\t[\"skillsPerOrbit\"] = {\n");
+        assert_eq!(keys.keys, ["10016"]);
+        assert!(keys.unparsed.is_empty());
     }
 
     #[test]

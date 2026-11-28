@@ -22,8 +22,9 @@
 //!     ...variants as above, with n conditions
 //! ```
 //! Conditions: `#` (any), `<v>`, `<a>|<b>` (either side may be `#`), `!<v>`.
-//! Flags: [`VARIANT_FLAGS`]. Handlers: `<name> <stat>` (stat is 1-based),
-//! `reminderstring <id>`, or one of [`BARE_HANDLERS`]. The format string
+//! Flags: [`VARIANT_FLAGS`]. Handlers: `<name> <stat>` (stat is 1-based;
+//! [`INDEXABLE_HANDLERS`] may add a second number), `reminderstring <id>`,
+//! or one of [`BARE_HANDLERS`]. The format string
 //! uses `{<index>[:<format>]}` placeholders (index 0-based, `{}` means
 //! stat 0), `{{` and `}}` for literal braces, and `\n` for a line break;
 //! markup (`<tag>{...}`, `[Ref|Text]`, `<<Icon>>`) is display text and is
@@ -51,6 +52,17 @@ pub const BARE_HANDLERS: [&str; 2] = ["canonical_line", "markup"];
 
 /// The handler whose argument is a reminder-text ID, not a stat.
 pub const REMINDER_HANDLER: &str = "reminderstring";
+
+/// Handlers that PoE1 writes with a second number after the stat from
+/// 3.30.0.1 on (Steam build 26856720): `display_indexable_support 2 1`,
+/// `display_indexable_skill 2 0`, `display_indexable_non_active_support 2 3`.
+/// Builds before it write the stat only. The number's meaning is not known,
+/// so it is kept as [`Handler::extra`].
+pub const INDEXABLE_HANDLERS: [&str; 3] = [
+    "display_indexable_non_active_support",
+    "display_indexable_skill",
+    "display_indexable_support",
+];
 
 /// Folder of the output files inside the output directory.
 pub const STAT_DESCRIPTIONS_DIR: &str = "stat_descriptions";
@@ -243,6 +255,9 @@ pub enum Condition {
 /// A handler after the format string. JSON leaves out the absent argument.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Handler {
+    /// The second number of one of [`INDEXABLE_HANDLERS`], as stored.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extra: Option<usize>,
     /// Handler name as written.
     pub name: String,
     /// Reminder-text ID ([`REMINDER_HANDLER`] only).
@@ -676,7 +691,7 @@ fn parse_variant(line: &Line<'_>, stats: usize) -> Result<Variant, FindingKind> 
         .tokens
         .as_deref()
         .ok_or(FindingKind::UnterminatedString)?;
-    let mut tokens = tokens.iter();
+    let mut tokens = tokens.iter().peekable();
     let mut conditions = Vec::with_capacity(stats);
     for _ in 0..stats {
         match tokens.next() {
@@ -722,7 +737,18 @@ fn parse_variant(line: &Line<'_>, stats: usize) -> Result<Variant, FindingKind> 
             }
             (None, Some(stat))
         };
+        let extra = match tokens.peek() {
+            Some(Token::Word(v)) if INDEXABLE_HANDLERS.contains(name) => {
+                let v = unsigned(v);
+                if v.is_some() {
+                    tokens.next();
+                }
+                v
+            }
+            _ => None,
+        };
         handlers.push(Handler {
+            extra,
             name: (*name).to_owned(),
             reminder,
             stat,
@@ -1167,10 +1193,30 @@ mod tests {
 
     fn handler(name: &str, stat: Option<usize>, reminder: Option<&str>) -> Handler {
         Handler {
+            extra: None,
             name: name.to_owned(),
             reminder: reminder.map(str::to_owned),
             stat,
         }
+    }
+
+    #[test]
+    fn parse_should_keep_the_second_number_of_indexable_handlers() {
+        // PoE1 3.30.0.1 (`stat_descriptions.csd`); 3.29 wrote the stat only.
+        let parsed = parse(
+            "description\n2 level index\n2\n# # \"Supported by Level {0} {1}\" display_indexable_support 2 1\n# # \"x {0} {1}\" display_indexable_skill 2\n",
+        );
+        assert!(parsed.findings.is_empty(), "{:?}", parsed.findings);
+        let variants = &parsed.descriptions[0].variants;
+        assert_eq!(variants[0].handlers[0].extra, Some(1));
+        assert_eq!(variants[0].handlers[0].stat, Some(2));
+        assert_eq!(variants[1].handlers[0].extra, None);
+        // Another handler's second number is still a handler name, and fails.
+        assert!(
+            !parse(&one_variant("# \"a\" negate 1 2"))
+                .findings
+                .is_empty()
+        );
     }
 
     fn placeholder(index: Option<usize>, format: &str) -> Placeholder {
