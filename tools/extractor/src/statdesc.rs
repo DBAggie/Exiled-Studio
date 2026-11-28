@@ -769,9 +769,34 @@ const PLACEHOLDER_FORMATS: [&str; 5] = ["", "d", "+d", "-d", "+"];
 
 /// The placeholders of a format string for a description with `stats`
 /// stats.
+/// `text` without the reference part of each `[Reference|Shown]` link: the
+/// reference is an ID, not shown text. PoE1 3.30.0.1 puts a level in some
+/// references, sometimes a placeholder (`[PrimalAegis::{0}|Primal Aegis]`,
+/// `[TriggerSummonedAncestorIkiaho::2|...]`); that `{0}` is not one of the
+/// line's shown values. A `[Text]` link without `|` shows its text, so it is
+/// kept.
+fn without_references(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(at) = rest.find('[') {
+        out.push_str(rest.get(..=at).unwrap_or_default());
+        let after = rest.get(at + 1..).unwrap_or_default();
+        let link = after
+            .find(']')
+            .map_or(after, |end| after.get(..end).unwrap_or_default());
+        rest = match link.find('|') {
+            Some(bar) => after.get(bar + 1..).unwrap_or_default(),
+            None => after,
+        };
+    }
+    out.push_str(rest);
+    out
+}
+
 fn placeholders(text: &str, stats: usize) -> Result<Vec<Placeholder>, FindingKind> {
     let mut out = Vec::new();
-    let mut rest = text;
+    let shown = without_references(text);
+    let mut rest = shown.as_str();
     while let Some(at) = rest.find(['{', '}']) {
         let (brace, after) = rest
             .get(at..)
@@ -1465,6 +1490,17 @@ mod tests {
             ("{{literal}} <t>{{x}}", 1, vec![]),
             ("<t>{{{0}%}}", 1, vec![placeholder(Some(0), "")]),
             ("[Ref|Text] <<Icon>> {0}", 1, vec![placeholder(Some(0), "")]),
+            // 3.30.0.1: a level in a link's reference is not a shown value.
+            (
+                "Triggers Level {0} [PrimalAegis::{0}|Primal Aegis]",
+                1,
+                vec![placeholder(Some(0), "")],
+            ),
+            (
+                "[Ref::2|{0:+d} Text] [Plain {0}]",
+                1,
+                vec![placeholder(Some(0), "+d"), placeholder(Some(0), "")],
+            ),
         ] {
             assert_eq!(placeholders(text, stats), Ok(expected), "{text}");
         }
