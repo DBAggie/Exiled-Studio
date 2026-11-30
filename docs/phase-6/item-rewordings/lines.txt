@@ -42,6 +42,24 @@ Grants Level 7 Despair Curse Aura during Effect
 7% of Chaos Damage Leeched as Life during Effect
 7% of Damage from Hits is taken from your Spectres' Life before you
 7% of Damage from Hits is taken from your Raised Spectres' Life before you
+7% more Damage while there is at most one Rare or Unique Enemy nearby
+7% more Damage while there is at most one Rare or Unique Enemy within 6 metres
+7% less Damage taken while there are at least two Rare or Unique Enemies nearby
+7% less Damage taken while there are at least two Rare or Unique Enemies within 6 metres
+Each Totem applies 7% increased Damage taken to Enemies near it
+Each Totem applies 7% increased Damage taken to Enemies within 3 metres
+Nearby Enemies Convert 7% of their Physical Damage to Fire
+Enemies within 6 metres Convert 7% of their Physical Damage to Fire
+Nearby Enemies Take 7% Increased Physical Damage
+Enemies within 6 metres take 7% increased Physical Damage
+Nearby Enemies are Intimidated
+Enemies within 2.5 metres are Intimidated
+Nearby Enemies are Intimidated while you have Rage
+Enemies within 6 metres are Intimidated while you have Rage
+Nearby Enemies have -7% to all Resistances
+Enemies within 6 metres have -7% to all Resistances
+Nearby Enemies have -7% to Cold Resistance
+Enemies within 6 metres have -7% to Cold Resistance
 7% reduced Mana Reserved
 7% increased Mana Reservation Efficiency of Skills
 7% increased Mana Cost Efficiency of Attacks
@@ -56,6 +74,10 @@ Trigger Level 7 Poacher's Mark when you Hit a Rare or Unique Enemy
 Trigger Level 7 Poacher's Mark when you Hit a Rare or Unique Enemy and have no Mark
 +7 Life gained on Kill
 Gain 7 Life per Enemy Killed
++7% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby
++7% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres
+Projectiles deal 7% increased Damage with Hits against nearby Enemies
+Projectiles deal 7% increased Damage with Hits against Enemies within 3 metres
 (30-40)% increased Elemental Damage with Hits and Ailments for each type of Elemental Ailment on Enemy
 (38-40)% increased Mana Cost Efficiency of Attacks
 (6-10)% chance to Dodge Spell Hits while moving
@@ -145,3 +167,18 @@ When you Kill an Ignited Enemy, inflict an equivalent Ignite on each nearby Enem
 Zealotry has 15% reduced Mana Reservation
 simple ethos: why make the effort, when
 you can simply mimic what others have?
+25% more Damage while there is at most one Rare or Unique Enemy nearby
+35% less Damage taken while there are at least two Rare or Unique Enemies nearby
+Each Totem applies 5% increased Damage taken to Enemies near it
+Nearby Enemies Convert 30% of their Physical Damage to Fire
+Nearby Enemies have -10% to all Resistances
+Nearby Enemies have -20% to Cold Resistance
+Projectiles deal 20% increased Damage with Hits against nearby Enemies
++40% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby
+Nearby Allies Deal 50% Increased Damage
+Nearby Allies Deal 68% Increased Damage
+Nearby Enemies Take 12% Increased Physical Damage
+Nearby allies deal 18% increased damage
+Nearby allies deal 50% increased damage
+Nearby enemies take 10% reduced cold damage
+nearby enemies deal 10% less damage

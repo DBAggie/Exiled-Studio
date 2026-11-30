@@ -30,8 +30,8 @@ Last Updated: 2026-11-30
   - upfront costs rounded to a whole number after efficiency;
   - not ported (no slice field): the area of effect's client integer stages.
   Result with the register re-baselined: public unexpected differences 444 to 34; builds without a difference 467 to 520; corpus 0. Left:
-  - the timeless jewels' lines: 3.30 writes the conqueror and keystone names by the handlers `alternate_tree_version_name` (`AlternateTreeVersions.Name` by row) and `alternate_tree_version_keystone` (no game table names the conquerors; 3.29's descriptions did);
-  - custom "Nearby" lines (3.30 words them otherwise; PoB still reads them);
+  - [x] the timeless jewels' lines (maintainer 2026-11-30: a table from 3.29): `tools/timeless/keystones.json`, `bundle/timeless.rs`; builds without a difference 520 to 532;
+  - custom "Nearby" lines (maintainer 2026-11-30: "Extend rewordings"): ADR-015 Amendment 5 drafted, proposed (custom and config lines); 9 "nearby" pairs accepted for item lines, 2 rejected; the custom side waits for the amendment's acceptance. PoB's parse export keeps nested values now;
   - minion energy shield (`EnergyShieldRatioOfLife`, the floor, a spectre's table; `CalcPerform.lua` 1204-1210);
   - Bloodrend's Fleshrend debuff;
   - EHP (6 fields), Bear Trap's speed, Tempest Shield's mana unreserved, the rest of the 34.

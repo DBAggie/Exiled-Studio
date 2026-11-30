@@ -120,3 +120,23 @@ For PoE1 item lines and custom modifier lines:
 - Every such line resolves without a per-line table entry, current and future.
 - The UI shows the line under "Lines to review" as any adapted line, so the player sees the text is not the game's.
 - Tests: `resolve::tests::resolve_sign_added_should_read_an_unsigned_value_where_the_format_forces_a_sign`; evidence in `docs/ui/b2-data/item-evidence.md`, "Signs the game's description forces".
+
+
+## Amendment 5 (2026-11-30, proposed): Reviewed rewordings for custom and config lines
+Proposed by the agent in the 1.0 data run (`dev/active/data-run-3-30/`, D5b), at the maintainer's choice of 2026-11-30 ("Extend rewordings"). It is not in force until the maintainer accepts it.
+
+### Context
+3.30 (Steam build 26856720) rewrites many descriptions that said "Nearby": "Nearby Enemies have -10% to all Resistances" and its kin now read otherwise. PoB v2.69.0 still reads the old text. That text is common in custom modifier blocks and in the legacy `customMods` config input, where players type an aura's or a buff's effect, and in this project's own mechanic fixtures.
+
+Amendment 3's reviewed rewordings apply to item lines only. Amendment 2 left custom lines to stat descriptions, notes, and curated patterns, so an old custom line no description reads stays `no-template`: a reason on every field it may touch. On the 3.30 bundle, about 30 distinct custom lines of the public fixtures are such lines. They are most of the remaining unexpected differences against v2.69.0, and in each case PoB applies the line and we don't.
+
+### Decision
+- **Amendment 3's table and its rules apply to custom modifier lines and to the lines of the `customMods` input too** (Amendment 2's sources `custom-modifier` and `config-input-line`). A custom line that no description reads, and that is neither a note nor a pattern, is looked up in `tools/rewordings/items.json`. If an accepted pair matches, it is read again in the current wording with the tolerance `reworded`, as an item line is.
+- **The same acceptance rule.** A pair is accepted only when the pinned PoB parses both wordings, at the same numbers, into identical mods with no text left over (`loom-parity-cli item-rewordings check`), and a review finds the change one of wording alone. A "Nearby" line whose 3.30 wording changed the mechanic (a radius where "nearby" was an aura's area, say) is rejected with its reason.
+- **The order is unchanged.** Exact matching comes first, then Amendment 2's notes and patterns, then the rewording. A line that reads otherwise is never reworded.
+- **No contract change.** `reworded` already exists (Amendment 3) and already names a custom line's source.
+
+### Consequences
+- Old "Nearby" custom lines and config lines resolve to the current stats, shown under "Lines to review" as any reworded line.
+- The table's review now also covers custom lines, which have no item to filter candidates by. A pair whose current template is ambiguous without an item stays unread, as any ambiguous custom line does.
+- The `item-rewordings` check runs on the custom lines too: `custom_lines.py`'s lines are added to its further lines.

@@ -1,11 +1,11 @@
 {
   "counts": {
-    "accepted": 21,
+    "accepted": 30,
     "accepted-ambiguous": 1,
     "rejected-pob-agrees": 3,
-    "rejected-pob-differs": 4,
-    "reworded": 10,
-    "unread": 79
+    "rejected-pob-differs": 6,
+    "reworded": 24,
+    "unread": 80
   },
   "pairs": [
     {
@@ -655,6 +655,417 @@
       ]
     },
     {
+      "old": "#% more Damage while there is at most one Rare or Unique Enemy nearby",
+      "current": "#% more Damage while there is at most one Rare or Unique Enemy within 6 metres",
+      "category": "accepted",
+      "pob_old": [
+        {
+          "name": "Damage",
+          "type": "MORE",
+          "value": 7,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "type": "Condition",
+              "var": "AtMostOneNearbyRareOrUniqueEnemy"
+            }
+          ]
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "Damage",
+          "type": "MORE",
+          "value": 7,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "type": "Condition",
+              "var": "AtMostOneNearbyRareOrUniqueEnemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "old": "#% less Damage taken while there are at least two Rare or Unique Enemies nearby",
+      "current": "#% less Damage taken while there are at least two Rare or Unique Enemies within 6 metres",
+      "category": "accepted",
+      "pob_old": [
+        {
+          "name": "DamageTaken",
+          "type": "MORE",
+          "value": -7,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "threshold": 2,
+              "type": "MultiplierThreshold",
+              "var": "NearbyRareOrUniqueEnemies"
+            }
+          ]
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "DamageTaken",
+          "type": "MORE",
+          "value": -7,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "threshold": 2,
+              "type": "MultiplierThreshold",
+              "var": "NearbyRareOrUniqueEnemies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "old": "Each Totem applies #% increased Damage taken to Enemies near it",
+      "current": "Each Totem applies #% increased Damage taken to Enemies within 3 metres",
+      "category": "accepted",
+      "pob_old": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "#1": {
+                "type": "Multiplier",
+                "var": "TotemsSummoned"
+              },
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "DamageTaken",
+              "type": "INC",
+              "value": 7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "#1": {
+                "type": "Multiplier",
+                "var": "TotemsSummoned"
+              },
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "DamageTaken",
+              "type": "INC",
+              "value": 7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "old": "Nearby Enemies Convert #% of their Physical Damage to Fire",
+      "current": "Enemies within 6 metres Convert #% of their Physical Damage to Fire",
+      "category": "accepted",
+      "pob_old": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "PhysicalDamageConvertToFire",
+              "type": "BASE",
+              "value": 7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "PhysicalDamageConvertToFire",
+              "type": "BASE",
+              "value": 7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "old": "Nearby Enemies Take #% Increased Physical Damage",
+      "current": "Enemies within 6 metres take #% increased Physical Damage",
+      "category": "accepted",
+      "pob_old": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "PhysicalDamageTaken",
+              "type": "INC",
+              "value": 7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "PhysicalDamageTaken",
+              "type": "INC",
+              "value": 7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "old": "Nearby Enemies are Intimidated",
+      "current": "Enemies within 2.5 metres are Intimidated",
+      "category": "accepted",
+      "pob_old": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "Condition:Intimidated",
+              "type": "FLAG",
+              "value": true
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "Condition:Intimidated",
+              "type": "FLAG",
+              "value": true
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "old": "Nearby Enemies are Intimidated while you have Rage",
+      "current": "Enemies within 6 metres are Intimidated while you have Rage",
+      "category": "accepted",
+      "pob_old": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "Condition:Intimidated",
+              "type": "FLAG",
+              "value": true
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "threshold": 1,
+              "type": "MultiplierThreshold",
+              "var": "RageStack"
+            }
+          ]
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "Condition:Intimidated",
+              "type": "FLAG",
+              "value": true
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "threshold": 1,
+              "type": "MultiplierThreshold",
+              "var": "RageStack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "old": "Nearby Enemies have -#% to all Resistances",
+      "current": "Enemies within 6 metres have -#% to all Resistances",
+      "category": "accepted",
+      "pob_old": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ElementalResist",
+              "type": "BASE",
+              "value": -7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        },
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ChaosResist",
+              "type": "BASE",
+              "value": -7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ElementalResist",
+              "type": "BASE",
+              "value": -7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        },
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ChaosResist",
+              "type": "BASE",
+              "value": -7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "old": "Nearby Enemies have -#% to Cold Resistance",
+      "current": "Enemies within 6 metres have -#% to Cold Resistance",
+      "category": "accepted",
+      "pob_old": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ColdResist",
+              "type": "BASE",
+              "value": -7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ColdResist",
+              "type": "BASE",
+              "value": -7
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
       "old": "#% reduced Mana Reserved",
       "current": "#% increased Mana Reservation Efficiency of Skills",
       "category": "rejected-pob-differs",
@@ -843,6 +1254,70 @@
           "tags": {}
         }
       ]
+    },
+    {
+      "old": "+#% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+      "current": "+#% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
+      "category": "rejected-pob-differs",
+      "pob_old": [
+        {
+          "name": "CritMultiplier",
+          "type": "BASE",
+          "value": 7,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "actor": "enemy",
+              "type": "ActorCondition",
+              "varList": [
+                "NearbyRareOrUniqueEnemy",
+                "RareOrUnique"
+              ]
+            }
+          ]
+        }
+      ],
+      "pob_current": null
+    },
+    {
+      "old": "Projectiles deal #% increased Damage with Hits against nearby Enemies",
+      "current": "Projectiles deal #% increased Damage with Hits against Enemies within 3 metres",
+      "category": "rejected-pob-differs",
+      "pob_old": [
+        {
+          "name": "Damage",
+          "type": "INC",
+          "value": 7,
+          "flags": 1024,
+          "keywordFlags": 262144,
+          "tags": {}
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "Damage",
+          "type": "INC",
+          "value": 7,
+          "flags": 1024,
+          "keywordFlags": 262144,
+          "tags": [
+            {
+              "ramp": [
+                [
+                  30,
+                  1
+                ],
+                [
+                  30,
+                  0
+                ]
+              ],
+              "type": "DistanceRamp"
+            }
+          ]
+        }
+      ]
     }
   ],
   "lines": [
@@ -919,7 +1394,34 @@
           "tags": [
             {
               "actor": "enemy",
-              "type": "ActorCondition"
+              "type": "ActorCondition",
+              "varList": [
+                "NearbyRareOrUniqueEnemy",
+                "RareOrUnique"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": "+40% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "CritMultiplier",
+          "type": "BASE",
+          "value": 40,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "actor": "enemy",
+              "type": "ActorCondition",
+              "varList": [
+                "NearbyRareOrUniqueEnemy",
+                "RareOrUnique"
+              ]
             }
           ]
         }
@@ -931,7 +1433,8 @@
     },
     {
       "line": "10% of Damage from Hits is taken from your Spectres' Life before you",
-      "category": "unread",
+      "category": "reworded",
+      "reworded": "10% of Damage from Hits is taken from your Raised Spectres' Life before you",
       "pob": [
         {
           "name": "takenFromSpectresBeforeYou",
@@ -1027,6 +1530,26 @@
       ]
     },
     {
+      "line": "25% more Damage while there is at most one Rare or Unique Enemy nearby",
+      "category": "reworded",
+      "reworded": "25% more Damage while there is at most one Rare or Unique Enemy within 6 metres",
+      "pob": [
+        {
+          "name": "Damage",
+          "type": "MORE",
+          "value": 25,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "type": "Condition",
+              "var": "AtMostOneNearbyRareOrUniqueEnemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "line": "29% increased Movement Speed during Flask effect",
       "category": "reworded",
       "reworded": "29% increased Movement Speed during Effect",
@@ -1061,6 +1584,27 @@
             {
               "type": "Condition",
               "var": "UsingFlask"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": "35% less Damage taken while there are at least two Rare or Unique Enemies nearby",
+      "category": "reworded",
+      "reworded": "35% less Damage taken while there are at least two Rare or Unique Enemies within 6 metres",
+      "pob": [
+        {
+          "name": "DamageTaken",
+          "type": "MORE",
+          "value": -35,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "threshold": 2,
+              "type": "MultiplierThreshold",
+              "var": "NearbyRareOrUniqueEnemies"
             }
           ]
         }
@@ -1154,7 +1698,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": "2_v2",
+                "type": "vaal"
+              },
+              "id": 1200
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1170,7 +1721,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": "2_v2",
+                "type": "vaal"
+              },
+              "id": 2365
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1186,7 +1744,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 3,
+                "type": "vaal"
+              },
+              "id": 2829
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1202,7 +1767,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 1,
+                "type": "abyss_special"
+              },
+              "id": 7300
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1226,7 +1798,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 2,
+                "type": "templar"
+              },
+              "id": 3191
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1242,7 +1821,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": "3_v2",
+                "type": "karui"
+              },
+              "id": 11230
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1258,7 +1844,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 1,
+                "type": "karui"
+              },
+              "id": 12111
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1274,7 +1867,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 3,
+                "type": "karui"
+              },
+              "id": 13513
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1290,7 +1890,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": "3_v2",
+                "type": "karui"
+              },
+              "id": 17569
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1310,7 +1917,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": "3_v2",
+                "type": "eternal"
+              },
+              "id": 40100
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1326,7 +1940,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": "3_v2",
+                "type": "eternal"
+              },
+              "id": 79920
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1342,7 +1963,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 1,
+                "type": "eternal"
+              },
+              "id": 98580
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1390,7 +2018,41 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 2,
+                "type": "maraketh"
+              },
+              "id": 5000
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Each Totem applies 5% increased Damage taken to Enemies near it",
+      "category": "reworded",
+      "reworded": "Each Totem applies 5% increased Damage taken to Enemies within 3 metres",
+      "pob": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "#1": {
+                "type": "Multiplier",
+                "var": "TotemsSummoned"
+              },
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "DamageTaken",
+              "type": "INC",
+              "value": 5
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1418,7 +2080,8 @@
     },
     {
       "line": "Grants Level 10 Enduring Cry Skill",
-      "category": "unread",
+      "category": "reworded",
+      "reworded": "Grants Level 10 Enduring Cry",
       "pob": [
         {
           "name": "ExtraSkill",
@@ -1458,7 +2121,8 @@
     },
     {
       "line": "Grants Level 30 Herald of the Hive Skill",
-      "category": "unread",
+      "category": "reworded",
+      "reworded": "Grants Level 30 Herald of the Hive",
       "pob": [
         {
           "name": "ExtraSkill",
@@ -1475,7 +2139,8 @@
     },
     {
       "line": "Grants Level 30 Precision Skill",
-      "category": "unread",
+      "category": "reworded",
+      "reworded": "Grants Level 30 Precision",
       "pob": [
         {
           "name": "ExtraSkill",
@@ -1612,13 +2277,175 @@
       ]
     },
     {
+      "line": "Nearby Allies Deal 50% Increased Damage",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "ExtraAura",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "Damage",
+              "type": "INC",
+              "value": 50
+            },
+            "onlyAllies": true
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Nearby Allies Deal 68% Increased Damage",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "ExtraAura",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "Damage",
+              "type": "INC",
+              "value": 68
+            },
+            "onlyAllies": true
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Nearby Enemies Convert 30% of their Physical Damage to Fire",
+      "category": "reworded",
+      "reworded": "Enemies within 6 metres Convert 30% of their Physical Damage to Fire",
+      "pob": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "PhysicalDamageConvertToFire",
+              "type": "BASE",
+              "value": 30
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Nearby Enemies Take 12% Increased Physical Damage",
+      "category": "reworded",
+      "reworded": "Enemies within 6 metres take 12% increased Physical Damage",
+      "pob": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "PhysicalDamageTaken",
+              "type": "INC",
+              "value": 12
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Nearby Enemies have -10% to all Resistances",
+      "category": "reworded",
+      "reworded": "Enemies within 6 metres have -10% to all Resistances",
+      "pob": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ElementalResist",
+              "type": "BASE",
+              "value": -10
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        },
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ChaosResist",
+              "type": "BASE",
+              "value": -10
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
       "line": "Nearby Enemies have -12% to Chaos Resistance",
       "category": "unread",
       "pob": [
         {
           "name": "EnemyModifier",
           "type": "LIST",
-          "value": {},
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ChaosResist",
+              "type": "BASE",
+              "value": -12
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Nearby Enemies have -20% to Cold Resistance",
+      "category": "reworded",
+      "reworded": "Enemies within 6 metres have -20% to Cold Resistance",
+      "pob": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ColdResist",
+              "type": "BASE",
+              "value": -20
+            }
+          },
           "flags": 0,
           "keywordFlags": 0,
           "tags": {}
@@ -1632,7 +2459,15 @@
         {
           "name": "EnemyModifier",
           "type": "LIST",
-          "value": {},
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ChaosResist",
+              "type": "BASE",
+              "value": -9
+            }
+          },
           "flags": 0,
           "keywordFlags": 0,
           "tags": {}
@@ -1641,12 +2476,89 @@
     },
     {
       "line": "Nearby Enemies have -9% to Cold Resistance",
+      "category": "reworded",
+      "reworded": "Enemies within 6 metres have -9% to Cold Resistance",
+      "pob": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ColdResist",
+              "type": "BASE",
+              "value": -9
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Nearby allies deal 18% increased damage",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "ExtraAura",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "Damage",
+              "type": "INC",
+              "value": 18
+            },
+            "onlyAllies": true
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Nearby allies deal 50% increased damage",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "ExtraAura",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "Damage",
+              "type": "INC",
+              "value": 50
+            },
+            "onlyAllies": true
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Nearby enemies take 10% reduced cold damage",
       "category": "unread",
       "pob": [
         {
           "name": "EnemyModifier",
           "type": "LIST",
-          "value": {},
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ColdDamageTaken",
+              "type": "INC",
+              "value": -10
+            }
+          },
           "flags": 0,
           "keywordFlags": 0,
           "tags": {}
@@ -1731,6 +2643,20 @@
       "category": "unread"
     },
     {
+      "line": "Projectiles deal 20% increased Damage with Hits against nearby Enemies",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "Damage",
+          "type": "INC",
+          "value": 20,
+          "flags": 1024,
+          "keywordFlags": 262144,
+          "tags": {}
+        }
+      ]
+    },
+    {
       "line": "Recovers 374 Mana over 6.50 Seconds",
       "category": "unread"
     },
@@ -1747,7 +2673,11 @@
           "tags": [
             {
               "actor": "enemy",
-              "type": "ActorCondition"
+              "type": "ActorCondition",
+              "varList": [
+                "NearbyRareOrUniqueEnemy",
+                "RareOrUnique"
+              ]
             }
           ]
         }
@@ -1761,7 +2691,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 1,
+                "type": "kalguur"
+              },
+              "id": 5000
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1796,7 +2733,15 @@
         {
           "name": "ExtraSkillMod",
           "type": "LIST",
-          "value": {},
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "ManaReserved",
+              "type": "INC",
+              "value": -12
+            }
+          },
           "flags": 0,
           "keywordFlags": 0,
           "tags": [
@@ -1811,11 +2756,13 @@
     },
     {
       "line": "Socketed Gems are Supported by Level 10 Onslaught",
-      "category": "unread"
+      "category": "reworded",
+      "reworded": "Socketed Gems are Supported by Level 10 Onslaught Support"
     },
     {
       "line": "Socketed Gems are Supported by Level 30 Greater Spell Echo",
-      "category": "unread",
+      "category": "reworded",
+      "reworded": "Socketed Gems are Supported by Level 30 Greater Spell Echo Support",
       "pob": [
         {
           "name": "ExtraSupport",
@@ -1843,7 +2790,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 1,
+                "type": "abyss_searching"
+              },
+              "id": 3860
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1859,7 +2813,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 1,
+                "type": "abyss_hypnotic"
+              },
+              "id": 521
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1875,7 +2836,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 1,
+                "type": "abyss_murderous"
+              },
+              "id": 597
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1891,7 +2859,14 @@
           "name": "JewelData",
           "type": "LIST",
           "value": {
-            "key": "conqueredBy"
+            "key": "conqueredBy",
+            "value": {
+              "conqueror": {
+                "id": 1,
+                "type": "abyss_ghastly"
+              },
+              "id": 7805
+            }
           },
           "flags": 0,
           "keywordFlags": 0,
@@ -1960,6 +2935,28 @@
               "type": "SkillName"
             }
           ]
+        }
+      ]
+    },
+    {
+      "line": "nearby enemies deal 10% less damage",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {
+            "mod": {
+              "flags": 0,
+              "keywordFlags": 0,
+              "name": "Damage",
+              "type": "MORE",
+              "value": -10
+            }
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
         }
       ]
     },

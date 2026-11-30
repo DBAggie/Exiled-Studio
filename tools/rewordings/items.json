@@ -111,6 +111,51 @@
       "old": "#% of Damage from Hits is taken from your Spectres' Life before you",
       "current": "#% of Damage from Hits is taken from your Raised Spectres' Life before you",
       "why": "damage_removed_from_spectres_before_life_or_es_%: the stat is the same, the description now says \"Raised Spectres\"; PoB v2.69.0: takenFromSpectresBeforeYou BASE for both (v2.67.2 read only the old wording, so the pair was rejected until the 3.30 data run)."
+    },
+    {
+      "old": "#% more Damage while there is at most one Rare or Unique Enemy nearby",
+      "current": "#% more Damage while there is at most one Rare or Unique Enemy within 6 metres",
+      "why": "3.30 (Steam build 26856720) states the radius where it said \"nearby\"; the same stat (damage_+%_final_if_there_is_at_most_1_rare_or_unique_enemy_nearby) describes both (build 26530219's and 26856720's stat_descriptions). PoB v2.69.0 parses both to the same mods, the inner EnemyModifier mod included (item-rewordings check, the 1.0 data run)."
+    },
+    {
+      "old": "#% less Damage taken while there are at least two Rare or Unique Enemies nearby",
+      "current": "#% less Damage taken while there are at least two Rare or Unique Enemies within 6 metres",
+      "why": "3.30 (Steam build 26856720) states the radius where it said \"nearby\"; the same stat (damage_taken_+%_if_there_are_at_least_2_rare_or_unique_enemies_nearby) describes both (build 26530219's and 26856720's stat_descriptions). PoB v2.69.0 parses both to the same mods, the inner EnemyModifier mod included (item-rewordings check, the 1.0 data run)."
+    },
+    {
+      "old": "Each Totem applies #% increased Damage taken to Enemies near it",
+      "current": "Each Totem applies #% increased Damage taken to Enemies within 3 metres",
+      "why": "3.30 (Steam build 26856720) states the radius where it said \"nearby\"; the same stat (totems_nearby_enemies_damage_taken_+%) describes both (build 26530219's and 26856720's stat_descriptions). PoB v2.69.0 parses both to the same mods, the inner EnemyModifier mod included (item-rewordings check, the 1.0 data run)."
+    },
+    {
+      "old": "Nearby Enemies Convert #% of their Physical Damage to Fire",
+      "current": "Enemies within 6 metres Convert #% of their Physical Damage to Fire",
+      "why": "3.30 (Steam build 26856720) states the radius where it said \"nearby\"; the same stat (local_nearby_enemies_base_physical_damage_%_to_convert_to_fire) describes both (build 26530219's and 26856720's stat_descriptions). PoB v2.69.0 parses both to the same mods, the inner EnemyModifier mod included (item-rewordings check, the 1.0 data run)."
+    },
+    {
+      "old": "Nearby Enemies Take #% Increased Physical Damage",
+      "current": "Enemies within 6 metres take #% increased Physical Damage",
+      "why": "3.30 (Steam build 26856720) states the radius where it said \"nearby\"; the same stat (local_display_nearby_enemy_physical_damage_taken_+%) describes both (build 26530219's and 26856720's stat_descriptions). PoB v2.69.0 parses both to the same mods, the inner EnemyModifier mod included (item-rewordings check, the 1.0 data run)."
+    },
+    {
+      "old": "Nearby Enemies are Intimidated",
+      "current": "Enemies within 2.5 metres are Intimidated",
+      "why": "3.30 (Steam build 26856720) states the radius where it said \"nearby\"; the same stat (local_display_nearby_enemies_are_intimidated) describes both (build 26530219's and 26856720's stat_descriptions). PoB v2.69.0 parses both to the same mods, the inner EnemyModifier mod included (item-rewordings check, the 1.0 data run)."
+    },
+    {
+      "old": "Nearby Enemies are Intimidated while you have Rage",
+      "current": "Enemies within 6 metres are Intimidated while you have Rage",
+      "why": "3.30 (Steam build 26856720) states the radius where it said \"nearby\"; the same stat (nearby_enemies_are_intimidated_while_you_have_rage) describes both (build 26530219's and 26856720's stat_descriptions). PoB v2.69.0 parses both to the same mods, the inner EnemyModifier mod included (item-rewordings check, the 1.0 data run)."
+    },
+    {
+      "old": "Nearby Enemies have -#% to all Resistances",
+      "current": "Enemies within 6 metres have -#% to all Resistances",
+      "why": "3.30 (Steam build 26856720) states the radius where it said \"nearby\"; the same stat (local_display_nearby_enemies_all_resistances_%) describes both (build 26530219's and 26856720's stat_descriptions). PoB v2.69.0 parses both to the same mods, the inner EnemyModifier mod included (item-rewordings check, the 1.0 data run)."
+    },
+    {
+      "old": "Nearby Enemies have -#% to Cold Resistance",
+      "current": "Enemies within 6 metres have -#% to Cold Resistance",
+      "why": "3.30 (Steam build 26856720) states the radius where it said \"nearby\"; the same stat (local_display_nearby_enemy_cold_damage_resistance_%) describes both (build 26530219's and 26856720's stat_descriptions). PoB v2.69.0 parses both to the same mods, the inner EnemyModifier mod included (item-rewordings check, the 1.0 data run)."
     }
   ],
   "rejected": [
@@ -148,6 +193,16 @@
       "old": "+# Life gained on Kill",
       "current": "Gain # Life per Enemy Killed",
       "why": "PoB parses only the current wording (LifeOnKill BASE); the old \"+# Life gained on Kill\" leaves text over in PoB, so it applies nothing and there is no evidence the two read the same."
+    },
+    {
+      "old": "+#% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+      "current": "+#% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
+      "why": "PoB v2.69.0 does not read the current wording (\"within 6 metres\"), so the two parses differ."
+    },
+    {
+      "old": "Projectiles deal #% increased Damage with Hits against nearby Enemies",
+      "current": "Projectiles deal #% increased Damage with Hits against Enemies within 3 metres",
+      "why": "PoB v2.69.0 reads the current wording with a distance ramp (DistanceRamp, within 3 metres) and the old one without: a different reading, not a change of wording alone."
     }
   ]
 }
