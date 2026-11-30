@@ -19,8 +19,10 @@
 //!    Damage converted from an
 //!    earlier type (PoB's order: physical, lightning, cold, fire, chaos) is
 //!    that type's damage computed with both types' modifiers, times the
-//!    share converted, rounded (`calcDamage` with `convDst`); a type with
-//!    no base of its own is its converted damage alone. Only the skill's
+//!    share converted, kept fractional until it reaches its final type
+//!    (`calcDamage` with `convDst`; PoB v2.69.0, where v2.67.2 rounded the
+//!    converted sum); a type with no base of its own is its converted damage
+//!    alone, rounded. Only the skill's
 //!    own conversion is modelled (`Skill<From>DamageConvertTo<To>`: above
 //!    100% in total it is scaled to 100%); a type keeps `1 - min(total /
 //!    100, 1)` of its own damage. Every more multiplier follows PoB's rule:
@@ -4330,6 +4332,10 @@ fn crit_chance(
     let base = phases::total(calc, &[skill_base, added], Term::Base)?;
     let (inc, more) = modifiers(calc, Quantity::CritChance, cx, &mut reasons)?;
     let raw = phases::product(calc, &[base, inc, more], Term::Step("unrounded"))?;
+    // The game rolls each critical strike against an integer permyriad
+    // chance: `round(x * 100) / 100` (PoB v2.69.0, `CalcOffence.lua` 3138
+    // to 3140; v2.67.2 kept the product).
+    let raw = round_2(calc, raw, Term::Step("permyriad"))?;
     let cap = phases::constant(calc, "crit-chance-cap", CRIT_CHANCE_CAP)?;
     let mut chance = phases::pair(calc, raw, cap, Term::Step("capped"), true)?;
     if base.value > 0.0 {
@@ -6137,7 +6143,7 @@ pub(super) struct HitSources {
     pub(super) against: [Vec<(DamageType, Valued)>; 2],
 }
 
-/// PoB's `buildConversionTable` (`CalcOffence.lua` 1878 to 1921) over
+/// PoB's `buildConversionTable` (v2.69.0, `CalcOffence.lua` 1965 to 2017; each destination a whole percent) over
 /// the skill's own conversion and, since P3-8n, the other conversion of a
 /// type to a later one (`<From>DamageConvertTo<To>`; the elemental and
 /// non-chaos sums of its other names are not mapped): `None` when the
@@ -6244,9 +6250,18 @@ fn conversion(
                 };
                 converted_to[to] = Some(value);
             }
+            let mut whole = Vec::new();
             for (to, converted) in converted_to.iter().enumerate().skip(from + 1) {
                 let g = gain.iter().find(|(t, _)| *t == to).map(|(_, v)| *v);
-                let value = match (*converted, g) {
+                let k = match converted {
+                    Some(k) => {
+                        let k = phases::round(calc, *k, Term::Step("conversion-whole"))?;
+                        whole.push(k);
+                        Some(k)
+                    }
+                    None => None,
+                };
+                let value = match (k, g) {
                     (None, None) => continue,
                     (Some(k), None) => k,
                     (None, Some(g)) => g,
@@ -6261,16 +6276,11 @@ fn conversion(
                     Term::Step("conversion-share"),
                 )?);
             }
-            // `mult = 1 - m_min((globalTotal + skillTotal) / 100, 1)`.
-            let one = phases::constant(calc, "one", 1.0)?;
-            let converted = quotient(calc, skill_total, hundred, Term::Step("converted-share"))?;
-            let converted =
-                phases::pair(calc, converted, one, Term::Step("converted-capped"), true)?;
-            table.kept[from] = Some(difference(calc, one, converted, Term::Step("kept-share"))?);
+            table.kept[from] = Some(kept_share(calc, &whole, hundred)?);
             continue;
         }
         let parts: Vec<Valued> = global.iter().map(|(_, v)| *v).collect();
-        let mut global_total = phases::total(calc, &parts, Term::Step("global-conversion-total"))?;
+        let global_total = phases::total(calc, &parts, Term::Step("global-conversion-total"))?;
         let zero = phases::constant(calc, "no-conversion", 0.0)?;
         if skill_total.value > 100.0 {
             // The skill's own scaled to 100, the others removed.
@@ -6297,33 +6307,33 @@ fn conversion(
                     Term::Step("global-conversion-scaled"),
                 )?;
             }
-            global_total = phases::product(
-                calc,
-                &[global_total, factor],
-                Term::Step("global-conversion-total-scaled"),
-            )?;
         }
-        // `conversion[type] = (globalConv[type] + skillConv[type]) / 100`.
+        // `conversion = round(globalConv[type] + skillConv[type])`,
+        // `dmgTable[type] = (conversion + add[type]) / 100`.
+        let mut whole = Vec::new();
         for to in from + 1..5 {
             let g = global.iter().find(|(t, _)| *t == to).map(|(_, v)| *v);
             let k = skill.iter().find(|(t, _)| *t == to).map(|(_, v)| *v);
             let a = gain.iter().find(|(t, _)| *t == to).map(|(_, v)| *v);
-            let value = match (g, k, a) {
-                (None, None, None) => continue,
-                (None, None, Some(a)) => a,
-                (Some(g), None, None) => {
-                    phases::total(calc, &[g, zero], Term::Step("conversion-sum"))?
+            let conversion = match (g, k) {
+                (None, None) => None,
+                (g, k) => {
+                    let sum = phases::total(
+                        calc,
+                        &[g.unwrap_or(zero), k.unwrap_or(zero)],
+                        Term::Step("conversion-sum"),
+                    )?;
+                    let sum = phases::round(calc, sum, Term::Step("conversion-whole"))?;
+                    whole.push(sum);
+                    Some(sum)
                 }
-                (None, Some(k), None) => {
-                    phases::total(calc, &[zero, k], Term::Step("conversion-sum"))?
-                }
-                (Some(g), Some(k), None) => {
-                    phases::total(calc, &[g, k], Term::Step("conversion-sum"))?
-                }
-                (g, k, Some(a)) => {
-                    let g = g.unwrap_or(zero);
-                    let k = k.unwrap_or(zero);
-                    phases::total(calc, &[g, k, a], Term::Step("conversion-sum"))?
+            };
+            let value = match (conversion, a) {
+                (None, None) => continue,
+                (Some(c), None) => c,
+                (None, Some(a)) => a,
+                (Some(c), Some(a)) => {
+                    phases::total(calc, &[c, a], Term::Step("conversion-and-gain"))?
                 }
             };
             table.share[from][to] = Some(quotient(
@@ -6333,22 +6343,26 @@ fn conversion(
                 Term::Step("conversion-share"),
             )?);
         }
-        let one = phases::constant(calc, "one", 1.0)?;
-        let both = phases::total(
-            calc,
-            &[global_total, skill_total],
-            Term::Step("conversion-both"),
-        )?;
-        let converted = quotient(calc, both, hundred, Term::Step("converted-share"))?;
-        let converted = phases::pair(calc, converted, one, Term::Step("converted-capped"), true)?;
-        table.kept[from] = Some(difference(calc, one, converted, Term::Step("kept-share"))?);
+        table.kept[from] = Some(kept_share(calc, &whole, hundred)?);
     }
     Ok(Some(table))
 }
 
+/// `mult = 1 - m_min(convertedTotal / 100, 1)`, `convertedTotal` the sum
+/// of the whole-percent conversions (PoB v2.69.0, `CalcOffence.lua` 2000
+/// to 2009: "The game stores each scaled conversion destination as a
+/// whole percent"; v2.67.2 used the unrounded totals).
+fn kept_share(calc: &mut Calc<'_>, whole: &[Valued], hundred: Valued) -> Result<Valued, CalcError> {
+    let one = phases::constant(calc, "one", 1.0)?;
+    let total = phases::total(calc, whole, Term::Step("converted-total"))?;
+    let converted = quotient(calc, total, hundred, Term::Step("converted-share"))?;
+    let converted = phases::pair(calc, converted, one, Term::Step("converted-capped"), true)?;
+    difference(calc, one, converted, Term::Step("kept-share"))
+}
+
 /// PoB's `calcDamage` (module docs, step 2): the damage of type `TYPES[t]`
 /// with the modifiers of its own type and of `extra` (the types it is
-/// converted to), plus what earlier types convert to it.
+/// converted to), plus what earlier types convert to it, rounded.
 #[expect(
     clippy::too_many_arguments,
     reason = "the recursion carries PoB's arguments"
@@ -6364,6 +6378,42 @@ pub(super) fn calc_damage(
     reasons: &mut Reasons,
     zero: &mut Option<Valued>,
 ) -> Result<[Valued; 2], CalcError> {
+    let path = DamagePath {
+        bases,
+        conversion,
+        cx,
+        melee_physical,
+    };
+    damage_of(calc, t, extra, &path, false, reasons, zero)
+}
+
+/// What every step of one `calcDamage` recursion shares.
+struct DamagePath<'a> {
+    bases: &'a [Option<[Valued; 2]>; 5],
+    conversion: Option<&'a Conversion>,
+    cx: &'a QueryContext,
+    melee_physical: Option<Valued>,
+}
+
+/// [`calc_damage`]'s body. `converting` is PoB's `convDst`: since v2.69.0
+/// a converted path stays fractional until it reaches its final type
+/// (`CalcOffence.lua` 70 to 141: no rounding of the converted sum, nor of
+/// a type converted onward), and only the final type is rounded.
+fn damage_of(
+    calc: &mut Calc<'_>,
+    t: usize,
+    extra: Flags,
+    path: &DamagePath<'_>,
+    converting: bool,
+    reasons: &mut Reasons,
+    zero: &mut Option<Valued>,
+) -> Result<[Valued; 2], CalcError> {
+    let DamagePath {
+        bases,
+        conversion,
+        cx,
+        melee_physical,
+    } = *path;
     let ty = TYPES[t];
     let mut converted: Option<[Valued; 2]> = None;
     if let Some(table) = conversion {
@@ -6375,14 +6425,12 @@ pub(super) fn calc_damage(
             if share.value <= 0.0 {
                 continue;
             }
-            let damage = calc_damage(
+            let damage = damage_of(
                 calc,
                 from,
                 extra | Flags::damage(ty),
-                bases,
-                conversion,
-                cx,
-                melee_physical,
+                path,
+                true,
                 reasons,
                 zero,
             )?;
@@ -6397,21 +6445,18 @@ pub(super) fn calc_damage(
         if !terms[0].is_empty() {
             let min = phases::total(calc, &terms[0], Term::Step("converted-in"))?;
             let max = phases::total(calc, &terms[1], Term::Step("converted-in"))?;
-            converted = Some(if min.value != 0.0 && max.value != 0.0 {
-                [
-                    phases::round(calc, min, Term::Step("converted-rounded"))?,
-                    phases::round(calc, max, Term::Step("converted-rounded"))?,
-                ]
-            } else {
-                [min, max]
-            });
+            converted = Some([min, max]);
         }
     }
     let base = match bases[t] {
         Some(base) if base[0].value != 0.0 || base[1].value != 0.0 => base,
         _ => {
             return match converted {
-                Some(c) => Ok(c),
+                Some(c) if converting => Ok(c),
+                Some([min, max]) => Ok([
+                    phases::round(calc, min, Term::Step("damage"))?,
+                    phases::round(calc, max, Term::Step("damage"))?,
+                ]),
                 None => {
                     let z = zero_node(calc, zero)?;
                     Ok([z, z])
@@ -6493,7 +6538,11 @@ pub(super) fn calc_damage(
             )?;
             raw = phases::product(calc, &[raw, own_more, own_inc], Term::Step("bound-type"))?;
         }
-        rolled.push(phases::round(calc, raw, Term::Step("damage"))?);
+        rolled.push(if converting {
+            raw
+        } else {
+            phases::round(calc, raw, Term::Step("damage"))?
+        });
     }
     Ok([rolled[0], rolled[1]])
 }

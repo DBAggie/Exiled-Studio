@@ -554,10 +554,11 @@ fn a_melee_hit_should_convert_and_take_strengths_bonus() {
     // Physical 10 to 20 with floor(20 / 5) = 4% increased melee physical
     // damage: round(10.4) = 10, round(20.8) = 21; half kept. Lightning: the
     // other half of the physical damage (with lightning's modifiers too,
-    // none), rounded: round(5) = 5, round(10.5) = 11. No armour, no
-    // resistance.
-    let hit = pass(10.0, 21.0, 0.5) * 1.0 + pass(5.0, 11.0, 1.0) * 1.0;
-    let crit = pass(10.0, 21.0, 0.5 * 1.5) * 1.0 + pass(5.0, 11.0, 1.5) * 1.0;
+    // none), fractional until it is lightning, then rounded (PoB v2.69.0,
+    // `calcDamage` with `convDst`): round(10.4 x 0.5) = 5, round(20.8 x
+    // 0.5) = 10. No armour, no resistance.
+    let hit = pass(10.0, 21.0, 0.5) * 1.0 + pass(5.0, 10.0, 1.0) * 1.0;
+    let crit = pass(10.0, 21.0, 0.5 * 1.5) * 1.0 + pass(5.0, 10.0, 1.5) * 1.0;
     let average = (hit * (1.0 - 5.0 / 100.0) + crit * 5.0 / 100.0) * 100.0 / 100.0;
     assert_eq!(value(&r, Field::AverageDamage).to_bits(), average.to_bits());
     // 1 / (1 / (1000 / floor(800 x 100 / 100) x (1 - 20 / 100)) / 1) = 1.
@@ -657,8 +658,8 @@ fn blind_and_intimidate_should_act_on_an_attack() {
     // Intimidate: each type's pass times 1.1; Unnerve: nothing on an attack.
     let open = with(&OPEN, &[]);
     let r = with(&OPEN, &["conditionEnemyIntimidated"]);
-    let hit = pass(10.0, 21.0, 0.5) * 1.1 + pass(5.0, 11.0, 1.0) * 1.1;
-    let crit = pass(10.0, 21.0, 0.5 * 1.5) * 1.1 + pass(5.0, 11.0, 1.5) * 1.1;
+    let hit = pass(10.0, 21.0, 0.5) * 1.1 + pass(5.0, 10.0, 1.0) * 1.1;
+    let crit = pass(10.0, 21.0, 0.5 * 1.5) * 1.1 + pass(5.0, 10.0, 1.5) * 1.1;
     let average = (hit * (1.0 - 5.0 / 100.0) + crit * 5.0 / 100.0) * 100.0 / 100.0;
     assert!((value(&r, Field::AverageDamage) - average).abs() < 1e-9);
     assert!(partial(&r, Field::AverageDamage).is_empty());
@@ -701,8 +702,8 @@ fn the_enemys_armour_should_reduce_physical_damage_per_pass() {
     };
     let physical = pass(10.0, 21.0, 0.5);
     let physical_crit = pass(10.0, 21.0, 0.5 * 1.5);
-    let hit = physical * effect(physical) + pass(5.0, 11.0, 1.0);
-    let crit = physical_crit * effect(physical_crit) + pass(5.0, 11.0, 1.5);
+    let hit = physical * effect(physical) + pass(5.0, 10.0, 1.0);
+    let crit = physical_crit * effect(physical_crit) + pass(5.0, 10.0, 1.5);
     let average = (hit * (1.0 - 5.0 / 100.0) + crit * 5.0 / 100.0) * 100.0 / 100.0;
     assert_eq!(value(&r, Field::AverageDamage).to_bits(), average.to_bits());
 }
