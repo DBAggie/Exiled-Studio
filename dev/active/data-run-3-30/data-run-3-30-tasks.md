@@ -22,7 +22,7 @@ Last Updated: 2026-11-30
 - [x] The 1.2 radius check on 3_30: data-parity's `jewel_radii` against v2.69.0, 15 compared, 0 differences (D2a's run).
 - [ ] Putrid Seed: grow the Blightcore passives from the socketed jewel (PoB v2.69.0 `PassiveSpec:BuildBlightcoreSubgraph`), with D5b.
 - [x] D4: the calc scope for 26856720 and 3_30.
-- [ ] D5a (the register, 2026-11-30; open: the 3.30 notes): format 2 (the oracle pin; each entry's history), `divergence-check` reads 1 and 2 (`docs/parity/README.md`, "Format 2"). 170 entries rebaselined (168 Q11, 2 PoB full-DPS; the same sign and size), 11 retired (`TotalDPS` breakdown totals now equal). 39 left in place: 34 fields partial, 5 breakdowns absent, from lines 3.30 words differently (custom "Nearby" lines, the timeless jewels; the maintainer's question). Game-truth entries against the 3.30 notes: still to read.
+- [x] D5a (the register, 2026-11-30): format 2 (the oracle pin; each entry's history), `divergence-check` reads 1 and 2 (`docs/parity/README.md`, "Format 2"). 170 entries rebaselined (168 Q11, 2 PoB full-DPS; the same sign and size), 11 retired (`TotalDPS` breakdown totals now equal). 39 left in place: 34 fields partial, 5 breakdowns absent, from lines 3.30 words differently (custom "Nearby" lines, the timeless jewels; the maintainer's question). Game-truth entries against the 3.30.0 notes: both mechanics (Q11, Vaal Summon Skeletons' minion level) unchanged; every entry kept (`docs/parity/README.md`, "Format 2").
 - [ ] D5b: public and corpus calc-parity 0 unexpected. Done (2026-11-30), PoB v2.69.0 ported, each citing its lines:
   - converted damage fractional until its final type (`calcDamage` `convDst`);
   - each conversion destination a whole percent, the kept share from their sum;
