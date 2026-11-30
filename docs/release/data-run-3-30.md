@@ -67,6 +67,8 @@ At the start of D5b, public had 444 unexpected differences and 467 builds withou
 - `ice-nova-item-increased-critical-damage-witch.xml` is now the game's corrupted dagger implicit at level 14. Before, it was a level 20 line on a magic body armour that no game mod rolls.
 
 ## Left for the maintainer (D6)
+The full ordered list of the maintainer's steps, these first, is `dev/active/open-items/maintainer-steps.md`.
+
 - **The signed bundle:** build it from the 3.30 extract with the tree packs and layout, then sign it (`docs/release/signing.md`). The evidence bundle here is `local/dr30/r4-3_25`, rebuilt by `sh local/dr30/rebuild.sh <tag>`.
 - **`tools/knowledge-mcp/patches.json`:** a row for 26856720 (3.30.0.1), which the maintainer sets.
   - The table's one row maps 26530219 to "3.30.0", while the project's docs call 26530219 the 3.29 build. Please check that row too.
