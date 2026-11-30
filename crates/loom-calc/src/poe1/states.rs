@@ -440,6 +440,8 @@ fn no_life_modifiers_on_body_armour(input: &CalcInput<'_>) -> Option<bool> {
         .and_then(|e| e.item)
         .filter(|id| id.0 != 0)?;
     let item = build.items.item(id)?;
+    // A unique's mods fit only a unique (the item rules' explicit fit).
+    let unique = item.body.rarity.is_none_or(loom_domain::Rarity::is_unique);
     let mut stats = BTreeSet::new();
     let mut named = BTreeSet::new();
     // A line not read can only add mods: it leaves `true` unsettled, never
@@ -476,7 +478,7 @@ fn no_life_modifiers_on_body_armour(input: &CalcInput<'_>) -> Option<bool> {
                 b.fallback.as_deref()
             };
             match name {
-                Some(n) => input.data.mods_by_tag_on(LIFE_TAG, &stats, n),
+                Some(n) => input.data.mods_by_tag_on(LIFE_TAG, &stats, n, unique),
                 None => input.data.mods_by_tag_among(LIFE_TAG, &stats),
             }
         }

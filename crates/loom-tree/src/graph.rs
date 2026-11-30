@@ -3,7 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use loom_data::bundle::Bundle;
-use loom_data::bundle::passives::{PassiveTables, StatAmount};
+use loom_data::bundle::passives::{PassiveBuff, PassiveTables, StatAmount};
 use loom_data::bundle::poe1::{ClusterJewels, JewelRadius};
 use loom_data::bundle::tree_layout::TreeLayout;
 use loom_data::bundle::tree_packs::TreePack;
@@ -152,6 +152,10 @@ pub struct Tree {
     pub unresolved: BTreeMap<u32, Vec<String>>,
     /// The same for mastery effects, by hash.
     pub effect_unresolved: BTreeMap<u32, Vec<String>>,
+    /// Each node's buffs, when it has any (data schema 6; a pack's node
+    /// has its version's, the 3.30 node's when the pack read it whole with
+    /// them: the 1.0 data run).
+    pub buffs: BTreeMap<u32, Vec<PassiveBuff>>,
 }
 
 /// A passive off the graph that a cluster jewel's nodes copy
@@ -369,6 +373,12 @@ impl Tree {
             version: None,
             unresolved: BTreeMap::new(),
             effect_unresolved: BTreeMap::new(),
+            buffs: p
+                .passives
+                .iter()
+                .filter(|x| !x.buffs.is_empty())
+                .filter_map(|x| Some((u32::try_from(x.node).ok()?, x.buffs.clone())))
+                .collect(),
         };
         tree.templates = p
             .passives

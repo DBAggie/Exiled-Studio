@@ -2640,6 +2640,7 @@ fn a_granted_passive_should_read_the_tree_packs_stats() {
                 life_mastery: false,
             },
             unresolved: Vec::new(),
+            buffs: Vec::new(),
         },
     );
     options.passives.pack = Some(pack.clone());

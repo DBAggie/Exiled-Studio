@@ -59,6 +59,10 @@ use crate::tree_layout::{hex, read, write_copy};
 /// The stat descriptions the tree's lines are written with.
 const PASSIVE_DESCRIPTIONS: &str = "passive_skill_stat_descriptions";
 
+/// The descriptions of a passive's auras (its buffs' stats; Void Beacon's
+/// "Nearby Enemies have 100% reduced Life Regeneration rate").
+const PASSIVE_AURA_DESCRIPTIONS: &str = "passive_skill_aura_stat_descriptions";
+
 #[derive(Deserialize)]
 struct Pins {
     export: Repository,
@@ -321,6 +325,9 @@ fn rewordings(
 struct Reader<'a> {
     bundle: &'a Bundle,
     scope: &'a Scope<'a>,
+    /// The aura descriptions, when the bundle has them: a node's buffs
+    /// print there.
+    aura: Option<&'a Scope<'a>>,
     index: &'a Index<'a>,
     /// The stats the bundle's passives, mastery effects, and templates
     /// use: of several readings of a line, the one of these.
@@ -338,13 +345,16 @@ impl Reader<'_> {
     /// `stats` as the game prints them, if every one prints (a zero or a
     /// stat declared without a description prints nothing).
     fn printed(&self, stats: &[StatAmount]) -> Option<Vec<String>> {
+        self.printed_in(self.scope, stats)
+    }
+
+    /// [`Reader::printed`] in `scope`.
+    fn printed_in(&self, scope: &Scope<'_>, stats: &[StatAmount]) -> Option<Vec<String>> {
         let input: BTreeMap<String, StatValue> = stats
             .iter()
             .map(|s| (s.stat.clone(), StatValue::exact(s.value)))
             .collect();
-        let r = self
-            .scope
-            .render(&input, self.bundle, VariantFilter::default());
+        let r = scope.render(&input, self.bundle, VariantFilter::default());
         let silent = r.not_rendered.iter().all(|n| {
             matches!(
                 n.reason,
@@ -371,6 +381,77 @@ impl Reader<'_> {
         };
         let printed = self.printed(known?)?;
         Some((split(texts), split(&printed)))
+    }
+
+    /// A node's stats and buffs: the bundle's same node (`row`) whole when
+    /// it has buffs and its stats (passive descriptions) with its buffs'
+    /// stats (aura descriptions) print as the node's lines after the
+    /// reviewed rewordings, as a 3.30 node carries an ascendancy aura as a
+    /// buff (the 1.0 data run); else [`Reader::read`], with no buff.
+    fn read_node(
+        &self,
+        texts: &[String],
+        row: Option<&loom_data::bundle::passives::Passive>,
+    ) -> (
+        Vec<StatAmount>,
+        Vec<loom_data::bundle::passives::PassiveBuff>,
+        Vec<Unread>,
+    ) {
+        if let (Some(row), Some(aura)) = (row, self.aura)
+            && !row.buffs.is_empty()
+        {
+            let mut printed = self.printed(&row.stats);
+            for b in &row.buffs {
+                printed = match (printed, self.printed_in(aura, &b.stats)) {
+                    (Some(mut p), Some(more)) => {
+                        p.extend(more);
+                        Some(p)
+                    }
+                    _ => None,
+                };
+            }
+            if let Some(printed) = printed
+                && self.same_lines(texts, &printed)
+            {
+                return (row.stats.clone(), row.buffs.clone(), Vec::new());
+            }
+        }
+        let (stats, unread) = self.read(texts, row.map(|r| r.stats.as_slice()));
+        (stats, Vec::new(), unread)
+    }
+
+    /// Whether `texts` (a node's entries, in their current wording when the
+    /// review accepts one) and `printed` are the same lines in any order.
+    fn same_lines(&self, texts: &[String], printed: &[String]) -> bool {
+        let mut a: Vec<&str> = printed
+            .iter()
+            .flat_map(|t| t.lines())
+            .map(str::trim)
+            .filter(|l| !l.is_empty())
+            .collect();
+        a.sort_unstable();
+        // A line matches as written or in its current wording: the aura
+        // descriptions keep "Nearby" where the others say "within 6 metres".
+        let mut left = a.clone();
+        let mut lines = 0;
+        for l in texts
+            .iter()
+            .flat_map(|t| t.lines())
+            .map(str::trim)
+            .filter(|l| !l.is_empty())
+        {
+            lines += 1;
+            let (was, numbers) = template(l);
+            let now = self.reworded.get(&was).map(|now| fill(now, &numbers));
+            let Some(i) = left
+                .iter()
+                .position(|p| *p == l || now.as_deref() == Some(*p))
+            else {
+                return false;
+            };
+            left.remove(i);
+        }
+        lines > 0 && left.is_empty()
     }
 
     /// The stats of `texts` (a node's or an effect's entries): `known`
@@ -663,6 +744,11 @@ pub fn convert(
         .scope(root)
         .map_err(|e| format!("{PASSIVE_DESCRIPTIONS}: {e:?}"))?;
     let index = Index::build_with(&scope, bundle);
+    // The aura descriptions (3.30's ascendancy auras are a node's buffs).
+    let aura_scope = bundle
+        .scope_root(PASSIVE_AURA_DESCRIPTIONS)
+        .ok()
+        .and_then(|root| bundle.stat_descriptions.scope(root).ok());
     let line_stats: BTreeMap<String, String> = reviewed
         .stats
         .iter()
@@ -671,6 +757,7 @@ pub fn convert(
     let mut reader = Reader {
         bundle,
         scope: &scope,
+        aura: aura_scope.as_ref(),
         index: &index,
         used: own
             .passives
@@ -778,7 +865,7 @@ pub fn convert(
         // The points a node grants are its `skill_points`, not a stat: the
         // export prints them as a line ("Grants 1 Passive Skill Point").
         let skill_points = int(&n["grantedPassivePoints"]).unwrap_or(0);
-        let (stats, unread) = reader.read(&node_lines(n), row.map(|r| r.stats.as_slice()));
+        let (stats, buffs, unread) = reader.read_node(&node_lines(n), row);
         unresolved.extend(unread.into_iter().map(|(text, reason)| PackLine {
             node,
             mastery_effect: false,
@@ -873,8 +960,10 @@ pub fn convert(
             ascendancy,
             ascendancy_start: flag(n, "isAscendancyStart"),
             characters,
-            // A pack's lines are the tree's text, a buff's lines with them.
-            buffs: Vec::new(),
+            // The bundle's same node's buffs when it is read whole with
+            // them ([`Reader::read_node`]); else a pack's lines are the
+            // tree's text, a buff's lines with them.
+            buffs,
             // A Putrid Seed's passive, as the export's proxy key names it
             // (from 3.30; the bundle's own rows name it by their art).
             ui_art: n["proxyKey"]

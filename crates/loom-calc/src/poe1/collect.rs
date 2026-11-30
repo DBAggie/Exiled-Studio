@@ -618,10 +618,17 @@ fn passives(input: &CalcInput<'_>, spec: &PassiveSpec, ingest: &mut Ingest<'_>) 
             ingest,
         );
         // A stat-less node of the game data whose effect is a buff (the
-        // 3_29 ascendancy auras; `passive_buffs`). A pack's node has the
-        // tree's text.
-        if stats.is_empty() && resolved.pack.is_none() {
-            let buffs = input.data.passive_buffs(node.0);
+        // 3_29 ascendancy auras; `passive_buffs`). A pack's node has its
+        // version's buffs: the 3.30 node's when the pack read it whole with
+        // them (the 1.0 data run), else none (the tree's text).
+        if stats.is_empty() {
+            let buffs = match resolved.pack.as_ref() {
+                Some(pack) => pack
+                    .passives
+                    .get(node)
+                    .map_or(&[][..], |p| p.buffs.as_slice()),
+                None => input.data.passive_buffs(node.0),
+            };
             if input.data.data_version().schema_version < loom_data::bundle::PASSIVE_BUFF_SCHEMA
                 && super::passive_buffs::BUFF_NODES.contains(&node.0)
             {

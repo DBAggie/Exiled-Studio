@@ -217,6 +217,19 @@ fn real_mods_should_carry_implicit_tags() {
         among.untagged,
         asked.intersection(&by_tag.untagged).cloned().collect()
     );
+    // On a base (the 1.0 data run): 3.30's Viscera mods carry
+    // `base_maximum_life` untagged, with no spawn weight; a rare's
+    // "+# to maximum Life" is then settled, a unique's not.
+    let rare = data
+        .mods_by_tag_on("life", &asked, "Astral Plate", false)
+        .expect("tags");
+    let unique = data
+        .mods_by_tag_on("life", &asked, "Astral Plate", true)
+        .expect("tags");
+    if data.mods.iter().any(|m| m.id == "VisceraModBrutusLow") {
+        assert!(!rare.untagged.contains("base_maximum_life"));
+        assert!(unique.untagged.contains("base_maximum_life"));
+    }
     let mastery = data.mastery_effect_stats(34242).expect("Life2");
     assert!(
         mastery

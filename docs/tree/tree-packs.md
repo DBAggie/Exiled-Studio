@@ -216,3 +216,12 @@ So the bundle's passives gain `ui_art`, written only when the game names one (`l
 Growing the passives from a socketed Putrid Seed, as PoB's `BuildBlightcoreSubgraph` does, is not built yet: D5b's work (`dev/active/data-run-3-30/`).
 
 The lines left are mechanics 3.30's descriptions do not have, as before: values 3.30 changed (Heartstopper's 40% to 50% and 75%), lines on reworked nodes, and the lines of rejected rewordings. Lines whose effects live in the bundle's buffs and that GGG's export still prints as "nearby" also stay; 3.29 did not read them either.
+
+### Buffs: a node read whole with the 3.30 node's (the 1.0 data run, D5b)
+3.30's own tree grants many ascendancy auras as a passive buff (data schema 6, `Passive::buffs`; `poe1::passive_buffs`): Void Beacon, Augury of Penitence, Ramako's, Overwhelm, and kin. A pack, built from an older export's text, read those lines alone. An aura line ("Nearby Enemies have 100% reduced Life Regeneration rate") then had no template in the passive descriptions: an unread line, or a display stat the calculation applied to the player.
+
+`tree-pack` now reads such a node whole when it can (`Reader::read_node`). The bundle's same node must have buffs. Its own stats (the passive descriptions) and its buffs' stats (the aura descriptions, `passive_skill_aura_stat_descriptions`) must print as the node's lines, each line as written or in its reviewed current wording. The pack's node then takes the node's stats and buffs. A node whose values changed between versions (Heartstopper's 40% on 3_25, 50% on 3_29), or whose buff has no stats (Untiring, One Step Ahead), is read as before.
+
+The engine reads a pack node's buffs as the 3.30 tree's: `loom_tree::Tree::buffs`, `PackNode::buffs`, `poe1::collect`.
+
+On build 26856720: 3_29's unread lines go from 26 to 18 (15 nodes take buffs), and 3_25's from 45 to 38. Public calc-parity against v2.69.0: the Void Beacon and Ramako fixtures now equal PoB's.

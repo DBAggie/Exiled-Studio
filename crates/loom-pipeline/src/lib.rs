@@ -679,6 +679,7 @@ fn pack_stats(tree: &Tree) -> PackStats {
         stats: stats.to_vec(),
         kind,
         unresolved: unresolved.cloned().unwrap_or_default(),
+        buffs: Vec::new(),
     };
     PackStats {
         passives: tree
@@ -691,7 +692,9 @@ fn pack_stats(tree: &Tree) -> PackStats {
                     life_mastery: x.kind == loom_tree::Kind::Mastery
                         && x.name == loom_calc::input::LIFE_MASTERY,
                 };
-                (NodeId(*n), node(&x.stats, kind, tree.unresolved.get(n)))
+                let mut p = node(&x.stats, kind, tree.unresolved.get(n));
+                p.buffs = tree.buffs.get(n).cloned().unwrap_or_default();
+                (NodeId(*n), p)
             })
             .collect(),
         mastery_effects: tree
