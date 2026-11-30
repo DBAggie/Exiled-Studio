@@ -19,10 +19,10 @@ Last Updated: 2026-11-30
 - [x] Contract tests (`build_change_tools_should_preview_and_request_changes_the_user_approves`, `find_gems_should_need_game_data_and_a_query`); apply and undo; UI test (`workflow.test.tsx`).
 
 ## C2. Mockups
-- [ ] Side panel: empty, streaming, tool lines, an edit card, an error, a refusal, a cut-off result.
-- [ ] Consent dialog.
-- [ ] Settings: engine, key (Linux note), model, effort, spending.
-- [ ] Strict-offline state.
+- [x] Drawn 2026-11-30 on the design canvas "Claude assistant panel mockups" (https://claude.ai/artifact/A5nSrjERG4U6UPjaS394Z8; private to the maintainer), four artboards: the panel in use; consent; settings; the other states (empty, strict offline, error and refusal with a cut-off result, the spending warning).
+- [x] Consent dialog (artboard 2).
+- [x] Settings: engine, key (Linux note), model, thinking, spending (artboard 3).
+- [x] Strict-offline state (artboard 4).
 - [ ] Maintainer approves.
 
 ## C3. API client (`loom_integrations::claude::api`)
