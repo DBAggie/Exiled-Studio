@@ -332,6 +332,12 @@ fn passives(
     let ascendancy = column(&t, &["AscendancyKey", "Ascendancy"])?;
     let (start, classes) = (c("IsAscendancyStartingNode")?, c("Characters")?);
     let buff_col = c("PassiveSkillBuffs")?;
+    // The tree art (3.30: the Blightcore passives), when the extract has
+    // the column and its table.
+    let ui_art = match (c("UIArt"), Table::read(read, "PassiveSkillTreeUIArt")?) {
+        (Ok(col), Some(_)) => Some((col, text_column(read, "PassiveSkillTreeUIArt", "Id")?)),
+        _ => None,
+    };
     let templates = buff_templates(read, stats, counts, summary)?;
     let mut out = Vec::with_capacity(t.rows.len());
     for r in &t.rows {
@@ -363,6 +369,9 @@ fn passives(
             ascendancy_start: flag(r, start),
             characters: ids(characters, r, classes, counts),
             buffs,
+            ui_art: ui_art
+                .as_ref()
+                .and_then(|(col, arts)| at(arts, Table::int(r, *col), counts)),
         });
     }
     Ok(out)

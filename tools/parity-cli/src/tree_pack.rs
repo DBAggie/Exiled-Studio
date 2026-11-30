@@ -24,9 +24,11 @@
 //! - the groups are the export's, in their numbers' order; links are the
 //!   export's `out` lists (the root's are the class starts).
 //!
-//! A line in an older wording is read in its current one when GGG's data
-//! shows the rewording ([`rewordings`]) and the review in
-//! `tools/tree/rewordings.json` (beside the manifest) accepts it.
+//! A line in an older wording is read in its current one when the review
+//! in `tools/tree/rewordings.json` (beside the manifest) accepts the
+//! rewording; GGG's data shows the candidates ([`rewordings`]), listed for
+//! review. A line the table names as a stat no description prints is that
+//! stat of the bundle's same node ([`Reader::line_stat`]).
 //!
 //! Checks, each refusing the run: the export's checkout is the pinned
 //! commit; its orbits are the bundle's; the bundle validates before and
@@ -195,6 +197,72 @@ fn fill(template: &str, numbers: &[&str]) -> String {
     out
 }
 
+/// `line` as [`template`] makes it, but with each range in metres
+/// ("within 6 metres") kept as written: 3.30 reworded "nearby" lines to
+/// name their range, a number the older line does not have (the 3.30.0
+/// notes: "purely description changes"; `docs/tree/tree-packs.md`,
+/// "3.30"). The numbers returned are the others.
+fn ranged_template(line: &str) -> (String, Vec<&str>) {
+    let (text, numbers) = template(line);
+    let mut out = String::new();
+    let mut kept = Vec::new();
+    let mut numbers = numbers.into_iter();
+    let mut rest = text.as_str();
+    while let Some(i) = rest.find('#') {
+        out.push_str(&rest[..i]);
+        rest = &rest[i + 1..];
+        match numbers.next() {
+            Some(n) if out.ends_with("within ") && rest.starts_with(" metres") => out.push_str(n),
+            Some(n) => {
+                out.push('#');
+                kept.push(n);
+            }
+            None => out.push('#'),
+        }
+    }
+    out.push_str(rest);
+    (out, kept)
+}
+
+/// Whether a learned current template keeps a range in metres
+/// ([`ranged_template`]): the only templates with a digit.
+fn is_ranged(current: &str) -> bool {
+    current.bytes().any(|b| b.is_ascii_digit())
+}
+
+/// Whether an old template and a ranged current one say the same apart
+/// from where the range is ("nearby", "near it", "within 6 metres of
+/// them"): their words, in order and in lower case, without those words
+/// and numbers. A loose pair is listed for review only then, so a node
+/// with several reworded lines offers each its own partner.
+fn same_but_range(old: &str, current: &str) -> bool {
+    const RANGE: [&str; 7] = ["nearby", "near", "within", "metres", "it", "them", "of"];
+    let words = |s: &str| -> Vec<String> {
+        s.split_whitespace()
+            .map(str::to_lowercase)
+            .filter(|w| {
+                !RANGE.contains(&w.as_str())
+                    && !w
+                        .chars()
+                        .all(|c| c == '#' || c == '.' || c.is_ascii_digit())
+            })
+            .collect()
+    };
+    words(old) == words(current)
+}
+
+/// The templates of an old and a current line when their numbers match:
+/// as [`template`] makes them, else with the current line's ranges in
+/// metres kept ([`ranged_template`]).
+fn matched(old: &str, current: &str) -> Option<(String, String)> {
+    let ((was, a), (now, b)) = (template(old), template(current));
+    if a == b {
+        return (was != now).then_some((was, now));
+    }
+    let (now, b) = ranged_template(current);
+    (a == b && is_ranged(&now)).then_some((was, now))
+}
+
 /// The rewordings GGG's own data shows between the export's lines and
 /// the bundle's (old template to current template): a node or effect both
 /// have, whose lines differ in exactly one line each way with the same
@@ -228,18 +296,16 @@ fn rewordings(
         let ([was], [now]) = (only_old.as_slice(), rest.as_slice()) else {
             for was in &only_old {
                 for now in &rest {
-                    let ((was, a), (now, b)) = (template(was), template(now));
-                    if a == b && was != now {
-                        loose.insert((was, now));
+                    if let Some(pair) = matched(was, now) {
+                        loose.insert(pair);
                     }
                 }
             }
             continue;
         };
-        let ((was, a), (now, b)) = (template(was), template(now));
-        if a != b || was == now {
+        let Some((was, now)) = matched(was, now) else {
             continue;
-        }
+        };
         if found.get(&was).is_some_and(|n| *n != now) {
             conflicts.insert(was.clone());
         }
@@ -262,6 +328,10 @@ struct Reader<'a> {
     /// Old wordings to current ones ([`rewordings`]): a line that does
     /// not read is read again in its current wording.
     reworded: BTreeMap<String, String>,
+    /// Old wordings (templates) to the stat no description prints
+    /// (`tools/tree/rewordings.json`, `stats`): a line that does not read
+    /// is that stat of the bundle's same node, when the node has it.
+    line_stats: &'a BTreeMap<String, String>,
 }
 
 impl Reader<'_> {
@@ -326,7 +396,20 @@ impl Reader<'_> {
                 .flat_map(|t| t.lines())
                 .map(str::trim)
                 .collect();
-            let mut b = lines.clone();
+            // Each line in its current wording when the review accepts
+            // one, so a node whose lines differ only by reviewed rewordings
+            // takes the bundle's stats whole (3.30's "nearby" lines beside
+            // a per-minute value a line alone cannot settle).
+            let current: Vec<String> = lines
+                .iter()
+                .map(|l| {
+                    let (was, numbers) = template(l);
+                    self.reworded
+                        .get(&was)
+                        .map_or_else(|| (*l).to_owned(), |now| fill(now, &numbers))
+                })
+                .collect();
+            let mut b: Vec<&str> = current.iter().map(String::as_str).collect();
             a.sort_unstable();
             b.sort_unstable();
             if a == b {
@@ -344,11 +427,23 @@ impl Reader<'_> {
             for r in self.stats_of(text, &own) {
                 match r {
                     Ok(s) => stats.extend(s),
-                    Err(e) => unread.push(e),
+                    Err(e) => match self.line_stat(&e.0, known) {
+                        Some(s) => stats.push(s.clone()),
+                        None => unread.push(e),
+                    },
                 }
             }
         }
         (stats, unread)
+    }
+
+    /// The stat of `known` (the bundle's same node) a line that did not
+    /// read names in the reviewed table (`line_stats`): 3.30 prints
+    /// "Grants Level 20 Barkskin" from no description, so the old line is
+    /// the node's own `local_display_grants_skill_barkskin`.
+    fn line_stat<'k>(&self, line: &str, known: Option<&'k [StatAmount]>) -> Option<&'k StatAmount> {
+        let id = self.line_stats.get(&template(line.trim()).0)?;
+        known?.iter().find(|s| s.stat == *id)
     }
 
     /// Reads `text` (one export entry: lines joined by `\n`): each line
@@ -501,10 +596,25 @@ fn stat_texts(v: &Value) -> Vec<String> {
 /// The reviewed rewordings (`tools/tree/rewordings.json`).
 #[derive(Debug, Default, Deserialize)]
 pub struct Reviewed {
+    /// Every accepted rewording applies, learned in this conversion or not
+    /// (data run 3.30: one learned on another version's node, or shown by
+    /// GGG's newer export or by the game's description of the same stat);
+    /// the current wording must still read through the descriptions.
     #[serde(default)]
     accepted: Vec<Rewording>,
     #[serde(default)]
     rejected: Vec<Rewording>,
+    /// Old lines that are a stat no description prints, by template: the
+    /// line is that stat of the bundle's same node, when the node has it
+    /// ([`Reader::line_stat`]).
+    #[serde(default)]
+    stats: Vec<LineStat>,
+}
+
+#[derive(Debug, Deserialize)]
+struct LineStat {
+    old: String,
+    stat: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -553,6 +663,11 @@ pub fn convert(
         .scope(root)
         .map_err(|e| format!("{PASSIVE_DESCRIPTIONS}: {e:?}"))?;
     let index = Index::build_with(&scope, bundle);
+    let line_stats: BTreeMap<String, String> = reviewed
+        .stats
+        .iter()
+        .map(|s| (s.old.clone(), s.stat.clone()))
+        .collect();
     let mut reader = Reader {
         bundle,
         scope: &scope,
@@ -566,6 +681,7 @@ pub fn convert(
             .map(|s| s.stat.as_str())
             .collect(),
         reworded: BTreeMap::new(),
+        line_stats: &line_stats,
     };
     let known_effects: BTreeMap<i64, &[StatAmount]> = own
         .mastery_effects
@@ -588,17 +704,42 @@ pub fn convert(
         }
     }
     let (strict, loose) = rewordings(&pairs);
-    let (mut accepted, unaccepted): (BTreeMap<_, _>, BTreeMap<_, _>) = strict
-        .into_iter()
-        .partition(|(o, c)| Reviewed::has(&reviewed.accepted, o, c));
-    let unreviewed = unaccepted
-        .into_iter()
-        .filter(|(o, c)| !Reviewed::has(&reviewed.rejected, o, c))
+    // The templates the export's lines have: the rewordings applied are
+    // the accepted ones among them.
+    let shown: BTreeSet<String> = nodes
+        .iter()
+        .filter(|(key, _)| *key != "root")
+        .flat_map(|(_, n)| {
+            let effects = n["masteryEffects"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .flat_map(|e| stat_texts(&e["stats"]));
+            node_lines(n).into_iter().chain(effects).collect::<Vec<_>>()
+        })
+        .flat_map(|t| t.lines().map(|l| template(l.trim()).0).collect::<Vec<_>>())
         .collect();
-    // A loose pair the review accepts, for a template no one-line pair maps.
+    let mut accepted = BTreeMap::new();
+    for r in &reviewed.accepted {
+        if let Some(other) = accepted.insert(r.old.clone(), r.current.clone())
+            && other != r.current
+        {
+            return Err(format!("rewordings: \"{}\" is accepted twice", r.old));
+        }
+    }
+    accepted.retain(|old, _| shown.contains(old));
+    let seen = |o: &str, c: &str| {
+        Reviewed::has(&reviewed.accepted, o, c) || Reviewed::has(&reviewed.rejected, o, c)
+    };
+    // A learned pair the review has not seen is listed, also when the
+    // table accepts another current wording for its old one.
+    let mut unreviewed: BTreeMap<String, String> =
+        strict.into_iter().filter(|(o, c)| !seen(o, c)).collect();
+    // A loose "nearby" pair that names its range (3.30) is listed for
+    // review: its text differs from the old line's in the range alone.
     for (o, c) in loose {
-        if Reviewed::has(&reviewed.accepted, &o, &c) {
-            accepted.entry(o).or_insert(c);
+        if is_ranged(&c) && same_but_range(&o, &c) && !seen(&o, &c) && !accepted.contains_key(&o) {
+            unreviewed.entry(o).or_insert(c);
         }
     }
     reader.reworded = accepted;
@@ -734,6 +875,12 @@ pub fn convert(
             characters,
             // A pack's lines are the tree's text, a buff's lines with them.
             buffs: Vec::new(),
+            // A Putrid Seed's passive, as the export's proxy key names it
+            // (from 3.30; the bundle's own rows name it by their art).
+            ui_art: n["proxyKey"]
+                .as_str()
+                .is_some_and(|k| k.starts_with("Blightcore"))
+                .then(|| loom_data::bundle::passives::BLIGHT_ALTERNATE_TREE.to_owned()),
         });
     }
     passives.sort_by_key(|p| p.node);
@@ -1031,6 +1178,71 @@ mod tests {
         assert_eq!(loose, BTreeSet::from([p("# A", "# C"), p("# B", "# D")]));
     }
 
+    /// 3.30's "nearby" lines name their range: the pair keeps the range as
+    /// written, so a reworded line is filled with the old line's numbers.
+    #[test]
+    fn rewordings_should_keep_a_range_in_metres_as_written() {
+        let s = |v: &[&str]| v.iter().map(|x| (*x).to_owned()).collect::<Vec<_>>();
+        let pairs = vec![
+            (
+                s(&["8% chance to open nearby Chests when you Cast a Spell"]),
+                s(&["8% chance to open Chests within 6 metres when you Cast a Spell"]),
+            ),
+            // A range not after "within" is a number like any other.
+            (
+                s(&["2 metres to Melee Strike Range while at least 3 Enemies are Nearby"]),
+                s(&["2 metres to Melee Strike Range while at least 3 Enemies within 4 metres"]),
+            ),
+            // Two changed lines: loose pairs, the range kept.
+            (
+                s(&[
+                    "You and nearby Allies deal 30% increased Damage",
+                    "Nearby Foo 1",
+                ]),
+                s(&[
+                    "You and Allies within 6 metres deal 30% increased Damage",
+                    "Bar 2",
+                ]),
+            ),
+        ];
+        let (strict, loose) = rewordings(&pairs);
+        let chests = "#% chance to open Chests within 6 metres when you Cast a Spell";
+        assert_eq!(
+            strict,
+            BTreeMap::from([
+                (
+                    "#% chance to open nearby Chests when you Cast a Spell".to_owned(),
+                    chests.to_owned()
+                ),
+                (
+                    "# metres to Melee Strike Range while at least # Enemies are Nearby".to_owned(),
+                    "# metres to Melee Strike Range while at least # Enemies within 4 metres"
+                        .to_owned()
+                ),
+            ])
+        );
+        assert_eq!(
+            fill(chests, &["10"]),
+            "10% chance to open Chests within 6 metres when you Cast a Spell"
+        );
+        assert_eq!(
+            loose,
+            BTreeSet::from([(
+                "You and nearby Allies deal #% increased Damage".to_owned(),
+                "You and Allies within 6 metres deal #% increased Damage".to_owned()
+            )])
+        );
+        assert!(is_ranged(chests) && !is_ranged("#% increased Damage"));
+        assert!(same_but_range(
+            "Totems Hinder Enemies near them when Summoned",
+            "Totems Hinder Enemies within 3 metres of them when Summoned"
+        ));
+        assert!(!same_but_range(
+            "Nearby Enemies have Fire Exposure while you are affected by Herald of Ash",
+            "Enemies within 3 metres have Cold Exposure while you are affected by Herald of Ice"
+        ));
+    }
+
     /// The agent list (S9): Shaper of Flames' "All Damage can Ignite" beside
     /// a new line; the loose pairs offer both, and only an accepted one is
     /// applied (never listed as unreviewed).
@@ -1109,6 +1321,7 @@ mod tests {
                 current: pair.1.clone(),
             }],
             rejected: Vec::new(),
+            ..Reviewed::default()
         };
         let c = convert(&data, &bundle, "3_28", source(), &accepted).unwrap();
         assert_eq!(c.reworded, BTreeMap::from([pair.clone()]));
@@ -1124,6 +1337,7 @@ mod tests {
         let rejected = Reviewed {
             accepted: Vec::new(),
             rejected: accepted.accepted,
+            ..Reviewed::default()
         };
         let c = convert(&data, &bundle, "3_28", source(), &rejected).unwrap();
         assert!(c.unreviewed.is_empty() && c.reworded.is_empty());
@@ -1143,10 +1357,53 @@ mod tests {
                 current: pair.1.clone(),
             }],
             rejected: Vec::new(),
+            ..Reviewed::default()
         };
         let c = convert(&data, &bundle, "3_28", source(), &reviewed).unwrap();
-        assert_eq!(c.reworded, BTreeMap::from([pair]));
+        assert_eq!(c.reworded, BTreeMap::from([pair.clone()]));
         assert_eq!(life(&c), [("test_passive_life".to_owned(), 8)]);
+
+        // Accepted but learned in no pair here (node 10000 reads as the
+        // bundle prints it): applied all the same (data run 3.30).
+        data["nodes"]["10000"]["stats"] = serde_json::json!(["+5 to Test Life"]);
+        let c = convert(&data, &bundle, "3_28", source(), &reviewed).unwrap();
+        assert!(c.unreviewed.is_empty());
+        assert_eq!(c.reworded, BTreeMap::from([pair.clone()]));
+        assert_eq!(life(&c), [("test_passive_life".to_owned(), 8)]);
+
+        // A template accepted with two current wordings is refused.
+        let twice = Reviewed {
+            accepted: vec![
+                Rewording {
+                    old: pair.0.clone(),
+                    current: pair.1.clone(),
+                },
+                Rewording {
+                    old: pair.0.clone(),
+                    current: "# to Other Life".to_owned(),
+                },
+            ],
+            ..Reviewed::default()
+        };
+        assert!(convert(&data, &bundle, "3_28", source(), &twice).is_err());
+
+        // A line that is a stat no description prints (3.30's granted
+        // skills): the bundle's same node's stat, and only on that node.
+        data["nodes"]["10000"]["stats"] = serde_json::json!(["Grants Level 20 Thing Skill"]);
+        data["nodes"]["77777"]["stats"] = serde_json::json!(["Grants Level 20 Thing Skill"]);
+        let stats = Reviewed {
+            stats: vec![LineStat {
+                old: "Grants Level # Thing Skill".to_owned(),
+                stat: "test_passive_life".to_owned(),
+            }],
+            ..Reviewed::default()
+        };
+        let c = convert(&data, &bundle, "3_28", source(), &stats).unwrap();
+        let node = |n: i64| c.pack.passives.iter().find(|p| p.node == n).unwrap();
+        assert_eq!(node(10000).stats.len(), 1);
+        assert_eq!(node(10000).stats[0].stat, "test_passive_life");
+        assert!(node(77777).stats.is_empty());
+        assert!(c.pack.unresolved.iter().any(|u| u.node == 77777));
     }
 
     #[test]

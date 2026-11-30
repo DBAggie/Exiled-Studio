@@ -1,0 +1,12 @@
+{
+  "from_version": "3_29",
+  "to_version": "3_30",
+  "requests_sha256": "4653b849127ff4441193714fbcb9e9751d0163313419401a61a9b36f414d4751",
+  "pob_alloc_sha256": "2677cc5aa5bcfa5fd72951e16fd30c2cf37696a6d94ac49545ecc2031037e24e",
+  "bundle_manifest_sha256": "6c3fb97eb1be934d36d02fdb41caebdd5732031b24367ff81aef7d15aecd8598",
+  "requests": 136,
+  "converted_with_drops": 122,
+  "nodes_dropped": 933,
+  "specs_equal": 136,
+  "differences": []
+}

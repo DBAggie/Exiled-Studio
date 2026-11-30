@@ -65,8 +65,10 @@ pub struct Node {
     /// Whether it exists only once a cluster jewel is socketed: a nested
     /// expansion socket, a node of a group holding one, or a position
     /// proxy linked to one (PoB's `PassiveSpec:Init` leaves these out of a
-    /// spec: proxies, proxy groups, sockets with a parent). Never drawn,
-    /// never modelled.
+    /// spec: proxies, proxy groups, sockets with a parent). Since 3.30
+    /// also a passive a Putrid Seed grows from a Large Jewel Socket (the
+    /// game's `BlightAlternateTree` art; PoB v2.69.0 `PassiveSpec.lua` 54
+    /// leaves these proxies out too). Never drawn, never modelled.
     pub cluster_area: bool,
     /// Whether the game marks it as a cluster jewel's (the passives
     /// table's `expansion`): a socket or node of the cluster areas.
@@ -337,7 +339,10 @@ impl Tree {
                     .get(&i64::from(node.id))
                     .is_some_and(|x| x.jewel_socket)
                 && node.neighbours.iter().any(|m| nested(*m));
-            node.cluster_area = nested_groups.contains(&node.group) || proxy;
+            let blight = passives
+                .get(&i64::from(node.id))
+                .is_some_and(|x| x.blight_grown());
+            node.cluster_area = nested_groups.contains(&node.group) || proxy || blight;
         }
         let mut tree = Self {
             nodes,

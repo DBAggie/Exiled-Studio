@@ -396,6 +396,14 @@ fn edited_builds_should_be_exported_for_pob_to_read_back() {
         )
         .unwrap();
         s.import_text(&text, None).unwrap();
+        // A spec on an older tree version than the data's (the fixtures'
+        // 3_29 on a 3_30 bundle) is converted first, as the app asks.
+        let data = loom_app::GameData::load(&dir).unwrap().tree_version;
+        let spec = loom_calc::poe1::collect::active_spec(&s.state().unwrap().build).unwrap();
+        let (active, own) = (spec.id.0, spec.tree_version.clone());
+        if own.is_some() && data.is_some() && own != data {
+            s.convert_tree_version(active).unwrap();
+        }
         let tree = s.tree().unwrap();
         let rules = |s: &Session| {
             let build = &s.state().unwrap().build;

@@ -76,6 +76,8 @@ Same numbers do not prove the same stat. GGG sometimes changes a node's mechanic
 
 A candidate in neither list is printed in the run's summary as `unreviewed`, and its lines stay unread until someone reviews it. The summary also lists the rewordings it applied (`reworded`).
 
+**Since the 3.30 data run, every accepted rewording applies,** learned in that conversion or not. A pair learned on one version's node is equally reviewed for another's, and some pairs cannot be learned at all (see "3.30" below). A template accepted with two current wordings stops the run. The table has a third list, `stats`, for old lines that are a stat no description prints (see "3.30").
+
 A rewording applies only to a line that does not read alone. That includes one line of a longer description. 3.25 prints "Auras from your Skills have 8% increased Effect on you for" and "each Herald affecting you, up to 40%" as two lines of one description; once the second line is reworded, the two read together.
 
 **Loose pairs** (the agent list, S9, 2026-11-26). A node whose lines differ in more than one line gives no one-to-one pair, so a rewording there was never learned: Counterweight's "+30% to Global Critical Strike Multiplier while wielding a Staff" sits beside its reworded Critical Strike Chance line. `tree-pack` now also offers every pair of a differing old line and a differing current line with the same numbers on such a node. A loose pair is applied only when the review accepts it, and is never listed as unreviewed: GGG's data does not say which current line an old one became. The review accepted one, "#% to Global Critical Strike Multiplier while wielding a Staff" to "#% to Critical Strike Multiplier while wielding a Staff" ("Global" dropped; four staff nodes, 4977, 22702, 39761, 53957). Each version then has four fewer unread lines (3_28: 30 to 26, 3_27: 38 to 34, 3_26: 44 to 40, 3_25: 50 to 46). **Approved by the maintainer 2026-11-26.**
@@ -177,4 +179,40 @@ All four packs match PoB, with no differences. The run used the chained bundle a
   - Four differ only in the letter case of "faster".
   - Two are mechanic changes the notes list: Master Alchemist's "Removes Elemental Ailments" became "Removes Ailments", and Master Surgeon's "Life Recovery from Flasks" became "Life Flask Recovery Rate".
 
-  How the packs ship is the maintainer's decision; until then no pack is built for 3_30 bundles.
+  How the packs ship was the maintainer's decision.
+
+### The review (maintainer 2026-11-30: a reviewed "nearby" rule)
+
+The maintainer chose a reviewed "nearby" to "within N metres" rule, with the case-only pairs accepted and the mechanic changes rejected. `tree-pack` and the table changed as follows (`tools/parity-cli/src/tree_pack.rs`, `tools/tree/rewordings.json`):
+- **Ranged templates.** When an old and a current line's numbers differ only by a range after "within" ("within 6 metres"), the pair is learned with that range kept as written: "#% chance to open nearby Chests when you Cast a Spell" to "#% chance to open Chests within 6 metres when you Cast a Spell". A loose pair of this kind is listed for review when the two lines say the same apart from the range words ("nearby", "near it", "within … metres of them"), so a node with several reworded lines offers each line its own partner.
+- **A node read whole after its rewordings.** The bundle's stats for the same node are taken whole when they print as the export's lines with the accepted rewordings applied. Before, a node whose sibling line was reworded fell back to reading each line alone, and a line such as "Regenerate 5 Mana per second" (a per-minute stat) cannot settle its value alone.
+- **Every accepted rewording applies** (see "Rewordings"), so the table also holds pairs from two other sources, each reviewed:
+  - GGG's 3.30.0 export for the same node, where the bundle's stats do not print back as the node's lines, such as Plaguebringer's corpse lines.
+  - The game's 3.30 description of the same stat, which the 3.29 bundle read the old line as. Void Beacon's "Nearby Enemies have -20% to Cold Resistance" is `local_display_nearby_enemy_cold_damage_resistance_%`, now described "Enemies within 6 metres have {0:+d}% to Cold Resistance". GGG's 3.30.0 export still prints these lines the old way.
+- **`stats`, ten granted skills.** 3.30 prints "Grants Level 20 Barkskin" from no stat description; GGG's export has the text, the game's descriptions do not. The old line "Grants Level 20 Barkskin Skill" is then the bundle's same node's own stat, `local_display_grants_skill_barkskin`, only on a node that has it. Reworked nodes that grant something else in 3.30 (Praxis, The Living Blade, Shadowstitch) keep their lines unread.
+
+The review's outcome:
+- **Accepted** (68 in all): the 3.30 "nearby" pairs, the four case-only pairs ("faster" to "Faster"), the pairs from the export and the descriptions above. Also two pairs rejected at first and accepted on their stat IDs. Mark transfer (Focal Point) keeps `your_marks_transfer_to_nearby_enemies_on_death_%_chance`, now printed with its range. Master Alchemist keeps `dispel_status_ailments_on_flask_use`, as the ignite pair kept its stat. The line names what the stat does in the game now, which an older tree's build is calculated with.
+- **Rejected** (13): Master Surgeon is another stat (`pathfinder_flask_life_to_recover_+%_final` became `pathfinder_flask_life_recovery_rate_+%_final`). The Mycelium jewel exemption is a narrower effect, listed for the record. The 3.29 rejections stand.
+
+The packs against the 3.30 evidence bundle (`local/dr30/b-L`, chained 3_29 to 3_25 into `local/dr30/bc-3_25`; `bundle-check` clean), each without `--accept-unread` and with no candidate unreviewed:
+
+| Version | Lines | Unread | Share | Rewordings applied |
+|---|---|---|---|---|
+| 3_29 | 5,479 | 26 | 0.47% | 56 |
+| 3_28 | 5,376 | 32 | 0.60% | 61 |
+| 3_27 | 5,284 | 34 | 0.64% | 62 |
+| 3_26 | 5,107 | 39 | 0.76% | 60 |
+| 3_25 | 5,093 | 45 | 0.88% | 61 |
+
+### The Blightcore passives (3.30)
+
+3.30's tree has 72 passives that only a Putrid Seed jewel grows from a Large Jewel Socket. Among them are the "Mycelial Growth" notables. GGG's export marks them `isProxy` with a `proxyKey` of `Blightcore…`. PoB v2.69.0 leaves them out of the tree and grows them from the jewel (`PassiveTree.lua` 680 to 700, `PassiveSpec.lua` 54 and 1911 to 1975).
+
+The first tree parity on the 3.30 bundle allocated through them: 186 differences, 46 of them targets PoB's tree does not have. The game data names them: their `UIArt` is the `PassiveSkillTreeUIArt` row `BlightAlternateTree`, and only these 72 passives carry it.
+
+So the bundle's passives gain `ui_art`, written only when the game names one (`loom_data::bundle::passives::Passive::ui_art`; additive, older bundles read unchanged). The tree counts these passives in its cluster areas: never drawn, never allocated (`loom_tree::graph`). A tree pack marks them from the export's proxy key. Allocation against v2.69.0's 3_30 then matches on all 2,000 requests (`docs/tree/records/alloc.json`).
+
+Growing the passives from a socketed Putrid Seed, as PoB's `BuildBlightcoreSubgraph` does, is not built yet: D5b's work (`dev/active/data-run-3-30/`).
+
+The lines left are mechanics 3.30's descriptions do not have, as before: values 3.30 changed (Heartstopper's 40% to 50% and 75%), lines on reworked nodes, and the lines of rejected rewordings. Lines whose effects live in the bundle's buffs and that GGG's export still prints as "nearby" also stay; 3.29 did not read them either.

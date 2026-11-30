@@ -15,7 +15,9 @@ Last Updated: 2026-11-28
 - [ ] D2c: the XML writer and share codes against v2.69.0's sorted attributes; import fixtures saved by v2.69.0.
 - [ ] D2d: Spike B's `resolve-corpus` on the 3.30 bundle (98% or more, `uncategorized` 0).
 - [x] D3 part 1: GGG's 3.30.0 export pinned, `tree-layout`, link markup in packs, the app's tree table.
-- [ ] D3 part 2 (after the maintainer's decision on the older packs): packs 3_29 to 3_25, `tools/tree/parity.sh` against v2.69.0 for every version, the 1.2 radius check.
+- [x] D3 part 2: the maintainer's decision (2026-11-30): option 1, a reviewed "nearby" rule. `tree-pack`: ranged templates, nodes read whole after rewordings, every accepted rewording applies, the `stats` list. Packs 3_29 to 3_25 under 1% with nothing unreviewed. The Blightcore passives (`Passive::ui_art`, cluster areas). `tools/tree/parity.sh` for every version against v2.69.0 (`docs/tree/tree-packs.md`, "3.30").
+- [x] The 1.2 radius check on 3_30: data-parity's `jewel_radii` against v2.69.0, 15 compared, 0 differences (D2a's run).
+- [ ] Putrid Seed: grow the Blightcore passives from the socketed jewel (PoB v2.69.0 `PassiveSpec:BuildBlightcoreSubgraph`), with D5b.
 - [x] D4: the calc scope for 26856720 and 3_30.
 - [ ] D5a: register format 2 with the oracle tag; the re-baseline; game-truth entries checked against the 3.30 notes.
 - [ ] D5b: public and corpus calc-parity 0 unexpected. Known ports:

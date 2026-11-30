@@ -9,7 +9,8 @@
 //! 55: an Asc1 node linked to 30 (the Ascendant's "Path of the ..." kind).
 //! 70: a bloodline node (not modelled); 71: a node the tree lacks.
 //! 80: a jewel socket linked to 13; 81: a nested expansion socket in a
-//! group with 82, a proxy linked to 80; 83: a proxy alone, linked to 81.
+//! group with 82, a proxy linked to 80; 83: a proxy alone, linked to 81;
+//! 84: a passive a Putrid Seed grows (3.30), linked to 80.
 //! ```
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -77,6 +78,10 @@ fn tree() -> Tree {
             passive(81, &json!({"jewel_socket": true, "expansion": true})),
             passive(82, &json!({})),
             passive(83, &json!({})),
+            passive(
+                84,
+                &json!({"ui_art": "BlightAlternateTree", "stats": [{"stat": "s", "value": 1}]})
+            ),
         ])),
         mastery_groups: de(json!([{"id": "life", "effects": ["e100", "e101"]}])),
         mastery_effects: de(json!([{"id": "e100", "hash": 100}, {"id": "e101", "hash": 101}])),
@@ -94,6 +99,7 @@ fn tree() -> Tree {
                 {"x": 0, "y": 0, "nodes": [node(80, &[13])]},
                 {"x": 0, "y": 0, "nodes": [node(81, &[82]), node(82, &[80])]},
                 {"x": 0, "y": 0, "nodes": [node(83, &[81])]},
+                {"x": 0, "y": 0, "nodes": [node(84, &[80])]},
             ]
         })),
     };
@@ -406,13 +412,15 @@ fn shortest_paths_should_be_counted_up_to_the_cap() {
 fn a_cluster_area_should_be_neither_modelled_nor_reached() {
     let t = tree();
     assert!(t.nodes[&80].modelled && !t.nodes[&80].cluster_area);
-    for n in [81, 82, 83] {
+    // 84: a passive a Putrid Seed grows (3.30's Blightcore), linked to 80.
+    for n in [81, 82, 83, 84] {
         assert!(t.nodes[&n].cluster_area, "{n}");
         assert!(!t.nodes[&n].modelled, "{n}");
     }
     let s = spec(1, 0, &[1, 10, 11, 12, 13, 80]);
     assert_eq!(allocate(&t, &s, 81), Err(EditError::NotModelled(81)));
     assert_eq!(allocate(&t, &s, 82), Err(EditError::NotModelled(82)));
+    assert_eq!(allocate(&t, &s, 84), Err(EditError::NotModelled(84)));
 }
 
 #[test]

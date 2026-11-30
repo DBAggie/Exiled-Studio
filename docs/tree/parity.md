@@ -79,3 +79,29 @@ The first allocation run showed that loom allocated cluster jewels' position pro
 - Cluster subgraphs in `alloc`'s requests. T3's subgraphs are checked by the tests and the `cluster_jewels` data-parity table in [cluster-jewels.md](cluster-jewels.md), "Checks". The corpus builds with cluster jewels through `calc-parity` are maintainer-run.
 - Versions before 3_25, which have no pack.
 - CI cannot re-run the records, because their inputs are local. `tree_parity`'s test `the_committed_tree_records_should_match_and_add_up` checks each committed record: the 3_29 ones and the `layout-<version>` and `alloc-<version>` ones alike. Each must have no differences, its counts must account for every node, request, and spec, and its hashes must be SHA-256.
+
+## 3.30 and PoB v2.69.0 (2026-11-30)
+
+1.0's data run (`dev/active/data-run-3-30/`, D3) re-made every record. The oracle is PoB v2.69.0 (`docs/parity/oracle-pins.md`). The bundle is the 3.30 evidence bundle, Steam build 26856720, with packs 3_29 to 3_25 (`local/dr30/r1-3_25`, manifest `6c3fb97e…`; [tree-packs.md](tree-packs.md), "3.30"). The bundle's own tree is now 3_30, and 3_29 is a pack, so `records/layout.json`, `alloc.json`, and the read-backs are 3_30's. The per-version records gain 3_29, and every conversion goes to 3_30. The command was `TREES="3_25 3_26 3_27 3_28 3_29" tools/tree/parity.sh local/dr30/r1-3_25`. Its public-spec step called `python3`, which on Windows is a stub, so it was run by hand; the script now falls back to `python`.
+
+**Every record has no difference.**
+
+| Version | Nodes | Links equal | PoB nodes not carried | Allocations (unique / tied / unreachable) | Deallocations | Points equal | Conversion to 3_30: specs equal (with drops, nodes dropped) |
+|---|---|---|---|---|---|---|---|
+| 3_25 | 2,735 | 2,734 | 407 | 1,374 (798 / 387 / 189) | 530 | 2,000 | 2,000 (11, 19) |
+| 3_26 | 2,752 | 2,752 | 407 | 1,365 (798 / 384 / 183) | 542 | 2,000 | 2,000 (4, 8) |
+| 3_27 | 2,880 | 2,836 | 407 | 1,373 (769 / 409 / 195) | 540 | 2,000 | 2,000 (5, 9) |
+| 3_28 | 2,935 | 2,891 | 409 | 1,373 (775 / 417 / 181) | 515 | 2,000 | 2,000 (0, 0) |
+| 3_29 | 2,987 | 2,943 | 409 | 1,364 (766 / 363 / 235) | 547 | 2,000 | 2,000 (0, 0) |
+| 3_30 | 3,059 | 3,015 | 409 | 1,364 (766 / 363 / 235) | 547 | 2,000 | (the bundle's own) |
+
+The public community builds' own specs converted to 3_30 all equal PoB's:
+- 3_27: 7 of 7 (7 with drops, 49 nodes dropped);
+- 3_28: 58 of 58 (49 with drops, 404 dropped);
+- 3_29: 136 of 136 (122 with drops, 933 dropped).
+
+PoB drops the same nodes. The three read-backs equal PoB's, every spec in each.
+
+**The Blightcore passives.** The first run on the 3.30 bundle had 186 allocation differences. 3.30's 72 passives that a Putrid Seed grows were allocated as tree nodes; PoB leaves them out. The bundle now marks them from the game's data (`ui_art`), and the tree leaves them out ([tree-packs.md](tree-packs.md), "The Blightcore passives (3.30)").
+
+**The read-back test** converts a fixture's 3_29 spec to the data's version before editing it, as the app asks for a spec on another version (`tree_workflow.rs`).

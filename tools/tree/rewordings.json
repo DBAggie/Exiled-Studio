@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "about": "Reviewed rewordings for tree packs (docs/tree/tree-packs.md, \"Rewordings\"). tree-pack learns a pair from GGG's own data: a node or mastery effect in both the older export and the bundle whose lines differ in one line each way with the same numbers. A learned pair is applied only when it is accepted here; a rejected or unlisted one leaves its lines unread. Same numbers do not prove the same stat: GGG changes a node's mechanic and keeps its values, so only changes of wording alone are accepted. Templates write each number as #.",
+  "about": "Reviewed rewordings for tree packs (docs/tree/tree-packs.md, \"Rewordings\"). tree-pack learns a pair from GGG's own data: a node or mastery effect in both the older export and the bundle whose lines differ in one line each way with the same numbers. Every pair accepted here applies, learned in a conversion or not; a rejected or unlisted one leaves its lines unread. Pairs are also accepted from GGG's newer export for the same node, and from the game's description of the same stat, where the bundle's stats do not print back as the node's lines. Same numbers do not prove the same stat: GGG changes a node's mechanic and keeps its values, so only changes of wording alone are accepted. Templates write each number as #. The `stats` list names, for an old line that is a stat no description prints, that stat: the line is read as the stat of the bundle's same node, only when the node has it.",
   "accepted": [
     {
       "old": "#% increased Global Accuracy Rating",
@@ -71,6 +71,276 @@
       "old": "All Damage can Shock",
       "current": "All Damage with Hits can Shock",
       "why": "Accepted by the maintainer 2026-11-26, as the ignite pair: PoB parses both to the same four flags (ModParser.lua 2812 to 2823); shock is inflicted by hits only."
+    },
+    {
+      "old": "# metres to Melee Strike Range while at least # Enemies are Nearby",
+      "current": "# metres to Melee Strike Range while at least # Enemies within 6 metres",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "#% chance to Blind nearby Enemies when you use an Elemental Skill",
+      "current": "#% chance to Blind Enemies within 6 metres when you use an Elemental Skill",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "#% chance to Intimidate nearby Enemies for # seconds on Melee Kill",
+      "current": "#% chance to Intimidate Enemies within 4 metres for # seconds on Melee Kill",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "#% chance to deal a Stunning Hit to Nearby Enemy Monsters when you're Stunned",
+      "current": "#% chance to deal a Stunning Hit to Enemy Monsters within 6 metres when you're Stunned",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "#% chance to open nearby Chests when you Cast a Spell",
+      "current": "#% chance to open Chests within 6 metres when you Cast a Spell",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "#% less Damage taken while there are at least two Rare or Unique Enemies nearby",
+      "current": "#% less Damage taken while there are at least two Rare or Unique Enemies within 6 metres",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "#% more Damage while there is at most one Rare or Unique Enemy nearby",
+      "current": "#% more Damage while there is at most one Rare or Unique Enemy within 6 metres",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Bleeding you inflict deals Damage #% faster",
+      "current": "Bleeding you inflict deals Damage #% Faster",
+      "why": "Letter case only (3.30)."
+    },
+    {
+      "old": "Damaging Ailments deal damage #% faster",
+      "current": "Damaging Ailments deal damage #% Faster",
+      "why": "Letter case only (3.30)."
+    },
+    {
+      "old": "Each Mine applies #% increased Damage taken to Enemies near it, up to #%",
+      "current": "Each Mine applies #% increased Damage taken to Enemies within 6 metres, up to #%",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Each Mine applies #% reduced Damage dealt to Enemies near it, up to #%",
+      "current": "Each Mine applies #% reduced Damage dealt to Enemies within 6 metres, up to #%",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Each Totem applies #% increased Damage taken to Enemies near it",
+      "current": "Each Totem applies #% increased Damage taken to Enemies within 3 metres",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Every # seconds, Consume a nearby Corpse to Recover #% of Life",
+      "current": "Every # seconds, Consume a Corpse within 5 metres to Recover #% of Life",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Grants Armour equal to #% of your Reserved Mana to you and nearby Allies",
+      "current": "Grants Armour equal to #% of your Reserved Mana to you and Allies within 6 metres",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "If you've Attacked Recently, you and nearby Allies have #% Chance to Block Attack Damage",
+      "current": "If you've Attacked Recently, you and Allies within 6 metres have #% Chance to Block Attack Damage",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "If you've Cast a Spell Recently, you and nearby Allies have #% Chance to Block Spell Damage",
+      "current": "If you've Cast a Spell Recently, you and Allies within 6 metres have #% Chance to Block Spell Damage",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Ignites you inflict deal Damage #% faster",
+      "current": "Ignites you inflict deal Damage #% Faster",
+      "why": "Letter case only (3.30)."
+    },
+    {
+      "old": "Inflict Barnacles on nearby Enemies every second",
+      "current": "Inflict Barnacles on Enemies within 5 metres every second",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Mines Hinder Enemies near them for # seconds when they Land",
+      "current": "Mines Hinder Enemies within 3 metres for # seconds when they Land",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Allies count as having Fortification equal to yours",
+      "current": "Allies within 6 metres count as having Fortification equal to yours",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies are Blinded",
+      "current": "Enemies within 3.5 metres are Blinded",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies are Chilled",
+      "current": "Enemies within 3 metres are Chilled",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies are Covered in Ash if you haven't moved in the past # seconds",
+      "current": "Enemies within 6 metres are Covered in Ash if you haven't moved in the past # seconds",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies are Intimidated while you have Rage",
+      "current": "Enemies within 6 metres are Intimidated while you have Rage",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies cannot gain Power, Frenzy or Endurance Charges",
+      "current": "Enemies within 6 metres cannot gain Power, Frenzy or Endurance Charges",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies have Cold Exposure while you are affected by Herald of Ice",
+      "current": "Enemies within 3 metres have Cold Exposure while you are affected by Herald of Ice",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies have Fire Exposure",
+      "current": "Enemies within 3 metres have Fire Exposure",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies have Fire Exposure while you are affected by Herald of Ash",
+      "current": "Enemies within 3 metres have Fire Exposure while you are affected by Herald of Ash",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies have Lightning Exposure while you are affected by Herald of Thunder",
+      "current": "Enemies within 3 metres have Lightning Exposure while you are affected by Herald of Thunder",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Poisons you inflict deal Damage #% faster",
+      "current": "Poisons you inflict deal Damage #% Faster",
+      "why": "Letter case only (3.30)."
+    },
+    {
+      "old": "Projectiles deal #% increased Damage with Hits against nearby Enemies",
+      "current": "Projectiles deal #% increased Damage with Hits against Enemies within 3 metres",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Totems Hinder Enemies near them when Summoned",
+      "current": "Totems Hinder Enemies within 3 metres of them when Summoned",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "When you kill a Poisoned Enemy during any Flask Effect, nearby Enemies are Poisoned",
+      "current": "When you kill a Poisoned Enemy during any Flask Effect, Enemies within 1.5 metres are Poisoned",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "When your Traps Trigger, your nearby Traps also Trigger",
+      "current": "When your Traps Trigger, your Traps within 2 metres also Trigger",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "You and nearby Allies deal #% increased Damage",
+      "current": "You and Allies within 6 metres deal #% increased Damage",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "You and nearby Allies have #% to Elemental Resistances",
+      "current": "You and Allies within 6 metres have #% to Elemental Resistances",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "and nearby Allies have # to Armour",
+      "current": "and Allies within 6 metres have # to Armour",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "you and nearby Allies",
+      "current": "you and Allies within 6 metres",
+      "why": "3.30 names the range of a \"nearby\" effect in metres: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "#% chance to Trigger Level # Summon Elemental Relic when you or a nearby Ally Kill an Enemy, or Hit a Rare or Unique Enemy",
+      "current": "#% chance to Trigger Level # Summon Elemental Relic when you or Allies within 6 metres Kill an Enemy, or Hit a Rare or Unique Enemy",
+      "why": "GGG's 3.30.0 export prints the node so; 3.30 names the range of a \"nearby\" effect: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "#% to Critical Strike Multiplier per Nearby Enemy, up to #%",
+      "current": "#% to Critical Strike Multiplier per Enemy within 6 metres, up to #%",
+      "why": "GGG's 3.30.0 export prints the node so; 3.30 names the range of a \"nearby\" effect: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Every # seconds, #% chance to Freeze nearby Non-Frozen Enemies for # seconds",
+      "current": "Every # seconds, #% chance to Freeze Non-Frozen Enemies within 6 metres for # seconds",
+      "why": "GGG's 3.30.0 export prints the node so; 3.30 names the range of a \"nearby\" effect: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Every second, inflict Withered on nearby Enemies for # seconds",
+      "current": "Every second, inflict Withered on Enemies within 6 metres for # seconds",
+      "why": "GGG's 3.30.0 export prints the node so; 3.30 names the range of a \"nearby\" effect: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "For each nearby corpse, you and nearby Allies Regenerate # Mana",
+      "current": "For each corpse within 6 metres, you and Allies within 6 metres Regenerate # Mana",
+      "why": "GGG's 3.30.0 export prints the node so; 3.30 names the range of a \"nearby\" effect: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "For each nearby corpse, you and nearby Allies Regenerate #% of Energy Shield per second, up to #% per second",
+      "current": "For each corpse within 6 metres, you and Allies within 6 metres Regenerate #% of Energy Shield per second, up to #% per second",
+      "why": "GGG's 3.30.0 export prints the node so; 3.30 names the range of a \"nearby\" effect: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemy Monsters' Fire Resistance against",
+      "current": "Enemy Monsters within 6 metres have Fire Resistance against",
+      "why": "GGG's 3.30.0 export prints the node so; 3.30 names the range of a \"nearby\" effect: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "While affected by Glorious Madness, inflict Mania on nearby Enemies every second",
+      "current": "While affected by Glorious Madness, inflict Mania on Enemies within 6 metres every second",
+      "why": "GGG's 3.30.0 export prints the node so; 3.30 names the range of a \"nearby\" effect: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "With at least one nearby corpse, nearby Enemies deal #% reduced Damage",
+      "current": "With at least one corpse within 6 metres, Enemies within 6 metres deal #% reduced Damage",
+      "why": "GGG's 3.30.0 export prints the node so; 3.30 names the range of a \"nearby\" effect: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "With at least one nearby corpse, you and nearby Allies deal #% more Damage",
+      "current": "With at least one corpse within 6 metres, you and Allies within 6 metres deal #% more Damage",
+      "why": "GGG's 3.30.0 export prints the node so; 3.30 names the range of a \"nearby\" effect: \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Your Mark Transfers to another Enemy when Marked Enemy dies",
+      "current": "Your Mark Transfers to another Enemy within 3 metres when Marked Enemy dies",
+      "why": "The same stat in 3.29 and 3.30 (Focal Point, node 5443), which the 3.30 description prints with its range; \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Stat `your_marks_transfer_to_nearby_enemies_on_death_%_chance`. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Removes Elemental Ailments when you use a Flask",
+      "current": "Removes Ailments when you use a Flask",
+      "why": "The same stat in 3.29 and 3.30 (Master Alchemist, node 61805): the line names what the stat does in the game now, which a build on an older tree is calculated with; as the ignite pair (the current stat's ID reads the same). Stat `dispel_status_ailments_on_flask_use`. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "You and nearby Allies have Tailwind",
+      "current": "You and Allies within 6 metres have Tailwind",
+      "why": "The game's 3.30 description of the same stat (`display_monster_has_tailwind_aura`, which the 3.29 bundle reads the old line as) prints it so; GGG's 3.30.0 export still prints the old line. \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies have #% to Cold Resistance",
+      "current": "Enemies within 6 metres have #% to Cold Resistance",
+      "why": "The game's 3.30 description of the same stat (`local_display_nearby_enemy_cold_damage_resistance_%`, which the 3.29 bundle reads the old line as) prints it so; GGG's 3.30.0 export still prints the old line. \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies have #% to Chaos Resistance",
+      "current": "Enemies within 6 metres have #% to Chaos Resistance",
+      "why": "The game's 3.30 description of the same stat (`local_display_nearby_enemy_chaos_damage_resistance_%`, which the 3.29 bundle reads the old line as) prints it so; GGG's 3.30.0 export still prints the old line. \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Nearby Enemies take #% increased Elemental Damage",
+      "current": "Enemies within 6 metres take #% increased Elemental Damage",
+      "why": "The game's 3.30 description of the same stat (`local_display_nearby_enemy_elemental_damage_taken_+%`, which the 3.29 bundle reads the old line as) prints it so; GGG's 3.30.0 export still prints the old line. \"Almost all effects that were described as 'nearby' now instead describe the exact range of the effect in metres... purely description changes\" (3.30.0 notes, General Changes and Improvements, https://www.pathofexile.com/forum/view-thread/4013680). Accepted by the maintainer 2026-11-30."
     }
   ],
   "rejected": [
@@ -128,6 +398,68 @@
       "old": "#% increased Maximum Energy Shield if both Equipped Rings have an Explicit Evasion Modifier",
       "current": "#% increased Maximum Energy Shield if both Equipped Left and Right Rings have an Explicit Evasion Modifier",
       "why": "The condition names its rings since a third ring slot; whether the stat is the same is not shown."
+    },
+    {
+      "old": "#% less Life Recovery from Flasks",
+      "current": "#% less Flask Life Recovery rate",
+      "why": "Another stat: the 3.30.0 notes list Master Surgeon's change from Life Recovery from Flasks to Life Flask Recovery Rate as a mechanic change."
+    },
+    {
+      "old": "Non-Cluster, Non-Passage Jewels Socketed in your Passive Skill Tree have no effect",
+      "current": "Non-Cluster, Non-Passage, Non-Mycelium Jewels Socketed in your Passive Skill Tree have no effect",
+      "why": "A narrower effect: Mycelium jewels are exempt in 3.30 (seen in GGG's 3.30.0 export; not learned, listed for the record)."
+    }
+  ],
+  "stats": [
+    {
+      "old": "Grants Level # Affliction Skill",
+      "stat": "local_display_grants_skill_minion_sacrifice",
+      "why": "3.30 prints this grant from no stat description (\"Grants Level 20 [Skill::20|Skill]\" in GGG's 3.30.0 export), so the old line does not read; the bundle's same node has this stat, which grants the skill. Applied only on a node that has it. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Grants Level # Barkskin Skill",
+      "stat": "local_display_grants_skill_barkskin",
+      "why": "3.30 prints this grant from no stat description (\"Grants Level 20 [Skill::20|Skill]\" in GGG's 3.30.0 export), so the old line does not read; the bundle's same node has this stat, which grants the skill. Applied only on a node that has it. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Grants Level # Embrace Madness Skill",
+      "stat": "local_display_grants_skill_embrace_madness_level",
+      "why": "3.30 prints this grant from no stat description (\"Grants Level 20 [Skill::20|Skill]\" in GGG's 3.30.0 export), so the old line does not read; the bundle's same node has this stat, which grants the skill. Applied only on a node that has it. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Grants Level # Misty Reflection Skill",
+      "stat": "local_display_grants_level_x_misty_reflection",
+      "why": "3.30 prints this grant from no stat description (\"Grants Level 20 [Skill::20|Skill]\" in GGG's 3.30.0 export), so the old line does not read; the bundle's same node has this stat, which grants the skill. Applied only on a node that has it. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Grants Level # Pacify Skill",
+      "stat": "local_display_grants_skill_quieten",
+      "why": "3.30 prints this grant from no stat description (\"Grants Level 20 [Skill::20|Skill]\" in GGG's 3.30.0 export), so the old line does not read; the bundle's same node has this stat, which grants the skill. Applied only on a node that has it. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Grants Level # Penance Mark Skill",
+      "stat": "local_display_grants_skill_penance",
+      "why": "3.30 prints this grant from no stat description (\"Grants Level 20 [Skill::20|Skill]\" in GGG's 3.30.0 export), so the old line does not read; the bundle's same node has this stat, which grants the skill. Applied only on a node that has it. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Grants Level # Ravenous Skill",
+      "stat": "local_display_grants_skill_corpse_sacrifice",
+      "why": "3.30 prints this grant from no stat description (\"Grants Level 20 [Skill::20|Skill]\" in GGG's 3.30.0 export), so the old line does not read; the bundle's same node has this stat, which grants the skill. Applied only on a node that has it. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Grants Level # Summon Dark Effigy Skill",
+      "stat": "local_display_grants_skill_voodoo_doll",
+      "why": "3.30 prints this grant from no stat description (\"Grants Level 20 [Skill::20|Skill]\" in GGG's 3.30.0 export), so the old line does not read; the bundle's same node has this stat, which grants the skill. Applied only on a node that has it. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Grants Level # Summon Sentinel of Radiance Skill",
+      "stat": "local_display_grants_skill_summon_radiant_sentinel",
+      "why": "3.30 prints this grant from no stat description (\"Grants Level 20 [Skill::20|Skill]\" in GGG's 3.30.0 export), so the old line does not read; the bundle's same node has this stat, which grants the skill. Applied only on a node that has it. Accepted by the maintainer 2026-11-30."
+    },
+    {
+      "old": "Grants Level # Unbound Avatar Skill",
+      "stat": "local_display_grants_skill_ailment_bearer",
+      "why": "3.30 prints this grant from no stat description (\"Grants Level 20 [Skill::20|Skill]\" in GGG's 3.30.0 export), so the old line does not read; the bundle's same node has this stat, which grants the skill. Applied only on a node that has it. Accepted by the maintainer 2026-11-30."
     }
   ]
 }

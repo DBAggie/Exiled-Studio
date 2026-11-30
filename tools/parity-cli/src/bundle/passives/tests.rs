@@ -44,6 +44,10 @@ fn extract(poe1: bool) -> (BTreeMap<String, Vec<u8>>, Value) {
     passive_cols.extend(values.iter().map(String::as_str));
     // Data schema 6: the buffs, last (the rows' padding gives none).
     passive_cols.push("PassiveSkillBuffs");
+    // 3.30: the tree art, PoE1 only (null but on the "odd" passive).
+    if poe1 {
+        passive_cols.push("UIArt");
+    }
     let pad = |row: Vec<Value>| -> Value {
         let mut row = row;
         row.resize(passive_cols.len(), json!(0));
@@ -102,8 +106,17 @@ fn extract(poe1: bool) -> (BTreeMap<String, Vec<u8>>, Value) {
     ]);
     // The life passive grants the one buff template.
     let mut passives = passives;
-    let last = passive_cols.len() - 1;
-    passives[1][last] = json!([0]);
+    let buffs = passive_cols
+        .iter()
+        .position(|c| *c == "PassiveSkillBuffs")
+        .unwrap_or_default();
+    passives[1][buffs] = json!([0]);
+    if poe1 {
+        let art = passive_cols.len() - 1;
+        for (i, row) in passives.as_array_mut().into_iter().flatten().enumerate() {
+            row[art] = if i == 2 { json!(1) } else { Value::Null };
+        }
+    }
     let (def_stats, def_key) = if poe1 {
         ("StatsKeys", "BuffDefinitionsKey")
     } else {
@@ -154,6 +167,11 @@ fn extract(poe1: bool) -> (BTreeMap<String, Vec<u8>>, Value) {
             &json!([["Champ", "Champion", 0, 1], ["Lost", "Lost", 5, 2]]),
         ),
         table("PassiveSkills", &passive_cols, &passives),
+        table(
+            "PassiveSkillTreeUIArt",
+            &["Id"],
+            &json!([["Character"], ["BlightAlternateTree"]]),
+        ),
         table(
             "PassiveSkillMasteryGroups",
             &["Id", "MasteryEffects"],
@@ -272,6 +290,11 @@ fn poe1_shape_should_convert_with_class_templates() {
         }]
     );
     assert!(t.passives[0].buffs.is_empty());
+    // 3.30's tree art: the "odd" passive is a Putrid Seed's, the others
+    // name none.
+    assert_eq!(t.passives[2].ui_art.as_deref(), Some("BlightAlternateTree"));
+    assert!(t.passives[2].blight_grown());
+    assert!(t.passives.iter().filter(|p| p.ui_art.is_some()).count() == 1);
     assert_eq!(
         (
             t.characters[0].template.as_deref(),
