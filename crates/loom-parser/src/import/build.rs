@@ -570,6 +570,9 @@ impl<'d, 'b> Resolver<'d, 'b> {
             match state {
                 Ok(read) => out.resolved_stats(&covered, read, adapted),
                 Err(reason) => {
+                    if matches!(reason, UnresolvedReason::Ambiguous(_)) && covered.len() == 1 {
+                        out.ambiguous.insert(first, resolution.line.clone());
+                    }
                     for n in covered {
                         out.done
                             .insert(n, LineResolution::Unresolved(reason.clone()));
@@ -613,15 +616,18 @@ impl<'d, 'b> Resolver<'d, 'b> {
         }
     }
 
-    /// Step 6 (PoE1; ADR-015 Amendment 3): a line still without a template
-    /// whose template the reviewed table accepts is read again in its
-    /// current wording, with the same numbers, alone; it resolves only as
-    /// a one-line description, through the same mod filter as any line.
+    /// Step 6 (PoE1; ADR-015 Amendment 3): a line still without a template,
+    /// or read alone as ambiguous, whose template the reviewed table (or
+    /// rule) accepts is read again in its current wording, with the same
+    /// numbers, alone; it resolves only as a one-line description, through
+    /// the same mod filter as any line. An ambiguous line keeps its reason
+    /// unless the current wording reads.
     fn reworded(&self, ctx: &Context<'_>, index: &Index<'_>, body: &ItemBody, out: &mut Lines) {
         let compositions = self.data.compositions();
         let found: Vec<(usize, Vec<ResolvedStat>)> = out
             .no_template
             .iter()
+            .chain(&out.ambiguous)
             .filter_map(|(&n, text)| {
                 let current = super::poe1::reword::reword(text)?;
                 let composed = index
@@ -650,6 +656,7 @@ impl<'d, 'b> Resolver<'d, 'b> {
             .collect();
         for (n, read) in found {
             out.no_template.remove(&n);
+            out.ambiguous.remove(&n);
             out.resolved_stats(&[n], &read, Some(Adapted::Reworded));
         }
     }
@@ -708,6 +715,9 @@ struct Lines {
     /// Lines read alone with no template, with their normalized text;
     /// steps 4 and 5 may still resolve them.
     no_template: BTreeMap<usize, String>,
+    /// Lines read alone as ambiguous, with their normalized text; step 6
+    /// may still read them reworded (3.30's granted-effect lines, D2e).
+    ambiguous: BTreeMap<usize, String>,
     /// The ranges' exact ends of decided lines.
     ends: LineRangeEnds,
 }

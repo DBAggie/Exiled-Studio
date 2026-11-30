@@ -153,11 +153,37 @@ pub fn fill(template: &str, numbers: &[&str]) -> String {
 }
 
 /// The current wording of `text` when the committed table accepts its
-/// template, with its numbers in place.
+/// template, with its numbers in place, else when the granted-effect rule
+/// ([`granted_effect`]) does.
 #[must_use]
 pub fn reword(text: &str) -> Option<String> {
     let (t, numbers) = template(text);
-    accepted().get(&t).map(|current| fill(current, &numbers))
+    accepted()
+        .get(&t)
+        .map(|current| fill(current, &numbers))
+        .or_else(|| granted_effect(text))
+}
+
+/// The reviewed rule for lines the game writes from a mod's granted effect
+/// (the 1.0 data run, D2e; maintainer decision 2026-11-30). Since 3.30 the
+/// game writes "Socketed Gems are Supported by Level # <`SupportName`>",
+/// the name ending in "Support", and "Grants Level # <skill's name>"
+/// (`ClientStrings` `ModGrantsSupportEffectWithLevel`,
+/// `ModGrantsEffectWithLevel`); the descriptions before 3.30, and PoB's
+/// text, wrote the support's name without "Support" and the skill's with
+/// "Skill". The line is read again in the current form; it resolves only
+/// when a description has that text, so a name the game changed stays
+/// unread.
+#[must_use]
+pub fn granted_effect(text: &str) -> Option<String> {
+    let lower = text.to_ascii_lowercase();
+    if lower.starts_with("socketed gems are supported by level ") && !lower.ends_with(" support") {
+        return Some(format!("{text} Support"));
+    }
+    if lower.starts_with("grants level ") && lower.ends_with(" skill") {
+        return text.get(..text.len() - " skill".len()).map(str::to_owned);
+    }
+    None
 }
 
 #[cfg(test)]
@@ -232,6 +258,29 @@ mod tests {
         assert_eq!(reword("7% reduced Mana Reserved"), None);
         assert_eq!(reword("+5 Life gained on Kill"), None);
         assert_eq!(reword("Essence of Envy"), None);
+    }
+
+    #[test]
+    fn granted_effect_should_give_the_current_form_of_a_support_or_skill_line() {
+        assert_eq!(
+            reword("Socketed Gems are Supported by Level 18 Concentrated Effect").as_deref(),
+            Some("Socketed Gems are Supported by Level 18 Concentrated Effect Support")
+        );
+        assert_eq!(
+            reword("Socketed Gems are supported by Level 20 Fortify").as_deref(),
+            Some("Socketed Gems are supported by Level 20 Fortify Support")
+        );
+        assert_eq!(
+            reword("Grants Level 30 Herald of the Hive Skill").as_deref(),
+            Some("Grants Level 30 Herald of the Hive")
+        );
+        // Already in the current form, or another line: left alone.
+        assert_eq!(
+            reword("Socketed Gems are Supported by Level 18 Concentrated Effect Support"),
+            None
+        );
+        assert_eq!(reword("Grants Level 30 Herald of the Hive"), None);
+        assert_eq!(reword("Grants Onslaught"), None);
     }
 
     /// Accepted in the 3.30 data run, once PoB v2.69.0 read both wordings.

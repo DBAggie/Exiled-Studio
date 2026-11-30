@@ -108,6 +108,7 @@ The check was run again on PoB v2.69.0 and the 3.30 bundle with the tree packs (
 - **Result:** 21 `accepted`, 1 `accepted-ambiguous`, 3 `rejected-pob-agrees`, 4 `rejected-pob-differs`, 10 `reworded` lines, 79 `unread`, exit 0. Every accepted pair still parses the same on v2.69.0.
 - **One pair moved to accepted:** "#% of Damage from Hits is taken from your Spectres' Life before you" to "…your Raised Spectres' Life before you". It had been rejected only because v2.67.2 did not read the current wording. v2.69.0 reads both as `takenFromSpectresBeforeYou` BASE, and the game's stat is the same (`damage_removed_from_spectres_before_life_or_es_%`), so the change is in wording alone.
 - **`unread` rose from 37 to 79,** mostly from the 44 further lines this run adds. The new lines are the public run's no-template lines on the 3.30 bundle. They are resolver work, as before (see "Left open"), and D5b's.
+- **A rule beside the table (D2e):** `reword::granted_effect` reads 3.30's granted-effect lines in their older form, the support's name without "Support" and the skill's with "Skill" (`docs/spikes/spike-b-resolution.md`, 6a). It applies only when the table has no pair for the line. It applies to an ambiguous line too, which then resolves only if its current form does.
 
 ## How to run it again
 
