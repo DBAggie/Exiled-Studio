@@ -20,7 +20,8 @@
 //!   passive. The name is the game's own text: the passive's stats
 //!   (`PassiveTreeExpansionSkills.PassiveSkillsKey` to `PassiveSkills`
 //!   `Stats` and `Stat1Value`..`Stat5Value`) rendered through
-//!   `passive_skill_stat_descriptions.txt`, each line put into `ClientStrings`
+//!   `passive_skill_stat_descriptions` (`.txt` before 3.30.0.1, `.csd`
+//!   since), each line put into `ClientStrings`
 //!   `StatDescripotionTreeExpansionJewelGrantedSmallStat` (`Added Small
 //!   Passive Skills grant: {0}`), lines joined by a line break. PoB's export
 //!   writes the same lines (`v2.67.2:src/Export/Scripts/cluster.lua`,
@@ -43,7 +44,17 @@ use serde::Serialize;
 use crate::extract::{Extract, Read, Table};
 
 /// The stat-description file the game describes passive stats with.
-const PASSIVE_DESCRIPTIONS: &str = "passive_skill_stat_descriptions.txt";
+/// The passive descriptions' file name without its extension: PoE1 wrote
+/// `.txt` until 3.30.0.1 and `.csd` since (Steam build 26856720).
+const PASSIVE_DESCRIPTIONS: &str = "passive_skill_stat_descriptions";
+
+/// Whether `path`'s file name is `stem` with any extension, in any case.
+pub(crate) fn has_stem(path: &str, stem: &str) -> bool {
+    let name = path.rsplit('/').next().unwrap_or(path);
+    name.split_once('.')
+        .map_or(name, |(s, _)| s)
+        .eq_ignore_ascii_case(stem)
+}
 
 /// `ClientStrings.Id` of the small-passive line template (the game's
 /// spelling).
@@ -148,11 +159,11 @@ fn tree_expansion_names(read: Read<'_>, extract: &Extract) -> Result<TreeNames, 
             "ClientStrings has no {SMALL_PASSIVE_STRING} with {{0}} as its only placeholder"
         )));
     };
-    let Some(path) = extract.files.iter().find(|p| {
-        p.rsplit('/')
-            .next()
-            .is_some_and(|f| f.eq_ignore_ascii_case(PASSIVE_DESCRIPTIONS))
-    }) else {
+    let Some(path) = extract
+        .files
+        .iter()
+        .find(|p| has_stem(p, PASSIVE_DESCRIPTIONS))
+    else {
         return Ok(Err(format!("{PASSIVE_DESCRIPTIONS} is not in the extract")));
     };
     let scope = extract
@@ -424,6 +435,23 @@ mod tests {
             _ => return Err(format!("{path}: not found")),
         };
         Ok(text.into_bytes())
+    }
+
+    #[test]
+    fn has_stem_should_match_both_description_formats() {
+        let s = PASSIVE_DESCRIPTIONS;
+        assert!(has_stem(
+            "metadata/statdescriptions/passive_skill_stat_descriptions.txt",
+            s
+        ));
+        assert!(has_stem(
+            "Metadata/StatDescriptions/Passive_Skill_Stat_Descriptions.csd",
+            s
+        ));
+        assert!(!has_stem(
+            "metadata/statdescriptions/passive_skill_aura_stat_descriptions.csd",
+            s
+        ));
     }
 
     #[test]

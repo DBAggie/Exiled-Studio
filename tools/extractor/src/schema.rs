@@ -14,10 +14,10 @@ pub const VENDORED: &[u8] = include_bytes!("../schema/schema.min.json");
 
 /// SHA-256 of [`VENDORED`], as recorded in `tools/extractor/schema/README.md`.
 pub const VENDORED_SHA256: &str =
-    "e8e7e4c858924655bcfd56c23b275101f0321f435f90b19f8267bf43344ea16a";
+    "1f8972786360a86ae6db4f27ff39a028e2d56480ae0e67e1e8e993d56a9c1600";
 
 /// Source commit of [`VENDORED`] in `poe-tool-dev/dat-schema`.
-pub const VENDORED_COMMIT: &str = "717d788d6ec081821c33473b2a0ec35629144826";
+pub const VENDORED_COMMIT: &str = "3feb69da17a8a3222e35edef46080d61243f05ee";
 
 /// The schema format version this loader understands.
 pub const SUPPORTED_VERSION: u32 = 7;

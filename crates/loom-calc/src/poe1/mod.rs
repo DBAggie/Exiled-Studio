@@ -119,6 +119,11 @@ pub enum Poe1Quantity {
     /// the enemy): its `Increased` and `More` effects scale each hit
     /// ([`damage_taken`]).
     EnemyDamageTaken,
+    /// The enemy's damage taken over time (PoB's `DamageTakenOverTime` on
+    /// the enemy; the 1.0 data run, Bloodrend's Fleshrend debuff):
+    /// `Increased`, added to a damage over time's `takenInc` ([`hit`]'s
+    /// `dot_enemy_effect`, which ailments share).
+    EnemyDamageTakenOverTime,
     /// "Nearby Enemies are Intimidated" (close-out M5; PoB's
     /// `EnemyModifier` of `Condition:Intimidated`): a `Flag`, which
     /// [`damage_taken`] reads as the config's Intimidate.
@@ -544,6 +549,11 @@ pub enum Poe1Quantity {
     /// list): a `Flag`, read by [`buffs`]' Tailwind while crit recently is
     /// settled true.
     TailwindOnCrit,
+    /// "You and Allies within 6 metres have Tailwind" (earlier "nearby";
+    /// PoB's `ExtraAura` of `Condition:Tailwind`, `ModParser.lua` 2639):
+    /// a `Flag`, read by [`buffs`]' Tailwind (the 1.0 data run: a tree
+    /// pack reads Gathering Winds' line as this stat).
+    HasTailwind,
     /// A minion modifier for golems only ("Golems have #% increased
     /// Maximum Life"; PoB's `MinionModifier` tagged `SkillType.Golem`,
     /// `ModParser.lua` 1137; P6-7b3b): no character field reads it; the
@@ -1728,6 +1738,7 @@ impl core::fmt::Display for Poe1Quantity {
                 f.write_str("maximum-physical-damage-reduction")
             }
             Self::EnemyDamageTaken => f.write_str("enemy-damage-taken"),
+            Self::EnemyDamageTakenOverTime => f.write_str("enemy-damage-taken-over-time"),
             Self::EnemyIntimidated => f.write_str("enemy-intimidated"),
             Self::EnemyEvasion => f.write_str("enemy-evasion"),
             Self::EnemyResistance(t) => write!(f, "enemy-resistance.{}", t.name()),
@@ -1822,6 +1833,7 @@ impl core::fmt::Display for Poe1Quantity {
             Self::ReplaceShieldBlock => f.write_str("replace-shield-block"),
             Self::AdrenalineOnKill => f.write_str("adrenaline-on-kill"),
             Self::TailwindOnCrit => f.write_str("tailwind-on-crit"),
+            Self::HasTailwind => f.write_str("has-tailwind"),
             Self::CurseLimitIsMaximumPowerCharges => {
                 f.write_str("curse-limit-is-maximum-power-charges")
             }

@@ -294,6 +294,20 @@ impl<'d, 'b> Resolver<'d, 'b> {
                 adapted: None,
             };
         }
+        // ADR-015 Amendment 5 (accepted 2026-11-30): a line still unread is
+        // read again in the reviewed table's current wording, as an item
+        // line is (Amendment 3), before it can be a note.
+        if let Some(current) = super::poe1::reword::reword(text)
+            && let LineResolution::Resolved {
+                result: result @ Resolved::Stats(_),
+                ..
+            } = self.resolve_custom_stats(index, &current)
+        {
+            return LineResolution::Resolved {
+                result,
+                adapted: Some(Adapted::Reworded),
+            };
+        }
         if resolution != LineResolution::Unresolved(UnresolvedReason::NoTemplate) {
             return resolution;
         }
@@ -506,6 +520,7 @@ impl<'d, 'b> Resolver<'d, 'b> {
         self.typed_kinds(found.name, &mut out);
         if self.data.bundle().manifest.game() == Some(Game::Poe1) {
             self.reworded(&ctx, index, body, &mut out);
+            self.numbered(index, &mut out);
             self.item_notes(&mut out);
         }
         out.finish()
@@ -570,6 +585,9 @@ impl<'d, 'b> Resolver<'d, 'b> {
             match state {
                 Ok(read) => out.resolved_stats(&covered, read, adapted),
                 Err(reason) => {
+                    if matches!(reason, UnresolvedReason::Ambiguous(_)) && covered.len() == 1 {
+                        out.ambiguous.insert(first, resolution.line.clone());
+                    }
                     for n in covered {
                         out.done
                             .insert(n, LineResolution::Unresolved(reason.clone()));
@@ -613,25 +631,38 @@ impl<'d, 'b> Resolver<'d, 'b> {
         }
     }
 
-    /// Step 6 (PoE1; ADR-015 Amendment 3): a line still without a template
-    /// whose template the reviewed table accepts is read again in its
-    /// current wording, with the same numbers, alone; it resolves only as
-    /// a one-line description, through the same mod filter as any line.
+    /// Step 6 (PoE1; ADR-015 Amendment 3): a line still without a template,
+    /// or read alone as ambiguous, whose template the reviewed table (or
+    /// rule) accepts is read again in its current wording, with the same
+    /// numbers, alone; it resolves only as a one-line description, through
+    /// the same mod filter as any line. An ambiguous line keeps its reason
+    /// unless the current wording reads.
     fn reworded(&self, ctx: &Context<'_>, index: &Index<'_>, body: &ItemBody, out: &mut Lines) {
         let compositions = self.data.compositions();
         let found: Vec<(usize, Vec<ResolvedStat>)> = out
             .no_template
             .iter()
+            .chain(&out.ambiguous)
             .filter_map(|(&n, text)| {
                 let current = super::poe1::reword::reword(text)?;
                 let composed = index
                     .resolve_lines_composed(&[current.as_str()], compositions)
                     .into_iter()
                     .next()?;
-                if composed.resolution.lines != 1 {
+                // Case-folded as a line read alone is (step 2): PoB writes
+                // "supported by" where 3.30 writes "Supported by" (the 1.0
+                // data run).
+                let resolution = tolerance::case_folded(
+                    index,
+                    &current,
+                    &composed.resolution,
+                    composed.composition.is_some(),
+                )
+                .unwrap_or(composed.resolution);
+                if resolution.lines != 1 {
                     return None;
                 }
-                let read = match composed.resolution.outcome {
+                let read = match resolution.outcome {
                     Outcome::Resolved(c) => c.stats,
                     Outcome::Ambiguous(cs) => {
                         let LineKind::Modifier(m) = &body.lines.get(n)?.kind else {
@@ -650,7 +681,54 @@ impl<'d, 'b> Resolver<'d, 'b> {
             .collect();
         for (n, read) in found {
             out.no_template.remove(&n);
+            out.ambiguous.remove(&n);
             out.resolved_stats(&[n], &read, Some(Adapted::Reworded));
+        }
+    }
+
+    /// Step 6b (PoE1; the 1.0 data run): a line still read alone as
+    /// ambiguous between the stats of one numbered family
+    /// ([`super::poe1::numbered`]: a Putrid Seed's anointments) is that
+    /// family's next number, in the item's line order, as the game and PoB
+    /// number them.
+    fn numbered(&self, index: &Index<'_>, out: &mut Lines) {
+        let compositions = self.data.compositions();
+        let mut next: BTreeMap<&'static str, u32> = BTreeMap::new();
+        let mut found = Vec::new();
+        for (&n, text) in &out.ambiguous {
+            let Some(composed) = index
+                .resolve_lines_composed(&[text.as_str()], compositions)
+                .into_iter()
+                .next()
+            else {
+                continue;
+            };
+            let mut resolution = composed.resolution;
+            let mut adapted = None;
+            if let Some(folded) =
+                tolerance::case_folded(index, text, &resolution, composed.composition.is_some())
+            {
+                resolution = folded;
+                adapted = Some(Adapted::CaseFolded);
+            }
+            let Outcome::Ambiguous(cs) = &resolution.outcome else {
+                continue;
+            };
+            if resolution.lines != 1 {
+                continue;
+            }
+            let Some(family) = super::poe1::numbered::family(cs) else {
+                continue;
+            };
+            let k = next.entry(family).or_insert(0);
+            *k += 1;
+            if let Some(read) = super::poe1::numbered::numbered(cs, family, *k) {
+                found.push((n, read, adapted));
+            }
+        }
+        for (n, read, adapted) in found {
+            out.ambiguous.remove(&n);
+            out.resolved_stats(&[n], &read, adapted);
         }
     }
 
@@ -708,6 +786,9 @@ struct Lines {
     /// Lines read alone with no template, with their normalized text;
     /// steps 4 and 5 may still resolve them.
     no_template: BTreeMap<usize, String>,
+    /// Lines read alone as ambiguous, with their normalized text; step 6
+    /// may still read them reworded (3.30's granted-effect lines, D2e).
+    ambiguous: BTreeMap<usize, String>,
     /// The ranges' exact ends of decided lines.
     ends: LineRangeEnds,
 }

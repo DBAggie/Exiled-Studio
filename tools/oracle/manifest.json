@@ -2,9 +2,9 @@
   "format": 1,
   "pob": {
     "repository": "https://github.com/PathOfBuildingCommunity/PathOfBuilding.git",
-    "tag": "v2.67.2",
-    "commit": "b32759ab0f31a1c8499a0d420cb0f0633d4fe478",
-    "tree": "74b90d3b89994d6e738d3cb836e9c48162ca6b57"
+    "tag": "v2.69.0",
+    "commit": "5606cc64fa9f15694e69001a52b90aa968d01a86",
+    "tree": "8ae216ee43098a5ce2b9f1507e56d0a4ca2682e0"
   },
   "luajit": {
     "repository": "https://github.com/LuaJIT/LuaJIT.git",
@@ -34,7 +34,7 @@
       "Mana",
       "TotalDPS"
     ],
-    "opaque_keys": ["sourceGem"],
+    "opaque_keys": ["sourceGem", "sourceSkill"],
     "shims": ["inflate", "variant_order", "write_guard"],
     "zlib": {
       "linux-x86_64": "libz.so.1",

@@ -3,7 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use loom_data::bundle::Bundle;
-use loom_data::bundle::passives::{PassiveTables, StatAmount};
+use loom_data::bundle::passives::{PassiveBuff, PassiveTables, StatAmount};
 use loom_data::bundle::poe1::{ClusterJewels, JewelRadius};
 use loom_data::bundle::tree_layout::TreeLayout;
 use loom_data::bundle::tree_packs::TreePack;
@@ -65,8 +65,10 @@ pub struct Node {
     /// Whether it exists only once a cluster jewel is socketed: a nested
     /// expansion socket, a node of a group holding one, or a position
     /// proxy linked to one (PoB's `PassiveSpec:Init` leaves these out of a
-    /// spec: proxies, proxy groups, sockets with a parent). Never drawn,
-    /// never modelled.
+    /// spec: proxies, proxy groups, sockets with a parent). Since 3.30
+    /// also a passive a Putrid Seed grows from a Large Jewel Socket (the
+    /// game's `BlightAlternateTree` art; PoB v2.69.0 `PassiveSpec.lua` 54
+    /// leaves these proxies out too). Never drawn, never modelled.
     pub cluster_area: bool,
     /// Whether the game marks it as a cluster jewel's (the passives
     /// table's `expansion`): a socket or node of the cluster areas.
@@ -150,6 +152,13 @@ pub struct Tree {
     pub unresolved: BTreeMap<u32, Vec<String>>,
     /// The same for mastery effects, by hash.
     pub effect_unresolved: BTreeMap<u32, Vec<String>>,
+    /// Each node's buffs, when it has any (data schema 6; a pack's node
+    /// has its version's, the 3.30 node's when the pack read it whole with
+    /// them: the 1.0 data run).
+    pub buffs: BTreeMap<u32, Vec<PassiveBuff>>,
+    /// The passives a Putrid Seed grows, kept off the graph until a seed
+    /// grows them ([`crate::poe1::blight`]; 3.30 on, else empty).
+    pub blight: crate::poe1::blight::Layouts,
 }
 
 /// A passive off the graph that a cluster jewel's nodes copy
@@ -337,8 +346,12 @@ impl Tree {
                     .get(&i64::from(node.id))
                     .is_some_and(|x| x.jewel_socket)
                 && node.neighbours.iter().any(|m| nested(*m));
-            node.cluster_area = nested_groups.contains(&node.group) || proxy;
+            let blight = passives
+                .get(&i64::from(node.id))
+                .is_some_and(|x| x.blight_grown());
+            node.cluster_area = nested_groups.contains(&node.group) || proxy || blight;
         }
+        let blight = crate::poe1::blight::Layouts::read(&passives, &mut nodes);
         let mut tree = Self {
             nodes,
             groups,
@@ -364,6 +377,13 @@ impl Tree {
             version: None,
             unresolved: BTreeMap::new(),
             effect_unresolved: BTreeMap::new(),
+            buffs: p
+                .passives
+                .iter()
+                .filter(|x| !x.buffs.is_empty())
+                .filter_map(|x| Some((u32::try_from(x.node).ok()?, x.buffs.clone())))
+                .collect(),
+            blight,
         };
         tree.templates = p
             .passives

@@ -210,6 +210,15 @@ enum RawCondition {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawHandler {
+    /// The second number PoE1 writes after a `display_indexable_*` handler's
+    /// stat from 3.30.0.1 on (the extractor's `INDEXABLE_HANDLERS`). Its
+    /// meaning is not known; the handler renders without it, as before.
+    #[serde(default)]
+    #[expect(
+        dead_code,
+        reason = "read so a 3.30 bundle loads; rendering does not use it"
+    )]
+    extra: Option<usize>,
     name: String,
     #[serde(default)]
     reminder: Option<String>,
@@ -415,6 +424,28 @@ mod tests {
         );
         let err = StatDescFile::from_json(text.as_bytes()).unwrap_err();
         assert_eq!(err.code(), "DATA_STATDESC_INVALID");
+    }
+
+    #[test]
+    fn from_json_should_read_a_3_30_indexable_handler_like_a_3_29_one() {
+        // 3.30.0.1 writes `display_indexable_support 2 1`; 3.29 wrote `... 2`.
+        let one = |handler: &str| {
+            let d = format!(
+                r#"{{"handed":false,"line":1,"name":null,"off_hand_stats":null,"stats":["level","index"],
+                "variants":[{{"conditions":[{{"kind":"range","max":null,"min":null}},{{"kind":"range","max":null,"min":null}}],
+                "flags":[],"handlers":[{handler}],"line":2,
+                "placeholders":[{{"format":"","index":0}},{{"format":"","index":1}}],"text":"Level {{0}} {{1}}"}}]}}"#
+            );
+            StatDescFile::from_json(file(&d).as_bytes())
+                .unwrap()
+                .descriptions[0]
+                .variants[0]
+                .handlers[0]
+                .clone()
+        };
+        let new = one(r#"{"extra":1,"name":"display_indexable_support","stat":2}"#);
+        assert_eq!(new, one(r#"{"name":"display_indexable_support","stat":2}"#));
+        assert!(!matches!(new, Handler::Malformed { .. }));
     }
 
     #[test]

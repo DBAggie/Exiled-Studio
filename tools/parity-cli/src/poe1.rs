@@ -53,13 +53,14 @@ pub fn item_rules() -> ItemRules {
 /// base's art (`FatedUniqueN`), variants under another art's text
 /// (Agnerod), and renamed items. Source: the pairs PoB v2.67.2 cites
 /// (`src/Export/Scripts/flavourText.lua`, `forcedNameList`), minus the 31
-/// the join already gives; checked against the game by the maintainer's
+/// the join already gives, plus the two v2.69.0 adds for 3.30's uniques
+/// whose art IDs carry variant letters (`UniqueOneHandSword36a` to `g`); checked against the game by the maintainer's
 /// copies as they come. Upgraded versions with no pair here get no text.
 /// The last pair is the game's own, not PoB's: The Light of Meaning shares
 /// its art with That Which Was Taken, so the join gives it
 /// `UniqueJewel181`; the game prints `UniqueJewel183_` on it
 /// (`docs/ui/b2-data/item-evidence.md`, "Flavour text").
-pub const FLAVOUR_PAIRS: [(&str, &str); 75] = [
+pub const FLAVOUR_PAIRS: [(&str, &str); 77] = [
     ("UniqueOneHandAxe5", "Jack, the Axe"),
     ("UniqueBootsDIY", "Doryani's Delusion"),
     ("UniqueGlovesStrDex9", "Tombfist"),
@@ -134,6 +135,8 @@ pub const FLAVOUR_PAIRS: [(&str, &str); 75] = [
     ("FatedUnique48", "Winterweave"),
     ("FatedUnique27", "Atziri's Reflection"),
     ("Ring11x", "Replica Gifts from Above"),
+    ("UniqueOneHandSword36", "Dread Captain's Cutlass"),
+    ("UniqueHelmetStrInt26", "Subsume the Source"),
     ("UniqueJewel183_", "The Light of Meaning"),
 ];
 

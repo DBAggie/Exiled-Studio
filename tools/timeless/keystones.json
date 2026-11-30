@@ -1,0 +1,264 @@
+{
+  "format": 1,
+  "about": "A timeless jewel's keystone conqueror by its version, keystone, and internal revision (local_unique_jewel_alternate_tree_*). From 3.30 (Steam build 26856720) the game writes the name by the handler alternate_tree_version_keystone, and no extracted table names the conquerors; this table is build 26530219's own text, where each description variant wrote the name (Metadata/StatDescriptions/stat_descriptions.txt, the lines given). The bundle expands the 3.30 descriptions with it (tools/parity-cli/src/bundle/timeless.rs; maintainer decision 2026-11-30). `name` is the conqueror; `line` the 3.29 first line it was read from.",
+  "source": {
+    "steam_build": 26530219,
+    "file": "Metadata/StatDescriptions/stat_descriptions.txt"
+  },
+  "keystones": [
+    {
+      "version": 1,
+      "keystone": 1,
+      "name": "Xibaqua",
+      "revision": null,
+      "line": "Bathed in the blood of {1} sacrificed in the name of Xibaqua",
+      "line_3_29": 354
+    },
+    {
+      "version": 1,
+      "keystone": 2,
+      "name": "Zerphi",
+      "revision": {
+        "min": 0,
+        "max": 0
+      },
+      "line": "Bathed in the blood of {1} sacrificed in the name of Zerphi",
+      "line_3_29": 355
+    },
+    {
+      "version": 1,
+      "keystone": 2,
+      "name": "Ahuana",
+      "revision": {
+        "min": 1,
+        "max": null
+      },
+      "line": "Bathed in the blood of {1} sacrificed in the name of Ahuana",
+      "line_3_29": 356
+    },
+    {
+      "version": 1,
+      "keystone": 3,
+      "name": "Doryani",
+      "revision": null,
+      "line": "Bathed in the blood of {1} sacrificed in the name of Doryani",
+      "line_3_29": 357
+    },
+    {
+      "version": 2,
+      "keystone": 1,
+      "name": "Kaom",
+      "revision": null,
+      "line": "Commanded leadership over {1} warriors under Kaom",
+      "line_3_29": 358
+    },
+    {
+      "version": 2,
+      "keystone": 2,
+      "name": "Rakiata",
+      "revision": null,
+      "line": "Commanded leadership over {1} warriors under Rakiata",
+      "line_3_29": 359
+    },
+    {
+      "version": 2,
+      "keystone": 3,
+      "name": "Kiloava",
+      "revision": {
+        "min": 0,
+        "max": 0
+      },
+      "line": "Commanded leadership over {1} warriors under Kiloava",
+      "line_3_29": 360
+    },
+    {
+      "version": 2,
+      "keystone": 3,
+      "name": "Akoya",
+      "revision": {
+        "min": 1,
+        "max": null
+      },
+      "line": "Commanded leadership over {1} warriors under Akoya",
+      "line_3_29": 361
+    },
+    {
+      "version": 3,
+      "keystone": 1,
+      "name": "Deshret",
+      "revision": {
+        "min": 0,
+        "max": 0
+      },
+      "line": "Denoted service of {1} dekhara in the akhara of Deshret",
+      "line_3_29": 362
+    },
+    {
+      "version": 3,
+      "keystone": 1,
+      "name": "Balbala",
+      "revision": {
+        "min": 1,
+        "max": null
+      },
+      "line": "Denoted service of {1} dekhara in the akhara of Balbala",
+      "line_3_29": 363
+    },
+    {
+      "version": 3,
+      "keystone": 2,
+      "name": "Asenath",
+      "revision": null,
+      "line": "Denoted service of {1} dekhara in the akhara of Asenath",
+      "line_3_29": 364
+    },
+    {
+      "version": 3,
+      "keystone": 3,
+      "name": "Nasima",
+      "revision": null,
+      "line": "Denoted service of {1} dekhara in the akhara of Nasima",
+      "line_3_29": 365
+    },
+    {
+      "version": 4,
+      "keystone": 1,
+      "name": "High Templar Venarius",
+      "revision": {
+        "min": 0,
+        "max": 0
+      },
+      "line": "Carved to glorify {1} new faithful converted by High Templar Venarius",
+      "line_3_29": 366
+    },
+    {
+      "version": 4,
+      "keystone": 1,
+      "name": "High Templar Maxarius",
+      "revision": {
+        "min": 1,
+        "max": null
+      },
+      "line": "Carved to glorify {1} new faithful converted by High Templar Maxarius",
+      "line_3_29": 367
+    },
+    {
+      "version": 4,
+      "keystone": 2,
+      "name": "High Templar Dominus",
+      "revision": null,
+      "line": "Carved to glorify {1} new faithful converted by High Templar Dominus",
+      "line_3_29": 368
+    },
+    {
+      "version": 4,
+      "keystone": 3,
+      "name": "High Templar Avarius",
+      "revision": null,
+      "line": "Carved to glorify {1} new faithful converted by High Templar Avarius",
+      "line_3_29": 369
+    },
+    {
+      "version": 5,
+      "keystone": 1,
+      "name": "Cadiro",
+      "revision": null,
+      "line": "Commissioned {1} coins to commemorate Cadiro",
+      "line_3_29": 370
+    },
+    {
+      "version": 5,
+      "keystone": 2,
+      "name": "Victario",
+      "revision": null,
+      "line": "Commissioned {1} coins to commemorate Victario",
+      "line_3_29": 371
+    },
+    {
+      "version": 5,
+      "keystone": 3,
+      "name": "Chitus",
+      "revision": {
+        "min": 0,
+        "max": 0
+      },
+      "line": "Commissioned {1} coins to commemorate Chitus",
+      "line_3_29": 372
+    },
+    {
+      "version": 5,
+      "keystone": 3,
+      "name": "Caspiro",
+      "revision": {
+        "min": 1,
+        "max": null
+      },
+      "line": "Commissioned {1} coins to commemorate Caspiro",
+      "line_3_29": 373
+    },
+    {
+      "version": 6,
+      "keystone": 1,
+      "name": "Vorana",
+      "revision": null,
+      "line": "Remembrancing {1} songworthy deeds by the line of Vorana",
+      "line_3_29": 374
+    },
+    {
+      "version": 6,
+      "keystone": 2,
+      "name": "Uhtred",
+      "revision": null,
+      "line": "Remembrancing {1} songworthy deeds by the line of Uhtred",
+      "line_3_29": 375
+    },
+    {
+      "version": 6,
+      "keystone": 3,
+      "name": "Medved",
+      "revision": null,
+      "line": "Remembrancing {1} songworthy deeds by the line of Medved",
+      "line_3_29": 376
+    },
+    {
+      "version": 7,
+      "keystone": 1,
+      "name": "Tecrod",
+      "revision": null,
+      "line": "Subjugating {1} souls in the thrall of Tecrod",
+      "line_3_29": 377
+    },
+    {
+      "version": 8,
+      "keystone": 1,
+      "name": "Ulaman",
+      "revision": null,
+      "line": "Subjugating {1} souls in the thrall of Ulaman",
+      "line_3_29": 378
+    },
+    {
+      "version": 9,
+      "keystone": 1,
+      "name": "Kurgal",
+      "revision": null,
+      "line": "Subjugating {1} souls in the thrall of Kurgal",
+      "line_3_29": 379
+    },
+    {
+      "version": 10,
+      "keystone": 1,
+      "name": "Amanamu",
+      "revision": null,
+      "line": "Subjugating {1} souls in the thrall of Amanamu",
+      "line_3_29": 380
+    },
+    {
+      "version": 11,
+      "keystone": 1,
+      "name": "Zorath",
+      "revision": null,
+      "line": "Binding {1} souls to phylacteries to sustain Zorath",
+      "line_3_29": 381
+    }
+  ]
+}

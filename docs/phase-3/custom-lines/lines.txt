@@ -1,40 +1,361 @@
+				+0.15% to Off Hand Critical Strike Chance per 10 Maximum Energy Shield on Shield
 				+1 to Level of all Cold Skill Gems
 				+1 to Level of all Strength Skill Gems
 				+1 to Maximum Power Charges
+				+1 to Maximum Power Charges and Maximum Endurance Charges
+				+1 to Minimum Endurance Charges
+				+1.8% to Critical Strike Chance while affected by Hatred
+				+10 to maximum number of Eaten Souls
+				+10% Chance to Block Attack Damage if you were Damaged by a Hit Recently
+				+10% to Critical Strike Multiplier against Taunted Enemies
+				+10% to Damage over Time Multiplier if you've Killed Recently
+				+10% to Maximum Effect of Shock
+				+10% to all Elemental Resistances if you have an Equipped Helmet with no Socketed Gems
+				+100 to Accuracy Rating per Frenzy Charge
+				+100 to Strength
+				+100% to Critical Strike Multiplier against Enemies that are on Low Life
+				+1000 to maximum Energy Shield
+				+1000 to maximum Life
+				+12% chance to Suppress Spell Damage if Equipped Helmet, Body Armour, Gloves, and Boots all have Evasion Rating
+				+12% to Damage over Time Multiplier for Poison you inflict on Bleeding Enemies
+				+150% to all Elemental Resistances
+				+2 to Maximum Power Charges
 				+2 to Minimum Power Charges
+				+2% to Critical Strike Multiplier per 10 Maximum Energy Shield on Shield
+				+2% to all maximum Elemental Resistances if you have Reserved Life and Mana
+				+20% Chance to Block Attack Damage
+				+20% Chance to Block Spell Damage
+				+20% to Critical Strike Multiplier with Totem Skills
+				+20% to Quality of all Skill Gems
+				+200 to Evasion Rating
+				+200 to Strength
+				+200 to maximum Energy Shield
+				+25% chance to Block Attack Damage
+				+25% to Fire Damage over Time Multiplier
+				+3 to Accuracy Rating per Level
+				+3% Chance to Block Attack Damage per 5% Chance to Block on Equipped Shield
+				+30% Chance to Block Attack Damage
+				+30% Chance to Block Spell Damage
 				+30% to Cold Resistance
 				+30% to Critical Strike Multiplier with Lightning Skills
+				+300 Armour if you've Blocked Recently
+				+300 to maximum Energy Shield
+				+300 to maximum Life
+				+3000 to maximum Life
+				+3000 to maximum Mana
+				+4% to Off Hand Critical Strike Multiplier per 10 Maximum Energy Shield on Shield
+				+40% Chance to Block Attack Damage
+				+40% Chance to Block Spell Damage
+				+40% to Chaos Resistance
 				+40% to Fire Resistance
+				+40% to all Elemental Resistances
+				+400 to maximum Life
+				+5% Chance to Block Attack Damage while holding a Shield
+				+5% to Damage over Time Multiplier for Poison per Frenzy Charge
+				+5% to all maximum Elemental Resistances if Equipped Helmet, Body Armour, Gloves, and Boots all have Armour
+				+500 to Armour
+				+500 to Evasion Rating
+				+500 to maximum Mana
+				+5000 to Armour
+				+6% to Damage over Time Multiplier for Bleeding you inflict on Poisoned Enemies
+				+600 to Accuracy Rating
+				+6000 to Armour
+				+700 to maximum Mana
 				// Spectres
+				1% increased Attack Speed per 150 Accuracy Rating
 				10% Chance to Inflict Cold Exposure on Hit with Cold Damage
+				10% chance to gain Arcane Surge when you Hit a Unique enemy
+				10% chance to gain Arcane Surge when you Kill an Enemy
+				10% increased Armour per second you've been stationary, up to a maximum of 100%
+				10% increased Attack Speed if you've dealt a Critical Strike Recently
+				10% increased Attack Speed per Enemy in Close Range
+				10% increased Attack Speed while Dual Wielding
+				10% increased Damage per 100 Strength
+				10% increased Global Defences
+				10% increased Warcry Cooldown Recovery Rate
 				10% increased effect of Non-Curse Auras from your Skills
+				10% increased maximum Life per Red Socket on equipped Staff
+				10% more Attack speed with Offhand
+				10% more Damage if you've Killed Recently
+				10% more Maximum Physical Attack Damage
+				10% reduced Damage taken while Leeching
+				100 Life gained when you Block
+				100% increased Critical Strike Chance against Shocked Enemies
+				100% increased Damage with Hits against Ignited Enemies
+				100% increased Energy Shield from Equipped Helmet
+				100% more Critical Strike Chance against Enemies that are not on Low Life
+				12% increased Damage with Two Handed Weapons
+				12% reduced Mana Cost of Skills
+				15% increased Attack Damage
+				15% increased Attack Speed with Axes
+				15% increased Damage for each time you've Warcried Recently
+				15% increased Skill Effect Duration
+				15% increased Trap Damage
+				15% increased effect of Non-Curse Auras from your Skills
+				15% increased maximum Mana per Blue Socket on equipped Staff
+				17% increased maximum Mana
+				18% increased Damage with Hits against Chilled Enemies
+				19% chance to gain Elusive on Critical Strike
+				2% additional Physical Damage Reduction for each Hit you've taken Recently up to a maximum of 5%
+				2% increased Attack Damage per 75 Armour or Evasion Rating on Shield
+				2% increased Attack and Cast Speed per Summoned Raging Spirit
+				2% increased Movement Speed per Summoned Phantasm
+				2% increased Spell Damage per 100 Maximum Mana, up to 40%
+				20% chance to Maim Enemies on Critical Strike with Attacks
+				20% chance to deal Double Damage
 				20% increased Area Damage
+				20% increased Attack and Cast Speed while Focused
+				20% increased Attack and Cast Speed with Physical Skills
+				20% increased Cast Speed
 				20% increased Cast Speed with Cold Skills
+				20% increased Cooldown Recovery Rate
+				20% increased Damage
+				20% increased Damage if you have Consumed a corpse Recently
 				20% increased Damage if you've Shattered an Enemy Recently
+				20% increased Damage while Leeching
+				20% increased Damage with Bows
+				20% increased Damage with Hits and Ailments against Marked Enemy
+				20% increased Effect of Chill
+				20% increased Fire Damage
+				20% increased Impale Effect
+				20% increased Movement Speed
+				20% increased Skill Effect Duration
+				20% increased Spell Damage
 				20% increased Spell Damage while holding a Shield
+				20% increased Warcry Duration
+				20% less Minimum Physical Attack Damage
+				20% more Damage with Hits and Ailments against Unique Enemies
+				20% reduced Action Speed
 				23% increased effect of Non-Curse Auras from your Skills
+				23% increased maximum Energy Shield
+				24% increased Damage while on Full Energy Shield
+				25% chance to Ignite
+				25% increased Chaos Damage over Time taken while on Caustic Ground
+				25% increased Effect of Tailwind on you
+				25% increased Mana Cost of Skills while on Full Energy Shield
+				25% increased Movement Speed
+				25% increased Trap Throwing Speed
+				25% increased Warcry Buff Effect
+				25% increased Ward from Equipped Armour Items
+				25% more Damage while there is at most one Rare or Unique Enemy nearby
 				25% of Physical Damage Converted to Fire Damage
+				27% increased maximum Life
+				3% increased Spell Damage per 100 Player Maximum Life
+				3% more Damage per Summoned Totem
+				30% increased Armour while not Ignited, Frozen or Shocked
+				30% increased Cast Speed with Brand Skills
+				30% increased Effect of Arcane Surge on you
+				30% increased Global Physical Damage
+				30% increased Impale Effect
+				30% increased Projectile Speed
+				30% increased Spell Damage
 				30% increased Spell Damage while wielding a Staff
+				30% increased Trap Damage
+				30% increased Warcry Speed
+				30% of Armour also applies to Chaos Damage taken from Hits
+				35% less Damage taken while there are at least two Rare or Unique Enemies nearby
+				37% increased maximum Mana
+				4 to 9 Added Physical Damage with Bow Attacks
+				4% increased Attack and Cast Speed for each corpse Consumed Recently, up to a maximum of 200%
+				40% chance to Ignite
+				40% chance to Impale Enemies on Hit with Attacks
+				40% increased Armour and Evasion Rating while Leeching
+				40% increased Blind Effect
+				40% increased Cold Damage
+				40% increased Critical Strike Chance against Shocked Enemies
+				40% increased Critical Strike Chance against Taunted Enemies
+				40% increased Critical Strike Chance if you've Summoned a Totem Recently
+				40% increased Damage over Time
+				40% increased Effect of your Marks
+				40% increased Energy Shield from Equipped Shield
+				40% increased Spell Damage during any Flask Effect
+				40% increased Vulnerability Curse Effect
+				40% increased maximum Energy Shield
+				400% increased Global Critical Strike Chance
+				5% increased Attack and Cast Speed while Leeching Energy Shield
+				5% more Accuracy Rating per Frenzy Charge
+				50% increased Armour
+				50% increased Cast Speed
+				50% increased Fire Damage
+				50% reduced Movement Speed
+				6% increased Spell Damage per Summoned Skeleton
+				60% chance to Poison on Hit
+				60% chance to Poison on Hit with Attacks
+				60% increased Cooldown Recovery Rate
+				60% increased Critical Strike Chance against Chilled Enemies
+				60% increased Mine Damage
 				8% increased Action Speed
+				80% increased Spell Damage
+				80% increased Totem Damage
 				===3.29 MANA COST CHANGES===
+				Action Speed cannot be modified to below Base Value
+				Adds 10 to 20 Chaos Damage to Attacks
+				Adds 10 to 20 Cold Damage against Chilled or Frozen Enemies
 				Adds 10 to 20 Fire Damage to Spells
+				Adds 10 to 20 Physical Damage to Spells
+				Adds 10 to 90 Lightning Damage to Spells
+				Adds 12 to 24 Fire Damage to Spells
+				Adds 15 to 30 Chaos Damage to Spells
+				Adds 18 to 28 Chaos Damage
+				Adds 20 to 40 Chaos Damage to Attacks
+				Adds 20 to 40 Fire Damage to Attacks
+				Adds 20 to 40 Physical Damage to Spells
+				Adds 30 to 50 Physical Damage to Spells
+				Adds 40 to 80 Chaos Damage to Spells
+				Adds 40 to 80 Fire Damage to Spells
+				Adds 5 to 10 Chaos Damage to Spells
+				All Damage with Hits can Ignite
+				Ancestral Bond
+				Anger has 60% increased Aura Effect
+				Arcane Surge also grants 10% more Spell Damage to you
+				Armour from Equipped Body Armour is doubled
+				Attacks have +1% to Critical Strike Chance
+				Attacks have 100% Arcane Might
+				Attacks have 150% Arcane Might
+				Attacks have 25% chance to cause Bleeding
+				Attacks have 40% chance to cause Bleeding
+				Attacks have 50% chance to cause Bleeding
+				Attacks used by Totems have 10% increased Attack Speed
+				Blood Magic
+				Bow Attacks have Culling Strike
+				Call to Arms
+				Chance to Block Attack or Spell Damage is Lucky if you've Blocked Recently
+				Chance to Block is Lucky
+				Chance to Suppress Spell Damage is Lucky
+				Count as having maximum number of Endurance Charges
+				Count as having maximum number of Frenzy Charges
+				Count as having maximum number of Power Charges
+				Critical Strikes have Culling Strike
+				Crush Enemies for 4 seconds when you Hit them while they are on Full Life
+				Culling Strike
+				Damage Penetrates 10% Chaos Resistance
+				Damage Penetrates 10% Cold Resistance
+				Damage Penetrates 10% Elemental Resistances
+				Damage Penetrates 15% Cold Resistance
+				Deal 1% more Damage with Hits and Ailments to Rare and Unique Enemies for each second they've ever been in your Presence, up to a maximum of 100%
+				Deal 3% increased Damage Over Time per 100 Player Maximum Life
+				Deal no Non-Elemental Damage
+				Divine Shield
 				Duration Support
+				Each Totem applies 5% increased Damage taken to Enemies near it
 				Earthshatter Config
 				Earthshatter deals 140% more damage with hits
+				Elemental Resistances are capped by your highest Maximum Elemental Resistance instead
+				Enemies Chilled by your Hits have Damage taken increased by Chill Effect
+				Enemies Ignited by you have 40% of Physical Damage they deal converted to Fire
 				Enemies Ignited or Chilled by you have -5% to Elemental Resistances
+				Enemies Poisoned by you have 10% of Physical Damage they deal converted to Chaos
+				Enemies Shocked by you have 80% of Physical Damage they deal converted to Lightning
+				Enemies Taunted by your Warcries are Intimidated
+				Enemies Taunted by your Warcries take 8% increased Damage
+				Enemies take 3% increased Damage for each of your Brands Attached to them
+				Every Rage also grants 1% increased Armour
+				Exerted Attacks deal 30% increased Damage
 				Exposure you inflict applies an extra -25% to the affected Resistance
+				Far Shot
+				Flasks applied to you have 10% increased Effect
+				Gain 1 Rage on Hit with Axes
 				Gain 1 Rage on Melee Hit
+				Gain 1% of Cold Damage as Extra Fire Damage per 1% Chill Effect on Enemy
+				Gain 10% increased Movement Speed for 20 seconds when you Kill an Enemy
+				Gain 10% of Elemental Damage as Extra Chaos Damage
+				Gain 100% of Cold Damage as Extra Fire Damage against Frozen Enemies
+				Gain 15% of Physical Damage as Extra Cold Damage
+				Gain 20% of Maximum Life as Extra Maximum Energy Shield
+				Gain 20% of Maximum Mana as Extra Maximum Energy Shield
+				Gain 20% of Missing Unreserved Life before being Hit by an Enemy
+				Gain 25% increased Armour per 5 Power for 8 seconds when you Warcry, up to a maximum of 100%
+				Gain 3% of Missing Unreserved Life before being Hit by an Enemy Per Defiance
+				Gain 30% of Physical Damage as a Random Element if you've cast Elemental Weakness in the past 10 seconds
+				Gain 50% Chance to Block from Equipped Shield instead of the Shield's value
+				Gain Accuracy Rating equal to twice your Strength
+				Gain Adrenaline for 3 seconds on Kill
+				Gain Arcane Surge when you or your Totems Hit an Enemy with a Spell
+				Gain Brutal Charges instead of Endurance Charges
 				Gain Convergence when you Hit a Unique Enemy, no more than once every 8 seconds
+				General's Cry has +1 to maximum number of Mirage Warriors
+				Glancing Blows
+				Golems have 30% increased Maximum Life
+				Hits have 25% chance to ignore Enemy Physical Damage Reduction
+				Hits have 25% chance to treat Enemy Monster Elemental Resistance values as inverted
+				Ignore all Movement Penalties from Armour
+				Increases and Reductions to Projectile Speed also apply to Damage with Bows
+				Inflict Fire Exposure on Hit if you've cast Flammability in the past 10 seconds
+				Intimidating Cry has 40% increased Cooldown Recovery Rate
+				Iron Reflexes
+				Kill Enemies that have 20% or lower Life when Hit by your Skills
+				Life Leech effects are not removed when Unreserved Life is Filled
+				Lightning Skills have a 10% chance to apply Lightning Exposure on Hit
+				Maximum Brutal Charges is equal to Maximum Endurance Charges
+				Maximum Energy Shield is increased by Chance to Block Spell Damage
+				Maximum Energy Shield is increased by Chaos Resistance
 				Merc Base
+				Minions Penetrate 15% of Cursed Enemies' Elemental Resistances
+				Minions deal 10% more Damage
 				Minions deal 20% increased Damage
+				Minions deal 30 to 63 additional Cold Damage
+				Minions deal 30% increased Damage while you are affected by a Herald
+				Minions deal 40% increased Damage if you've used a Minion Skill Recently
+				Minions deal 50% increased Damage
+				Minions have 20% increased maximum Life
+				Minions have 40% chance to Freeze, Shock and Ignite
+				Minions have 50% increased Critical Strike Chance
+				Modifiers to Minimum Endurance Charges instead apply to Minimum Brutal Charges
+				Movement Speed cannot be modified to below Base Value
+				Nearby Enemies Convert 30% of their Physical Damage to Fire
+				Nearby Enemies are Intimidated
+				Nearby Enemies have -10% to all Resistances
+				Nearby Enemies have -20% to Cold Resistance
 				Onslaught
+				Overwhelm 15% Physical Damage Reduction
 				Perfect Forest Warrior
+				Poisons you inflict during any Flask Effect have 20% chance to deal 100% more Damage
+				Pride has 40% increased Aura Effect
+				Projectile Attack Skills have 40% increased Critical Strike Chance
+				Projectiles deal 20% increased Damage with Hits against nearby Enemies
 				Rational Doctrine Profane Ground:
+				Recover 2% of Energy Shield when you Block Spell Damage while wielding a Staff
+				Recover 2% of Life when you Block Attack Damage while wielding a Staff
+				Recover 200 Energy Shield when you Block Spell Damage
+				Recover 4% of Life when you Block
+				Recover 50 Life when you Block
+				Recover Energy Shield equal to 2% of Armour when you Block
+				Regenerate 1% of Life per second
+				Regenerate 10% of Mana over 2 seconds when you Consume a corpse
+				Regenerate 2% of Life per second
+				Regenerate 2% of Life per second if you've Consumed a corpse Recently
+				Regenerate 5% of Energy Shield over 2 seconds when you Consume a corpse
+				Runebinder
 				Shocks from your Hits always increase Damage taken by at least 25%
+				Skills Chain +1 times
+				Skills Supported by Spellslinger have 30% increased Mana Reservation
+				Skills fire an additional Projectile
+				Skills which Throw Traps throw up to 1 additional Trap
+				Soul Eater
 				Spells which can gain Intensity have +1 to maximum Intensity
+				Strength provides no bonus to Maximum Life
+				Take no Extra Damage from Critical Strikes
+				Toxic Rain deals 40% increased Damage
+				Transfiguration of Body
+				Transfiguration of Mind
+				Transfiguration of Soul
+				Versatile Combatant
+				Warcries Exert 1 additional Attack
 				Warcries Exert 9999 additional attacks
+				Warcries Exert twice as many Attacks
 				Warcries exert 999 additional attacks
 				Warcries exert 99999 additional attacks
+				Warcries have a minimum of 10 Power
+				Warcries have infinite Power
+				You can apply an additional Curse
+				You can apply an additional Curse while affected by Malevolence
+				You count as on Low Life while at 55% of maximum Life or below
+				You have Onslaught if you've Summoned a Totem Recently
+				You have Tailwind if you have dealt a Critical Strike Recently
+				Your Curse Limit is equal to your maximum Power Charges
+				Your Maximum Energy Shield is Equal to 15% of Your Maximum Life
+				Your Offering Skills also affect you
+				Your Offerings have 50% reduced Effect on you
 				^1=== CAP RES & ATTRIBUTES WITH GEAR ===
 	40% increased Spell Damage
 +1 maximum power charge
@@ -44,28 +365,81 @@
 +1 to Level of all Physical Skill Gems
 +1 to Level of all Spell Skill Gems
 +1 to Level of all non-Exceptional Support Gems
++1 to maximum number of Raised Zombies
++1 to maximum number of Summoned Golems
++1 to maximum number of Summoned Mirage Archers
++1% to maximum Cold Resistance
 +1.5% to critical strike chance
 +10 to Maximum Rage
++10% Elemental Resistances while holding a Shield
++10% chance to Evade Attack Hits
++10% to Damage over Time Multiplier for Poison
++10% to Fire Damage over Time Multiplier
++100 to Armour
++100 to Intelligence
++100 to maximum Energy Shield
 +100 to maximum Life
++1000 to Evasion Rating
++12% Chance to Block Spell Damage
++12% to Fire Damage over Time Multiplier
++15% Chance to Block Spell Damage
++15% Chance to Block Spell Damage if you were Damaged by a Hit Recently
++15% to Cold Damage over Time Multiplier
 +150% to all resistances
++160% to all Elemental Resistances
 +180% to all resistances
 +1806 to life
 +2 to Level of all Critical Support Gems
 +2 to Level of all Dexterity Skill Gems
++20 to Evasion Rating
 +20% to Critical Strike Multiplier while wielding a Staff
++20% to Damage over Time Multiplier
++20% to Melee Critical Strike Multiplier
++200 to Accuracy Rating
++200 to Accuracy Rating with Swords
++200 to maximum Energy Shield
 +200% to all resistances
++2000 to maximum Mana
++20000 to maximum Life
 +25% to Cold Resistance
++25% to Critical Strike Multiplier with Bows
 +25% to Critical Strike Multiplier with Cold Skills
 +3 to Level of all Fire Skill Gems
++3% Chance to Block Attack Damage while Dual Wielding or holding a Shield
++3% to Damage over Time Multiplier for Bleeding per Endurance Charge
 +30 to Critical Strike Multiplier
++30 to Strength
 +30 to maximum Life
 +30% to Critical Strike Multiplier against Unique Enemies
 +30% to Critical Strike Multiplier for Spell Damage
++30% to Critical Strike Multiplier with One Handed Melee Weapons
++300 to maximum Energy Shield
++3000 to Evasion Rating
++4% Chance to Block Spell Damage per 5% Chance to Block Attack Damage
++4% chance to Block Spell Damage while holding a Staff or Shield
++4% to maximum Fire Resistance
++40 to maximum Energy Shield
++40% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby
++40% to Critical Strike Chance
++40% to Fire Resistance
++40% to Melee Critical Strike Multiplier
++400 to maximum Mana
++5% Chance to Block Attack Damage
++5% Chance to Block Attack Damage if you've dealt a Critical Strike Recently
++5% Chance to Block Spell Damage
 +5% Chance to Block Spell Damage while wielding a Staff
++50 to maximum Mana
 +50% to Critical Strike Multiplier with Cold Skills
++50% to Fire Resistance
 +6% Chance to Block Spell Damage while holding a Shield
 +6% to Critical Strike Multiplier per Power Charge
++60 to maximum Life
++60% to Critical Strike Chance
++60% to Critical Strike Multiplier against Bleeding Enemies
 +60% to Critical Strike Multiplier with Lightning Skills
++600 to maximum Energy Shield
++75 to maximum Life
++80% Chance to Block Attack Damage
 -- plus 1 curse chest and windscream --
 --AG Gear
 --Dying Breath
@@ -73,87 +447,232 @@
 --Leer Cast
 --dreadarc--
 --forest warrior
+-10 Physical Damage taken from Attack Hits
+-10 Physical Damage taken from Projectile Attacks
 -Arcane Surge
 ///Minions have 20% increased cast speed
 //New Runegraft for Arcane Surge//
+0.2% of Physical Attack Damage Leeched as Life
+0.3% of Attack Damage Leeched as Mana
+0.4% of Attack Damage Leeched as Life
+1% additional Elemental Damage Reduction per Endurance Charge
+1% of Attack Damage Leeched as Life
+1% of Damage Leeched as Mana
+10 to 20 Added Chaos Damage with Dagger Attacks
+10 to 20 Added Cold Damage with Staff Attacks
+10 to 20 Added Fire Damage with Axe Attacks
+10 to 20 Added Lightning Damage with Mace or Sceptre Attacks
+10 to 20 Added Physical Damage with Claw Attacks
+10 to 20 Added Spell Cold Damage while Dual Wielding
+10% Chance to Inflict Cold Exposure on Hit with Cold Damage
 10% Increased Effect of your Curses
+10% chance to Avoid Elemental Ailments
+10% chance to Impale Enemies on Hit with Axes or Swords
 10% increased Area of Effect of Aura Skills
+10% increased Armour per Endurance Charge
+10% increased Armour per Red Socket on Main Hand Weapon
+10% increased Attack Speed while Dual Wielding
+10% increased Attack Speed with Bows
+10% increased Attack and Cast Speed while Leeching
 10% increased Cast Speed
 10% increased Cast Speed with Elemental Skills
+10% increased Cost of Skills
 10% increased Critical Strike Chance per Power Charge
+10% increased Damage per Summoned Golem
+10% increased Damage while wielding a Wand
+10% increased Effect of Elusive on you per Power Charge
+10% increased Energy Shield Recovery rate
+10% increased Energy Shield Regeneration rate
+10% increased Evasion Rating per Frenzy Charge
+10% increased Evasion Rating per Green Socket on Main Hand Weapon
+10% increased Life Recovery rate
+10% increased Maximum Life if you have Equipped Gloves with no Socketed Gems
 10% increased Movement Speed
+10% increased Movement Speed if you have Equipped Boots with no Socketed Gems
+10% increased maximum Energy Shield
+10% of Damage taken Recouped as Mana
 100% Increased Critical Strike Chance
 100% increased Spell Damage
 100% increased damage
 12% Less Damage
 12% increased Cast Speed
+12% of Damage Leeched as Life
 13% increased Mana Reservation Efficiency of Skills
 147% Increased Maximum Life
+15% increased Accuracy Rating with Swords
 15% increased Area of Effect
+15% increased Attack Damage per Raised Zombie
+15% increased Attack Speed with Axes
+15% increased Cooldown Recovery Rate
 15% increased Damage if you have Shocked an Enemy Recently
+15% increased Damage with Bow Skills
+15% increased Life Regeneration rate
 15% increased Physical Damage with Attack Skills
+15% increased Poison Duration
+15% increased Projectile Speed
+15% increased Rarity of Items found
+15% reduced Life Cost of Skills
+150% chance to inflict an additional Poison on the same Target when you inflict Poison
 17% increased Mana Reservation Efficiency of Skills
 18% Increased Effect of your curses
 18% increased curse effect
 18% increased effect of your curses
 18% increased minion damage
+2 to 20 Added Lightning Damage with Bow Attacks
+2% additional Physical Damage Reduction per Endurance Charge
+2% increased Attack Damage per 450 Armour
+2% of Elemental Damage Leeched as Life
 20% Less Damage Taken
+20% chance on Hitting an Enemy for all Impales on that Enemy to last for an additional Hit
+20% chance to Avoid being Stunned
+20% chance to Ignite
+20% chance to Impale Enemies on Hit with Attacks
+20% chance to Poison on Hit
+20% increased Accuracy Rating per Frenzy Charge
+20% increased Accuracy Rating with Bows
+20% increased Bleeding Duration
+20% increased Block Recovery
 20% increased Cast Speed with Lightning Skills
+20% increased Damage with Bows
+20% increased Duration of Ailments on Enemies
 20% increased Effect of Consecrated Ground you create
 20% increased Effect of Non-Damaging Ailments
 20% increased Effect of Shock
+20% increased Effect of Withered
+20% increased Energy Shield Recharge Rate
+20% increased Fire Damage
 20% increased Light Radius
 20% increased Lightning Damage with Attack Skills
+20% increased Mana Cost Efficiency
+20% increased Mana Regeneration Rate
 20% increased Melee Damage with Hits at Close Range
+20% increased Physical Attack Damage while holding a Shield
+20% increased Physical Damage with Axes
+20% increased Physical Damage with Swords
+20% increased Stun Threshold
+20% increased maximum Mana
 20% more damage
 24% more block chance
 24% more spell block chance
 24% more spell block chance 
 25% Of Physical Damage Taken as Fire Damage
+25% chance to Ignite
+25% faster start of Energy Shield Recharge
+25% increased Burning Damage
+25% increased Cold Damage
 25% increased Cold Damage with Spell Skills
+25% increased Critical Strike Chance with Swords
+25% increased Critical Strike Chance with Two Handed Melee Weapons
+25% increased Damage with Ailments from Attack Skills
+25% increased Damage with Poison
 25% increased Defences while wielding a Staff
 25% increased Effect of Chill
+25% increased Elemental Damage during any Flask Effect
 25% increased Fire Damage with Attack Skills
+25% increased Rage Effect
+25% increased maximum Life
 25% more damage
+25% of Leech is Instant
+25% of Physical Damage taken as Fire Damage
 28% increased effect of withered
+3 to 7 Added Chaos Damage with Bow Attacks
+3% more Damage per Summoned Totem
 30% Increased Cooldown Recovery Rate
+30% chance to Ignite
+30% increased Burning Damage
 30% increased Cast Speed with Fire Skills
+30% increased Critical Strike Chance with Bows
+30% increased Damage with Bleeding
+30% increased Damage with Swords
+30% increased Damage with Wands
+30% increased Defences from Equipped Shield
 30% increased Effect of Lightning Ailments
+30% increased Energy Shield Recharge Rate
+30% increased Global Critical Strike Chance
+30% increased Impale Effect
+30% increased Spell Damage
+30% increased Spell Damage while Dual Wielding
 30% increased Spell Damage while wielding a Staff
+30% increased Warcry Speed
+30% increased maximum Energy Shield
+30% increased total Recovery per second from Life Leech
 30% less mana cost of skills
+30% of Physical Damage is taken from Mana before Life
+300% increased Global Critical Strike Chance
+31% increased Effect of the Buff granted by your Lightning Golems
+33% increased Attack Damage against Bleeding Enemies
+4% increased Cost of Skills
 4% increased Damage per Power Charge
+40% chance to Ignite
+40% chance to Impale Enemies on Hit with Attacks while using Pride
+40% chance to Impale Enemies on Hit with Axes or Swords
+40% chance to inflict an additional Poison on the same Target when you inflict Poison
+40% increased Attack Damage against Maimed Enemies
+40% increased Chaos Damage
+40% increased Critical Strike Chance against Shocked Enemies
 40% increased Critical Strike Chance while wielding a Staff
 40% increased Critical Strike Chance with Cold Skills
 40% increased Critical Strike Chance with Lightning Skills
+40% increased Damage Over Time with Bow Skills
+40% increased Damage over Time while holding a Shield
+40% increased Damage with Bows
+40% increased Effect of Herald Buffs on you
 40% increased Spell Damage
 40% more damage
 40% more skill effect duration
+40% of Damage is taken from Mana before Life
 42% more skill effect duration
 46% increased mana cost of attacks
+5 to 11 Added Cold Damage with Bow Attacks
+5% additional Physical Damage Reduction
+5% chance to deal Triple Damage
 5% increased Cast Speed for each different Non-Instant Spell you've Cast Recently
 5% increased Spell Damage per Power Charge
 5% reduced Reservation Efficiency of Skills
 50% Less Punishment Curse Effect
+50% increased Accuracy Rating with Swords
 50% increased Cold Damage with Attack Skills
+50% increased Critical Strike Chance against Blinded Enemies
 50% increased Critical Strike Chance against Enemies that are on Full Life
+50% increased Critical Strike Chance against enemies with Lightning Exposure
+50% increased Evasion Rating while moving
+50% increased Ignite Duration on Enemies
 50% increased Lightning Damage with Spell Skills
 50% increased Spell Damage
 50% increased minion damage
 50% less mana cost of attacks
+6 to 12 Added Fire Damage with Bow Attacks
+6% increased Damage per Endurance, Frenzy or Power Charge
+60% chance to Poison on Hit
 60% increased life recovery rate
 7% increased Reservation Efficiency of Skills
+8% increased Global Defences
+8% of Leech is Instant
 8% reduced Reservation of Skills
 80% Increased Mana Regeneration Rate
+80% chance to Ignite
+9% increased Elusive Effect
 === AG item mods === 
 ===25% inc damage taken from pact===
 ===3.29 MANA COST CHANGES===
 ===75% inc damage taken from pact===
 =We're assuming the nodes on the tree + helmet mod
 =will be around 100% increased mana cost efficiency:
+Adds 10 to 20 Cold Damage against Chilled or Frozen Enemies
+Adds 10 to 20 Physical Damage to Attacks
 Adds 155 to 252 Physical Damage to Attacks
 Adds 350 to 571 Physical Damage to Attacks
+Adds 40 to 80 Fire Damage to Spells
 Adds 594 to 967 Physical Damage to Attacks
+Adds 60 to 90 Chaos Damage to Spells
 Animate Guardian
+Armour from Equipped Body Armour is doubled
+Attack Skills Cost Life instead of 40% of Mana Cost
+Attacks have 25% chance to cause Bleeding
+Attacks have 60% chance to Poison while at maximum Frenzy Charges
+Attacks with Melee Weapons deal 20% increased Damage with Ailments
+Attacks with Two Handed Melee Weapons deal 20% increased Damage with Hits and Ailments
+Auras from your Skills have 20% increased Effect on you
 Bone Offering
 Bone offering life regen
 CANE
@@ -165,35 +684,66 @@ Convocation
 Culling Strike
 Culling strike
 Damage with Weapons Penetrates 10% Fire Resistance
+Deal 10% increased Damage Over Time per 100 Player Maximum Life
+Defences from Equipped Body Armour are doubled if it has no Socketed Gems
 Earthshatter deals 140% more damage with hits
+Eldritch Battery
 Enemies permanently take 1% increased Damage for each second they've ever been Chilled by you, up to a maximum of 10%
+Eternal Youth
+Every Rage also grants 1% increased Attack Speed
 Exposure you inflict applies an extra -25% to the affected Resistance
 Fire Exposure you inflict applies an extra -7% to Fire Resistance
 Forest warrior
+Gain 1 Rage on Melee Hit
+Gain 10% increased Attack Speed for 20 seconds when you Kill a Rare or Unique Enemy
+Gain 5 Life per Enemy Hit with Attacks
 Gloam ring
+Golems have +300 to Armour
+Golems have 30% increased Maximum Life
 Hatred has no reservation
 Hits always Shock
 Ice Nova Buffs
+Ignites you inflict deal Damage 25% faster
+Impales you inflict last 2 additional Hits while using Pride
 Increases and Reductions to Minion Attack Speed also affect you
 Increases and Reductions to Minion Cast Speed also affect you
 Increases and Reductions to Minion Damage also affect you
 Increases and Reductions to Minion Damage also affect you at 150% of their value
 Inflict Cold Exposure on Hit, applying -12% to Cold Resistance
+Intelligence is added to Accuracy Rating with Wands
 Leer cast & Dying breath &  windscream
+Magic Utility Flasks applied to you have 10% increased Effect
 Malevolence
 Mana Infused Staff
+Mark Skills have 30% increased Cast Speed
+Marked Enemy has 20% reduced Accuracy Rating
+Marked Enemy takes 10% increased Damage
+Maximum Effect of Shock is 30% increased Damage taken
 Merc
 Minion taunt
 Minions Regenerate 5% of life per second
+Minions have +10% Chance to Block Attack Damage
+Minions have +15% to all Elemental Resistances
+Minions have +20% to Chaos Resistance
+Minions have +200 to Armour
+Minions have +30% to Critical Strike Multiplier
+Minions have +5% to all maximum Elemental Resistances
 Minions have 10% increased Attack Speed
 Minions have 10% increased Cast Speed
+Minions have 10% more Maximum Life
 Minions have 15% increased Attack Speed
+Minions have 15% increased Attack and Cast Speed
+Minions have 15% increased Evasion Rating
+Minions have 20% increased Attack Speed
 Minions have 20% increased cast speed
 Minions have 20% increased poison duration
 Minions have 22% increased poison duration
 Minions have 23% increased poison duration
 Minions have 27% increased poison duration
 Minions have 6% increased Attack and Cast Speed
+Minions have 7% more Maximum Life
+Minions have 8% chance to deal Double Damage
+Minions have 90% reduced maximum Life
 Minions regenerate 2% of life per second
 Minions regenerate 4% of life per second
 Minions take 15% reduced Damage
@@ -212,19 +762,29 @@ Pride has 20% Increased Aura Effect
 Pride has 36% Increased Aura Effect
 Pride has 51% Increased Aura Effect
 Primal Crushclaw Average Damage
+Projectile Attack Skills have +30% to Critical Strike Multiplier
 Punishment has 50% reduced Curse Effect
+Recover 3% of Life on Kill
+Recover 50 Energy Shield when you Block Spell Damage
+Recover 50 Life when you Block
+Regenerate 1% of Life per second
+Regenerate 2% of Life per second
 Regenerate 3.2% of Life per second
 Regenerate 4% of Life Per Second
 Regenerate 4% of maximum life per second
 Shocks from your Hits always increase Damage taken by at least 25%
+Skills Cost +3 Mana
+Skills Cost Life instead of 30% of Mana Cost
 Spell Skills have 10% increased Area of Effect
 Spells have a 12% chance to deal Double Damage
 Supports
 Warp
+Wicked Ward
 You Can Apply an Additional Curse
 You Can Apply an additional curse
 You can Apply an Additional Curse
 You can apply an additional curse
+Zealot's Oath
 Zealotry has no reservation
 ^0Made by: Helm Breaker
 ^1

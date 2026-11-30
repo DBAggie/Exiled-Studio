@@ -701,10 +701,11 @@ pub enum ScopeRootError {
 }
 
 /// The level a base requires, by PoB's exporter's rule
-/// (`v2.67.2:src/Export/Scripts/bases.lua:277-293`), which the game's
+/// (`v2.69.0:src/Export/Scripts/bases.lua:277-294`), which the game's
 /// tooltips agree with (B-2 item evidence: a jewel requires none): the drop
-/// level when above 4 for a weapon or armour and above 2 for a flask, else
-/// 1; raised to `floor(level x 0.8)` of each implicit; none when 1.
+/// level when above 4 for a weapon or armour and above 2 for a flask or a
+/// tincture (`flask`; v2.67.2 left tinctures out), else 1; raised to
+/// `floor(level x 0.8)` of each implicit; none when 1.
 #[must_use]
 pub fn required_level(
     drop_level: i64,
@@ -731,9 +732,9 @@ pub fn required_level(
 
 impl Bundle {
     /// The level `base` requires ([`required_level`]): a weapon or armour
-    /// base is one with a row in the property tables; a flask one whose
-    /// item class ends in `Flask` (as PoB's exporter tests the game's
-    /// flask table). None when the bundle has no drop levels (before data
+    /// base is one with a row in the property tables; a flask or tincture
+    /// one whose item class ends in `Flask` or is `Tincture` (as PoB's
+    /// exporter tests the game's flask and tincture tables). None when the bundle has no drop levels (before data
     /// schema 4).
     #[must_use]
     pub fn required_level(&self, base: &BaseItem) -> Option<i64> {
@@ -745,7 +746,7 @@ impl Bundle {
         let flask = base
             .item_class
             .as_deref()
-            .is_some_and(|c| c.ends_with("Flask"));
+            .is_some_and(|c| c.ends_with("Flask") || c == "Tincture");
         let implicits = base
             .implicits
             .iter()

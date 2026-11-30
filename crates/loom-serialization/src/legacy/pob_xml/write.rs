@@ -38,6 +38,8 @@ fn escape(s: &str, attribute: bool) -> String {
 /// PoB escapes too); line breaks, tabs, and carriage returns raw, where
 /// PoB reads them back (a character reference such as `&#10;` it reads as
 /// nothing). The reader reads such a value raw (`read::pob_attribute`).
+/// v2.69.0 escapes the same; it also sorts each element's attributes, an
+/// order PoB's reader does not depend on, so ours keeps its own.
 fn escape_pob(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for c in s.chars() {

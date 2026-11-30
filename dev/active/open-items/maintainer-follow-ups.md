@@ -1,8 +1,8 @@
-Last Updated: 2026-11-26
+Last Updated: 2026-11-30
 
 # Maintainer follow-ups
 
-Items an agent cannot finish without you. The open-items session (`open-items-plan.md`) adds to this list as it finds more (class B and C in `open-items-inventory.md`). Each item says what is needed and where it is written up.
+Items an agent cannot finish without you. **The ordered checklist to work from is `maintainer-steps.md` (2026-11-30)**; this file keeps the background. The open-items session (`open-items-plan.md`) adds to this list as it finds more (class B and C in `open-items-inventory.md`). Each item says what is needed and where it is written up.
 
 ## Gates
 1. **Phase 5 gate** (`docs/phase-5/phase-5-report.md`, "For the maintainer"):

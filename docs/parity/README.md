@@ -24,8 +24,30 @@ Unregistered differences fail a parity gate. There is no general "close enough" 
 | `test` | The test that pins the difference. |
 | `added` | Date, `YYYY-MM-DD`. |
 | `status` | `accepted` entries cover differences; `retired` ones are kept for history and cover nothing. |
+| `history` | Format 2 only, optional: the entry's earlier baselines, oldest first. Each has a `date`, the `oracle_tag` it was measured on, the earlier `oracle_value` and `successor_value`, the `change` (`rebaselined` or `retired`), and `why`. A retirement is only the last change, on a retired entry. |
 
 Rules beyond the schema: ids are unique; at most one `accepted` entry per fixture and field; an `exact` entry's two values differ; a tolerance entry's two values are within its tolerance. Numbers compare as doubles, so `1` equals `1.0` (and integers above 2^53 lose precision, which PoB's doubles cannot produce anyway).
+
+## Format 2
+
+Format 2 (the 1.0 data run, 2026-11-30; `dev/active/data-run-3-30/`, D5a) adds two things:
+- **`oracle`**, at the top: `{"tag", "commit"}`, the oracle every `oracle_value` is PoB's value at (`tools/oracle/manifest.json`'s pin).
+- **`history`** on an entry: its earlier baselines.
+
+When the oracle moves, each entry the new run does not use is looked at once:
+- **Retired** when the difference is gone. The status becomes `retired`, and the history keeps the last values with `change: retired`.
+- **Rebaselined** when both values moved and the difference keeps its cause. Here that means the same sign, and a size within three times the registered one. The new values replace the old, and the history keeps the old with `change: rebaselined`. A difference whose size or direction changed is not rebaselined: it is a new difference, investigated as one.
+- **Left in place** when the field is no longer compared (partial, or absent from the run). The entry stays accepted and unused until the field is compared again.
+
+**The game-truth entries against the 3.30.0 notes** (https://www.pathofexile.com/forum/view-thread/4013680, read in full 2026-11-30, the 2026-11-13 updates too). The accepted game-truth entries cover two mechanics:
+- **The attack rate in whole milliseconds (Q11):** 1,088 entries. The notes change attack speed values (Endless Hunger in Ruthless, Femurs of the Saints, Summon Lightning Golem, the cluster jewel family), but nothing about attack time, its rounding, weapon attack rates, or server ticks.
+- **Vaal Summon Skeletons' minion level:** 6 entries. The notes change neither Summon Skeletons nor how a gem sets its minions' level; Femurs of the Saints' socketed minion gem level is an item value.
+
+Both hold, and every game-truth entry is kept. Later work found 6 more breakdown entries (DIV-1259 to DIV-1264) and 12 more re-baselines; every entry is in use against v2.69.0.
+
+`divergence-check` reads format 1 too (`tools/oracle/fixtures/discrepancy-register.json`), which has neither field.
+
+The move to PoB v2.69.0 (`docs/parity/oracle-pins.md`) rebaselined 170 entries (168 of the attack rate, Q11; 2 of PoB's full DPS pass) and retired 11, all `TotalDPS` breakdown totals that now round to the same value. It left 39 in place: 34 fields now partial and 5 breakdowns absent, from lines 3.30's descriptions word differently (D5b).
 
 ## How differences are classified
 

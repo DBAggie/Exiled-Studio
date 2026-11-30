@@ -58,8 +58,10 @@ use crate::{
 };
 
 mod base_properties;
+mod granted;
 mod passives;
 mod skills;
+mod timeless;
 
 /// The bundle's files by path (the manifest included).
 pub type Files = BTreeMap<String, Vec<u8>>;
@@ -115,7 +117,14 @@ pub struct Summary {
     pub properties: base_properties::PropertySummary,
     /// The pantheon (PoE1, P3-12g); `None` without its table.
     pub pantheons: Option<pantheons::PantheonSummary>,
+    /// Lines the game writes from a mod's granted effect (3.30, D2e).
+    pub granted_effects: granted::GrantedSummary,
+    /// Timeless jewels' conqueror lines written again (3.30, D5b).
+    pub timeless_lines: timeless::TimelessSummary,
 }
+
+/// The bundle file of the descriptions [`granted`] writes.
+pub const GRANTED_FILE: &str = "granted_effect_stat_descriptions.json";
 
 /// Counters the readers fill (see [`Summary`]).
 #[derive(Default)]
@@ -596,8 +605,9 @@ pub fn convert(read: Read<'_>, extract: &Extract) -> Result<(Files, Summary), St
     let counts = Counts::default();
     let classes = text_column(read, "ItemClasses", "Id")?;
     unique_ids("ItemClasses", classes.iter().map(String::as_str))?;
-    let (mod_rows, bad_spawn, duplicate_types) = mods(read, &classes, &counts)?;
+    let (mut mod_rows, bad_spawn, duplicate_types) = mods(read, &classes, &counts)?;
     unique_ids("Mods", mod_rows.iter().map(|m| m.id.as_str()))?;
+    let (granted_file, granted_summary) = granted::convert(read, &extract.set, &mut mod_rows)?;
     let (bases, tags_unknown, nameless, socket_caps) =
         base_items(read, &classes, &mod_rows, &counts)?;
     let (skill_tables, skill_summary) = skills::convert(read, &classes, &counts)?;
@@ -795,6 +805,12 @@ pub fn convert(read: Read<'_>, extract: &Extract) -> Result<(Files, Summary), St
     }
 
     let statdesc = StatDescManifest::from_json(&manifest_bytes).map_err(|e| e.to_string())?;
+    // `AlternateTreeVersions.Name` by row, for the timeless jewels' lines.
+    let tree_versions = match Table::read(read, "AlternateTreeVersions")? {
+        Some(_) => text_column(read, "AlternateTreeVersions", "Name")?,
+        None => Vec::new(),
+    };
+    let mut timeless_summary = timeless::TimelessSummary::default();
     for path in &extract.files {
         let output = statdesc
             .files
@@ -812,7 +828,23 @@ pub fn convert(read: Read<'_>, extract: &Extract) -> Result<(Files, Summary), St
                 "{target}: two stat-description files share the name"
             ));
         }
-        put(&mut files, &mut rows, &target, read(&output)?, None);
+        let mut bytes = read(&output)?;
+        if let Some(expanded) = timeless::convert(&bytes, &tree_versions, &mut timeless_summary)? {
+            bytes = expanded;
+        }
+        if granted_file.is_some() && crate::lookup::has_stem(path, "stat_descriptions") {
+            bytes = granted::include_in(&bytes)?;
+        }
+        put(&mut files, &mut rows, &target, bytes, None);
+    }
+    if let Some(bytes) = granted_file {
+        put(
+            &mut files,
+            &mut rows,
+            &format!("{}{}", bundle::STAT_DESCRIPTIONS_DIR, GRANTED_FILE),
+            bytes,
+            None,
+        );
     }
 
     let mut pantheon_summary = None;
@@ -1001,6 +1033,8 @@ pub fn convert(read: Read<'_>, extract: &Extract) -> Result<(Files, Summary), St
         passives: passive_summary,
         properties: property_summary,
         pantheons: pantheon_summary,
+        granted_effects: granted_summary,
+        timeless_lines: timeless_summary,
     };
     files.insert(bundle::MANIFEST.to_owned(), manifest_json);
     Ok((files, summary))

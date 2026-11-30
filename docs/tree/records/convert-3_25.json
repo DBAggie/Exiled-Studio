@@ -1,9 +1,9 @@
 {
   "from_version": "3_25",
-  "to_version": "3_29",
+  "to_version": "3_30",
   "requests_sha256": "a98d90dfc539f294d3959830c39e10c5e843a4c8fd3dc84516b64c9e7a4c37a3",
-  "pob_alloc_sha256": "07732eade5da4fc148bfb05a81e346e2003158f3c44cb3beffba7f956fd3d0b2",
-  "bundle_manifest_sha256": "4814e3acafeb69a423b48e9bc2b17a93690f86545c2bfdd1813a55bc9eabebad",
+  "pob_alloc_sha256": "f7f1c8b6cffe14b6f7bcf10f27617044fe05aa63e1cc9e23ec5039bdcb879a62",
+  "bundle_manifest_sha256": "6c3fb97eb1be934d36d02fdb41caebdd5732031b24367ff81aef7d15aecd8598",
   "requests": 2000,
   "converted_with_drops": 11,
   "nodes_dropped": 19,

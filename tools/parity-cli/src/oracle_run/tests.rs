@@ -771,7 +771,7 @@ fn adapter_arguments_should_name_breakdowns_then_opaque_keys() {
     );
     assert_eq!(
         arguments.last().map(String::as_str),
-        Some("opaque=sourceGem")
+        Some("opaque=sourceSkill")
     );
 }
 

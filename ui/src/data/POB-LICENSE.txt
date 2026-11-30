@@ -1,6 +1,6 @@
 The file pob-config-options.json in this folder holds labels, choices, defaults,
 and tooltips read from Path of Building Community (src/Modules/ConfigOptions.lua
-at tag v2.67.2, commit b32759ab0f31a1c8499a0d420cb0f0633d4fe478) by
+at tag v2.69.0, commit 5606cc64fa9f15694e69001a52b90aa968d01a86) by
 tools/oracle/config-options.ps1. Path of Building is under the MIT license below
 (its LICENSE.md, first section).
 

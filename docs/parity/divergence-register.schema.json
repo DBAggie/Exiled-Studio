@@ -1,13 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/loom/docs/parity/divergence-register.schema.json",
-  "title": "Divergence register (ADR-006), format 1",
-  "description": "Accepted differences between the PoB oracle and the successor. Documents the contract; `loom-parity-cli divergence-check` enforces it, including the rules this schema cannot express: ids unique, at most one accepted entry per fixture and field, `oracle_value` and `successor_value` not equal for an `exact` entry, a valid JSON pointer under a compared root. See docs/parity/README.md.",
+  "title": "Divergence register (ADR-006), format 2",
+  "description": "Accepted differences between the PoB oracle and the successor. Documents the contract; `loom-parity-cli divergence-check` enforces it, including the rules this schema cannot express: ids unique, at most one accepted entry per fixture and field, `oracle_value` and `successor_value` not equal for an `exact` entry, a valid JSON pointer under a compared root. Format 2 (the 1.0 data run) adds the oracle pin and each entry's history; format 1 (neither) is still read. See docs/parity/README.md.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "entries"],
   "properties": {
-    "format": { "const": 1 },
+    "format": { "enum": [1, 2] },
+    "oracle": {
+      "description": "Format 2: the oracle every oracle_value is PoB's value at.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tag", "commit"],
+      "properties": {
+        "tag": { "type": "string", "pattern": "^v.+" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
     "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
   },
   "$defs": {
@@ -98,7 +108,25 @@
         "status": {
           "description": "accepted entries cover differences; retired ones are kept for history.",
           "enum": ["accepted", "retired"]
+        },
+        "history": {
+          "description": "Format 2: earlier baselines, oldest first. A retirement is only the last change, on a retired entry.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/baseline" }
         }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "oracle_tag", "oracle_value", "successor_value", "change", "why"],
+      "properties": {
+        "date": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+        "oracle_tag": { "description": "The oracle the earlier values were measured on.", "type": "string", "minLength": 1 },
+        "oracle_value": { "description": "The earlier oracle_value." },
+        "successor_value": { "description": "The earlier successor_value." },
+        "change": { "enum": ["rebaselined", "retired"] },
+        "why": { "type": "string", "minLength": 1 }
       }
     }
   }

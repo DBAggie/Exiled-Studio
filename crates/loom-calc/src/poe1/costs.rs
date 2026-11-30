@@ -29,7 +29,8 @@
 //!   resource's more, then the `Cost` more, each rounded up below 1 and
 //!   down otherwise ([`rounded`]); divided by the cost efficiency,
 //!   `calcLib.mod` of `<Resource>CostEfficiency` and `CostEfficiency`
-//!   (`(1 + inc / 100) x more`), held at 0 or above; plus the total, the
+//!   (`(1 + inc / 100) x more`), held at 0 or above and rounded to a whole
+//!   number (PoB v2.69.0: the game stores it so); plus the total, the
 //!   `BASE` sum of `<Resource>Cost` and `Cost`; never below 0. An
 //!   efficiency at or below 0 leaves the field unsupported. Mana's total
 //!   also holds "Channelling Skills have +# to Total Mana Cost" or the
@@ -574,6 +575,10 @@ fn modified(
         Term::Step("after-efficiency-not-negative"),
         false,
     )?;
+    // "The game stores upfront resource costs as whole numbers after
+    // efficiency" (PoB v2.69.0, `CalcOffence.lua` 1841 to 1844; v2.67.2
+    // kept the fraction).
+    cost = phases::round(calc, cost, Term::Step("after-efficiency-whole"))?;
     let total_own = sum(calc, own, Op::Base, flags, reasons)?;
     let total_any = sum(calc, any, Op::Base, flags, reasons)?;
     let mut terms = vec![cost, total_own, total_any];

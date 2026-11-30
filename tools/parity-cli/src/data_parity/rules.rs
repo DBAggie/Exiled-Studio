@@ -94,8 +94,8 @@ pub struct Rule {
     /// What the difference is and why it is not a bug.
     pub evidence: String,
     /// Citations: a patch-note thread URL for `patch-delta`; a PoB file
-    /// and line (`v2.67.2:src/...:<line>`, or `pob@<commit>:src/...:<line>`
-    /// for a later PoB) or a game data column (`game:<table>.<column>`)
+    /// and line at the file's `pob_version` (`v2.69.0:src/...:<line>`, or
+    /// `pob@<commit>:src/...:<line>` for another PoB) or a game data column (`game:<table>.<column>`)
     /// otherwise; `not-carried` needs the game column.
     pub sources: Vec<String>,
 }
@@ -140,8 +140,8 @@ impl Rules {
     /// A message naming the first problem: format, game, an empty or
     /// duplicate ID, an unknown table, no field or key pattern, no
     /// evidence or source, a `patch-delta` rule without a patch-note URL or
-    /// `named_in_notes`, another category without a PoB v2.67.2 or game
-    /// citation, or a count of 0.
+    /// `named_in_notes`, another category without a citation of PoB at
+    /// `pob_version` or of game data, or a count of 0.
     pub fn parse(bytes: &[u8], game: &str) -> Result<Self, String> {
         let rules: Self =
             serde_json::from_slice(bytes).map_err(|e| format!("the rules file: {e}"))?;
@@ -157,6 +157,8 @@ impl Rules {
                 rules.game
             ));
         }
+        // The PoB the export came from: `v<pob_version>:` citations.
+        let pinned = format!("v{}:", rules.pob_version);
         let mut seen = std::collections::BTreeSet::new();
         for rule in &rules.rules {
             let id = &rule.id;
@@ -185,10 +187,10 @@ impl Rules {
                     cites(&[PATCH_NOTES]),
                     "a patch-note thread URL (https://www.pathofexile.com/forum/view-thread/...)",
                 ),
-                // A later PoB (`pob@`) only corroborates.
+                // Another PoB (`pob@`) only corroborates.
                 Category::PobDerivation | Category::Representation => (
-                    cites(&["v2.67.2:", "game:"]),
-                    "a PoB v2.67.2 citation (v2.67.2:<path>:<line>) or a game data column (game:<table>.<column>)",
+                    cites(&[pinned.as_str(), "game:"]),
+                    "a citation of the pinned PoB (v<pob_version>:<path>:<line>) or a game data column (game:<table>.<column>)",
                 ),
                 Category::NotCarried => (
                     cites(&["game:"]),

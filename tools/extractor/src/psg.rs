@@ -13,7 +13,7 @@
 //! u8   orbit count n
 //! u8   slots[n]                nodes per orbit ring (PoE1 1,6,16,16,40,72,72)
 //! u32  root count
-//!      roots                   u32 (PoE1) or u64 (PoE2) node IDs
+//!      roots                   u32 (narrow) or u64 (wide) node IDs
 //! u32  group count, then per group:
 //!   f32 x, f32 y
 //!   u32 flags, u32 unknown1, u8 unknown2
@@ -23,8 +23,13 @@
 //!     u32 orbit index          < slots[orbit]
 //!     u32 connection count, then per connection:
 //!       u32 id                 another node of the graph
-//!       i32 orbit              PoE2 only (signed arc; i32::MAX observed)
+//!       i32 orbit              wide only (signed arc; i32::MAX observed)
 //! ```
+//!
+//! The narrow layout is PoE1's before 3.30.0.1; the wide one is PoE2's, and
+//! PoE1's from 3.30.0.1 (Steam build 26856720: all 7 PoE1 graphs parse to
+//! their last byte in it, none in the narrow one). The version byte is 3 in
+//! both, so a PoE1 file is read both ways ([`parse`]).
 //!
 //! PoB's `src/Export/psg.lua` (PoE1) reads an older layout (7-byte header,
 //! bare node fields); its PoE2 `src/Export/Scripts/passivetree.lua` reads this
@@ -99,6 +104,10 @@ pub enum PsgError {
         /// Number of extra bytes.
         len: usize,
     },
+    /// A PoE1 file that parses to its last byte in both layouts, to different
+    /// graphs.
+    #[error("graph parses in both the narrow and the wide layout, to different graphs")]
+    Ambiguous,
 }
 
 impl From<Short> for PsgError {
@@ -117,6 +126,7 @@ impl PsgError {
             Self::NonFinite { .. } => "EXTRACT_PSG_NON_FINITE",
             Self::Orbit { .. } => "EXTRACT_PSG_ORBIT",
             Self::Trailing { .. } => "EXTRACT_PSG_TRAILING",
+            Self::Ambiguous => "EXTRACT_PSG_AMBIGUOUS",
         }
     }
 }
@@ -126,7 +136,7 @@ impl PsgError {
 pub struct Connection {
     /// Node ID at the other end.
     pub id: u32,
-    /// Arc of the drawn line (PoE2 only; `None` in PoE1 files).
+    /// Arc of the drawn line (wide layout only; `None` in narrow files).
     pub orbit: Option<i32>,
 }
 
@@ -241,12 +251,55 @@ fn f32_(r: &mut Reader<'_>, field: &'static str) -> Result<f32, PsgError> {
     Ok(f32::from_bits(r.u32(field)?))
 }
 
+/// How wide a file's roots are, and whether its connections carry an orbit.
+/// Both layouts have version 3, so the version byte does not tell them apart.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Layout {
+    /// `u32` roots, bare connections: PoE1 before 3.30.0.1.
+    Narrow,
+    /// `u64` roots, an `i32` orbit per connection: PoE2, and PoE1 from
+    /// 3.30.0.1 (Steam build 26856720 and later).
+    Wide,
+}
+
 /// Parses a graph of `game`.
+///
+/// PoE2 files are [`Layout::Wide`]. PoE1 files are read in both layouts and
+/// the one that parses to the last byte is kept. When both do and give
+/// different graphs, the file is [`PsgError::Ambiguous`], never guessed.
 ///
 /// # Errors
 /// [`PsgError`] if the file is truncated, has another version, a non-finite
-/// group position, a node outside the header's orbits, or trailing bytes.
+/// group position, a node outside the header's orbits, or trailing bytes (in
+/// the wide layout's terms, the current one, when no layout fits), or is
+/// ambiguous.
 pub fn parse(bytes: &[u8], game: Game) -> Result<Graph, PsgError> {
+    match game {
+        Game::Poe2 => parse_layout(bytes, Layout::Wide),
+        Game::Poe1 => pick(
+            parse_layout(bytes, Layout::Wide),
+            parse_layout(bytes, Layout::Narrow),
+        ),
+    }
+}
+
+/// Picks a PoE1 file's graph from its two readings. When neither fits, the
+/// error is the narrow layout's if only that one read a whole graph (trailing
+/// bytes), and the wide layout's otherwise.
+fn pick(wide: Result<Graph, PsgError>, narrow: Result<Graph, PsgError>) -> Result<Graph, PsgError> {
+    match (wide, narrow) {
+        (Ok(wide), Ok(narrow)) if wide != narrow => Err(PsgError::Ambiguous),
+        (Ok(graph), _) | (Err(_), Ok(graph)) => Ok(graph),
+        (Err(wide), Err(narrow @ PsgError::Trailing { .. }))
+            if !matches!(wide, PsgError::Trailing { .. }) =>
+        {
+            Err(narrow)
+        }
+        (Err(wide), Err(_)) => Err(wide),
+    }
+}
+
+fn parse_layout(bytes: &[u8], layout: Layout) -> Result<Graph, PsgError> {
     let mut r = Reader::new(bytes);
     let version = r.u8("version")?;
     if version != VERSION {
@@ -257,9 +310,9 @@ pub fn parse(bytes: &[u8], game: Game) -> Result<Graph, PsgError> {
     let orbit_slots = r.take("orbit slots", usize::from(orbits))?.to_vec();
     let root_count = r.u32("root count")?;
     let roots = repeat(&mut r, root_count, |r| {
-        Ok(match game {
-            Game::Poe1 => u64::from(r.u32("root")?),
-            Game::Poe2 => r.u64("root")?,
+        Ok(match layout {
+            Layout::Narrow => u64::from(r.u32("root")?),
+            Layout::Wide => r.u64("root")?,
         })
     })?;
     let group_count = r.u32("group count")?;
@@ -292,9 +345,9 @@ pub fn parse(bytes: &[u8], game: Game) -> Result<Graph, PsgError> {
             let connection_count = r.u32("connection count")?;
             let connections = repeat(r, connection_count, |r| {
                 let id = r.u32("connection id")?;
-                let orbit = match game {
-                    Game::Poe1 => None,
-                    Game::Poe2 => {
+                let orbit = match layout {
+                    Layout::Narrow => None,
+                    Layout::Wide => {
                         Some(i32::from_le_bytes(r.u32("connection orbit")?.to_le_bytes()))
                     }
                 };
@@ -645,12 +698,51 @@ mod tests {
     }
 
     #[test]
-    fn parse_should_fail_on_the_other_games_layout() {
-        // With roots or connections, the other game's widths do not fit the
-        // bytes. A graph with neither reads the same either way (see
+    fn parse_should_read_the_wide_layout_in_poe1_from_3_30() {
+        // PoE1 3.30.0.1 (Steam build 26856720) writes PoE2's layout.
+        let g = parse(&sample(Game::Poe2), Game::Poe1).unwrap();
+        assert_eq!(g, parse(&sample(Game::Poe2), Game::Poe2).unwrap());
+        assert_eq!(g.roots, [10]);
+        assert_eq!(g.groups[0].nodes[0].connections[0].orbit, Some(-1));
+    }
+
+    #[test]
+    fn parse_should_fail_on_the_narrow_layout_in_poe2() {
+        // With roots or connections, the narrow widths do not fit the wide
+        // reading. A graph with neither reads the same either way (see
         // `parse_should_read_graphs_without_roots_or_connections_in_both_layouts`).
-        assert!(parse(&sample(Game::Poe2), Game::Poe1).is_err());
         assert!(parse(&sample(Game::Poe1), Game::Poe2).is_err());
+    }
+
+    #[test]
+    fn pick_should_refuse_two_different_readings() {
+        let a = parse(&sample(Game::Poe1), Game::Poe1).unwrap();
+        let b = parse(&sample(Game::Poe2), Game::Poe2).unwrap();
+        assert_eq!(
+            pick(Ok(b.clone()), Ok(a.clone())).unwrap_err().code(),
+            "EXTRACT_PSG_AMBIGUOUS"
+        );
+        assert_eq!(pick(Ok(a.clone()), Ok(a.clone())).unwrap(), a);
+        assert_eq!(pick(Err(PsgError::Version(2)), Ok(a.clone())).unwrap(), a);
+        assert_eq!(pick(Ok(b.clone()), Err(PsgError::Version(2))).unwrap(), b);
+    }
+
+    #[test]
+    fn pick_should_report_the_layout_that_read_a_whole_graph() {
+        let trailing = PsgError::Trailing { offset: 9, len: 1 };
+        let truncated = || parse(&[VERSION], Game::Poe2).unwrap_err();
+        assert_eq!(
+            pick(Err(truncated()), Err(trailing.clone())).unwrap_err(),
+            trailing
+        );
+        assert_eq!(
+            pick(Err(trailing.clone()), Err(truncated())).unwrap_err(),
+            trailing
+        );
+        assert_eq!(
+            pick(Err(truncated()), Err(PsgError::Version(2))).unwrap_err(),
+            truncated()
+        );
     }
 
     #[test]

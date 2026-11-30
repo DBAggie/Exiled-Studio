@@ -173,3 +173,35 @@ Listed in the summary's `not_compared`: interpolation kinds (level requirements 
 ## Data schema 6: passives' buffs (2026-11-26)
 
 Data schema 6 carries each passive's buffs (`PassiveSkillBuffs` to `BuffTemplates` and `BuffDefinitions`: the template's ID, the definition's ID, the aura radius, the definition's stats paired with `Buff_StatValues`; `loom_data::bundle::passives::PassiveBuff`). PoB has no table of them: it reads its tree export's text, so `data-parity` compares nothing new. The engine reads the buffs of nodes without stats (`loom_calc::poe1::passive_buffs`; `docs/phase-6/stat-mop-up.md`, "The agent list (2026-11-26): the 3_29 ascendancy auras").
+
+## Steam build 26856720 against PoB v2.69.0 (2026-11-28)
+
+1.0's data run (`dev/active/data-run-3-30/`; the oracle move, `docs/parity/oracle-pins.md`). Bundle from the 3.30.0.1 extract (data schema 6; `timeless-pack` on v2.69.0's timeless files); PoB's export of v2.69.0, format 17, tree `3_30`.
+
+**Result:** 746 differences; not-carried 185, patch-delta 19, pob-derivation 355, representation 186, uncategorized 1; 0 failed rules. The uncategorized one is `gem_effects` `TriggeredBloodrend`. v2.69.0 gives Bloodrend an enemy debuff (`DamageTakenOverTime` per Fleshrend stack, up to 3; `Data/Skills/other.lua` 3386-3388), and the engine's gem table has it `Inert`. It is ported with the calculation (plan step D5b): done 2026-11-30, `poe1::gems`' `TriggeredBloodrend` is a per-stack enemy debuff of `Poe1Quantity::EnemyDamageTakenOverTime` (PoB's `DamageTakenOverTime`). Data-parity on the 3.30 bundle with the tree packs: **0 uncategorized**, 0 failed rules, exit 0.
+
+**The export, format 17** (`tools/oracle/data/pob_data.lua`):
+- **Keys defined twice.** v2.69.0's data defines some minions twice; for example, `Spectres.txt` lists `CrabNimble_` on lines 495 and 503. Lua keeps the last definition in `data.minions`, so the export keeps the last one too, and lists each key under `duplicates`: 15 mod lists and the templates.
+- **`#flags`**, a new template directive (`recommendedSpectre`, a hint for PoB's spectre list), is kept on each template.
+
+**What changed in the comparison:**
+- **Minion energy shield.** v2.69.0's exporter writes `EnergyShield / 100`, and its calculation applies the game constant `EnergyShieldRatioOfLife` (40). v2.67.2 wrote `0.4 * EnergyShield / 100` (`Export/Scripts/minions.lua` 293-294, `CalcPerform.lua` 1206). The comparison follows v2.69.0, which accounts for 470 of the differences. The calculation's change (the constant, the floor of life, a spectre's life table) is step D5b.
+- **Tinctures' level requirement.** v2.69.0 gives a tincture a flask's level rule (`Export/Scripts/bases.lua:284`, `if flask or tincture`); v2.67.2 gave tinctures none. `loom_data::bundle::required_level`, which the app's item card reads, follows it too.
+- **Flavour text.** v2.69.0's forced list adds Dread Captain's Cutlass and Subsume the Source, 3.30 uniques whose art IDs carry variant letters (`UniqueOneHandSword36a` to `g`). `poe1::FLAVOUR_PAIRS` takes both.
+- **Citations.** A rule cites the PoB its file names (`pob_version`), not v2.67.2. Each `v2.67.2:` citation moved to the v2.69.0 line with the same text, matched with its surrounding lines where a line repeats.
+
+**The rules** (`data-parity-rules-poe1.json`, now Steam build 26856720 and PoB 2.69.0):
+- **Removed:** `skills-conflagration-level-1`. The bug was fixed in 3.29.3, and PoB re-exported.
+- **Corrected:** `gems-vaal-transfigured-tags`. It is a PoB derivation, not a patch delta. PoB builds each Vaal gem's transfigured variant as a copy of the base Vaal gem, with its tags (`Modules/Data.lua` 1126-1146). Its 3.30 re-export keeps all eight differences, plus Vaal Fireball of Combustion's.
+- **Widened:**
+  - `minion-mods-six-stat-slots`: 70 monsters, as `CannotBeAugmented` spreads.
+  - `skills-level-requirement-single-level`: 26 effects, each with one `GrantedEffectsPerLevel` row.
+  - `passives-buff-text`: 36 passives. The 3.30 tree file also prints the skill a node grants ("Grants Level 20 Barkskin").
+  - `passives-tree-text-wording`: 16994's letter case; 8081 no longer differs.
+- **New:**
+  - `mastery-granted-skill-text`: mastery 21313's granted Detonate Mines.
+  - `base-requirements-legacy-tinctures`: a legacy and a current base under each of 8 names, as the quivers.
+  - `minions-3-30-build-gap`: 10 spectres' life and tags.
+  - `minion-mods-3-30-build-gap`: 2 mod lists.
+
+  The two build-gap rules are patch deltas: PoB's game data was exported on 2026-11-14, from the 3.30 launch client, and the bundle is build 26856720, after 13 hotfixes and patches whose notes name none of these. Maintainer decision 2026-11-28: such differences are game-build differences, with the bundle's values as the game's.

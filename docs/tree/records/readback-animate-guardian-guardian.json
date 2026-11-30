@@ -1,8 +1,8 @@
 {
-  "build_sha256": "c6af0fe5c9ba411adc3843b6ac0d03054c98af41b58b3e23395d9f03559b40cf",
-  "pob_readback_sha256": "641fc77b25b64740672b626f2951f745924dcbc8ac2cda9301bb932d0943fd56",
-  "specs": 1,
-  "specs_equal": 1,
+  "build_sha256": "a42f6164ba613434d7cd232c04f57bb93208c2735ecec69b197f9f1f94e95c04",
+  "pob_readback_sha256": "382ca3dc420a7eef2a100ab63cae6e404de4be506784ce5cbb8dfe5f8087100e",
+  "specs": 2,
+  "specs_equal": 2,
   "build_class_equal": true,
   "differences": []
 }

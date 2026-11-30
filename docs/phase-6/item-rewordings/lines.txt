@@ -22,8 +22,6 @@ Chaos Damage taken does not bypass Energy Shield
 7% reduced Stun and Block Recovery
 +7 Life gained for each Enemy hit by your Attacks
 Gain 7 Life per Enemy Hit with Attacks
-+7 Life gained on Kill
-Gain 7 Life per Enemy Killed
 7% increased Cooldown Recovery
 7% increased Cooldown Recovery Rate
 7% reduced Cooldown Recovery
@@ -42,27 +40,60 @@ Grants Level 7 Despair Curse Aura during Flask Effect
 Grants Level 7 Despair Curse Aura during Effect
 7% of Chaos Damage Leeched as Life during Flask effect
 7% of Chaos Damage Leeched as Life during Effect
+7% of Damage from Hits is taken from your Spectres' Life before you
+7% of Damage from Hits is taken from your Raised Spectres' Life before you
+7% more Damage while there is at most one Rare or Unique Enemy nearby
+7% more Damage while there is at most one Rare or Unique Enemy within 6 metres
+7% less Damage taken while there are at least two Rare or Unique Enemies nearby
+7% less Damage taken while there are at least two Rare or Unique Enemies within 6 metres
+Each Totem applies 7% increased Damage taken to Enemies near it
+Each Totem applies 7% increased Damage taken to Enemies within 3 metres
+Nearby Enemies Convert 7% of their Physical Damage to Fire
+Enemies within 6 metres Convert 7% of their Physical Damage to Fire
+Nearby Enemies Take 7% Increased Physical Damage
+Enemies within 6 metres take 7% increased Physical Damage
+Nearby Enemies are Intimidated
+Enemies within 2.5 metres are Intimidated
+Nearby Enemies are Intimidated while you have Rage
+Enemies within 6 metres are Intimidated while you have Rage
+Nearby Enemies have -7% to all Resistances
+Enemies within 6 metres have -7% to all Resistances
+Nearby Enemies have -7% to Cold Resistance
+Enemies within 6 metres have -7% to Cold Resistance
++7% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby
++7% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres
+Projectiles deal 7% increased Damage with Hits against nearby Enemies
+Projectiles deal 7% increased Damage with Hits against Enemies within 3 metres
+7% increased Rarity of Items found
++7% to Item Rarity
 7% reduced Mana Reserved
 7% increased Mana Reservation Efficiency of Skills
 7% increased Mana Cost Efficiency of Attacks
 7% increased Cost Efficiency of Attacks
 Projectiles cannot collide with Enemies at Close Range
 Projectiles cannot collide with Enemies in Close Range
-7% of Damage from Hits is taken from your Spectres' Life before you
-7% of Damage from Hits is taken from your Raised Spectres' Life before you
 Wave of Conviction's Exposure applies -7% Elemental Resistance
 Wave of Conviction's Exposure applies an extra -7% to Elemental Resistance
 Trigger Level 7 Assassin's Mark when you Hit a Rare or Unique Enemy
 Trigger Level 7 Assassin's Mark when you Hit a Rare or Unique Enemy and have no Mark
 Trigger Level 7 Poacher's Mark when you Hit a Rare or Unique Enemy
 Trigger Level 7 Poacher's Mark when you Hit a Rare or Unique Enemy and have no Mark
++7 Life gained on Kill
+Gain 7 Life per Enemy Killed
+(30-40)% increased Elemental Damage with Hits and Ailments for each type of Elemental Ailment on Enemy
+(38-40)% increased Mana Cost Efficiency of Attacks
+(6-10)% chance to Dodge Spell Hits while moving
++(3-4) Life gained for each Enemy hit by your Attacks
 +1 to Maximum number of Sacred Wisps
 +1 to number of Sacred Wisps Summoned
 +2 Life gained for each Enemy hit by your Attacks
++36% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby
 +6 Life gained on Kill
 10% of Damage from Hits is taken from your Spectres' Life before you
+11% increased Rarity of Items found
 2% of Chaos Damage Leeched as Life during Flask effect
 20% increased Cooldown Recovery
+21% increased Rarity of Items found
 25% increased Area of Effect during Flask Effect
 29% increased Movement Speed during Flask effect
 30% increased Movement Speed during Flask effect
@@ -70,10 +101,31 @@ Trigger Level 7 Poacher's Mark when you Hit a Rare or Unique Enemy and have no M
 39% increased Damage Over Time during Flask Effect
 48% increased Attack Physical Damage while using Pride
 Added Small Passive Skills also grant: +2% to Elemental Resistance
+Added Small Passive Skills grant: +4% to Damage over Time Multiplier
+Adds (100-145) to (160-200) Cold Damage to Bow Attacks
+Bathed in the blood of 1200 sacrificed in the name of Ahuana
+Bathed in the blood of 2365 sacrificed in the name of Ahuana
+Bathed in the blood of 2829 sacrificed in the name of Doryani
+Binding 7300 souls to phylacteries to sustain Zorath
+Cannot have Minions other than Raised Spiders
+Carved to glorify (2000-10000) new faithful converted by High Templar Dominus
+Carved to glorify 3191 new faithful converted by High Templar Dominus
+Commanded leadership over 11230 warriors under Akoya
+Commanded leadership over 12111 warriors under Kaom
+Commanded leadership over 13513 warriors under Kiloava
+Commanded leadership over 17569 warriors under Akoya
+Commissioned (2000-160000) coins to commemorate Caspiro
+Commissioned 40100 coins to commemorate Caspiro
+Commissioned 79920 coins to commemorate Caspiro
+Commissioned 98580 coins to commemorate Cadiro
 Curse Enemies with Vulnerability on Hit, with 44% increased Effect
+Denoted service of 5000 dekhara in the akhara of Asenath
 Enemies can have 1 additional Curse
 Flask Effect is not removed at Full Mana
+Grants Level 10 Enduring Cry Skill
 Grants Level 21 Despair Curse Aura during Flask Effect
+Grants Level 30 Herald of the Hive Skill
+Grants Level 30 Precision Skill
 Immune to Curses during Flask effect
 Immune to Poison during Flask Effect
 Intangibility: 14%
@@ -83,23 +135,52 @@ Intangibility: 20%
 Intangibility: 3%
 Intangibility: 38%
 Intangibility: 8%
+Maximum number of Raised Spiders is Doubled
+Minions have (6-8)% increased Area of Effect of Area Skills
 Modifiers to number of Projectiles instead apply to the number of targets Projectiles Split towards
+Nearby Enemies have -12% to Chaos Resistance
+Nearby Enemies have -9% to Chaos Resistance
+Nearby Enemies have -9% to Cold Resistance
+Passives affected are Conquered by the Abyssal
 Passives in Radius can be Allocated without being connected to your tree
+Passives in radius are Conquered by the Eternal Empire
+Passives in radius are Conquered by the Kalguur
+Passives in radius are Conquered by the Karui
+Passives in radius are Conquered by the Maraketh
+Passives in radius are Conquered by the Templars
+Passives in radius are Conquered by the Vaal
+Passives in radius of Perfect Agony can be allocated without being connected to your tree
 Projectiles Return to you at end of flight
 Recovers 374 Mana over 6.50 Seconds
+Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is Nearby
+Remembrancing 5000 songworthy deeds by the line of Vorana
 Skills fire 2 additional Projectiles during Flask Effect
 Socketed Curse Gems have 12% reduced Mana Reservation
 Socketed Gems are Supported by Level 10 Onslaught
+Socketed Gems are Supported by Level 30 Greater Spell Echo
+Subjugating 3860 souls in the thrall of Ulaman
+Subjugating 521 souls in the thrall of Kurgal
+Subjugating 597 souls in the thrall of Tecrod
+Subjugating 7805 souls in the thrall of Amanamu
+Taunts nearby Enemies on use
 Trigger Level 12 Assassin's Mark when you Hit a Rare or Unique Enemy
 Trigger Level 12 Poacher's Mark when you Hit a Rare or Unique Enemy
+When you Kill an Ignited Enemy, inflict an equivalent Ignite on each nearby Enemy
+Zealotry has 15% reduced Mana Reservation
 simple ethos: why make the effort, when
 you can simply mimic what others have?
-Added Small Passive Skills grant: +4% to Damage over Time Multiplier
-Zealotry has 15% reduced Mana Reservation
-(38-40)% increased Mana Cost Efficiency of Attacks
-(6-10)% chance to Dodge Spell Hits while moving
-(30-40)% increased Elemental Damage with Hits and Ailments for each type of Elemental Ailment on Enemy
-+(3-4) Life gained for each Enemy hit by your Attacks
-Minions have (6-8)% increased Area of Effect of Area Skills
-Passives in radius of Perfect Agony can be allocated without being connected to your tree
-Adds (100-145) to (160-200) Cold Damage to Bow Attacks
+25% more Damage while there is at most one Rare or Unique Enemy nearby
+35% less Damage taken while there are at least two Rare or Unique Enemies nearby
+Each Totem applies 5% increased Damage taken to Enemies near it
+Nearby Enemies Convert 30% of their Physical Damage to Fire
+Nearby Enemies have -10% to all Resistances
+Nearby Enemies have -20% to Cold Resistance
+Projectiles deal 20% increased Damage with Hits against nearby Enemies
++40% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby
+Nearby Allies Deal 50% Increased Damage
+Nearby Allies Deal 68% Increased Damage
+Nearby Enemies Take 12% Increased Physical Damage
+Nearby allies deal 18% increased damage
+Nearby allies deal 50% increased damage
+Nearby enemies take 10% reduced cold damage
+nearby enemies deal 10% less damage

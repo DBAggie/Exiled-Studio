@@ -335,7 +335,7 @@ u32  group count, then per group:
       i32 orbit              PoE2 only: signed arc, -9..9 and 2147483647 observed
 ```
 
-- **The two games differ in two widths**, not in the version byte: PoE1 roots are `u32` and PoE1 connections are bare node IDs; PoE2 roots are `u64` and each connection carries an `i32`. The parser takes the game as input; parsing a file with the other game's widths fails (unit test), so a misread is never silent.
+- **The two games differ in two widths**, not in the version byte: PoE1 roots are `u32` and PoE1 connections are bare node IDs; PoE2 roots are `u64` and each connection carries an `i32`. The parser takes the game as input; parsing a file with the other game's widths fails (unit test), so a misread is never silent. From PoE1 3.30.0.1 on, PoE1 writes the wide layout too (section 22).
 - **PoB's readers:** PoE1 `src/Export/psg.lua` reads an older layout (7-byte header, nodes without orbit checks) and is not used for PoB's PoE1 tree anymore: PoB's PoE1 `tree.lua` comes from GGG's published tree export. PoE2 `src/Export/Scripts/passivetree.lua` reads this layout (`u16` version 3, skips 11 bytes, `u64` roots, `(id, radius)` connections) for the `Default` tree only.
 - **Duplicates and dangling references:** one PoE2 atlas node ID is listed twice in `atlasskillgraph.psg` (counted in the manifest as `duplicate_nodes`); no other graph has duplicates. No connection points outside its graph; that is treated as an invariant, so a dangling connection fails the run. Roots outside their graph are counted (`dangling_roots`), not fatal.
 - **Which tree uses which graph** (`PassiveSkillTrees`): PoE1 `Default`, `DefaultAltAscendancies` (custom-ascendancy graph), `Royale`, `Atlas` and `AtlasCurrentLeague` (both `AtlasSkillGraph`; `atlasskillgraphcurrentleague.psg` is named by no tree), `AtlasEmpty`, `BrequelTree` (Chayula graph); PoE2 `Default`, `Royale`, `Atlas`, `EndgameMap`, `BrequelTree`.
@@ -454,3 +454,29 @@ Spike B areas 3 and 4 (maintainer decisions 2026-11-10) need game data that no e
 - `cross-check` (PoE1), two runs byte-identical: only `inputs` differs from the B4y summary.
 - PoE2: root list unchanged (unit test); not re-run.
 - Manifest and cross-check summary replaced in `docs/spikes/spike-a/`.
+
+## 22. PoE1 3.30.0.1 (Steam build 26856720): the 1.0 data run (D0)
+
+The installed game patched to 3.30.0.1. The 1.0 data run reads it (`dev/active/data-run-3-30/`; maintainer decision 2026-11-28: the oracle moves to PoB v2.69.0). The extractor needed four changes.
+
+- **The vendored schema**, moved to `poe-tool-dev/dat-schema@3feb69da` (2026-11-25; `tools/extractor/schema/README.md`). With the copy of 2026-11-05, ten tables read with the wrong row width (`AlternateTreeVersions`, `Ascendancy`, `BuffVisualOrbTypes`, `Descendancy`, `Essences`, `GrantedEffects`, `Mods`, `PassiveJewelSlots`, `PassiveSkillTrees`, `PassiveSkills`) and five failed (`BaseItemTypes`, `ItemVisualEffect`, `ItemVisualIdentity`, `PassiveSkillMasteryGroups`, `PassiveSkillTreeUIArt`).
+- **The passive graph files** use PoE2's layout in PoE1 from this build: `u64` roots and an `i32` orbit per connection (section 16). All 7 PoE1 graphs parse to their last byte in the wide layout and none in the narrow one. The version byte is still 3, so `psg::parse` reads a PoE1 file both ways and keeps the reading that fits. When both fit with different graphs, it fails with `EXTRACT_PSG_AMBIGUOUS` and never guesses. Builds before 3.30.0.1 read as before.
+- **Stat-description files** are `.csd` in PoE1 too (49 files; the grammar is the same). The `display_indexable_*` handlers now carry a second number after the stat (`display_indexable_support 2 1`, `display_indexable_skill 2 0`, `display_indexable_non_active_support 2 3`); 3.29 wrote the stat only. Its meaning is not known, so it is kept as the handler's `extra`. `loom-data` reads it and renders as before. One line stays a finding: `1|99# "{0}% chance to Trigger ... Summon Spirit of Ikiaho on Kill"` (`stat_descriptions.csd` line 14494) has no space before `#`. The description's other variant (100%) reads.
+- **Links with a level in their reference.** 3.30.0.1 writes links such as `[PrimalAegis::{0}|Primal Aegis]` and `[TriggerSummonedAncestorIkiaho::2|...]`. The reference is an ID, not shown text, so a placeholder inside it is not one of the line's values. The variant's placeholder list now leaves out reference parts. Before this, `loom-data` rejected the template (its markup-free placeholders did not match), and 10 passives' lines rendered as `bad-template`.
+- **`check-determinism.sh`** lists the output files NUL-separated, since 3.30.0.1 has a path with a space (`monster_templates/metadata/monsters/labyrinth/boss objectives/`).
+
+**Evidence, maintainer workstation, 2026-11-28** (tree dirty: the change itself).
+- `extract`: 118 tables `ok`, 0 dangling keys, 7 graphs `ok`, 7,952 files. Index SHA-256 `bcedbdeb…`.
+- `check-determinism.sh` (PoE1): two runs byte-identical, manifest SHA-256 `7cf29555…`.
+- `tests/install_dat.rs`: PoE1 981 tables in `data/`, 964 decoded with the schema's width (575,973 rows), 4 row-size mismatches (`atlasthreadtiers` 85 -> 93, `customaddmodcurrency` 86 -> 108, `hideoutdoodads` 156 -> 157, `mapdevices` 110 -> 126; all columns read), 0 failed, 13 without a schema entry. PoE2 (unchanged build): 1,025 tables, 1,010 decoded, 6 mismatches, 0 failed.
+- `cross-check` against PoB v2.69.0 (`TreeData/3_30`): gate met. Passives 3,468 matched, 0 missing, 0 uncategorized. Skills 1,665 of 1,678, patch delta 1. Stats 13,381 of 13,382, patch delta 0. PoB writes its 3_30 tree file with spaces around `=` (`["skill"] = 10016`); the reader accepts both forms.
+
+| Graph (`metadata/...`) | nodes / connections / roots |
+|---|---|
+| `passiveskillgraph.psg` | 3,059 / 3,431 / 23 |
+| `alternateskillgraphs/customascendancypassiveskillgraph.psg` | 2,928 / 3,284 / 21 |
+| `alternateskillgraphs/royalepassiveskillgraph.psg` | 212 / 185 / 6 |
+| `atlasskillgraphs/atlasskillgraph.psg` | 1,118 / 1,052 / 1 |
+| `atlasskillgraphs/atlasskillgraphcurrentleague.psg` | 959 / 932 / 1 |
+| `atlasskillgraphs/atlasskillgraphblank.psg` | 1 / 0 / 1 |
+| `leagueskillgraphs/chayulatreepassiveskillgraph.psg` | 133 / 131 / 4 |

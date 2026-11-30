@@ -2,8 +2,9 @@
 -- project (MIT); not part of Path of Building. Maintainer-run, not in CI,
 -- and outside the oracle adapter and its protocol (it reads no build).
 --
--- For each game item copy given, PoB v2.67.2 reads it as its item paste
--- does (`new("Item", raw)`: `ItemClass:ParseRaw(sanitiseText(raw))`) and
+-- For each game item copy given, the pinned PoB reads it as its item paste
+-- does (`new("Item"):Item(raw)`, `new("Item", raw)` before v2.69.0:
+-- `ItemClass:ParseRaw(sanitiseText(raw))`) and
 -- writes the text it keeps (`ItemClass:BuildRaw`) to <out-dir>/<name>.txt:
 --   luajit pob_items.lua <out-dir> <copy.txt>...
 -- run like pob_data.lua (working directory <oracle-dir>/pob/src; see
@@ -51,7 +52,13 @@ if launch.promptMsg then
 end
 
 for _, copy in ipairs(copies) do
-	local item = new("Item", copy.raw)
+	-- v2.69.0 parses in `ItemClass:Item(raw)`; v2.67.2 took the text in `new`.
+	local item = new("Item")
+	if item.Item then
+		item:Item(copy.raw)
+	else
+		item = new("Item", copy.raw)
+	end
 	local text = item.base and item:BuildRaw() or ("no base: " .. tostring(item.name))
 	local out = openFile(outDir .. "/" .. copy.name .. ".txt", "wb")
 	if not out then

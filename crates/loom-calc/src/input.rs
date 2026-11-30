@@ -168,14 +168,19 @@ pub trait CalcData {
     /// weight, the first of its spawn tags the base has; the agent list,
     /// 2026-11-27: the Crucible tree's life rows spawn on shields and
     /// weapons only). Mods without a positive weight (uniques, essences,
-    /// crafts) stay. The default ignores the base.
+    /// crafts) stay, but on an item that is not `unique` a unique mod
+    /// (generation [`UNIQUE_GENERATION`]) counts only as one of the base's
+    /// implicits: the item rules fit it to a unique's explicits only (the
+    /// 1.0 data run: 3.30's Viscera mods carry `base_maximum_life` untagged).
+    /// The default ignores the base and the rarity.
     fn mods_by_tag_on(
         &self,
         tag: &str,
         stats: &std::collections::BTreeSet<String>,
         base: &str,
+        unique: bool,
     ) -> Option<ModsByTag> {
-        let _ = base;
+        let _ = (base, unique);
         self.mods_by_tag_among(tag, stats)
     }
 
@@ -193,6 +198,11 @@ pub trait CalcData {
         &[]
     }
 }
+
+/// The generation type of a unique's mods and a base's implicits (the
+/// game's number, as the bundle's mod rows carry it; the item rules'
+/// explicit fit for a unique, and their implicit fit).
+pub const UNIQUE_GENERATION: i64 = 3;
 
 /// The name PoB counts Life Masteries by (`CalcSetup.lua` 689; P6-11l).
 pub const LIFE_MASTERY: &str = "Life Mastery";
@@ -625,6 +635,7 @@ impl CalcData for Bundle {
         tag: &str,
         stats: &std::collections::BTreeSet<String>,
         base: &str,
+        unique: bool,
     ) -> Option<ModsByTag> {
         if self.manifest.data_schema < IMPLICIT_TAGS_SCHEMA {
             return None;
@@ -641,6 +652,12 @@ impl CalcData for Bundle {
             Some(b) if !b.is_empty() => b,
             _ => return self.mods_by_tag_among(tag, stats),
         };
+        let implicits: std::collections::BTreeSet<&str> = self
+            .base_items
+            .iter()
+            .filter(|b| b.name == base)
+            .flat_map(|b| b.implicits.iter().map(String::as_str))
+            .collect();
         let mut out = ModsByTag::default();
         for m in &self.mods {
             if m.stats.is_empty() {
@@ -654,6 +671,9 @@ impl CalcData for Bundle {
                 continue;
             }
             if m.spawn.iter().any(|w| w.weight > 0) && !bases.iter().any(|t| spawns_on(m, t)) {
+                continue;
+            }
+            if !unique && m.generation == UNIQUE_GENERATION && !implicits.contains(m.id.as_str()) {
                 continue;
             }
             for s in &m.stats {
@@ -768,8 +788,10 @@ pub struct ResolvedPassives {
     /// Each allocated node's state.
     pub nodes: BTreeMap<NodeId, PassiveState>,
     /// The nodes the socketed cluster jewels add (passive tree plan, T-i:
-    /// `loom_tree::poe1::cluster`), with their stats: a node listed here
-    /// takes these, not the passives table's.
+    /// `loom_tree::poe1::cluster`), and the notables a socketed Putrid Seed
+    /// grows with an anointment (the 1.0 data run,
+    /// `loom_tree::poe1::blight`: "Allocates <notable>"), with their stats:
+    /// a node listed here takes these, not the passives table's.
     pub cluster: BTreeMap<NodeId, ClusterPassive>,
     /// The tree version's own stats, when the host resolved the spec
     /// against an older version than the data's (a tree pack; passive tree
@@ -820,6 +842,9 @@ pub struct PackNode {
     pub kind: PassiveKind,
     /// Its lines the pack could not read as stats: each one a reason.
     pub unresolved: Vec<String>,
+    /// A node's buffs in that version (data schema 6), read as
+    /// [`crate::poe1::passive_buffs`] reads the game's own tree's.
+    pub buffs: Vec<loom_data::bundle::passives::PassiveBuff>,
 }
 
 /// A node a cluster jewel adds ([`ResolvedPassives::cluster`]).

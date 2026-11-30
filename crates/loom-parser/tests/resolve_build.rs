@@ -351,6 +351,31 @@ fn labelled_ring() -> Item {
 }
 
 #[test]
+fn poe1_should_read_a_granted_support_line_reworded_and_case_folded() {
+    let b = bundle("bundle-poe1");
+    let mut build = build(
+        Game::Poe1,
+        vec![item(
+            1,
+            Some(RING),
+            vec![
+                // PoB's wording: no "Support", "supported" in lower case
+                // (the 1.0 data run: 3.30 writes "Supported ... Support").
+                explicit("Socketed Gems are supported by Level 5 Test"),
+            ],
+        )],
+    );
+    resolve_build(&mut build, &BundleData::new(&b), base_line).unwrap();
+    assert_eq!(
+        resolutions(&build, 1),
+        vec![stats(
+            vec![exact("test_socketed_support_level", 5)],
+            Some(Adapted::Reworded)
+        )]
+    );
+}
+
+#[test]
 fn poe1_should_read_an_item_label_as_a_note() {
     let b = bundle("bundle-poe1");
     let mut build = build(Game::Poe1, vec![labelled_ring()]);
@@ -558,6 +583,7 @@ fn custom_modifier_lines_should_be_resolved_alone_without_a_base() {
         "+1 first half",
         "20% more Damage",
         "Nothing like this 7",
+        "Nearby Enemies have -10% to all Resistances",
     ];
     let pending = || -> Vec<_> {
         texts
@@ -641,6 +667,12 @@ fn custom_modifier_lines_should_be_resolved_alone_without_a_base() {
         }),
         // No template, no pattern, a digit: still a reason.
         unresolved(UnresolvedReason::NoTemplate),
+        // An older wording the reviewed table accepts, read in 3.30's
+        // (ADR-015 Amendment 5).
+        stats(
+            vec![exact("test_nearby_enemies_all_resistances", -10)],
+            Some(Adapted::Reworded),
+        ),
     ];
     let set = b.config.sets.typed().next().unwrap();
     for blk in &set.custom_modifiers {

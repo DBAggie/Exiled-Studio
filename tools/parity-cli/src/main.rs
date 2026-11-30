@@ -179,13 +179,13 @@ const USAGE: &str = "usage:
       the output of Windows and Linux. Exit 1 if a document differs on a
       second run or does not read back to the same build.
   loom-parity-cli pob-skills <pob-data.json> --out <file.rs>
-      Write PoB v2.67.2's hand-written skill data (base flags, parts, base
+      Write the pinned PoB's hand-written skill data (base flags, parts, base
       mods, skill function names) from the PoB data export (format 10) as
       the Rust table crates/loom-calc/src/poe1/pob_skills.rs (Phase 6 plan,
       decision 5); from format 13, each skill's minion lists. Exit 0 when
       written.
   loom-parity-cli pob-minions <pob-data.json> --out <file.rs>
-      Write what PoB v2.67.2's minion templates (Export/Minions/*.txt) add
+      Write what the pinned PoB's minion templates (Export/Minions/*.txt) add
       to each game variety (the variety, #limit, #hostile, extra skills,
       #mod extras by line) from the PoB data export (format 13) as the Rust
       table crates/loom-calc/src/poe1/pob_minions.rs (P6-7b1). Exit 0 when

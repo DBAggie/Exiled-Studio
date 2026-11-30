@@ -197,6 +197,25 @@ pub struct Passive {
     /// (Void Beacon and kin) carry their stats here, the node none.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub buffs: Vec<PassiveBuff>,
+    /// Its tree art (`PassiveSkillTreeUIArt` by ID), written only when the
+    /// game names one. Build 26856720 (3.30) names
+    /// [`BLIGHT_ALTERNATE_TREE`] on the 72 passives a Putrid Seed grows
+    /// from a Large Jewel Socket, which are no nodes of the tree itself.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ui_art: Option<String>,
+}
+
+/// The tree art of the passives a Putrid Seed grows (3.30's Blightcore
+/// proxies; PoB v2.69.0 `PassiveTree.lua` 680 to 700, from GGG's export's
+/// `proxyKey`): the tree leaves them out, as PoB leaves out proxies.
+pub const BLIGHT_ALTERNATE_TREE: &str = "BlightAlternateTree";
+
+impl Passive {
+    /// A passive a Putrid Seed grows ([`BLIGHT_ALTERNATE_TREE`]).
+    #[must_use]
+    pub fn blight_grown(&self) -> bool {
+        self.ui_art.as_deref() == Some(BLIGHT_ALTERNATE_TREE)
+    }
 }
 
 /// A buff a passive grants: a `BuffTemplates` row, its `BuffDefinitions`

@@ -101,6 +101,23 @@ Not candidates: lines whose mechanic changed ("reduced Mana Reserved", "Zealotry
 
 **Evidence** (`local/p6/rw2e` on `b-pb`, against `local/p6/pw`): public 0 unexpected, `Complete` 53,775 to 53,952; 4 values moved, all toward PoB, 2 now equal: `Generals Perforate Zerker.xml`'s movement speed 1.6 to PoB's 1.832, `Dual Wield Cospris CoC.xml`'s 1.82 to 2.19 (PoB 3.34). Corpus 0 unexpected, no document changed.
 
+## The 3.30 data run (2026-11-30)
+
+The check was run again on PoB v2.69.0 and the 3.30 bundle with the tree packs (`dev/active/data-run-3-30/`, D2b). The further lines are the 47 of the previous run plus the 81 no-template item lines of the public run on that bundle (91 distinct lines). `lines.txt` has 147 lines, and `pob-parse.json` is byte-identical over two runs.
+
+- **Result:** 21 `accepted`, 1 `accepted-ambiguous`, 3 `rejected-pob-agrees`, 4 `rejected-pob-differs`, 10 `reworded` lines, 79 `unread`, exit 0. Every accepted pair still parses the same on v2.69.0.
+- **One pair moved to accepted:** "#% of Damage from Hits is taken from your Spectres' Life before you" to "…your Raised Spectres' Life before you". It had been rejected only because v2.67.2 did not read the current wording. v2.69.0 reads both as `takenFromSpectresBeforeYou` BASE, and the game's stat is the same (`damage_removed_from_spectres_before_life_or_es_%`), so the change is in wording alone.
+- **`unread` rose from 37 to 79,** mostly from the 44 further lines this run adds. The new lines are the public run's no-template lines on the 3.30 bundle. They are resolver work, as before (see "Left open"), and D5b's.
+- **A rule beside the table (D2e):** `reword::granted_effect` reads 3.30's granted-effect lines in their older form, the support's name without "Support" and the skill's with "Skill" (`docs/spikes/spike-b-resolution.md`, 6a). It applies only when the table has no pair for the line. It applies to an ambiguous line too, which then resolves only if its current form does.
+- **3.30's "nearby" pairs (D5b; maintainer 2026-11-30, "Extend rewordings"):** 3.30 states the radius where it said "nearby" (Enemies within 6 metres, within 2.5 metres for Intimidate, within 3 metres for totems), on the same stats. Of 11 such pairs from the public custom lines, 9 are accepted: PoB v2.69.0 parses both wordings the same. 2 are rejected. The crit multiplier "while a Rare or Unique Enemy is Nearby" has a current wording PoB does not read. "Projectiles deal #% increased Damage with Hits against nearby Enemies" PoB reads with a distance ramp in the current wording. They apply to item lines, and to custom and config lines since ADR-015 Amendment 5 (accepted 2026-11-30; `Resolver::resolve_custom_line`, after the patterns and before the note rule).
+- **PoB's parse now keeps nested values** (`pob_parse_lines.lua`). One level had hidden an `EnemyModifier`'s inner mod, so two such mods compared equal whatever they held. Every accepted pair still agrees on the nested parse (exit 0: 30 accepted, 24 reworded). Both committed parses (`docs/phase-3/custom-lines/pob-parse.json` and this folder's) are regenerated, each byte-identical over two runs.
+- **Pairs PoB reads differently (`pob_differs`; maintainer 2026-11-30, "I accept any rewording that was necessary").** An accepted pair may carry `pob_differs`: why it holds although PoB's parses differ. The game's evidence is the same stat ID in both builds' descriptions, and the 3.30 notes' "purely description changes". The check reports such a pair as `accepted-pob-differs`, not a failure. There are three:
+  - the crit multiplier "while a Rare or Unique Enemy is Nearby": PoB does not read the current wording;
+  - "Projectiles deal #% increased Damage with Hits against nearby Enemies": PoB reads the current wording with a distance ramp;
+  - "#% increased Rarity of Items found" to "+#% to Item Rarity": PoB reads INC against BASE; rarity reaches no calculated field.
+
+  Result: 30 `accepted`, 3 `accepted-pob-differs`, 29 `reworded`, exit 0.
+
 ## How to run it again
 
 ```sh

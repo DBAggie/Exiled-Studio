@@ -7,14 +7,14 @@
     "status": "ok",
     "class": null,
     "platform": "linux-x86_64",
-    "manifest_sha256": "bb2d487619caf3597b36ac8557773fd05420214ccc136ee171f300eb77066e2e",
+    "manifest_sha256": "5b143d8e6d5da1d87e180696f5c2b91c1e32ec965339e70797dd33fef11ef258",
     "manifest": {
       "format": 1,
       "pob": {
         "repository": "https://github.com/PathOfBuildingCommunity/PathOfBuilding.git",
-        "tag": "v2.67.2",
-        "commit": "b32759ab0f31a1c8499a0d420cb0f0633d4fe478",
-        "tree": "74b90d3b89994d6e738d3cb836e9c48162ca6b57"
+        "tag": "v2.69.0",
+        "commit": "5606cc64fa9f15694e69001a52b90aa968d01a86",
+        "tree": "8ae216ee43098a5ce2b9f1507e56d0a4ca2682e0"
       },
       "luajit": {
         "repository": "https://github.com/LuaJIT/LuaJIT.git",
@@ -38,7 +38,7 @@
         "module": "lua-utf8"
       },
       "adapter": {
-        "protocol": 3,
+        "protocol": 4,
         "breakdowns": [
           "Armour",
           "ChaosResist",
@@ -52,7 +52,8 @@
           "TotalDPS"
         ],
         "opaque_keys": [
-          "sourceGem"
+          "sourceGem",
+          "sourceSkill"
         ],
         "shims": [
           "inflate",
@@ -75,15 +76,15 @@
         "name": "pob.commit",
         "class": "ORACLE_ACQUISITION",
         "ok": true,
-        "expected": "b32759ab0f31a1c8499a0d420cb0f0633d4fe478",
-        "actual": "b32759ab0f31a1c8499a0d420cb0f0633d4fe478"
+        "expected": "5606cc64fa9f15694e69001a52b90aa968d01a86",
+        "actual": "5606cc64fa9f15694e69001a52b90aa968d01a86"
       },
       {
         "name": "pob.tree",
         "class": "ORACLE_ACQUISITION",
         "ok": true,
-        "expected": "74b90d3b89994d6e738d3cb836e9c48162ca6b57",
-        "actual": "74b90d3b89994d6e738d3cb836e9c48162ca6b57"
+        "expected": "8ae216ee43098a5ce2b9f1507e56d0a4ca2682e0",
+        "actual": "8ae216ee43098a5ce2b9f1507e56d0a4ca2682e0"
       },
       {
         "name": "pob.clean",
@@ -145,8 +146,8 @@
         "name": "file:bin/lua-utf8.so",
         "class": "ORACLE_ENVIRONMENT",
         "ok": true,
-        "expected": "7b29c628a9732c98152037cf32dae9790fe66e75d3ac8363370085ef83d9b1d0",
-        "actual": "7b29c628a9732c98152037cf32dae9790fe66e75d3ac8363370085ef83d9b1d0"
+        "expected": "e91358e9d8c717642cbf522311adf10b32ff3b76b904e2e69fa518048956e4c7",
+        "actual": "e91358e9d8c717642cbf522311adf10b32ff3b76b904e2e69fa518048956e4c7"
       },
       {
         "name": "runtime.version",
@@ -195,11 +196,13 @@
   "adapter": {
     "file": "oracle.lua",
     "files": {
+      "config_options.lua": "f71c10744d03a4deb9276a0facc001bd06aa33a17ae030905347890c6fe04b79",
       "json.lua": "7f16a79a15b0d9517b8969ec441f4b6a4b206593e7434c2316fb01b7941ed7b6",
-      "oracle.lua": "691f9fa1ecc2ed3c14f597b36592cb44212077fc02713fbd85013e5a5af57db7",
-      "shims.lua": "b71d71a633110672c8fe12a0d239d21549acce99335aad46eb9bc28fe7e46955"
+      "oracle.lua": "209b83544446e13ba4a16f5ef0cfeae4d6f403b1ff89cddc3d9da3fc8f56a09f",
+      "share_code.lua": "cc6be0d9077a880ae4a9599cde4c89785a828c8174d4f26ee86ab1ca8cd1c307",
+      "shims.lua": "46c8c47b67d06718276615177a7b2d127e2803e73ef86d17869d822321711ec3"
     },
-    "protocol": 3,
+    "protocol": 4,
     "arguments": [
       "breakdown=Armour",
       "breakdown=ChaosResist",
@@ -212,6 +215,7 @@
       "breakdown=Mana",
       "breakdown=TotalDPS",
       "opaque=sourceGem",
+      "opaque=sourceSkill",
       "zlib=libz.so.1"
     ],
     "zlib": {
@@ -231,7 +235,7 @@
   "runs": 3,
   "timeout_s": 120,
   "tool": {
-    "commit": "aa940fda8c171d3d3947f8df5222a932419f01a6",
+    "commit": "c10c8179d931cdececb0a55107a8f2dec61ff44c",
     "dirty": false
   },
   "fixtures": [
@@ -249,7 +253,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "360cb7e3756fa53e4bbbcf8fb3a8bdfb71d75ff98458b111ef1f2a34f0d6d624"
+        "output_sha256": "6276bda8b74675bac4ddb13d2fd320a1100e43e6167175d0f6038530c2d1beae"
       },
       "probe": {
         "inflate_calls": 0,
@@ -257,16 +261,21 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 2 -> 1",
+          "group 2 gem 2 skillMinionCalcs nil -> Clone",
+          "group 3 gem 4 skillMinionCalcs nil -> SkitterbotCold"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 3823,
+          "elapsed_ms": 3582,
           "same_as_first": true,
           "stdout": {
-            "bytes": 598,
-            "sha256": "a1ea0696d54e5a516054b2c5753ef3f527591253e6f4923349f759d86f78e91f"
+            "bytes": 613,
+            "sha256": "06cf3af5a28c1092006d347979247f07387f1bf75c9affb4c5e65e46be3f8457"
           },
           "stderr": {
             "bytes": 0,
@@ -275,11 +284,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3661,
+          "elapsed_ms": 3600,
           "same_as_first": true,
           "stdout": {
-            "bytes": 598,
-            "sha256": "a1ea0696d54e5a516054b2c5753ef3f527591253e6f4923349f759d86f78e91f"
+            "bytes": 613,
+            "sha256": "a8a0e55d59e1ac028a2122f2ab7a95dc2d6cd9faede5168adf6580d484bb37f0"
           },
           "stderr": {
             "bytes": 0,
@@ -288,11 +297,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3679,
+          "elapsed_ms": 3663,
           "same_as_first": true,
           "stdout": {
-            "bytes": 598,
-            "sha256": "a1ea0696d54e5a516054b2c5753ef3f527591253e6f4923349f759d86f78e91f"
+            "bytes": 613,
+            "sha256": "06cf3af5a28c1092006d347979247f07387f1bf75c9affb4c5e65e46be3f8457"
           },
           "stderr": {
             "bytes": 0,
@@ -315,7 +324,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "ba0fb0182e97b7b6f9d1162c60be43867535562fabd611878b94c30bbc8ae755"
+        "output_sha256": "73e916932310d3137b6d173b962e332cebff0820f264cc052d7b14bd1c743940"
       },
       "probe": {
         "inflate_calls": 0,
@@ -323,16 +332,24 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 1 -> 4",
+          "group 1 gem 6 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 3 gem 1 skillMinionCalcs nil -> SummonedStoneGolem",
+          "group 3 gem 2 skillMinionCalcs nil -> SummonedFlameGolem",
+          "group 3 gem 3 skillMinionCalcs nil -> SummonedLightningGolem",
+          "group 3 gem 4 skillMinionCalcs nil -> SummonedChaosGolem"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 2850,
+          "elapsed_ms": 2729,
           "same_as_first": true,
           "stdout": {
-            "bytes": 785,
-            "sha256": "de902d93bb31ea02cff9886d2ad701428dc4af64f79f2c9914abe39eb2032d11"
+            "bytes": 800,
+            "sha256": "50098718a03ac144fcc0244ee3f5207846c5ac5fb2a851db4c22bf068fc4aa45"
           },
           "stderr": {
             "bytes": 0,
@@ -341,11 +358,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2578,
+          "elapsed_ms": 2737,
           "same_as_first": true,
           "stdout": {
-            "bytes": 785,
-            "sha256": "bfa833dccff433a2f65e145eb061f507729cf650149dd7f2b270fe1e5fbdb959"
+            "bytes": 800,
+            "sha256": "50098718a03ac144fcc0244ee3f5207846c5ac5fb2a851db4c22bf068fc4aa45"
           },
           "stderr": {
             "bytes": 0,
@@ -354,11 +371,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2481,
+          "elapsed_ms": 2847,
           "same_as_first": true,
           "stdout": {
-            "bytes": 785,
-            "sha256": "bfa833dccff433a2f65e145eb061f507729cf650149dd7f2b270fe1e5fbdb959"
+            "bytes": 800,
+            "sha256": "50098718a03ac144fcc0244ee3f5207846c5ac5fb2a851db4c22bf068fc4aa45"
           },
           "stderr": {
             "bytes": 0,
@@ -381,7 +398,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "ac0e7d0234b99f4933b46408192680e9ee654254c4fe484733fef24fe4670063"
+        "output_sha256": "b36ca856805a76fb0389f239a7d578c8b2718b014121cbd1d8a7047f61d7808e"
       },
       "probe": {
         "inflate_calls": 0,
@@ -389,16 +406,20 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 4 -> 8",
+          "group 5 gem 1 skillMinionCalcs nil -> SkitterbotCold"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 2209,
+          "elapsed_ms": 2424,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "0eaa91b1f1b88b1d4d629e189debc0247503606f7ef502b200524cb0ed86f6c1"
+            "bytes": 570,
+            "sha256": "db6d64e226301a2e4d69a1a1754037c8277fb8cf24690e557d0dce13bd1b6e01"
           },
           "stderr": {
             "bytes": 0,
@@ -407,11 +428,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2189,
+          "elapsed_ms": 2523,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "0eaa91b1f1b88b1d4d629e189debc0247503606f7ef502b200524cb0ed86f6c1"
+            "bytes": 570,
+            "sha256": "db6d64e226301a2e4d69a1a1754037c8277fb8cf24690e557d0dce13bd1b6e01"
           },
           "stderr": {
             "bytes": 0,
@@ -420,11 +441,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2266,
+          "elapsed_ms": 2483,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "0eaa91b1f1b88b1d4d629e189debc0247503606f7ef502b200524cb0ed86f6c1"
+            "bytes": 570,
+            "sha256": "bfa0e0f0922d38cacc37b83c66677aa0d09ac160a129eb523edc5fa4cc4d93a9"
           },
           "stderr": {
             "bytes": 0,
@@ -447,7 +468,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "dda5d785a2e463ed9ff2bf6366665708ac3b5bdbaeaddc82a1d008c5d4527e92"
+        "output_sha256": "ffaa9fdb337f6b597375d0d483a0641207f105b1a049805602823f2ad929292e"
       },
       "probe": {
         "inflate_calls": 0,
@@ -455,16 +476,19 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "group 2 gem 2 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 2138,
+          "elapsed_ms": 2598,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "7e57ff20db525c32c93da611e1cf0c9e2a185e04b95b1cbbc7dba96429da3132"
+            "bytes": 570,
+            "sha256": "db6d64e226301a2e4d69a1a1754037c8277fb8cf24690e557d0dce13bd1b6e01"
           },
           "stderr": {
             "bytes": 0,
@@ -473,11 +497,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2167,
+          "elapsed_ms": 2474,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "7e57ff20db525c32c93da611e1cf0c9e2a185e04b95b1cbbc7dba96429da3132"
+            "bytes": 570,
+            "sha256": "db6d64e226301a2e4d69a1a1754037c8277fb8cf24690e557d0dce13bd1b6e01"
           },
           "stderr": {
             "bytes": 0,
@@ -486,11 +510,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2143,
+          "elapsed_ms": 2560,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "0eaa91b1f1b88b1d4d629e189debc0247503606f7ef502b200524cb0ed86f6c1"
+            "bytes": 570,
+            "sha256": "db6d64e226301a2e4d69a1a1754037c8277fb8cf24690e557d0dce13bd1b6e01"
           },
           "stderr": {
             "bytes": 0,
@@ -513,7 +537,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "488ea1a71986f5d871d7af88a7ad410e08a8c603236433bf8692d1e3cbb45c6f"
+        "output_sha256": "aafe6939c6f70570b4abff2dbde0511256329a17a96a4bb7e6a35a7b18f02f55"
       },
       "probe": {
         "inflate_calls": 1,
@@ -523,16 +547,27 @@
         "variant_order": [
           "Metadata/Items/Gems/SkillGemVaalDetonateDead"
         ],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 4 -> 3",
+          "group 4 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 5 gem 2 skillMinionCalcs nil -> RaisedSkeleton",
+          "group 12 gem 1 skillMinionCalcs nil -> SkitterbotCold",
+          "group 17 gem 1 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 21 gem 4 skillMinionCalcs nil -> SkitterbotCold",
+          "group 30 mainActiveSkillCalcs 1 -> 2",
+          "group 30 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 32 mainActiveSkillCalcs 1 -> 2"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 4368,
+          "elapsed_ms": 4566,
           "same_as_first": true,
           "stdout": {
-            "bytes": 1002,
-            "sha256": "fe867ebeb43b0ae7cdeb8658aa75f3d6091c59f196754b1fd8bd95ca664b3723"
+            "bytes": 1017,
+            "sha256": "16cf7fa88c7edd9fadf6b6ca61bd17767b96f6cd1d6941d42f6ada29b7fad2c9"
           },
           "stderr": {
             "bytes": 0,
@@ -541,11 +576,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 4490,
+          "elapsed_ms": 4777,
           "same_as_first": true,
           "stdout": {
-            "bytes": 1002,
-            "sha256": "d81ffc9d8964d893523d2fc65d4064aa72f2ecd54f794f9fdd34b1464ecc3b0b"
+            "bytes": 1017,
+            "sha256": "16cf7fa88c7edd9fadf6b6ca61bd17767b96f6cd1d6941d42f6ada29b7fad2c9"
           },
           "stderr": {
             "bytes": 0,
@@ -554,11 +589,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 4534,
+          "elapsed_ms": 4681,
           "same_as_first": true,
           "stdout": {
-            "bytes": 1002,
-            "sha256": "d81ffc9d8964d893523d2fc65d4064aa72f2ecd54f794f9fdd34b1464ecc3b0b"
+            "bytes": 1017,
+            "sha256": "5070d54343c7d628753196cac7fdbebfb21ec1f0e6c2a201246ec53f13e34c2a"
           },
           "stderr": {
             "bytes": 0,
@@ -581,7 +616,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "ead0032dd3916093f7c308298acbdc04da9a0cca9a4f4aaf4508d7dcf26f85aa"
+        "output_sha256": "5a6a1a46e7c6027ac56442ee8132dffdca5eb1242496f7ce0eb46a8a95641726"
       },
       "probe": {
         "inflate_calls": 1,
@@ -591,16 +626,23 @@
         "variant_order": [
           "Metadata/Items/Gems/SkillGemVaalDetonateDead"
         ],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "group 1 mainActiveSkillCalcs 1 -> 2",
+          "group 1 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 2 mainActiveSkillCalcs 1 -> 2",
+          "group 2 gem 1 skillPartCalcs nil -> 2",
+          "group 2 gem 1 skillMinionCalcs nil -> AbsolutionTemplarJudge"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 3226,
+          "elapsed_ms": 3225,
           "same_as_first": true,
           "stdout": {
-            "bytes": 546,
-            "sha256": "90ee92270fa375b1100133b721e983f8fb25fd59ab8737daf03977126e18ef89"
+            "bytes": 561,
+            "sha256": "eaa0e5166d1ac44f0656f05a418bb08c788c11b22228e5ae57f9bc00a8253a73"
           },
           "stderr": {
             "bytes": 0,
@@ -609,11 +651,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3308,
+          "elapsed_ms": 3225,
           "same_as_first": true,
           "stdout": {
-            "bytes": 546,
-            "sha256": "fe085500eccc451af1a8a3cbe8b3a58e0f1ada5fab714fe2055d9a56bfcc521c"
+            "bytes": 561,
+            "sha256": "eaa0e5166d1ac44f0656f05a418bb08c788c11b22228e5ae57f9bc00a8253a73"
           },
           "stderr": {
             "bytes": 0,
@@ -622,11 +664,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3501,
+          "elapsed_ms": 3479,
           "same_as_first": true,
           "stdout": {
-            "bytes": 546,
-            "sha256": "90ee92270fa375b1100133b721e983f8fb25fd59ab8737daf03977126e18ef89"
+            "bytes": 561,
+            "sha256": "eaa0e5166d1ac44f0656f05a418bb08c788c11b22228e5ae57f9bc00a8253a73"
           },
           "stderr": {
             "bytes": 0,
@@ -649,7 +691,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "67bac23a7babb6de06ca928152a0a1d85564ca1972a18f63b0f562271c7d0f57"
+        "output_sha256": "c1294d6274a378ac68fc4039bc0d3154c0a2e132c4324e9e00af514654b68cb1"
       },
       "probe": {
         "inflate_calls": 0,
@@ -657,16 +699,19 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "group 3 gem 1 skillMinionCalcs nil -> ArrowClone"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 2397,
+          "elapsed_ms": 2833,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "654db1e4e53b9becd5b7ccbe4440238520353e00869ef68dfc5a6e017fbf56d2"
+            "bytes": 438,
+            "sha256": "1d98362c97f0378e2e31c66c2c2da7e928eb1147053fd9a4ee071db4794e34dd"
           },
           "stderr": {
             "bytes": 0,
@@ -675,11 +720,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2327,
+          "elapsed_ms": 2725,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "654db1e4e53b9becd5b7ccbe4440238520353e00869ef68dfc5a6e017fbf56d2"
+            "bytes": 438,
+            "sha256": "1d98362c97f0378e2e31c66c2c2da7e928eb1147053fd9a4ee071db4794e34dd"
           },
           "stderr": {
             "bytes": 0,
@@ -688,11 +733,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2362,
+          "elapsed_ms": 2720,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "654db1e4e53b9becd5b7ccbe4440238520353e00869ef68dfc5a6e017fbf56d2"
+            "bytes": 438,
+            "sha256": "3c23c896eb821937f86b4a3eefb9f96a86ab8b3fccd5f7d4c36b71b37ede51e5"
           },
           "stderr": {
             "bytes": 0,
@@ -715,7 +760,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "4bbe69374e02e8955dcf0f73fb989cfbbe750bcf1271a7fb102d52701fe75e57"
+        "output_sha256": "53131496f105a5096c4ddf8c2d3b19ed7878124f37de105f2c3515899aa9ded1"
       },
       "probe": {
         "inflate_calls": 0,
@@ -723,16 +768,24 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 1 -> 2",
+          "group 1 gem 5 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 4 gem 1 skillMinionCalcs nil -> SummonedStoneGolem",
+          "group 4 gem 2 skillMinionCalcs nil -> SummonedFlameGolem",
+          "group 4 gem 3 skillMinionCalcs nil -> SummonedLightningGolem",
+          "group 4 gem 4 skillMinionCalcs nil -> SummonedChaosGolem"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 2838,
+          "elapsed_ms": 2878,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "0eaa91b1f1b88b1d4d629e189debc0247503606f7ef502b200524cb0ed86f6c1"
+            "bytes": 570,
+            "sha256": "db6d64e226301a2e4d69a1a1754037c8277fb8cf24690e557d0dce13bd1b6e01"
           },
           "stderr": {
             "bytes": 0,
@@ -741,11 +794,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2774,
+          "elapsed_ms": 2844,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "0eaa91b1f1b88b1d4d629e189debc0247503606f7ef502b200524cb0ed86f6c1"
+            "bytes": 570,
+            "sha256": "db6d64e226301a2e4d69a1a1754037c8277fb8cf24690e557d0dce13bd1b6e01"
           },
           "stderr": {
             "bytes": 0,
@@ -754,11 +807,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2680,
+          "elapsed_ms": 2910,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "0eaa91b1f1b88b1d4d629e189debc0247503606f7ef502b200524cb0ed86f6c1"
+            "bytes": 570,
+            "sha256": "bfa0e0f0922d38cacc37b83c66677aa0d09ac160a129eb523edc5fa4cc4d93a9"
           },
           "stderr": {
             "bytes": 0,
@@ -781,7 +834,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "c74229524209ef2900c36e06c893f8937a43c85734a352bcacabdc522fb40694"
+        "output_sha256": "c9ce943f7acc3ecae1f8b5bfb5261af53799fb85390f87692b95654b3f4b5dfa"
       },
       "probe": {
         "inflate_calls": 0,
@@ -789,16 +842,19 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "group 1 gem 1 skillPartCalcs 1 -> 2"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 2973,
+          "elapsed_ms": 2537,
           "same_as_first": true,
           "stdout": {
-            "bytes": 502,
-            "sha256": "7a521a209eeb701f175f44d64b27360af0925822df98f06719b9f1c67b69967d"
+            "bytes": 517,
+            "sha256": "b9c6c57672ecbe18cf76abaf1194ab6c57d9f819f2ea8dbd18802a0936e8253a"
           },
           "stderr": {
             "bytes": 0,
@@ -807,11 +863,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2841,
+          "elapsed_ms": 2753,
           "same_as_first": true,
           "stdout": {
-            "bytes": 502,
-            "sha256": "7a521a209eeb701f175f44d64b27360af0925822df98f06719b9f1c67b69967d"
+            "bytes": 517,
+            "sha256": "2ea279a256ce051babd954715095d0cc9341449918926d00379cd8c0e5f45e36"
           },
           "stderr": {
             "bytes": 0,
@@ -820,11 +876,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2817,
+          "elapsed_ms": 2559,
           "same_as_first": true,
           "stdout": {
-            "bytes": 502,
-            "sha256": "7a521a209eeb701f175f44d64b27360af0925822df98f06719b9f1c67b69967d"
+            "bytes": 517,
+            "sha256": "2ea279a256ce051babd954715095d0cc9341449918926d00379cd8c0e5f45e36"
           },
           "stderr": {
             "bytes": 0,
@@ -847,7 +903,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "c9e0347360c163aa58b83724d281f06fe88672e98bdce6e587253992db6b07c1"
+        "output_sha256": "9f26b305a4332d6cc6c7a35563a754c96896ba205134fe36e8eea973d1bf430a"
       },
       "probe": {
         "inflate_calls": 0,
@@ -855,16 +911,21 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "group 1 gem 6 skillMinionCalcs nil -> Clone",
+          "group 3 gem 2 skillMinionCalcs nil -> Clone",
+          "group 6 gem 2 skillMinionCalcs nil -> ArrowClone"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 3425,
+          "elapsed_ms": 3280,
           "same_as_first": true,
           "stdout": {
-            "bytes": 500,
-            "sha256": "f776552b5d517dec0792d228e363b10318b469713fa37fafea8f1d6e6114148d"
+            "bytes": 515,
+            "sha256": "3aa52c72a82ab69aefa812f1f05aa09927dfc0a6e95d68969cb119943e58225d"
           },
           "stderr": {
             "bytes": 0,
@@ -873,11 +934,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3365,
+          "elapsed_ms": 3083,
           "same_as_first": true,
           "stdout": {
-            "bytes": 500,
-            "sha256": "f776552b5d517dec0792d228e363b10318b469713fa37fafea8f1d6e6114148d"
+            "bytes": 515,
+            "sha256": "27fe8b8976501807ae289e3e076e5d52cb9a5be32b63cab380d9ede980fc789d"
           },
           "stderr": {
             "bytes": 0,
@@ -886,11 +947,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3386,
+          "elapsed_ms": 3152,
           "same_as_first": true,
           "stdout": {
-            "bytes": 500,
-            "sha256": "f776552b5d517dec0792d228e363b10318b469713fa37fafea8f1d6e6114148d"
+            "bytes": 515,
+            "sha256": "27fe8b8976501807ae289e3e076e5d52cb9a5be32b63cab380d9ede980fc789d"
           },
           "stderr": {
             "bytes": 0,
@@ -913,7 +974,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "0320714afe1da6835477c64c9418b6d2c6af979ce6ced1daf33207b5a8808a2f"
+        "output_sha256": "f445ca43f33e811ebfe6edaf8ab0e17ac2eda2763021f22e9afe325ff00dd7e5"
       },
       "probe": {
         "inflate_calls": 0,
@@ -924,16 +985,32 @@
           "Metadata/Items/Gems/SkillGemVaalAbsolution",
           "Metadata/Items/Gems/SkillGemVaalSummonSkeletons"
         ],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 3 -> 4",
+          "group 2 gem 1 skillMinionSkillCalcs 1 -> 2",
+          "group 2 gem 2 skillMinionCalcs nil -> RaisedZombie",
+          "group 2 gem 6 skillMinionCalcs nil -> SummonedReaper",
+          "group 2 gem 6 skillMinionItemSetCalcs nil -> 1",
+          "group 3 gem 2 skillMinionCalcs nil -> SummonedReaper",
+          "group 3 gem 2 skillMinionItemSetCalcs nil -> 1",
+          "group 4 mainActiveSkillCalcs 1 -> 2",
+          "group 4 gem 1 skillMinionCalcs nil -> AbsolutionTemplarJudge",
+          "group 4 gem 1 skillMinionItemSetCalcs nil -> 1",
+          "group 4 gem 1 skillMinionSkillCalcs 1 -> 2",
+          "group 7 mainActiveSkillCalcs 1 -> 3",
+          "group 13 mainActiveSkillCalcs 1 -> 3",
+          "group 14 gem 1 skillMinionCalcs nil -> SkitterbotCold"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 3253,
+          "elapsed_ms": 3378,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "4ebeab3936c927d557ce5193a3af45d29d2628506f9921113a2596562a95201c"
+            "bytes": 438,
+            "sha256": "3c23c896eb821937f86b4a3eefb9f96a86ab8b3fccd5f7d4c36b71b37ede51e5"
           },
           "stderr": {
             "bytes": 0,
@@ -942,11 +1019,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3201,
+          "elapsed_ms": 3452,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "654db1e4e53b9becd5b7ccbe4440238520353e00869ef68dfc5a6e017fbf56d2"
+            "bytes": 438,
+            "sha256": "1d98362c97f0378e2e31c66c2c2da7e928eb1147053fd9a4ee071db4794e34dd"
           },
           "stderr": {
             "bytes": 0,
@@ -955,11 +1032,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3182,
+          "elapsed_ms": 3380,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "654db1e4e53b9becd5b7ccbe4440238520353e00869ef68dfc5a6e017fbf56d2"
+            "bytes": 438,
+            "sha256": "1d98362c97f0378e2e31c66c2c2da7e928eb1147053fd9a4ee071db4794e34dd"
           },
           "stderr": {
             "bytes": 0,
@@ -982,7 +1059,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "a9d98e3216c0981d8deead7a103f2ee0eef68470f9c83cc6f7b30aad8e0b0759"
+        "output_sha256": "7e8df35c7a32863a3d4b6ae6ccd5021c183305c91b57401a98dfdd38c5058b64"
       },
       "probe": {
         "inflate_calls": 1,
@@ -990,16 +1067,23 @@
         "inflated_bytes": 3587054,
         "writes_refused": 1,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "group 8 gem 2 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 9 gem 1 skillMinionCalcs nil -> SummonedChaosGolem",
+          "group 9 gem 2 skillMinionCalcs nil -> SummonedFlameGolem",
+          "group 9 gem 3 skillMinionCalcs nil -> SummonedLightningGolem",
+          "group 9 gem 4 skillMinionCalcs nil -> SummonedStoneGolem"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 2737,
+          "elapsed_ms": 2782,
           "same_as_first": true,
           "stdout": {
-            "bytes": 678,
-            "sha256": "ae457cef3dc4fa22ecdcc9a107fe105426bacbbbf417bbdd0335181023897db5"
+            "bytes": 693,
+            "sha256": "e0204e4f087e62f81fddd71985ecaad13dcac706de7de9cd1ca124f6aaba9362"
           },
           "stderr": {
             "bytes": 0,
@@ -1008,11 +1092,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2571,
+          "elapsed_ms": 2802,
           "same_as_first": true,
           "stdout": {
-            "bytes": 678,
-            "sha256": "b3f2a8cf4f37321606db74117b79d2baacf972f91129d5ee92f857d2d8a71d13"
+            "bytes": 693,
+            "sha256": "e0204e4f087e62f81fddd71985ecaad13dcac706de7de9cd1ca124f6aaba9362"
           },
           "stderr": {
             "bytes": 0,
@@ -1021,11 +1105,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2650,
+          "elapsed_ms": 2815,
           "same_as_first": true,
           "stdout": {
-            "bytes": 678,
-            "sha256": "b3f2a8cf4f37321606db74117b79d2baacf972f91129d5ee92f857d2d8a71d13"
+            "bytes": 693,
+            "sha256": "58fe184fc91ce9eae1722f8d773eea9b4d52b12edf63c455117dca5c2fec9a21"
           },
           "stderr": {
             "bytes": 0,
@@ -1048,7 +1132,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "0784b6f24ae87efca40826b12a4f8ba70f2ea372c7a16953ec3c5902803a9253"
+        "output_sha256": "65e0fea94667c9f26065fb4ab6167fcc6a752a4afcdf0fdbb73689cdf8d23660"
       },
       "probe": {
         "inflate_calls": 0,
@@ -1056,16 +1140,37 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 1 -> 2",
+          "group 5 gem 2 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 5 gem 3 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 9 gem 1 skillMinionCalcs nil -> SkitterbotCold",
+          "group 16 gem 2 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 20 gem 2 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight"
+        ]
       },
       "runs": [
+        {
+          "exit_code": 0,
+          "elapsed_ms": 3063,
+          "same_as_first": true,
+          "stdout": {
+            "bytes": 570,
+            "sha256": "bfa0e0f0922d38cacc37b83c66677aa0d09ac160a129eb523edc5fa4cc4d93a9"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
         {
           "exit_code": 0,
           "elapsed_ms": 3328,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "0eaa91b1f1b88b1d4d629e189debc0247503606f7ef502b200524cb0ed86f6c1"
+            "bytes": 570,
+            "sha256": "db6d64e226301a2e4d69a1a1754037c8277fb8cf24690e557d0dce13bd1b6e01"
           },
           "stderr": {
             "bytes": 0,
@@ -1074,24 +1179,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3484,
+          "elapsed_ms": 3263,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "0eaa91b1f1b88b1d4d629e189debc0247503606f7ef502b200524cb0ed86f6c1"
-          },
-          "stderr": {
-            "bytes": 0,
-            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-          }
-        },
-        {
-          "exit_code": 0,
-          "elapsed_ms": 3402,
-          "same_as_first": true,
-          "stdout": {
-            "bytes": 555,
-            "sha256": "0eaa91b1f1b88b1d4d629e189debc0247503606f7ef502b200524cb0ed86f6c1"
+            "bytes": 570,
+            "sha256": "db6d64e226301a2e4d69a1a1754037c8277fb8cf24690e557d0dce13bd1b6e01"
           },
           "stderr": {
             "bytes": 0,
@@ -1114,7 +1206,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "3e02ecbaa17a2d2a4d24e0ff4895b2812888653eb3211937a04d92729463d7dc"
+        "output_sha256": "8028819adb0460e0389ff2d086c38b33d06ff5b3b1cfbf3cbdfedec4a2603a18"
       },
       "probe": {
         "inflate_calls": 0,
@@ -1122,16 +1214,28 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 8 -> 17",
+          "group 9 gem 1 skillStageCountCalcs nil -> 6",
+          "group 14 gem 3 skillMinionCalcs nil -> SkitterbotCold",
+          "group 16 gem 4 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 19 gem 1 skillMinionCalcs nil -> SummonedStoneGolem",
+          "group 19 gem 2 skillMinionCalcs nil -> SummonedChaosGolem",
+          "group 19 gem 3 skillMinionCalcs nil -> SummonedFlameGolem",
+          "group 19 gem 4 skillMinionCalcs nil -> SummonedLightningGolem",
+          "group 21 gem 3 skillMinionCalcs nil -> SkitterbotCold",
+          "group 22 gem 2 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 2722,
+          "elapsed_ms": 2820,
           "same_as_first": true,
           "stdout": {
-            "bytes": 478,
-            "sha256": "f5374d688a5016be1e4564dd32b19452832295b88f41daa1182154dcb3fc4ce1"
+            "bytes": 493,
+            "sha256": "dd5575b6b5366d5efbb6ecfefd0333b061600e2468ce1905818dea23916513d3"
           },
           "stderr": {
             "bytes": 0,
@@ -1140,11 +1244,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2621,
+          "elapsed_ms": 2534,
           "same_as_first": true,
           "stdout": {
-            "bytes": 478,
-            "sha256": "402ead6e484dc4d5cc5faadf89913c7ed34eeaf76e188878421c30a7a9ec0d7c"
+            "bytes": 493,
+            "sha256": "bced67ba37cbee07febd7ea355e6fe5f4b7d89f19689410e6cc491c2ded9d968"
           },
           "stderr": {
             "bytes": 0,
@@ -1153,11 +1257,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2611,
+          "elapsed_ms": 2557,
           "same_as_first": true,
           "stdout": {
-            "bytes": 478,
-            "sha256": "f5374d688a5016be1e4564dd32b19452832295b88f41daa1182154dcb3fc4ce1"
+            "bytes": 493,
+            "sha256": "bced67ba37cbee07febd7ea355e6fe5f4b7d89f19689410e6cc491c2ded9d968"
           },
           "stderr": {
             "bytes": 0,
@@ -1180,7 +1284,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "9f5089ac8f118b5102017b8337f23ded2efe24692191a0890ef2439227827295"
+        "output_sha256": "95b36af1d46d32cfd00c5e3c9186d12c3989b1f7255fe9361fd91668ff612d0e"
       },
       "probe": {
         "inflate_calls": 0,
@@ -1188,16 +1292,29 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 1 -> 5",
+          "group 4 gem 3 skillMinionCalcs nil -> SummonedLightningGolem",
+          "group 4 gem 4 skillMinionCalcs nil -> SummonedLightningGolem",
+          "group 4 gem 5 skillMinionCalcs nil -> SummonedLightningGolem",
+          "group 5 gem 2 skillMinionCalcs nil -> SummonedLightningGolem",
+          "group 5 gem 3 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 5 gem 4 skillMinionCalcs nil -> SummonedLightningGolem",
+          "group 9 gem 3 skillMinionCalcs nil -> SkitterbotCold",
+          "group 12 gem 2 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 16 gem 2 skillMinionCalcs nil -> AnimatedWeapon",
+          "group 16 gem 2 skillMinionItemSetCalcs nil -> 3"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 3745,
+          "elapsed_ms": 3507,
           "same_as_first": true,
           "stdout": {
-            "bytes": 785,
-            "sha256": "de902d93bb31ea02cff9886d2ad701428dc4af64f79f2c9914abe39eb2032d11"
+            "bytes": 800,
+            "sha256": "50098718a03ac144fcc0244ee3f5207846c5ac5fb2a851db4c22bf068fc4aa45"
           },
           "stderr": {
             "bytes": 0,
@@ -1206,11 +1323,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3697,
+          "elapsed_ms": 3432,
           "same_as_first": true,
           "stdout": {
-            "bytes": 785,
-            "sha256": "de902d93bb31ea02cff9886d2ad701428dc4af64f79f2c9914abe39eb2032d11"
+            "bytes": 800,
+            "sha256": "71983edd97e25896108afa3b1d9d38138248d776336044ab2229c697c588b223"
           },
           "stderr": {
             "bytes": 0,
@@ -1219,11 +1336,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3672,
+          "elapsed_ms": 3338,
           "same_as_first": true,
           "stdout": {
-            "bytes": 785,
-            "sha256": "bfa833dccff433a2f65e145eb061f507729cf650149dd7f2b270fe1e5fbdb959"
+            "bytes": 800,
+            "sha256": "50098718a03ac144fcc0244ee3f5207846c5ac5fb2a851db4c22bf068fc4aa45"
           },
           "stderr": {
             "bytes": 0,
@@ -1246,7 +1363,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "5e5276b3389f3a0c14089c70d6866c512191bb476b0d766660345d073f1e255e"
+        "output_sha256": "f34cbfd95e18729b139c65c4b9062a2ccbea2be7723353e71e01b06d91cc65ee"
       },
       "probe": {
         "inflate_calls": 1,
@@ -1254,16 +1371,19 @@
         "inflated_bytes": 3632454,
         "writes_refused": 1,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "group 5 gem 1 skillPartCalcs 1 -> 2"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 2994,
+          "elapsed_ms": 3327,
           "same_as_first": true,
           "stdout": {
-            "bytes": 1059,
-            "sha256": "4323019e87b3fee387dffc879392b205969c11fcd257a15a378a161df375b340"
+            "bytes": 1074,
+            "sha256": "1ddeee5a9dae9eed3f8e137c6b46176ce4362b13c94fd4d7f40d7b651abffcc9"
           },
           "stderr": {
             "bytes": 0,
@@ -1272,11 +1392,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2810,
+          "elapsed_ms": 3253,
           "same_as_first": true,
           "stdout": {
-            "bytes": 1059,
-            "sha256": "4323019e87b3fee387dffc879392b205969c11fcd257a15a378a161df375b340"
+            "bytes": 1074,
+            "sha256": "1ddeee5a9dae9eed3f8e137c6b46176ce4362b13c94fd4d7f40d7b651abffcc9"
           },
           "stderr": {
             "bytes": 0,
@@ -1285,11 +1405,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2739,
+          "elapsed_ms": 3453,
           "same_as_first": true,
           "stdout": {
-            "bytes": 1059,
-            "sha256": "4323019e87b3fee387dffc879392b205969c11fcd257a15a378a161df375b340"
+            "bytes": 1074,
+            "sha256": "1ddeee5a9dae9eed3f8e137c6b46176ce4362b13c94fd4d7f40d7b651abffcc9"
           },
           "stderr": {
             "bytes": 0,
@@ -1312,7 +1432,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "f039cb1c095fc2c69e37b11ccedb2b6fae692cefceae881cd9a69319057cfdb3"
+        "output_sha256": "764a7e47995d780771e758a526f06eb614a9e89531907fbe5601f4f9c740a859"
       },
       "probe": {
         "inflate_calls": 1,
@@ -1320,16 +1440,20 @@
         "inflated_bytes": 3632454,
         "writes_refused": 1,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 1 -> 3",
+          "group 3 gem 1 skillPartCalcs nil -> 2"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 2255,
+          "elapsed_ms": 2526,
           "same_as_first": true,
           "stdout": {
-            "bytes": 676,
-            "sha256": "62dda8aff57b39156e4dead906e2e292d45ca3d15c474fa959496d266520e034"
+            "bytes": 691,
+            "sha256": "52a55f045798dd1a5a2dd5ad088ebfc9e0841e3d2c8992a516e522472677dd62"
           },
           "stderr": {
             "bytes": 0,
@@ -1338,11 +1462,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2193,
+          "elapsed_ms": 2570,
           "same_as_first": true,
           "stdout": {
-            "bytes": 676,
-            "sha256": "62dda8aff57b39156e4dead906e2e292d45ca3d15c474fa959496d266520e034"
+            "bytes": 691,
+            "sha256": "52a55f045798dd1a5a2dd5ad088ebfc9e0841e3d2c8992a516e522472677dd62"
           },
           "stderr": {
             "bytes": 0,
@@ -1351,11 +1475,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 2259,
+          "elapsed_ms": 2601,
           "same_as_first": true,
           "stdout": {
-            "bytes": 676,
-            "sha256": "62dda8aff57b39156e4dead906e2e292d45ca3d15c474fa959496d266520e034"
+            "bytes": 691,
+            "sha256": "52a55f045798dd1a5a2dd5ad088ebfc9e0841e3d2c8992a516e522472677dd62"
           },
           "stderr": {
             "bytes": 0,
@@ -1378,7 +1502,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "0e4bb2aac94eb5a1b5ca24e033ff065414e20ca88fdf9b7398ded126de5c41c9"
+        "output_sha256": "6398862e6fb4213e0e8a24ded1705845c1b30743217bb78b01edfc6d3d3e84c5"
       },
       "probe": {
         "inflate_calls": 0,
@@ -1386,16 +1510,32 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "group 2 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 3 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 4 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 6 gem 1 skillMinionCalcs nil -> SkitterbotCold",
+          "group 6 gem 2 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 8 gem 1 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 11 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 11 gem 5 skillMinionCalcs nil -> SkitterbotCold",
+          "group 12 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 13 gem 3 skillMinionCalcs nil -> SkitterbotCold",
+          "group 14 gem 1 skillMinionCalcs nil -> SkitterbotCold",
+          "group 14 gem 2 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 15 gem 2 skillMinionCalcs nil -> SkitterbotCold",
+          "group 16 gem 1 skillStageCountCalcs nil -> 10"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 3305,
+          "elapsed_ms": 3325,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "bc178bacffa7e9c32dd1a832affb9ec0c2002048e5be18e700c27e4bd407308b"
+            "bytes": 438,
+            "sha256": "8b203f51d105f6ac9701481f3887dfc7d284ea126f8100c63680dfcba0d21e02"
           },
           "stderr": {
             "bytes": 0,
@@ -1404,11 +1544,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3381,
+          "elapsed_ms": 3214,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "bc178bacffa7e9c32dd1a832affb9ec0c2002048e5be18e700c27e4bd407308b"
+            "bytes": 438,
+            "sha256": "8b203f51d105f6ac9701481f3887dfc7d284ea126f8100c63680dfcba0d21e02"
           },
           "stderr": {
             "bytes": 0,
@@ -1417,11 +1557,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3145,
+          "elapsed_ms": 3240,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "bc178bacffa7e9c32dd1a832affb9ec0c2002048e5be18e700c27e4bd407308b"
+            "bytes": 438,
+            "sha256": "8b203f51d105f6ac9701481f3887dfc7d284ea126f8100c63680dfcba0d21e02"
           },
           "stderr": {
             "bytes": 0,
@@ -1444,7 +1584,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "73566e29900bd180a6941891b95bdd57bb7fc5b22e47af460480294ceee2abb7"
+        "output_sha256": "edf4094b9f077cd46be160ee64bf9f50259fabf54acbd31115350b9e5bd20741"
       },
       "probe": {
         "inflate_calls": 0,
@@ -1452,16 +1592,38 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 6 -> 13",
+          "group 4 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 6 gem 1 skillMinionCalcs nil -> SkitterbotCold",
+          "group 6 gem 2 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 7 gem 1 skillMinionCalcs nil -> SkitterbotCold",
+          "group 9 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 13 gem 1 skillPartCalcs nil -> 2",
+          "group 13 gem 1 skillMinionCalcs nil -> SkitterbotCold",
+          "group 13 gem 3 skillMinionCalcs nil -> SkitterbotCold",
+          "group 15 gem 1 skillMinionCalcs nil -> SkitterbotCold",
+          "group 15 gem 3 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 16 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 21 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 22 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 24 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 25 gem 1 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 28 gem 1 skillMinionCalcs nil -> SkitterbotCold",
+          "group 33 gem 1 skillMinionCalcs nil -> SkitterbotCold",
+          "group 33 gem 2 skillMinionCalcs nil -> SummonedPhantasm",
+          "group 33 gem 4 skillMinionCalcs nil -> SkitterbotCold"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 3608,
+          "elapsed_ms": 3795,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "bc178bacffa7e9c32dd1a832affb9ec0c2002048e5be18e700c27e4bd407308b"
+            "bytes": 438,
+            "sha256": "8b203f51d105f6ac9701481f3887dfc7d284ea126f8100c63680dfcba0d21e02"
           },
           "stderr": {
             "bytes": 0,
@@ -1470,11 +1632,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3782,
+          "elapsed_ms": 3849,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "bc178bacffa7e9c32dd1a832affb9ec0c2002048e5be18e700c27e4bd407308b"
+            "bytes": 438,
+            "sha256": "8b203f51d105f6ac9701481f3887dfc7d284ea126f8100c63680dfcba0d21e02"
           },
           "stderr": {
             "bytes": 0,
@@ -1483,11 +1645,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3594,
+          "elapsed_ms": 3711,
           "same_as_first": true,
           "stdout": {
-            "bytes": 423,
-            "sha256": "bc178bacffa7e9c32dd1a832affb9ec0c2002048e5be18e700c27e4bd407308b"
+            "bytes": 438,
+            "sha256": "37b6623273c1c3c342ab4e760184b19d514fc40dd808ab7d6b7f432e804eafd6"
           },
           "stderr": {
             "bytes": 0,
@@ -1510,7 +1672,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "f3c7752920c1f5eb955fa5cab1671100b5b6a9e2c6745ad0858e12f04deb5e17"
+        "output_sha256": "0a68cc41dfabe05197690b4e743bd1ce15986c2380a4d89b8eb6da9671ea97ea"
       },
       "probe": {
         "inflate_calls": 0,
@@ -1518,16 +1680,20 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "group 3 gem 1 skillMinionCalcs nil -> ArrowClone",
+          "group 4 gem 1 skillMinionCalcs nil -> SkitterbotCold"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 3156,
+          "elapsed_ms": 3021,
           "same_as_first": true,
           "stdout": {
-            "bytes": 500,
-            "sha256": "f776552b5d517dec0792d228e363b10318b469713fa37fafea8f1d6e6114148d"
+            "bytes": 515,
+            "sha256": "27fe8b8976501807ae289e3e076e5d52cb9a5be32b63cab380d9ede980fc789d"
           },
           "stderr": {
             "bytes": 0,
@@ -1536,11 +1702,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3072,
+          "elapsed_ms": 4632,
           "same_as_first": true,
           "stdout": {
-            "bytes": 500,
-            "sha256": "3f893a54d312d2bc50018aa95092e8792acbaaa4c46d1ac846b0473d33873e26"
+            "bytes": 515,
+            "sha256": "3aa52c72a82ab69aefa812f1f05aa09927dfc0a6e95d68969cb119943e58225d"
           },
           "stderr": {
             "bytes": 0,
@@ -1549,11 +1715,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 3126,
+          "elapsed_ms": 2971,
           "same_as_first": true,
           "stdout": {
-            "bytes": 500,
-            "sha256": "f776552b5d517dec0792d228e363b10318b469713fa37fafea8f1d6e6114148d"
+            "bytes": 515,
+            "sha256": "3aa52c72a82ab69aefa812f1f05aa09927dfc0a6e95d68969cb119943e58225d"
           },
           "stderr": {
             "bytes": 0,
@@ -1576,7 +1742,7 @@
         "class": null,
         "stage": "done",
         "message": null,
-        "output_sha256": "97b2ae4d22730e410d970cf84c55b1d7af82d4ee9fbdb1830ba3e857059c553e"
+        "output_sha256": "58089020fac7756f53180cdc50acaf806af4a20f0eea52aa10d989ce2df950de"
       },
       "probe": {
         "inflate_calls": 0,
@@ -1584,16 +1750,24 @@
         "inflated_bytes": 0,
         "writes_refused": 0,
         "variant_order": [],
-        "not_installed": []
+        "not_installed": [],
+        "calcs_view": [
+          "skill_number 1 -> 3",
+          "group 4 gem 2 skillMinionCalcs nil -> AxisEliteSoldierHeraldOfLight",
+          "group 9 gem 1 skillMinionCalcs nil -> SummonedStoneGolem",
+          "group 9 gem 2 skillMinionCalcs nil -> SummonedLightningGolem",
+          "group 9 gem 3 skillMinionCalcs nil -> SummonedChaosGolem",
+          "group 9 gem 4 skillMinionCalcs nil -> SummonedFlameGolem"
+        ]
       },
       "runs": [
         {
           "exit_code": 0,
-          "elapsed_ms": 4921,
+          "elapsed_ms": 3610,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "1bbb29ef2899c6b4e9a8631df388d379a511990323f4ed94dcd4bc7c63770d35"
+            "bytes": 570,
+            "sha256": "5177185bca4e8f74e5d54a1324d3582575a087840ffd7b087bd32a4e5261c6fc"
           },
           "stderr": {
             "bytes": 0,
@@ -1602,11 +1776,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 4517,
+          "elapsed_ms": 3465,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "1bbb29ef2899c6b4e9a8631df388d379a511990323f4ed94dcd4bc7c63770d35"
+            "bytes": 570,
+            "sha256": "950379c076e55497b0a99ab1bc1ca6b77a276f7b1006a7daac4c8e38de5547a6"
           },
           "stderr": {
             "bytes": 0,
@@ -1615,11 +1789,11 @@
         },
         {
           "exit_code": 0,
-          "elapsed_ms": 4488,
+          "elapsed_ms": 3662,
           "same_as_first": true,
           "stdout": {
-            "bytes": 555,
-            "sha256": "245209ab5ab3b51926f035b3a805836fda9fdbd2176cf352d5eead93dcbce7d4"
+            "bytes": 570,
+            "sha256": "5177185bca4e8f74e5d54a1324d3582575a087840ffd7b087bd32a4e5261c6fc"
           },
           "stderr": {
             "bytes": 0,

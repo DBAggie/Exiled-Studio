@@ -31,11 +31,12 @@ fn bundle(name: &str) -> loom_data::bundle::Bundle {
 /// The export PoB would write for the synthetic bundle.
 fn equal_export() -> Value {
     json!({
-        "format": 16,
+        "format": 17,
         "flasks": {},
         "minions": {},
         "minion_mods": {},
         "minion_templates": {},
+        "duplicates": {"mod_lists": {}, "templates": {}},
         "pob": {"version": "2.67.2"},
         "base_requirements": {
             "Plain Test Ring": {"type": "Ring", "flask": false, "dex": 10},
@@ -854,7 +855,7 @@ fn rules_should_be_checked() {
         ),
         (
             json!([rule("a", "pob-derivation", "skills", "*", "*", THREAD)]),
-            "PoB v2.67.2 citation",
+            "a citation of the pinned PoB",
         ),
         // A later PoB only corroborates.
         (
@@ -866,7 +867,7 @@ fn rules_should_be_checked() {
                 "*",
                 "pob@abc:src/x.lua:1"
             )]),
-            "PoB v2.67.2 citation",
+            "a citation of the pinned PoB",
         ),
         (
             json!([rule(
@@ -912,7 +913,7 @@ fn committed_rules_should_read() {
     let rules = Rules::parse(&std::fs::read(path).unwrap(), "poe1").unwrap();
     assert_eq!(
         (rules.steam_build, rules.pob_version.as_str()),
-        (26_530_219, "2.67.2")
+        (26_856_720, "2.69.0")
     );
     assert!(!rules.rules.is_empty());
 }

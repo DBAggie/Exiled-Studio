@@ -80,7 +80,9 @@ done
 
 # The public community builds' own specs on those versions, converted.
 if [ -n "${TREES:-}" ]; then
-  python3 tools/tree/spec_requests.py "$W" $TREES
+  # Windows has a python3 stub that does not run (Store alias).
+  if python3 -c '' 2>/dev/null; then PY=python3; else PY=python; fi
+  "$PY" tools/tree/spec_requests.py "$W" $TREES
   for f in "$W"/spec-requests-*.txt; do
     [ -e "$f" ] || continue
     v=${f##*/spec-requests-}; v=${v%.txt}

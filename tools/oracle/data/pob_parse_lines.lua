@@ -44,11 +44,18 @@ if launch.promptMsg then
 	die("PoB startup: " .. tostring(launch.promptMsg))
 end
 
--- Plain values of a table (one level), as the JSON writer takes them.
-local function plain(t)
+-- Plain values of a table, nested tables too (an `EnemyModifier`'s or a
+-- `MinionModifier`'s inner mod; the 1.0 data run: one level hid them, so
+-- two such mods compared equal whatever they held), functions left out.
+local function plain(t, depth)
+	depth = depth or 0
 	local out = {}
 	for k, v in pairs(t) do
-		if type(v) ~= "table" and type(v) ~= "function" then
+		if type(v) == "table" then
+			if depth < 6 then
+				out[k] = plain(v, depth + 1)
+			end
+		elseif type(v) ~= "function" then
 			out[k] = v
 		end
 	end

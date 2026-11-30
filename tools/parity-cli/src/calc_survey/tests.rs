@@ -683,8 +683,10 @@ fn the_committed_scope_and_rules_files_read() {
     let scope = Scope::read(&repo("docs/phase-3/calc-scope-poe1.json")).unwrap();
     let rules = repo("docs/phase-3/data-parity-rules-poe1.json");
     let nodes = not_carried_passives(&rules, scope.steam_build).unwrap();
-    // P3-2: 147 bloodline and 15 buff or skill passives.
-    assert_eq!(nodes.len(), 162);
+    // P3-2: 147 bloodline and 15 buff or skill passives. 3.30 (data-run-3-30,
+    // D2a): 36 buff or skill passives, the tree file printing granted skills;
+    // 12 of them are bloodline passives too.
+    assert_eq!(nodes.len(), 171);
 }
 
 #[test]

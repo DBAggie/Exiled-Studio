@@ -2895,8 +2895,32 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("TentacleSmash", Kind::Inert),
     ("Tornado", Kind::Inert),
     ("ToxicRain", Kind::Inert),
-    // P6-11fr: Bloodrend (an item's triggered spell): no stat map in PoB.
-    ("TriggeredBloodrend", Kind::Inert),
+    // The 1.0 data run: Bloodrend's Fleshrend debuff (PoB v2.69.0,
+    // `other.lua` 3386 to 3388): the enemy's `DamageTakenOverTime` INC per
+    // Fleshrend stack, at most 3 (`effectStackVar = "FleshrendCount"`, the
+    // stacks the config's `fleshrendStacks`), read by damage over time
+    // ([`super::hit`]'s `dot_enemy_effect`). v2.67.2 had no stat map.
+    (
+        "TriggeredBloodrend",
+        Kind::Debuff {
+            name: "Fleshrend",
+            stats: &[(
+                "bloodrend_debuff_damage_over_time_taken_+%_per_stack",
+                BuffStat::PerStack {
+                    input: "fleshrendStacks",
+                    var: "FleshrendCount",
+                    limit: 3,
+                    rows: &[(
+                        Quantity::Poe1(Poe1Quantity::EnemyDamageTakenOverTime),
+                        Op::Increased,
+                        1.0,
+                        NONE,
+                        NONE,
+                    )],
+                },
+            )],
+        },
+    ),
     ("TriggeredMoltenStrike", Kind::Inert),
     ("TriggeredStarfall", Kind::Inert),
     // P6-9f: no global effect and no reservation in PoB's skill data (the
@@ -5724,8 +5748,10 @@ fn one_skill(
     }
     // A skill that requires a shield is disabled without one in the off
     // hand (`CalcActiveSkill.lua` 269 to 273): no buff, its supports' none
-    // (`CalcPerform.lua` 2227 skips a disabled skill's buffs), but it still
-    // reserves (the reservation loop, 1939, does not check; P6-9e).
+    // (`CalcPerform.lua` 2306 skips a disabled skill's buffs), and since PoB
+    // v2.69.0 no reservation either (the reservation loop, 2064, checks
+    // `skillFlags.disable`; v2.67.2's, 1940, did not, and P6-9e followed it).
+    // The game cannot use the skill, so it reserves nothing.
     if s.types.contains("RequiresShield") {
         let disabled = match super::collect::hands(input).off_hand {
             super::collect::Held::Shield => false,
@@ -5741,7 +5767,6 @@ fn one_skill(
             | super::collect::Held::Other => true,
         };
         if disabled {
-            reservation(s, &active_source, totals, ingest);
             return;
         }
     }

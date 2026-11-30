@@ -381,7 +381,7 @@ mod tests {
     #[test]
     fn committed_manifest_should_parse() {
         let manifest = Manifest::parse(COMMITTED).unwrap();
-        assert_eq!(manifest.pob.tag, "v2.67.2");
+        assert_eq!(manifest.pob.tag, "v2.69.0");
         assert_eq!(manifest.adapter.protocol, PROTOCOL);
         assert_eq!(manifest.luajit.security.get("prng"), Some(&0));
         assert_eq!(

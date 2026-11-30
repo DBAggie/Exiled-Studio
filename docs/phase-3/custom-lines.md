@@ -65,3 +65,14 @@ Result on P3-8n's bundle: **46 notes, all lines PoB ignores; 7 patterns, each eq
 - **Public:** 0 unexpected; `Complete` 51,025 to 51,189 (the RF Chieftain build's 77 fields, the fixture's 87); no value moved.
 - **Corpus:** 0 unexpected. Two RF builds carry the same line: one's average damage, ignite, and hit DPS now equal PoB's; both builds' `FullDPS` moved away (1.99 million to 1.65 million against PoB's 3.25 million, and 431 thousand to 360 thousand against 570 thousand), already far below PoB's from the skills and reasons they lack, indeterminate.
 - **Tests:** the pattern's cases in `custom::tests`, `skill_modifiers`' named effect, the workspace tests, the real-bundle tests, clippy, rustfmt, and wasm32. The maintainer-run `custom-lines` check compares every fixture's custom lines with PoB's parse; this pattern is PoB's mod for the line (the fixture above is the evidence until that run).
+
+
+## The 3.30 data run (2026-11-30)
+
+The check was run again on PoB v2.69.0 and the 3.30 bundle (`dev/active/data-run-3-30/`, D2b), over every fixture added since Phase 3: `lines.txt` holds 802 lines (242 before), and `pob-parse.json` has 765 distinct lines (two runs byte-identical).
+
+- **The check now compares a pattern's skill tag.** It had required PoB's mod to carry no tag, so Punishment's pattern, added after the last run, could never agree: PoB tags its mod with `SkillName` Punishment. `PATTERN_MODS` now names the skill a pattern's mod is for, and the check accepts that one `SkillName` tag (`includeTransfigured` either way) and no other tag.
+- **Result** (`loom-parity-cli custom-lines` on the 3.30 bundle with the tree packs): **46 notes, all lines PoB ignores; 7 patterns, each equal to PoB's one mod; 673 read by stat descriptions; 2 read by stat descriptions that PoB ignores; 37 unresolved.** Exit 0.
+- **ADR-015 Amendment 5 (accepted 2026-11-30):** custom and config lines take the reviewed rewordings too, after the patterns and before the note rule (`Resolver::resolve_custom_line`); 9 lines of the fixtures now read as their 3.30 stats.
+- **A new pattern, `more-maximum-physical-attack-damage`.** 3.30's Viscera mods carry "#% more Maximum Physical Attack Damage" in two forms, so the line no longer settles on Ryuslatha's stat without an item. The pattern is PoB's `MaxPhysicalDamage` MORE tagged `SkillType.Attack`, and the calculation reads it as the maximum physical damage, more, on attacks. The check now compares a `SkillType` tag too. Result: 46 notes, 8 patterns, 685 stats, 24 unresolved, exit 0.
+- **The two lines PoB ignores** are "20% chance to Maim Enemies on Critical Strike with Attacks" (`maim_on_crit_%_with_attacks`) and "Crush Enemies for 4 seconds when you Hit them while they are on Full Life" (`crush_on_hit_ms_vs_full_life_enemies`). Both are the game's stats. The calculation's mapping decides their effect, as for any stat.

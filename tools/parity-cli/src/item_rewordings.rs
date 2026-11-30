@@ -197,6 +197,7 @@ pub fn check(
                     Reading::Several => "accepted-ambiguous",
                     Reading::None => "accepted-unread",
                 },
+                ("accepted", false) if !p.pob_differs.is_empty() => "accepted-pob-differs",
                 ("accepted", false) => "accepted-differs",
                 ("rejected", true) => "rejected-pob-agrees",
                 ("rejected", false) => "rejected-pob-differs",
