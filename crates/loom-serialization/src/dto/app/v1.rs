@@ -1442,6 +1442,110 @@ dto! {
         /// The tree change's effect, calculated when it arrived.
         #[serde(default)]
         pub tree_preview: Option<TreePreview>,
+        /// Who asked (ADR-017 Amendment 2): an MCP client, or the in-app
+        /// assistant, whose requests never take the standing grant.
+        #[serde(default)]
+        pub origin: RequestOrigin,
+        /// The skill or configuration change, for such a request.
+        #[serde(default)]
+        pub change: Option<BuildChange>,
+        /// The skill or configuration change's effect, calculated when it
+        /// arrived.
+        #[serde(default)]
+        pub change_preview: Option<BuildChangePreview>,
+    }
+
+    /// Who asked for a change (ADR-017 Amendment 2, "Enforcement").
+    #[derive(Default, Copy, Eq)]
+    pub enum RequestOrigin {
+        /// An MCP client (ADR-017): the requests switch and the standing
+        /// grant apply.
+        #[default]
+        Mcp,
+        /// The in-app assistant, either engine: admitted by the
+        /// assistant's consent, always waiting for the user's approval.
+        Assistant,
+    }
+
+    /// A skill or configuration change a client asks for: the commands of
+    /// the same names, on the active skill or config set.
+    pub enum BuildChange {
+        /// Changes a gem ([`Command::EditGem`]).
+        EditGem {
+            /// The socket group's index in the active skill set.
+            group: u32,
+            /// The gem's index in the group.
+            gem: u32,
+            /// A new level.
+            level: Option<u32>,
+            /// A new quality.
+            quality: Option<i32>,
+            /// Enables or disables the gem.
+            enabled: Option<bool>,
+        },
+        /// Changes a socket group ([`Command::EditSocketGroup`]).
+        EditSocketGroup {
+            /// The group's index in the active skill set.
+            group: u32,
+            /// Enables or disables the group.
+            enabled: Option<bool>,
+            /// Makes it the main skill group (`true` only).
+            main: Option<bool>,
+            /// Makes this gem (by index in the group) the group's main
+            /// active skill.
+            #[serde(rename = "main-gem")]
+            main_gem: Option<u32>,
+            /// Moves the group to this equipment slot (empty: no slot).
+            slot: Option<String>,
+            /// Renames the group; empty for no label.
+            label: Option<String>,
+        },
+        /// Adds a gem ([`Command::AddGem`]).
+        AddGem {
+            /// The group's index in the active skill set.
+            group: u32,
+            /// The gem, by its gem effect ID.
+            gem: String,
+            /// Its place in the group (by index); the end when absent.
+            at: Option<u32>,
+        },
+        /// Removes a gem ([`Command::RemoveGem`]).
+        RemoveGem {
+            /// The group's index in the active skill set.
+            group: u32,
+            /// The gem's index in the group.
+            gem: u32,
+        },
+        /// Adds an empty socket group ([`Command::AddSocketGroup`]).
+        AddSocketGroup {
+            /// The equipment slot it is socketed in, if any.
+            slot: Option<String>,
+            /// Its label, if any.
+            label: Option<String>,
+        },
+        /// Removes a socket group ([`Command::RemoveSocketGroup`]).
+        RemoveSocketGroup {
+            /// The group's index in the active skill set.
+            group: u32,
+        },
+        /// Sets a config input ([`Command::SetConfigInput`]).
+        SetConfigInput {
+            /// The name (PoB's option key).
+            name: String,
+            /// The value.
+            value: ConfigValueView,
+        },
+        /// Removes a config input ([`Command::RemoveConfigInput`]).
+        RemoveConfigInput {
+            /// The name.
+            name: String,
+        },
+    }
+
+    /// A skill or configuration change's effect.
+    pub struct BuildChangePreview {
+        /// Each slice field before and after.
+        pub fields: Vec<FieldDelta>,
     }
 
     /// A passive tree change an MCP client asks for: the tree commands

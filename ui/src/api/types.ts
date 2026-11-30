@@ -3,6 +3,7 @@
 import type {
   ApiError,
   ApplicationAPIV1,
+  BuildChange,
   BuildFields,
   BuildView,
   CalcStatus,
@@ -36,6 +37,7 @@ import type {
   PassiveLines,
   RecentEntry,
   RecoveryEntry,
+  RequestOrigin,
   SetView,
   SkillGroupView,
   Snapshot,
@@ -60,6 +62,7 @@ import type {
 
 export type {
   ApiError,
+  BuildChange,
   BuildFields,
   BuildView,
   CalcResultDocumentV1,
@@ -91,6 +94,7 @@ export type {
   PassiveLines,
   RecentEntry,
   RecoveryEntry,
+  RequestOrigin,
   SetView,
   SkillGroupView,
   Snapshot,

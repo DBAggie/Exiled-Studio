@@ -244,6 +244,323 @@
         "message"
       ]
     },
+    "BuildChange": {
+      "description": "A skill or configuration change a client asks for: the commands of\nthe same names, on the active skill or config set.",
+      "oneOf": [
+        {
+          "description": "Changes a gem ([`Command::EditGem`]).",
+          "type": "object",
+          "properties": {
+            "edit-gem": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "description": "Enables or disables the gem.",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "gem": {
+                  "description": "The gem's index in the group.",
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "group": {
+                  "description": "The socket group's index in the active skill set.",
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "level": {
+                  "description": "A new level.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "quality": {
+                  "description": "A new quality.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "format": "int32"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "group",
+                "gem"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "edit-gem"
+          ]
+        },
+        {
+          "description": "Changes a socket group ([`Command::EditSocketGroup`]).",
+          "type": "object",
+          "properties": {
+            "edit-socket-group": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "description": "Enables or disables the group.",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "group": {
+                  "description": "The group's index in the active skill set.",
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "label": {
+                  "description": "Renames the group; empty for no label.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "main": {
+                  "description": "Makes it the main skill group (`true` only).",
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "main-gem": {
+                  "description": "Makes this gem (by index in the group) the group's main\nactive skill.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "slot": {
+                  "description": "Moves the group to this equipment slot (empty: no slot).",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "group"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "edit-socket-group"
+          ]
+        },
+        {
+          "description": "Adds a gem ([`Command::AddGem`]).",
+          "type": "object",
+          "properties": {
+            "add-gem": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "description": "Its place in the group (by index); the end when absent.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "gem": {
+                  "description": "The gem, by its gem effect ID.",
+                  "type": "string"
+                },
+                "group": {
+                  "description": "The group's index in the active skill set.",
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "group",
+                "gem"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "add-gem"
+          ]
+        },
+        {
+          "description": "Removes a gem ([`Command::RemoveGem`]).",
+          "type": "object",
+          "properties": {
+            "remove-gem": {
+              "type": "object",
+              "properties": {
+                "gem": {
+                  "description": "The gem's index in the group.",
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "group": {
+                  "description": "The group's index in the active skill set.",
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "group",
+                "gem"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "remove-gem"
+          ]
+        },
+        {
+          "description": "Adds an empty socket group ([`Command::AddSocketGroup`]).",
+          "type": "object",
+          "properties": {
+            "add-socket-group": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "description": "Its label, if any.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "slot": {
+                  "description": "The equipment slot it is socketed in, if any.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "add-socket-group"
+          ]
+        },
+        {
+          "description": "Removes a socket group ([`Command::RemoveSocketGroup`]).",
+          "type": "object",
+          "properties": {
+            "remove-socket-group": {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "description": "The group's index in the active skill set.",
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "group"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "remove-socket-group"
+          ]
+        },
+        {
+          "description": "Sets a config input ([`Command::SetConfigInput`]).",
+          "type": "object",
+          "properties": {
+            "set-config-input": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The name (PoB's option key).",
+                  "type": "string"
+                },
+                "value": {
+                  "description": "The value.",
+                  "$ref": "#/$defs/ConfigValueView"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "value"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "set-config-input"
+          ]
+        },
+        {
+          "description": "Removes a config input ([`Command::RemoveConfigInput`]).",
+          "type": "object",
+          "properties": {
+            "remove-config-input": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The name.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "remove-config-input"
+          ]
+        }
+      ]
+    },
+    "BuildChangePreview": {
+      "description": "A skill or configuration change's effect.",
+      "type": "object",
+      "properties": {
+        "fields": {
+          "description": "Each slice field before and after.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldDelta"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "fields"
+      ]
+    },
     "BuildFields": {
       "description": "The computed fields of a build file calculated without opening it,\nto compare the open build with: a saved build document or a PoB\nXML file, read and calculated with the loaded data. The open build,\nits history, and the recent list never change.",
       "type": "object",
@@ -720,6 +1037,30 @@
       "description": "A change an MCP client asked for.",
       "type": "object",
       "properties": {
+        "change": {
+          "description": "The skill or configuration change, for such a request.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BuildChange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "change-preview": {
+          "description": "The skill or configuration change's effect, calculated when it\narrived.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BuildChangePreview"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "client": {
           "description": "The client's name, as it gave it.",
           "type": "string"
@@ -758,6 +1099,11 @@
             "string",
             "null"
           ]
+        },
+        "origin": {
+          "description": "Who asked (ADR-017 Amendment 2): an MCP client, or the in-app\nassistant, whose requests never take the standing grant.",
+          "$ref": "#/$defs/RequestOrigin",
+          "default": "mcp"
         },
         "preview": {
           "description": "The item edit's effect, calculated when it arrived.",
@@ -4351,6 +4697,21 @@
         "id",
         "saved-at",
         "name"
+      ]
+    },
+    "RequestOrigin": {
+      "description": "Who asked for a change (ADR-017 Amendment 2, \"Enforcement\").",
+      "oneOf": [
+        {
+          "description": "An MCP client (ADR-017): the requests switch and the standing\ngrant apply.",
+          "type": "string",
+          "const": "mcp"
+        },
+        {
+          "description": "The in-app assistant, either engine: admitted by the\nassistant's consent, always waiting for the user's approval.",
+          "type": "string",
+          "const": "assistant"
+        }
       ]
     },
     "RequestStatus": {

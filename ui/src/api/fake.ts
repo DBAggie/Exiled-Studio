@@ -37,6 +37,8 @@ import {
   type DataAutoStatus,
   type UpdateStatus,
   type DiagnosticFile,
+  type BuildChange,
+  type RequestOrigin,
   type TreeChange,
   type TreePreview,
   type PassiveLines,
@@ -1744,6 +1746,13 @@ export class FakeApi implements LoomApi {
   /** Applies an MCP change request: a tree change, or an item edit. */
   private approve(id: number): Outcome {
     const r = this.request(id)
+    if (r.change != null) {
+      // A skill or configuration change runs as the command of its name.
+      const outcome = this.run(r.change as Command)
+      r.status = 'applied'
+      this.emit('mcp-changed')
+      return outcome
+    }
     if (r.tree != null) {
       const outcome = this.treeCommand(r.tree as Command)
       r.status = 'applied'
@@ -2247,6 +2256,40 @@ export class FakeApi implements LoomApi {
       tree: change,
       'tree-preview':
         key === 'set-mastery-effect' ? { ...preview, path: [] } : preview,
+    }
+    this.mcp.requests.push(r)
+    this.emit('mcp-changed')
+    return r
+  }
+
+  /** A skill or configuration change request (for tests), from an MCP
+   * client or the in-app assistant. */
+  addBuildRequest(
+    change: BuildChange,
+    origin: RequestOrigin = 'mcp',
+  ): ChangeRequest {
+    const r: ChangeRequest = {
+      id: this.mcp.requests.length + 1,
+      client:
+        origin === 'assistant' ? 'Exiled Studio assistant' : 'test-client',
+      edit: null,
+      note: 'More damage',
+      preview: null,
+      status: 'pending',
+      error: null,
+      origin,
+      change,
+      'change-preview': {
+        fields: [
+          {
+            field: 'life',
+            before: 100,
+            after: 120,
+            'state-before': 'complete',
+            'state-after': 'complete',
+          },
+        ],
+      },
     }
     this.mcp.requests.push(r)
     this.emit('mcp-changed')

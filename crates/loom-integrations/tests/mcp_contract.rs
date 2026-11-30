@@ -558,6 +558,77 @@ fn tree_tools_should_read_the_tree_and_request_changes_the_user_approves() {
 }
 
 #[test]
+fn build_change_tools_should_preview_and_request_changes_the_user_approves() {
+    let f = fixture("build-change");
+    let change =
+        json!({"set-config-input": {"name": "conditionFullLife", "value": {"boolean": true}}});
+
+    // The preview applies nothing.
+    let preview = tool(&f, "preview_build_change", json!({"change": change}));
+    assert!(
+        preview["structuredContent"]["fields"]
+            .as_array()
+            .is_some_and(|a| !a.is_empty()),
+        "{preview}"
+    );
+    assert!(!f.app.snapshot().history.can_undo);
+
+    // A malformed change is a parameter error, not a request.
+    let bad = rpc(
+        &f,
+        "tools/call",
+        json!({"name": "request_build_change", "arguments": {"change": {"set-config-input": {"name": "x"}}}}),
+    );
+    assert!(
+        bad["error"].is_object() || bad["result"]["isError"] == true,
+        "{bad}"
+    );
+
+    // Read-only by default; with requests on, it waits for approval and
+    // carries the MCP origin.
+    let refused = tool(&f, "request_build_change", json!({"change": change}));
+    assert_eq!(refused["structuredContent"]["code"], "APP_REQUESTS_OFF");
+    f.app.set_permissions(api::McpPermissions {
+        requests: true,
+        standing_grant: false,
+    });
+    let pending = tool(
+        &f,
+        "request_build_change",
+        json!({"change": change, "note": "full life"}),
+    );
+    let r = &pending["structuredContent"];
+    assert_eq!(r["status"], "pending", "{r}");
+    assert_eq!(r["origin"], "mcp");
+    assert_eq!(r["change"], change);
+    assert!(r["change-preview"]["fields"].is_array());
+    let id = r["id"].as_u64().unwrap();
+
+    f.app
+        .execute(HostCommand::Api(api::Command::Approve { id }))
+        .unwrap();
+    let status = tool(&f, "get_request", json!({"id": id}));
+    assert_eq!(status["structuredContent"]["status"], "applied");
+    assert_eq!(f.app.snapshot().history.undo.unwrap().request, Some(id));
+}
+
+#[test]
+fn find_gems_should_need_game_data_and_a_query() {
+    let f = fixture("find-gems");
+    let missing = rpc(
+        &f,
+        "tools/call",
+        json!({"name": "find_gems", "arguments": {}}),
+    );
+    assert!(
+        missing["error"].is_object() || missing["result"]["isError"] == true,
+        "{missing}"
+    );
+    let found = tool(&f, "find_gems", json!({"query": "zzzz-no-such-gem"}));
+    assert_eq!(found["structuredContent"]["gems"], json!([]), "{found}");
+}
+
+#[test]
 fn a_slow_client_should_not_hold_the_server() {
     let mut f = fixture("slow");
     // A connection that sends one byte and then nothing.

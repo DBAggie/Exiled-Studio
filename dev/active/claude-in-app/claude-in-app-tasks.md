@@ -7,16 +7,16 @@ Last Updated: 2026-11-30
 - [x] Plan, context, tasks written.
 - [x] ADR-017 Amendment 2 drafted (proposed).
 - [x] `plan-reviewer` run (2026-11-30); findings applied to the plan and the amendment ("Enforcement").
-- [ ] Maintainer accepts ADR-017 Amendment 2.
+- [x] Maintainer accepts ADR-017 Amendment 2 (as written, 2026-11-30).
 - [ ] **Terms check, dated (maintainer):** Anthropic's current terms allow a desktop app to run the user's installed Claude Code. Must be recorded before C5 starts.
-- [ ] Open question 4 answered (spending warning or hard cap), before C2.
+- [x] Open question 4 answered: a spending warning only, no hard cap (2026-11-30).
 
 ## C1. Change tools and request origin
-- [ ] `ChangeRequest.origin` (`mcp` / `assistant`), app API v1 additive.
-- [ ] Writer: no standing grant for `assistant`. `admit`: assistant consent instead of the MCP toggle. Tests for both.
-- [ ] `preview_*` / `request_*` for gems, socket groups, configuration in `mcp-tools.v1.json`.
-- [ ] New request fields; TS bindings; `apply_request`; request card in `Other.tsx`.
-- [ ] Contract tests; apply and undo tests.
+- [x] `ChangeRequest.origin` (`mcp` / `assistant`), app API v1 additive.
+- [x] Writer: no standing grant for `assistant`. `admit`: assistant consent (`App::set_assistant_requests`) instead of the MCP toggle. Tests for both (`loom-app` workflow test `assistant_requests_should_need_their_own_consent_and_always_wait`).
+- [x] One pair for all of them, `preview_build_change` / `request_build_change` (`BuildChange`: eight variants for gems, socket groups, config inputs), and the read-only `find_gems` for gem IDs, in `mcp-tools.v1.json`.
+- [x] New request fields (`change`, `change-preview`); TS bindings regenerated; `apply_request` through `Session::apply_change`; the request card in `Other.tsx` says the change in words.
+- [x] Contract tests (`build_change_tools_should_preview_and_request_changes_the_user_approves`, `find_gems_should_need_game_data_and_a_query`); apply and undo; UI test (`workflow.test.tsx`).
 
 ## C2. Mockups
 - [ ] Side panel: empty, streaming, tool lines, an edit card, an error, a refusal, a cut-off result.

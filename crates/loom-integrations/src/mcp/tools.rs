@@ -65,6 +65,59 @@ fn tree_change_schema() -> Value {
     })
 }
 
+fn build_change_schema() -> Value {
+    let int = |d: &str| json!({"type": "integer", "minimum": 0, "description": d});
+    let opt_text = |d: &str| json!({"type": "string", "description": d});
+    let variant = |name: &str, required: &[&str], properties: Value| {
+        json!({"type": "object", "required": [name], "additionalProperties": false, "properties": {
+            name: {"type": "object", "required": required, "additionalProperties": false, "properties": properties}
+        }})
+    };
+    let group = int("The socket group's index in the active skill set (get_build's skill-groups).");
+    let gem = int("The gem's index in the group.");
+    json!({
+        "description": "app-api.v1 BuildChange: one skill or configuration change on the active skill or config set, as the Skills and Configuration screens make it. Optional fields left out stay as they are.",
+        "oneOf": [
+            variant("edit-gem", &["group", "gem"], json!({
+                "group": group, "gem": gem,
+                "level": {"type": "integer", "minimum": 1, "description": "A new level."},
+                "quality": {"type": "integer", "description": "A new quality."},
+                "enabled": {"type": "boolean", "description": "Enables or disables the gem."}
+            })),
+            variant("edit-socket-group", &["group"], json!({
+                "group": group,
+                "enabled": {"type": "boolean", "description": "Enables or disables the group."},
+                "main": {"type": "boolean", "description": "true makes it the main skill group."},
+                "main-gem": int("Makes this gem (by index in the group) the group's main active skill."),
+                "slot": opt_text("Moves the group to this equipment slot (empty: no slot)."),
+                "label": opt_text("Renames the group; empty for no label.")
+            })),
+            variant("add-gem", &["group", "gem"], json!({
+                "group": group,
+                "gem": {"type": "string", "description": "The gem effect ID (find_gems)."},
+                "at": int("Its place in the group (by index); the end when absent.")
+            })),
+            variant("remove-gem", &["group", "gem"], json!({"group": group, "gem": gem})),
+            variant("add-socket-group", &[], json!({
+                "slot": opt_text("The equipment slot it is socketed in, if any."),
+                "label": opt_text("Its label, if any.")
+            })),
+            variant("remove-socket-group", &["group"], json!({"group": group})),
+            variant("set-config-input", &["name", "value"], json!({
+                "name": {"type": "string", "minLength": 1, "description": "The option's key (get_build's config inputs)."},
+                "value": {"description": "app-api.v1 ConfigValueView.", "oneOf": [
+                    {"type": "object", "required": ["boolean"], "additionalProperties": false, "properties": {"boolean": {"type": "boolean"}}},
+                    {"type": "object", "required": ["number"], "additionalProperties": false, "properties": {"number": {"type": "number"}}},
+                    {"type": "object", "required": ["text"], "additionalProperties": false, "properties": {"text": {"type": "string"}}}
+                ]}
+            })),
+            variant("remove-config-input", &["name"], json!({
+                "name": {"type": "string", "minLength": 1, "description": "The option's key."}
+            }))
+        ]
+    })
+}
+
 fn empty() -> Value {
     json!({"type": "object", "properties": {}, "additionalProperties": false})
 }
@@ -165,6 +218,30 @@ pub fn list() -> Value {
             "annotations": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false}
         },
         {
+            "name": "find_gems",
+            "title": "Find gems",
+            "description": "The gems the loaded game data offers whose name contains `query` (case-insensitive), at most 50: gem effect ID (the `gem` of add-gem), name, whether it is a support, colour, tags, and, when `group` is given, whether a support fits that socket group (app-api.v1 GemCatalogEntry). Read-only.",
+            "inputSchema": {"type": "object", "required": ["query"], "additionalProperties": false, "properties": {
+                "query": {"type": "string", "minLength": 1, "description": "Part of the gem's name."},
+                "group": {"type": "integer", "minimum": 0, "description": "A socket group's index in the active skill set, to check which supports fit it."}
+            }},
+            "annotations": {"readOnlyHint": true, "openWorldHint": false}
+        },
+        {
+            "name": "preview_build_change",
+            "title": "Preview a skill or configuration change",
+            "description": "The effect of a skill or configuration change (gems, socket groups, config inputs), calculated by the application without applying it: every field before and after (app-api.v1 BuildChangePreview). Read-only.",
+            "inputSchema": {"type": "object", "required": ["change"], "additionalProperties": false, "properties": {"change": build_change_schema()}},
+            "annotations": {"readOnlyHint": true, "openWorldHint": false}
+        },
+        {
+            "name": "request_build_change",
+            "title": "Request a skill or configuration change",
+            "description": "Asks the user to apply a skill or configuration change (app-api.v1 ChangeRequest with `change`). Refused unless the user allows change requests (APP_REQUESTS_OFF). The request waits for the user's approval in the application unless they gave a standing grant; poll get_request. An applied change is one undoable step in the build's history.",
+            "inputSchema": {"type": "object", "required": ["change"], "additionalProperties": false, "properties": {"change": build_change_schema(), "note": {"type": "string", "maxLength": 500, "description": "Why, shown to the user."}}},
+            "annotations": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false}
+        },
+        {
             "name": "get_request",
             "title": "Get a change request",
             "description": "A change request's status: pending, applied, declined, or failed with its code (app-api.v1 ChangeRequest). Read-only.",
@@ -225,11 +302,20 @@ fn calc_document(app: &App) -> Result<(u64, Value), CallError> {
     Ok((version, doc))
 }
 
-/// Runs a tool.
+/// Runs a tool for `client`. `origin` is who asks: the MCP server passes
+/// [`api::RequestOrigin::Mcp`], the in-app assistant
+/// [`api::RequestOrigin::Assistant`], so its change requests never take
+/// the standing grant (ADR-017 Amendment 2).
 ///
 /// # Errors
 /// [`CallError`].
-pub fn call(app: &App, client: &str, name: &str, args: &Value) -> Result<Value, CallError> {
+pub fn call(
+    app: &App,
+    client: &str,
+    origin: api::RequestOrigin,
+    name: &str,
+    args: &Value,
+) -> Result<Value, CallError> {
     if !args.is_object() && !args.is_null() {
         return Err(CallError::Params("arguments must be an object".to_owned()));
     }
@@ -303,7 +389,7 @@ pub fn call(app: &App, client: &str, name: &str, args: &Value) -> Result<Value, 
         "request_item_edit" => {
             let edit: api::ItemEdit = params(args, "edit")?;
             let note: Option<String> = params(args, "note")?;
-            app.request_change(client, edit, note)
+            app.request_change(client, origin, edit, note)
                 .map(|r| to_value(&r))
                 .map_err(CallError::Tool)
         }
@@ -399,7 +485,33 @@ pub fn call(app: &App, client: &str, name: &str, args: &Value) -> Result<Value, 
         "request_tree_change" => {
             let change: api::TreeChange = params(args, "change")?;
             let note: Option<String> = params(args, "note")?;
-            app.request_tree_change(client, change, note)
+            app.request_tree_change(client, origin, change, note)
+                .map(|r| to_value(&r))
+                .map_err(CallError::Tool)
+        }
+        "find_gems" => {
+            let query: String = params(args, "query")?;
+            let group: Option<u32> = params(args, "group")?;
+            let query = query.to_lowercase();
+            let gems = app.gems(group).map_err(CallError::Tool)?;
+            let found: Vec<Value> = gems
+                .iter()
+                .filter(|g| g.name.to_lowercase().contains(&query))
+                .take(50)
+                .map(to_value)
+                .collect();
+            Ok(json!({"gems": found}))
+        }
+        "preview_build_change" => {
+            let change: api::BuildChange = params(args, "change")?;
+            app.preview_build_change(&change)
+                .map(|p| to_value(&p))
+                .map_err(CallError::Tool)
+        }
+        "request_build_change" => {
+            let change: api::BuildChange = params(args, "change")?;
+            let note: Option<String> = params(args, "note")?;
+            app.request_build_change(client, origin, change, note)
                 .map(|r| to_value(&r))
                 .map_err(CallError::Tool)
         }

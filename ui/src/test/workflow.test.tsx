@@ -200,4 +200,41 @@ describe('workflow', () => {
         .disabled,
     ).toBe(false)
   })
+
+  it('shows a configuration change request in words and applies it on approval', async () => {
+    const { user, api } = await renderApp()
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Import a Path of Building file (.xml)…',
+      }),
+    )
+    await user.click(
+      await screen.findByRole('button', { name: 'Open the dashboard' }),
+    )
+    await user.click(screen.getByRole('button', { name: 'AI connection' }))
+    api.addBuildRequest(
+      {
+        'set-config-input': {
+          name: 'conditionFullLife',
+          value: { boolean: true },
+        },
+      },
+      'assistant',
+    )
+    const request = (
+      await screen.findByRole('heading', {
+        name: 'Exiled Studio assistant wants to change the configuration',
+      })
+    ).closest('article') as HTMLElement
+    expect(within(request).getByText('Add to the configuration')).toBeTruthy()
+    expect(
+      within(request).getByText('conditionFullLife = enabled'),
+    ).toBeTruthy()
+    expect(within(request).queryByText(/set-config-input/)).toBeNull()
+    expect(within(request).getByText('Life 100 → 120')).toBeTruthy()
+    await user.click(
+      within(request).getByRole('button', { name: 'Approve request 1' }),
+    )
+    expect(await within(request).findByText('Applied')).toBeTruthy()
+  })
 })

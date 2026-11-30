@@ -747,6 +747,653 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
+      "description": "The gems the loaded game data offers whose name contains `query` (case-insensitive), at most 50: gem effect ID (the `gem` of add-gem), name, whether it is a support, colour, tags, and, when `group` is given, whether a support fits that socket group (app-api.v1 GemCatalogEntry). Read-only.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "group": {
+            "description": "A socket group's index in the active skill set, to check which supports fit it.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Part of the gem's name.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "find_gems",
+      "title": "Find gems"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The effect of a skill or configuration change (gems, socket groups, config inputs), calculated by the application without applying it: every field before and after (app-api.v1 BuildChangePreview). Read-only.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "change": {
+            "description": "app-api.v1 BuildChange: one skill or configuration change on the active skill or config set, as the Skills and Configuration screens make it. Optional fields left out stay as they are.",
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "edit-gem": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "enabled": {
+                        "description": "Enables or disables the gem.",
+                        "type": "boolean"
+                      },
+                      "gem": {
+                        "description": "The gem's index in the group.",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "group": {
+                        "description": "The socket group's index in the active skill set (get_build's skill-groups).",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "level": {
+                        "description": "A new level.",
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "quality": {
+                        "description": "A new quality.",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "group",
+                      "gem"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "edit-gem"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "edit-socket-group": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "enabled": {
+                        "description": "Enables or disables the group.",
+                        "type": "boolean"
+                      },
+                      "group": {
+                        "description": "The socket group's index in the active skill set (get_build's skill-groups).",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "label": {
+                        "description": "Renames the group; empty for no label.",
+                        "type": "string"
+                      },
+                      "main": {
+                        "description": "true makes it the main skill group.",
+                        "type": "boolean"
+                      },
+                      "main-gem": {
+                        "description": "Makes this gem (by index in the group) the group's main active skill.",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "slot": {
+                        "description": "Moves the group to this equipment slot (empty: no slot).",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "group"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "edit-socket-group"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "add-gem": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "at": {
+                        "description": "Its place in the group (by index); the end when absent.",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "gem": {
+                        "description": "The gem effect ID (find_gems).",
+                        "type": "string"
+                      },
+                      "group": {
+                        "description": "The socket group's index in the active skill set (get_build's skill-groups).",
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "group",
+                      "gem"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "add-gem"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "remove-gem": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "gem": {
+                        "description": "The gem's index in the group.",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "group": {
+                        "description": "The socket group's index in the active skill set (get_build's skill-groups).",
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "group",
+                      "gem"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "remove-gem"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "add-socket-group": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "description": "Its label, if any.",
+                        "type": "string"
+                      },
+                      "slot": {
+                        "description": "The equipment slot it is socketed in, if any.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "add-socket-group"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "remove-socket-group": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "group": {
+                        "description": "The socket group's index in the active skill set (get_build's skill-groups).",
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "group"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "remove-socket-group"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "set-config-input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "description": "The option's key (get_build's config inputs).",
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "value": {
+                        "description": "app-api.v1 ConfigValueView.",
+                        "oneOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "boolean": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "boolean"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "number": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "number"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "text"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "set-config-input"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "remove-config-input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "description": "The option's key.",
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "remove-config-input"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "required": [
+          "change"
+        ],
+        "type": "object"
+      },
+      "name": "preview_build_change",
+      "title": "Preview a skill or configuration change"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Asks the user to apply a skill or configuration change (app-api.v1 ChangeRequest with `change`). Refused unless the user allows change requests (APP_REQUESTS_OFF). The request waits for the user's approval in the application unless they gave a standing grant; poll get_request. An applied change is one undoable step in the build's history.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "change": {
+            "description": "app-api.v1 BuildChange: one skill or configuration change on the active skill or config set, as the Skills and Configuration screens make it. Optional fields left out stay as they are.",
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "edit-gem": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "enabled": {
+                        "description": "Enables or disables the gem.",
+                        "type": "boolean"
+                      },
+                      "gem": {
+                        "description": "The gem's index in the group.",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "group": {
+                        "description": "The socket group's index in the active skill set (get_build's skill-groups).",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "level": {
+                        "description": "A new level.",
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "quality": {
+                        "description": "A new quality.",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "group",
+                      "gem"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "edit-gem"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "edit-socket-group": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "enabled": {
+                        "description": "Enables or disables the group.",
+                        "type": "boolean"
+                      },
+                      "group": {
+                        "description": "The socket group's index in the active skill set (get_build's skill-groups).",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "label": {
+                        "description": "Renames the group; empty for no label.",
+                        "type": "string"
+                      },
+                      "main": {
+                        "description": "true makes it the main skill group.",
+                        "type": "boolean"
+                      },
+                      "main-gem": {
+                        "description": "Makes this gem (by index in the group) the group's main active skill.",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "slot": {
+                        "description": "Moves the group to this equipment slot (empty: no slot).",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "group"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "edit-socket-group"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "add-gem": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "at": {
+                        "description": "Its place in the group (by index); the end when absent.",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "gem": {
+                        "description": "The gem effect ID (find_gems).",
+                        "type": "string"
+                      },
+                      "group": {
+                        "description": "The socket group's index in the active skill set (get_build's skill-groups).",
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "group",
+                      "gem"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "add-gem"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "remove-gem": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "gem": {
+                        "description": "The gem's index in the group.",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "group": {
+                        "description": "The socket group's index in the active skill set (get_build's skill-groups).",
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "group",
+                      "gem"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "remove-gem"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "add-socket-group": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "description": "Its label, if any.",
+                        "type": "string"
+                      },
+                      "slot": {
+                        "description": "The equipment slot it is socketed in, if any.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "add-socket-group"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "remove-socket-group": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "group": {
+                        "description": "The socket group's index in the active skill set (get_build's skill-groups).",
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "group"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "remove-socket-group"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "set-config-input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "description": "The option's key (get_build's config inputs).",
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "value": {
+                        "description": "app-api.v1 ConfigValueView.",
+                        "oneOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "boolean": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "boolean"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "number": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "number"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "text"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "set-config-input"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "remove-config-input": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "description": "The option's key.",
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "remove-config-input"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "note": {
+            "description": "Why, shown to the user.",
+            "maxLength": 500,
+            "type": "string"
+          }
+        },
+        "required": [
+          "change"
+        ],
+        "type": "object"
+      },
+      "name": "request_build_change",
+      "title": "Request a skill or configuration change"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
       "description": "A change request's status: pending, applied, declined, or failed with its code (app-api.v1 ChangeRequest). Read-only.",
       "inputSchema": {
         "additionalProperties": false,

@@ -57,6 +57,141 @@ export type LineOp =
  */
 export type VariantEra = 'legacy' | 'current' | 'choice'
 /**
+ * A skill or configuration change a client asks for: the commands of
+ * the same names, on the active skill or config set.
+ */
+export type BuildChange =
+  | {
+      'edit-gem': {
+        /**
+         * Enables or disables the gem.
+         */
+        enabled?: boolean | null
+        /**
+         * The gem's index in the group.
+         */
+        gem: number
+        /**
+         * The socket group's index in the active skill set.
+         */
+        group: number
+        /**
+         * A new level.
+         */
+        level?: number | null
+        /**
+         * A new quality.
+         */
+        quality?: number | null
+      }
+    }
+  | {
+      'edit-socket-group': {
+        /**
+         * Enables or disables the group.
+         */
+        enabled?: boolean | null
+        /**
+         * The group's index in the active skill set.
+         */
+        group: number
+        /**
+         * Renames the group; empty for no label.
+         */
+        label?: string | null
+        /**
+         * Makes it the main skill group (`true` only).
+         */
+        main?: boolean | null
+        /**
+         * Makes this gem (by index in the group) the group's main
+         * active skill.
+         */
+        'main-gem'?: number | null
+        /**
+         * Moves the group to this equipment slot (empty: no slot).
+         */
+        slot?: string | null
+      }
+    }
+  | {
+      'add-gem': {
+        /**
+         * Its place in the group (by index); the end when absent.
+         */
+        at?: number | null
+        /**
+         * The gem, by its gem effect ID.
+         */
+        gem: string
+        /**
+         * The group's index in the active skill set.
+         */
+        group: number
+      }
+    }
+  | {
+      'remove-gem': {
+        /**
+         * The gem's index in the group.
+         */
+        gem: number
+        /**
+         * The group's index in the active skill set.
+         */
+        group: number
+      }
+    }
+  | {
+      'add-socket-group': {
+        /**
+         * Its label, if any.
+         */
+        label?: string | null
+        /**
+         * The equipment slot it is socketed in, if any.
+         */
+        slot?: string | null
+      }
+    }
+  | {
+      'remove-socket-group': {
+        /**
+         * The group's index in the active skill set.
+         */
+        group: number
+      }
+    }
+  | {
+      'set-config-input': {
+        /**
+         * The name (PoB's option key).
+         */
+        name: string
+        /**
+         * The value.
+         */
+        value:
+          | {
+              boolean: boolean
+            }
+          | {
+              number: number
+            }
+          | {
+              text: string
+            }
+      }
+    }
+  | {
+      'remove-config-input': {
+        /**
+         * The name.
+         */
+        name: string
+      }
+    }
+/**
  * A passive tree change an MCP client asks for: the tree commands
  * of the same names.
  */
@@ -1426,6 +1561,15 @@ export interface McpPermissions {
  */
 export interface ChangeRequest {
   /**
+   * The skill or configuration change, for such a request.
+   */
+  change?: BuildChange | null
+  /**
+   * The skill or configuration change's effect, calculated when it
+   * arrived.
+   */
+  'change-preview'?: BuildChangePreview | null
+  /**
    * The client's name, as it gave it.
    */
   client: string
@@ -1446,6 +1590,11 @@ export interface ChangeRequest {
    */
   note?: string | null
   /**
+   * Who asked (ADR-017 Amendment 2): an MCP client, or the in-app
+   * assistant, whose requests never take the standing grant.
+   */
+  origin?: 'mcp' | 'assistant'
+  /**
    * The item edit's effect, calculated when it arrived.
    */
   preview?: ItemEditPreview | null
@@ -1463,15 +1612,13 @@ export interface ChangeRequest {
   'tree-preview'?: TreePreview | null
 }
 /**
- * An item edit's effect, calculated by the application (never by the
- * requester).
+ * A skill or configuration change's effect.
  */
-export interface ItemEditPreview {
+export interface BuildChangePreview {
   /**
    * Each slice field before and after.
    */
   fields: FieldDelta[]
-  item: ItemView1
 }
 /**
  * One field before and after an edit.
@@ -1497,6 +1644,17 @@ export interface FieldDelta {
    * Its state before.
    */
   'state-before': string
+}
+/**
+ * An item edit's effect, calculated by the application (never by the
+ * requester).
+ */
+export interface ItemEditPreview {
+  /**
+   * Each slice field before and after.
+   */
+  fields: FieldDelta[]
+  item: ItemView1
 }
 /**
  * The item as edited, with its lines' new statuses.

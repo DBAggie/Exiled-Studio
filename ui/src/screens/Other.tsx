@@ -8,6 +8,7 @@ import type {
   FieldDelta,
   ItemSummary,
   LineOp,
+  SkillGroupView,
   TreeLayout,
 } from '../api/types'
 import {
@@ -167,6 +168,112 @@ function treeBlocks(
   }
 }
 
+/** A skill or configuration request's change in words: the gems, groups,
+ * and options it removes, and what it sets or adds. */
+function buildBlocks(
+  r: ChangeRequest,
+  groups: SkillGroupView[],
+): { remove: string[]; add: string[] } {
+  const change = r.change
+  if (change == null) return { remove: [], add: [] }
+  const groupName = (g: number) => {
+    const group = groups[g]
+    const label = group?.label
+    if (label != null && label !== '') return label
+    const first = group?.gems[0]?.name
+    return first != null && first !== ''
+      ? `${t('ai.groupN', { n: g + 1 })} (${first})`
+      : t('ai.groupN', { n: g + 1 })
+  }
+  const gemName = (g: number, i: number) =>
+    groups[g]?.gems[i]?.name ?? t('ai.gemN', { n: i + 1 })
+  const said = (what: string, hows: (string | null)[]) => {
+    const how = hows.filter((h): h is string => h != null)
+    return how.length === 0
+      ? what
+      : t('ai.changeTo', { what, how: how.join(', ') })
+  }
+  const onOff = (v: boolean | null | undefined) =>
+    v == null ? null : v ? t('ai.turnOn') : t('ai.turnOff')
+  if ('edit-gem' in change) {
+    const c = change['edit-gem']
+    return {
+      remove: [],
+      add: [
+        said(gemName(c.group, c.gem), [
+          c.level == null ? null : t('ai.gemLevel', { n: c.level }),
+          c.quality == null ? null : t('ai.gemQuality', { n: c.quality }),
+          onOff(c.enabled),
+        ]),
+      ],
+    }
+  }
+  if ('edit-socket-group' in change) {
+    const c = change['edit-socket-group']
+    const slot =
+      c.slot == null
+        ? null
+        : c.slot === ''
+          ? t('ai.noSlot')
+          : t('ai.socketIn', { slot: c.slot })
+    return {
+      remove: [],
+      add: [
+        said(groupName(c.group), [
+          onOff(c.enabled),
+          c.main === true ? t('ai.makeMain') : null,
+          c['main-gem'] == null
+            ? null
+            : t('ai.mainGemIs', { gem: gemName(c.group, c['main-gem']) }),
+          slot,
+          c.label == null ? null : t('ai.namedAs', { label: c.label }),
+        ]),
+      ],
+    }
+  }
+  if ('add-gem' in change) {
+    const c = change['add-gem']
+    return { remove: [], add: [`${c.gem} → ${groupName(c.group)}`] }
+  }
+  if ('remove-gem' in change) {
+    const c = change['remove-gem']
+    return { remove: [gemName(c.group, c.gem)], add: [] }
+  }
+  if ('add-socket-group' in change) {
+    const c = change['add-socket-group']
+    return {
+      remove: [],
+      add: [
+        said(t('ai.newGroup'), [
+          c.slot == null || c.slot === ''
+            ? null
+            : t('ai.socketIn', { slot: c.slot }),
+          c.label == null || c.label === ''
+            ? null
+            : t('ai.namedAs', { label: c.label }),
+        ]),
+      ],
+    }
+  }
+  if ('remove-socket-group' in change) {
+    return { remove: [groupName(change['remove-socket-group'].group)], add: [] }
+  }
+  if ('set-config-input' in change) {
+    const { name, value } = change['set-config-input']
+    const shown =
+      'boolean' in value
+        ? onOff(value.boolean)
+        : 'number' in value
+          ? formatNumber(value.number)
+          : value.text
+    return {
+      remove: [],
+      add: [t('ai.configValue', { name, value: shown ?? '' })],
+    }
+  }
+  return { remove: [change['remove-config-input'].name], add: [] }
+}
+
 function effectChip(f: FieldDelta): { tone: Tone; text: string } {
   const show = (v: number | null | undefined) =>
     v == null ? '—' : withUnit(f.field, v)
@@ -182,6 +289,9 @@ function effectChip(f: FieldDelta): { tone: Tone; text: string } {
   }
 }
 
+/** A stable empty list, so the selector's answer does not change. */
+const NO_GROUPS: SkillGroupView[] = []
+
 const STATUS_TONE: Record<ChangeRequest['status'], Tone> = {
   pending: 'info',
   applied: 'ok',
@@ -192,20 +302,29 @@ const STATUS_TONE: Record<ChangeRequest['status'], Tone> = {
 function Request({ r, items }: { r: ChangeRequest; items: ItemSummary[] }) {
   const dispatch = useAppDispatch()
   const layout = useTreeLayout()
+  const groups = useAppSelector(
+    (s) => s.session.snapshot?.build?.['skill-groups'] ?? NO_GROUPS,
+  )
   const item = items.find((i) => i.id === r.edit?.item)
+  const change = r.change
   const name =
     r.tree != null
       ? t('ai.passiveTree')
-      : item === undefined
-        ? `#${r.edit?.item ?? 0}`
-        : itemName(item)
+      : change != null
+        ? 'set-config-input' in change || 'remove-config-input' in change
+          ? t('ai.configuration')
+          : t('ai.skills')
+        : item === undefined
+          ? `#${r.edit?.item ?? 0}`
+          : itemName(item)
   const { remove, add } =
     r.tree != null
       ? treeBlocks(r, typeof layout === 'object' ? layout : null)
-      : changeBlocks(r)
-  const effects = (r.preview?.fields ?? r['tree-preview']?.fields ?? []).filter(
-    (f) => f.before !== f.after,
-  )
+      : change != null
+        ? buildBlocks(r, groups)
+        : changeBlocks(r)
+  const preview = r.preview ?? r['tree-preview'] ?? r['change-preview']
+  const effects = (preview?.fields ?? []).filter((f) => f.before !== f.after)
   const headingId = `request-${r.id}`
   return (
     <article
@@ -247,7 +366,7 @@ function Request({ r, items }: { r: ChangeRequest; items: ItemSummary[] }) {
             </div>
           )}
         </div>
-        {(r.preview != null || r['tree-preview'] != null) && (
+        {preview != null && (
           <div className="stack tight">
             <p className="muted small-text">{t('ai.calculatedBy')}</p>
             <ul className="chips" aria-label={t('ai.effect')}>
