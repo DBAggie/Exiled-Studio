@@ -1066,8 +1066,8 @@ pub fn spell_skill<'d>(
     let gem = skill.active_gem;
     let level_row = skill::effect_level(effect, gem.level)?;
     // A cooldown caps the rate (P6-7c3b, [`cast_rate`]). A trap's is PoB's
-    // `TrapCooldown` (P6-11hp; `CalcOffence.lua` 1259 to 1267), which caps
-    // nothing: the rate is the throwing rate. A mine's that is not a trap
+    // `TrapCooldown` (P6-11hp; `CalcOffence.lua` 1301 to 1304), which since
+    // PoB v2.69.0 caps the throwing rate ([`cast_rate`]). A mine's that is not a trap
     // is PoB's `output.Cooldown` (1286), which would cap the laying rate:
     // not modelled.
     if effect.cast_time <= 0 || (level_row.cooldown != 0 && has("RemoteMined") && !has("Trapped")) {
@@ -4513,6 +4513,19 @@ fn cast_rate(
         let capped = phases::pair(calc, speed, cap, Term::Step("throwing-speed-capped"), true)?;
         let mut terms = vec![capped];
         terms.extend(counts);
+        // A trap with a cooldown throws at most once per cooldown: PoB
+        // v2.69.0's `output.Time = max(timeOverride, TrapCooldown)`
+        // (`CalcOffence.lua` 2305 to 2308; v2.67.2 left the throwing rate).
+        // `TrapCooldown` is the cooldown over the recovery, rounded up to a
+        // server tick (1301 to 1304), as [`cooldown_limit`] gives it.
+        if trap
+            && !mine
+            && let Some(limit) = cooldown_limit(calc, spell, true, cx, &mut reasons)?
+        {
+            let rate = phases::product(calc, &terms, Term::Step("throwing-rate"))?;
+            let value = phases::pair(calc, rate, limit, Term::Result, true)?;
+            return Ok((value, reasons));
+        }
         let value = phases::product(calc, &terms, Term::Result)?;
         return Ok((value, reasons));
     }
@@ -4523,7 +4536,7 @@ fn cast_rate(
         seconds,
     )?;
     let mut cooldown_reasons = Reasons::new();
-    let limit = cooldown_limit(calc, spell, cx, &mut cooldown_reasons)?;
+    let limit = cooldown_limit(calc, spell, false, cx, &mut cooldown_reasons)?;
     let (value, mut reasons) = rate(
         calc,
         cast_time,
@@ -4600,10 +4613,13 @@ fn throw_count(
 /// the typed ones, [`Poe1Quantity::TypedCooldownRecovery`]; no MORE is
 /// mapped); a recovery of -100% or less is a `cooldown-recovery` reason. No
 /// added cooldown or additional use stat is mapped (each is unmapped, a
-/// reason). `None` without a cooldown.
+/// reason). `None` without a cooldown. `trap`: a trap's `TrapCooldown`
+/// (`CalcOffence.lua` 1301 to 1304), always rounded up to a tick, stored
+/// uses or not (Bear Trap stores 3).
 fn cooldown_limit(
     calc: &mut Calc<'_>,
     spell: &SpellSkill<'_>,
+    trap: bool,
     cx: &QueryContext,
     reasons: &mut Reasons,
 ) -> Result<Option<Valued>, CalcError> {
@@ -4650,7 +4666,7 @@ fn cooldown_limit(
     } else {
         base
     };
-    let cooldown = if spell.stored_uses > 1 {
+    let cooldown = if spell.stored_uses > 1 && !trap {
         cooldown
     } else {
         let tick_rate = phases::constant(calc, "server-tick-rate", 1.0 / SERVER_TICK_TIME)?;

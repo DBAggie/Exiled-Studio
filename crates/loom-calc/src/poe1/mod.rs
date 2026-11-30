@@ -544,6 +544,11 @@ pub enum Poe1Quantity {
     /// list): a `Flag`, read by [`buffs`]' Tailwind while crit recently is
     /// settled true.
     TailwindOnCrit,
+    /// "You and Allies within 6 metres have Tailwind" (earlier "nearby";
+    /// PoB's `ExtraAura` of `Condition:Tailwind`, `ModParser.lua` 2639):
+    /// a `Flag`, read by [`buffs`]' Tailwind (the 1.0 data run: a tree
+    /// pack reads Gathering Winds' line as this stat).
+    HasTailwind,
     /// A minion modifier for golems only ("Golems have #% increased
     /// Maximum Life"; PoB's `MinionModifier` tagged `SkillType.Golem`,
     /// `ModParser.lua` 1137; P6-7b3b): no character field reads it; the
@@ -1822,6 +1827,7 @@ impl core::fmt::Display for Poe1Quantity {
             Self::ReplaceShieldBlock => f.write_str("replace-shield-block"),
             Self::AdrenalineOnKill => f.write_str("adrenaline-on-kill"),
             Self::TailwindOnCrit => f.write_str("tailwind-on-crit"),
+            Self::HasTailwind => f.write_str("has-tailwind"),
             Self::CurseLimitIsMaximumPowerCharges => {
                 f.write_str("curse-limit-is-maximum-power-charges")
             }

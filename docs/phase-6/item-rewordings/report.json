@@ -2,10 +2,11 @@
   "counts": {
     "accepted": 30,
     "accepted-ambiguous": 1,
+    "accepted-pob-differs": 3,
     "rejected-pob-agrees": 3,
-    "rejected-pob-differs": 6,
-    "reworded": 24,
-    "unread": 80
+    "rejected-pob-differs": 4,
+    "reworded": 29,
+    "unread": 75
   },
   "pairs": [
     {
@@ -1066,6 +1067,95 @@
       ]
     },
     {
+      "old": "+#% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+      "current": "+#% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
+      "category": "accepted-pob-differs",
+      "pob_old": [
+        {
+          "name": "CritMultiplier",
+          "type": "BASE",
+          "value": 7,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "actor": "enemy",
+              "type": "ActorCondition",
+              "varList": [
+                "NearbyRareOrUniqueEnemy",
+                "RareOrUnique"
+              ]
+            }
+          ]
+        }
+      ],
+      "pob_current": null
+    },
+    {
+      "old": "Projectiles deal #% increased Damage with Hits against nearby Enemies",
+      "current": "Projectiles deal #% increased Damage with Hits against Enemies within 3 metres",
+      "category": "accepted-pob-differs",
+      "pob_old": [
+        {
+          "name": "Damage",
+          "type": "INC",
+          "value": 7,
+          "flags": 1024,
+          "keywordFlags": 262144,
+          "tags": {}
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "Damage",
+          "type": "INC",
+          "value": 7,
+          "flags": 1024,
+          "keywordFlags": 262144,
+          "tags": [
+            {
+              "ramp": [
+                [
+                  30,
+                  1
+                ],
+                [
+                  30,
+                  0
+                ]
+              ],
+              "type": "DistanceRamp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "old": "#% increased Rarity of Items found",
+      "current": "+#% to Item Rarity",
+      "category": "accepted-pob-differs",
+      "pob_old": [
+        {
+          "name": "LootRarity",
+          "type": "INC",
+          "value": 7,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "LootRarity",
+          "type": "BASE",
+          "value": 7,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
       "old": "#% reduced Mana Reserved",
       "current": "#% increased Mana Reservation Efficiency of Skills",
       "category": "rejected-pob-differs",
@@ -1254,70 +1344,6 @@
           "tags": {}
         }
       ]
-    },
-    {
-      "old": "+#% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
-      "current": "+#% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
-      "category": "rejected-pob-differs",
-      "pob_old": [
-        {
-          "name": "CritMultiplier",
-          "type": "BASE",
-          "value": 7,
-          "flags": 0,
-          "keywordFlags": 0,
-          "tags": [
-            {
-              "actor": "enemy",
-              "type": "ActorCondition",
-              "varList": [
-                "NearbyRareOrUniqueEnemy",
-                "RareOrUnique"
-              ]
-            }
-          ]
-        }
-      ],
-      "pob_current": null
-    },
-    {
-      "old": "Projectiles deal #% increased Damage with Hits against nearby Enemies",
-      "current": "Projectiles deal #% increased Damage with Hits against Enemies within 3 metres",
-      "category": "rejected-pob-differs",
-      "pob_old": [
-        {
-          "name": "Damage",
-          "type": "INC",
-          "value": 7,
-          "flags": 1024,
-          "keywordFlags": 262144,
-          "tags": {}
-        }
-      ],
-      "pob_current": [
-        {
-          "name": "Damage",
-          "type": "INC",
-          "value": 7,
-          "flags": 1024,
-          "keywordFlags": 262144,
-          "tags": [
-            {
-              "ramp": [
-                [
-                  30,
-                  1
-                ],
-                [
-                  30,
-                  0
-                ]
-              ],
-              "type": "DistanceRamp"
-            }
-          ]
-        }
-      ]
     }
   ],
   "lines": [
@@ -1383,7 +1409,8 @@
     },
     {
       "line": "+36% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
-      "category": "unread",
+      "category": "reworded",
+      "reworded": "+36% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
       "pob": [
         {
           "name": "CritMultiplier",
@@ -1406,7 +1433,8 @@
     },
     {
       "line": "+40% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
-      "category": "unread",
+      "category": "reworded",
+      "reworded": "+40% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
       "pob": [
         {
           "name": "CritMultiplier",
@@ -1448,7 +1476,8 @@
     },
     {
       "line": "11% increased Rarity of Items found",
-      "category": "unread",
+      "category": "reworded",
+      "reworded": "+11% to Item Rarity",
       "pob": [
         {
           "name": "LootRarity",
@@ -1497,7 +1526,8 @@
     },
     {
       "line": "21% increased Rarity of Items found",
-      "category": "unread",
+      "category": "reworded",
+      "reworded": "+21% to Item Rarity",
       "pob": [
         {
           "name": "LootRarity",
@@ -2644,7 +2674,8 @@
     },
     {
       "line": "Projectiles deal 20% increased Damage with Hits against nearby Enemies",
-      "category": "unread",
+      "category": "reworded",
+      "reworded": "Projectiles deal 20% increased Damage with Hits against Enemies within 3 metres",
       "pob": [
         {
           "name": "Damage",

@@ -132,6 +132,10 @@ pub const TAILWIND_INPUT: &str = "buffTailwind";
 /// agent list), mapped to [`Poe1Quantity::TailwindOnCrit`].
 pub const TAILWIND_ON_CRIT_STAT: &str = "tailwind_if_have_crit_recently";
 
+/// "You and Allies within 6 metres have Tailwind", mapped to
+/// [`Poe1Quantity::HasTailwind`] (the 1.0 data run).
+pub const TAILWIND_AURA_STAT: &str = "display_monster_has_tailwind_aura";
+
 /// Tailwind's increased action speed (`CalcPerform.lua` 734).
 pub const TAILWIND_ACTION_SPEED: f64 = 8.0;
 
@@ -487,6 +491,7 @@ fn tailwind(
             input: TAILWIND_INPUT.to_owned(),
         },
         Ok(false) => match super::stacks::grants_tailwind(ingest)
+            .or_else(|| flag_source(ingest, Poe1Quantity::HasTailwind))
             .or_else(|| tailwind_on_crit(settled, ingest))
         {
             Some(source) => source,
@@ -510,6 +515,20 @@ fn tailwind(
         conditions: Conditions::none(),
         source,
     });
+}
+
+/// The source of an unconditional `quantity` flag that is on.
+fn flag_source(ingest: &Ingest<'_>, quantity: Poe1Quantity) -> Option<Source> {
+    ingest
+        .effects()
+        .iter()
+        .find(|e| {
+            e.quantity == Quantity::Poe1(quantity)
+                && e.op == Op::Flag
+                && e.value != 0.0
+                && e.conditions == Conditions::none()
+        })
+        .map(|e| e.source.clone())
 }
 
 /// "You have Tailwind if you have dealt a Critical Strike Recently" (the
@@ -930,8 +949,9 @@ mod tests {
                 || (id.contains("tailwind")
                     && !TAILWIND_EFFECT_STATS.contains(&id)
                     // Tailwind on a crit recently is read here (the agent
-                    // list).
-                    && id != TAILWIND_ON_CRIT_STAT)
+                    // list), and the Tailwind aura (the 1.0 data run).
+                    && id != TAILWIND_ON_CRIT_STAT
+                    && id != TAILWIND_AURA_STAT)
                 // Adrenaline on kill is read here (P6-11ih); Adrenaline when
                 // leech is removed is `NoEffect` (PoB applies no mod of its
                 // line; open items S8).

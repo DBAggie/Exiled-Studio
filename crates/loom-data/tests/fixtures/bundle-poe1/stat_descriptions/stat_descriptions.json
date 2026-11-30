@@ -279,6 +279,36 @@
      "text": "{0:+d} first half\n{1:+d} second half"
     }
    ]
+  },
+  {
+   "handed": false,
+   "line": 19,
+   "name": null,
+   "off_hand_stats": null,
+   "stats": [
+    "test_nearby_enemies_all_resistances"
+   ],
+   "variants": [
+    {
+     "conditions": [
+      {
+       "kind": "range",
+       "max": null,
+       "min": null
+      }
+     ],
+     "flags": [],
+     "handlers": [],
+     "line": 20,
+     "placeholders": [
+      {
+       "format": "",
+       "index": 0
+      }
+     ],
+     "text": "Enemies within 6 metres have {0}% to all Resistances"
+    }
+   ]
   }
  ],
  "file_flags": [],

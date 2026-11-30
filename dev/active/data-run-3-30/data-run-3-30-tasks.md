@@ -31,9 +31,10 @@ Last Updated: 2026-11-30
   - not ported (no slice field): the area of effect's client integer stages.
   Result with the register re-baselined: public unexpected differences 444 to 34; builds without a difference 467 to 520; corpus 0. Left:
   - [x] the timeless jewels' lines (maintainer 2026-11-30: a table from 3.29): `tools/timeless/keystones.json`, `bundle/timeless.rs`; builds without a difference 520 to 532;
-  - custom "Nearby" lines (maintainer 2026-11-30: "Extend rewordings"): ADR-015 Amendment 5 drafted, proposed (custom and config lines); 9 "nearby" pairs accepted for item lines, 2 rejected; the custom side waits for the amendment's acceptance. PoB's parse export keeps nested values now;
-  - minion energy shield (`EnergyShieldRatioOfLife`, the floor, a spectre's table; `CalcPerform.lua` 1204-1210);
-  - Bloodrend's Fleshrend debuff;
-  - EHP (6 fields), Bear Trap's speed, Tempest Shield's mana unreserved, the rest of the 34.
+  - [x] custom "Nearby" lines: ADR-015 Amendment 5 accepted 2026-11-30 ("I accept any rewording that was necessary"), applied to custom and config lines; 9 "nearby" pairs plus 3 accepted over PoB's differing parse (`pob_differs`); a pattern for "#% more Maximum Physical Attack Damage" (3.30's Viscera stats);
+  - [x] more v2.69.0 ports: a trap's throwing rate capped by its cooldown (always rounded up to a tick); a disabled skill (Tempest Shield without a shield) reserves nothing; EHP's per-hit clamp only with missing life; "You and Allies within 6 metres have Tailwind" grants Tailwind (a tree pack reads Gathering Winds' line so); `skill_is_spell_totemified` in `skill_no_output`;
+  - [x] the register: 4 + 8 more entries rebaselined, 6 breakdown entries added (DIV-1259 to DIV-1264, the Q11 difference printed to one decimal);
+  - Result: public and corpus **0 unexpected differences**; builds without a difference 555. Three builds still miss their fixture targets: `ice-nova-void-beacon-occultist.xml` (tree packs lack the 3.30 node's passive buff: 13 ascendancy aura lines unread on 3_29, 14 on 3_25), `ice-nova-item-increased-critical-damage-witch.xml` (an ambiguous item line), `life-mastery-life-modifier-plate-templar.xml`;
+  - minion energy shield (`EnergyShieldRatioOfLife`), Bloodrend's Fleshrend debuff, Putrid Seed growth: no public difference shows them; still to port.
 - [ ] D6: the signed bundle (the maintainer signs); `patches.json`'s row for 26856720; the bench.
 - [ ] D7: docs and the report `docs/release/data-run-3-30.md`.

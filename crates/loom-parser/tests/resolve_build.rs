@@ -558,6 +558,7 @@ fn custom_modifier_lines_should_be_resolved_alone_without_a_base() {
         "+1 first half",
         "20% more Damage",
         "Nothing like this 7",
+        "Nearby Enemies have -10% to all Resistances",
     ];
     let pending = || -> Vec<_> {
         texts
@@ -641,6 +642,12 @@ fn custom_modifier_lines_should_be_resolved_alone_without_a_base() {
         }),
         // No template, no pattern, a digit: still a reason.
         unresolved(UnresolvedReason::NoTemplate),
+        // An older wording the reviewed table accepts, read in 3.30's
+        // (ADR-015 Amendment 5).
+        stats(
+            vec![exact("test_nearby_enemies_all_resistances", -10)],
+            Some(Adapted::Reworded),
+        ),
     ];
     let set = b.config.sets.typed().next().unwrap();
     for blk in &set.custom_modifiers {

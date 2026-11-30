@@ -8387,6 +8387,14 @@ pub const ROWS: &[Row] = &[
         )],
     ),
     ("dexterity_+%", &[(DEX, Op::Increased, 1.0)]),
+    // The 1.0 data run: "You and Allies within 6 metres have Tailwind"
+    // (`ModParser.lua` 2639: an `ExtraAura` of `Condition:Tailwind`;
+    // `poe1::buffs`). A tree pack reads Gathering Winds' line as it; on
+    // the game's own tree the node grants Tailwind by its Gale Force stat.
+    (
+        "display_monster_has_tailwind_aura",
+        &[(Quantity::Poe1(Poe1Quantity::HasTailwind), Op::Flag, 1.0)],
+    ),
     (
         "elemental_damage_%_to_add_as_chaos",
         &[
@@ -13037,7 +13045,7 @@ impl StatMapping for Poe1Mapping {
         let TypedResolution::CustomPattern { pattern, value } = resolution else {
             return TypedMap::Unhandled;
         };
-        let Some(&(_, quantity, op)) = CUSTOM_PATTERNS
+        let Some(&(_, quantity, op, flags)) = CUSTOM_PATTERNS
             .iter()
             .find(|(name, ..)| *name == pattern.as_str())
         else {
@@ -13050,27 +13058,47 @@ impl StatMapping for Poe1Mapping {
             quantity,
             op,
             value,
-            conditions: Conditions::none(),
+            conditions: Conditions::none().with_all(flags),
             source: source.clone(),
         }])
     }
 }
 
 /// The curated custom-line patterns' effects, by name (PoB's mod for each:
-/// `CritChance` BASE, `BlockChance` MORE, `Damage` MORE, `SpellBlockChance`
-/// MORE, from its parse of the line; `docs/phase-3/custom-lines.md`).
-pub const CUSTOM_PATTERNS: &[(&str, Quantity, Op)] = &[
+/// `CritChance` BASE, `BlockChance` MORE, `Damage` MORE, `MaxPhysicalDamage`
+/// MORE on attacks, `SpellBlockChance` MORE, from its parse of the line;
+/// `docs/phase-3/custom-lines.md`), and the flags of its tags.
+pub const CUSTOM_PATTERNS: &[(&str, Quantity, Op, Flags)] = &[
     (
         "base-critical-strike-chance",
         Quantity::CritChance,
         Op::Base,
+        Flags::NONE,
     ),
-    ("more-block-chance", Quantity::BlockChance, Op::More),
-    ("more-damage", Quantity::Damage, Op::More),
+    (
+        "more-block-chance",
+        Quantity::BlockChance,
+        Op::More,
+        Flags::NONE,
+    ),
+    ("more-damage", Quantity::Damage, Op::More, Flags::NONE),
+    // The 1.0 data run: "#% more/less Maximum Physical Attack Damage", PoB's
+    // `MaxPhysicalDamage` MORE tagged `SkillType.Attack`, as Ryuslatha's
+    // stat maps (physical damage's maximum, attacks only).
+    (
+        "more-maximum-physical-attack-damage",
+        Quantity::Poe1(Poe1Quantity::BoundDamage(
+            Some(DamageType::Physical),
+            Bound::Max,
+        )),
+        Op::More,
+        Flags::ATTACK,
+    ),
     (
         "more-spell-block-chance",
         Quantity::Poe1(Poe1Quantity::SpellBlockChance),
         Op::More,
+        Flags::NONE,
     ),
     // The agent list: "Punishment has #% increased/reduced Curse Effect",
     // PoB's `CurseEffect` INC with the `SkillName` Punishment (`ModParser.lua`
@@ -13080,6 +13108,7 @@ pub const CUSTOM_PATTERNS: &[(&str, Quantity, Op)] = &[
         "punishment-curse-effect",
         Quantity::Poe1(Poe1Quantity::NamedSkillEffect(6)),
         Op::Increased,
+        Flags::NONE,
     ),
 ];
 

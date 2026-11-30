@@ -486,16 +486,15 @@ fn hits_to_die(
             pools.energy_shield = (pools.energy_shield + gains.energy_shield * (mult - 1.0))
                 .min(mult * ch.energy_shield);
         }
-        if clamp {
-            // `min(life + missing% x (unreserved - life) / 100, recoverable)`
-            // (2661 to 2663; P6-11hm), the clamp alone at 0.
-            if pools.life > 0.0 {
-                pools.life =
-                    (pools.life + gains.missing_life * (ch.life - pools.life) / 100.0).min(ch.life);
-            }
-            if pools.mana > 0.0 {
-                pools.mana = pools.mana.min(ch.mana);
-            }
+        // `min(life + missing% x (unreserved - life) / 100, recoverable)`
+        // (2735 to 2737; P6-11hm). PoB v2.69.0 applies it only when the
+        // missing share is not 0 (`(MissingLifeBeforeEnemyHit or 0) ~= 0`);
+        // v2.67.2 also clamped life and mana to their caps at 0, a true value
+        // in Lua. Missing mana before a hit is not modelled (always 0), so
+        // mana is never clamped here.
+        if clamp && gains.missing_life != 0.0 && pools.life > 0.0 {
+            pools.life =
+                (pools.life + gains.missing_life * (ch.life - pools.life) / 100.0).min(ch.life);
         }
         let (next, over) = reduce(pools, &damage, ch);
         pools = next;

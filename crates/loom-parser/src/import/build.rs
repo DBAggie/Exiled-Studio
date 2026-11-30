@@ -294,6 +294,20 @@ impl<'d, 'b> Resolver<'d, 'b> {
                 adapted: None,
             };
         }
+        // ADR-015 Amendment 5 (accepted 2026-11-30): a line still unread is
+        // read again in the reviewed table's current wording, as an item
+        // line is (Amendment 3), before it can be a note.
+        if let Some(current) = super::poe1::reword::reword(text)
+            && let LineResolution::Resolved {
+                result: result @ Resolved::Stats(_),
+                ..
+            } = self.resolve_custom_stats(index, &current)
+        {
+            return LineResolution::Resolved {
+                result,
+                adapted: Some(Adapted::Reworded),
+            };
+        }
         if resolution != LineResolution::Unresolved(UnresolvedReason::NoTemplate) {
             return resolution;
         }

@@ -74,6 +74,15 @@ pub const PATTERNS: &[Pattern] = &[
         less: Some("% less damage"),
         signed: false,
     },
+    // The 1.0 data run: 3.30's Viscera mods carry the line's stat in two
+    // forms, so a custom line no longer settles on Ryuslatha's.
+    Pattern {
+        name: "more-maximum-physical-attack-damage",
+        prefix: "",
+        more: "% more maximum physical attack damage",
+        less: Some("% less maximum physical attack damage"),
+        signed: false,
+    },
     Pattern {
         name: "more-spell-block-chance",
         prefix: "",

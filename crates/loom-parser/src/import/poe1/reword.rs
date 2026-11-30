@@ -30,6 +30,13 @@ pub struct Pair {
     /// Why it is accepted or rejected (absent for a candidate).
     #[serde(default)]
     pub why: String,
+    /// An accepted pair PoB parses differently (it does not read the
+    /// current wording, or reads it otherwise), and why the pair holds
+    /// anyway: the maintainer's acceptance (2026-11-30, "I accept any
+    /// rewording that was necessary") and the game's evidence, such as the
+    /// same stat ID in both builds' descriptions. Empty for every other pair.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub pob_differs: String,
 }
 
 /// The table's lists.

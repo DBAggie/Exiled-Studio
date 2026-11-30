@@ -60,6 +60,12 @@ Nearby Enemies have -7% to all Resistances
 Enemies within 6 metres have -7% to all Resistances
 Nearby Enemies have -7% to Cold Resistance
 Enemies within 6 metres have -7% to Cold Resistance
++7% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby
++7% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres
+Projectiles deal 7% increased Damage with Hits against nearby Enemies
+Projectiles deal 7% increased Damage with Hits against Enemies within 3 metres
+7% increased Rarity of Items found
++7% to Item Rarity
 7% reduced Mana Reserved
 7% increased Mana Reservation Efficiency of Skills
 7% increased Mana Cost Efficiency of Attacks
@@ -74,10 +80,6 @@ Trigger Level 7 Poacher's Mark when you Hit a Rare or Unique Enemy
 Trigger Level 7 Poacher's Mark when you Hit a Rare or Unique Enemy and have no Mark
 +7 Life gained on Kill
 Gain 7 Life per Enemy Killed
-+7% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby
-+7% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres
-Projectiles deal 7% increased Damage with Hits against nearby Enemies
-Projectiles deal 7% increased Damage with Hits against Enemies within 3 metres
 (30-40)% increased Elemental Damage with Hits and Ailments for each type of Elemental Ailment on Enemy
 (38-40)% increased Mana Cost Efficiency of Attacks
 (6-10)% chance to Dodge Spell Hits while moving

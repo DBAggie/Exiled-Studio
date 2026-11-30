@@ -122,8 +122,8 @@ For PoE1 item lines and custom modifier lines:
 - Tests: `resolve::tests::resolve_sign_added_should_read_an_unsigned_value_where_the_format_forces_a_sign`; evidence in `docs/ui/b2-data/item-evidence.md`, "Signs the game's description forces".
 
 
-## Amendment 5 (2026-11-30, proposed): Reviewed rewordings for custom and config lines
-Proposed by the agent in the 1.0 data run (`dev/active/data-run-3-30/`, D5b), at the maintainer's choice of 2026-11-30 ("Extend rewordings"). It is not in force until the maintainer accepts it.
+## Amendment 5 (2026-11-30, accepted 2026-11-30): Reviewed rewordings for custom and config lines
+Proposed by the agent in the 1.0 data run (`dev/active/data-run-3-30/`, D5b), at the maintainer's choice of 2026-11-30 ("Extend rewordings"); accepted by the maintainer the same day ("I accept any rewording that was necessary").
 
 ### Context
 3.30 (Steam build 26856720) rewrites many descriptions that said "Nearby": "Nearby Enemies have -10% to all Resistances" and its kin now read otherwise. PoB v2.69.0 still reads the old text. That text is common in custom modifier blocks and in the legacy `customMods` config input, where players type an aura's or a buff's effect, and in this project's own mechanic fixtures.
@@ -133,7 +133,7 @@ Amendment 3's reviewed rewordings apply to item lines only. Amendment 2 left cus
 ### Decision
 - **Amendment 3's table and its rules apply to custom modifier lines and to the lines of the `customMods` input too** (Amendment 2's sources `custom-modifier` and `config-input-line`). A custom line that no description reads, and that is neither a note nor a pattern, is looked up in `tools/rewordings/items.json`. If an accepted pair matches, it is read again in the current wording with the tolerance `reworded`, as an item line is.
 - **The same acceptance rule.** A pair is accepted only when the pinned PoB parses both wordings, at the same numbers, into identical mods with no text left over (`loom-parity-cli item-rewordings check`), and a review finds the change one of wording alone. A "Nearby" line whose 3.30 wording changed the mechanic (a radius where "nearby" was an aura's area, say) is rejected with its reason.
-- **The order is unchanged.** Exact matching comes first, then Amendment 2's notes and patterns, then the rewording. A line that reads otherwise is never reworded.
+- **The order.** Exact matching comes first (with the case and sign tolerances), then Amendment 2's patterns, then the rewording, then the note rule. A line that reads otherwise is never reworded. A line the table rewords is never a note, which is for lines nothing reads.
 - **No contract change.** `reworded` already exists (Amendment 3) and already names a custom line's source.
 
 ### Consequences

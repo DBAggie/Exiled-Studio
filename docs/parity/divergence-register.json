@@ -1103,8 +1103,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": 852.59400084925,
-      "successor_value": 849.705003836207,
+      "oracle_value": 852.3452135715,
+      "successor_value": 849.4570595689655,
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73. It shows the weapon's own rate only, and does not separate a floored from an unfloored attack time (both 1.7241) (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -1113,7 +1113,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-13",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": 852.59400084925,
+          "successor_value": 849.705003836207,
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0047",
@@ -1143,8 +1153,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": "852.6",
-      "successor_value": "849.7",
+      "oracle_value": "852.3",
+      "successor_value": "849.5",
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73. It shows the weapon's own rate only, and does not separate a floored from an unfloored attack time (both 1.7241) (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -1153,7 +1163,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-13",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": "852.6",
+          "successor_value": "849.7",
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0049",
@@ -2987,8 +3007,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": 109.027150546875,
-      "successor_value": 108.97266421476762,
+      "oracle_value": 108.956639859375,
+      "successor_value": 108.90218876499252,
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -2997,7 +3017,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-18",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": 109.027150546875,
+          "successor_value": 108.97266421476762,
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0127",
@@ -3307,8 +3337,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": 109.027150546875,
-      "successor_value": 108.97266421476762,
+      "oracle_value": 108.956639859375,
+      "successor_value": 108.90218876499252,
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -3317,7 +3347,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-18",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": 109.027150546875,
+          "successor_value": 108.97266421476762,
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0140",
@@ -4037,8 +4077,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": 852.59400084925,
-      "successor_value": 849.705003836207,
+      "oracle_value": 852.3452135715,
+      "successor_value": 849.4570595689655,
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -4047,7 +4087,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-18",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": 852.59400084925,
+          "successor_value": 849.705003836207,
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0168",
@@ -5549,8 +5599,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": 109.027150546875,
-      "successor_value": 108.97266421476762,
+      "oracle_value": 108.956639859375,
+      "successor_value": 108.90218876499252,
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -5559,7 +5609,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-18",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": 109.027150546875,
+          "successor_value": 108.97266421476762,
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0240",
@@ -6169,8 +6229,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": 852.59400084925,
-      "successor_value": 849.705003836207,
+      "oracle_value": 852.3452135715,
+      "successor_value": 849.4570595689655,
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -6179,7 +6239,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-18",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": 852.59400084925,
+          "successor_value": 849.705003836207,
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0264",
@@ -6579,8 +6649,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": 1.09027150546875,
-      "successor_value": 1.0897266421476763,
+      "oracle_value": 1.08956639859375,
+      "successor_value": 1.0890218876499251,
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -6589,7 +6659,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-18",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": 1.09027150546875,
+          "successor_value": 1.0897266421476763,
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0280",
@@ -7201,8 +7281,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": 493.899288896875,
-      "successor_value": 492.22572144396554,
+      "oracle_value": 493.7579324890625,
+      "successor_value": 492.08484401939654,
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -7211,7 +7291,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-20",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": 493.899288896875,
+          "successor_value": 492.22572144396554,
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0310",
@@ -7241,8 +7331,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": 493.899288896875,
-      "successor_value": 492.22572144396554,
+      "oracle_value": 493.7579324890625,
+      "successor_value": 492.08484401939654,
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -7251,7 +7341,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-20",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": 493.899288896875,
+          "successor_value": 492.22572144396554,
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0312",
@@ -7261,8 +7361,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": 493.899288896875,
-      "successor_value": 492.22572144396554,
+      "oracle_value": 493.7579324890625,
+      "successor_value": 492.08484401939654,
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -7271,7 +7371,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-20",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": 493.899288896875,
+          "successor_value": 492.22572144396554,
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0313",
@@ -7281,8 +7391,8 @@
       "comparison": {
         "type": "exact"
       },
-      "oracle_value": "493.9",
-      "successor_value": "492.2",
+      "oracle_value": "493.8",
+      "successor_value": "492.1",
       "kind": "game-truth",
       "evidence": [
         "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
@@ -7291,7 +7401,17 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-20",
-      "status": "accepted"
+      "status": "accepted",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "oracle_tag": "v2.67.2",
+          "oracle_value": "493.9",
+          "successor_value": "492.2",
+          "change": "rebaselined",
+          "why": "PoB v2.69.0 and the 3.30 data (Steam build 26856720) moved the values; the difference keeps its sign and size, from this entry's cause, so the values are measured again (the 1.0 data run, D5a; docs/parity/README.md, \"Format 2\")."
+        }
+      ]
     },
     {
       "id": "DIV-0314",
@@ -24011,6 +24131,132 @@
       ],
       "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
       "added": "2026-11-28",
+      "status": "accepted"
+    },
+    {
+      "id": "DIV-1259",
+      "mechanic": "A weapon's attack rate: the attack time in integer milliseconds, floored after local increased attack speed, rate 1000 / ms (Q11); PoB rounds the base rate and the local rate to two decimals. The registered value also carries the skill's attack speed multiplier and global modifiers in PoB's order; it holds only if open question Q12 confirms that order. The breakdown prints TotalDPS to one decimal, which now rounds the two values apart.",
+      "fixture": "smite-templar.xml",
+      "field": "/breakdowns/TotalDPS/2",
+      "comparison": {
+        "type": "exact"
+      },
+      "oracle_value": "109.0",
+      "successor_value": "108.9",
+      "kind": "game-truth",
+      "evidence": [
+        "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73. It shows the weapon's own rate only, and does not separate a floored from an unfloored attack time (both 1.7241) (docs/phase-3/attack-hits.md, \"The switch\")",
+        "Mark_GGG, Reddit questions thread 2020-01-29: weapons have an attack time in ms; 625 / 1.23 = 508 ms, rounded down to an integer value; attacks per second 1000 / ms, rounded only for the tooltip (https://devtrackers.gg/pathofexile/p/bc0f1173-questions-thread-january-29-2020)",
+        "This fixture's weapon has no local attack speed: the difference is the base rate 1000 / 667 = 1.4993 against PoB's exported round(1000 / 667, 2) = 1.50, supported by the tooltip (not PoB's 1.50 x 1.15) and the developer's 1000 / ms",
+        "The same difference as DIV-0002 (/main_output/TotalDPS), printed to one decimal (the 1.0 data run, D5b)."
+      ],
+      "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
+      "added": "2026-11-30",
+      "status": "accepted"
+    },
+    {
+      "id": "DIV-1260",
+      "mechanic": "A weapon's attack rate: the attack time in integer milliseconds, floored after local increased attack speed, rate 1000 / ms (Q11); PoB rounds the base rate and the local rate to two decimals. The registered value also carries the skill's attack speed multiplier and global modifiers in PoB's order; it holds only if open question Q12 confirms that order. The breakdown prints TotalDPS to one decimal, which now rounds the two values apart.",
+      "fixture": "smite-melee-physical-area-hit-templar.xml",
+      "field": "/breakdowns/TotalDPS/2",
+      "comparison": {
+        "type": "exact"
+      },
+      "oracle_value": "77.7",
+      "successor_value": "77.6",
+      "kind": "game-truth",
+      "evidence": [
+        "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73. It shows the weapon's own rate only, and does not separate a floored from an unfloored attack time (both 1.7241) (docs/phase-3/attack-hits.md, \"The switch\")",
+        "Mark_GGG, Reddit questions thread 2020-01-29: weapons have an attack time in ms; 625 / 1.23 = 508 ms, rounded down to an integer value; attacks per second 1000 / ms, rounded only for the tooltip (https://devtrackers.gg/pathofexile/p/bc0f1173-questions-thread-january-29-2020)",
+        "This fixture's weapon has no local attack speed: the difference is the base rate 1000 / 667 = 1.4993 against PoB's exported round(1000 / 667, 2) = 1.50, supported by the tooltip (not PoB's 1.50 x 1.15) and the developer's 1000 / ms",
+        "The same difference as DIV-0013 (/main_output/TotalDPS), printed to one decimal (the 1.0 data run, D5b)."
+      ],
+      "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
+      "added": "2026-11-30",
+      "status": "accepted"
+    },
+    {
+      "id": "DIV-1261",
+      "mechanic": "A weapon's attack rate: the attack time in integer milliseconds, floored after local increased attack speed, rate 1000 / ms (Q11); PoB rounds the base rate and the local rate to two decimals. The registered value also carries the skill's attack speed multiplier and global modifiers in PoB's order; it holds only if open question Q12 confirms that order. The breakdown prints TotalDPS to one decimal, which now rounds the two values apart.",
+      "fixture": "smite-shield-templar.xml",
+      "field": "/breakdowns/TotalDPS/2",
+      "comparison": {
+        "type": "exact"
+      },
+      "oracle_value": "85.4",
+      "successor_value": "85.3",
+      "kind": "game-truth",
+      "evidence": [
+        "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
+        "Mark_GGG, Reddit questions thread 2020-01-29: weapons have an attack time in ms, rounded down to an integer value; attacks per second 1000 / ms (https://devtrackers.gg/pathofexile/p/bc0f1173-questions-thread-january-29-2020)",
+        "Loom fixture smite-shield-templar.xml (P6-11a): Speed and hit DPS -0.050% from the weapon's floored attack time; the shield rows (block, spell block, elemental resistances, physical attack damage) match PoB",
+        "The same difference as DIV-0101 (/main_output/TotalDPS), printed to one decimal (the 1.0 data run, D5b)."
+      ],
+      "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
+      "added": "2026-11-30",
+      "status": "accepted"
+    },
+    {
+      "id": "DIV-1262",
+      "mechanic": "A weapon's attack rate: the attack time in integer milliseconds, floored after local increased attack speed, rate 1000 / ms (Q11); PoB rounds the base rate and the local rate to two decimals. The registered value also carries the skill's attack speed multiplier and global modifiers in PoB's order; it holds only if open question Q12 confirms that order. The breakdown prints TotalDPS to one decimal, which now rounds the two values apart.",
+      "fixture": "cost-attack-life-share-smite-templar.xml",
+      "field": "/breakdowns/TotalDPS/2",
+      "comparison": {
+        "type": "exact"
+      },
+      "oracle_value": "109.0",
+      "successor_value": "108.9",
+      "kind": "game-truth",
+      "evidence": [
+        "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
+        "Mark_GGG, Reddit questions thread 2020-01-29: weapons have an attack time in ms, rounded down to an integer value; attacks per second 1000 / ms (https://devtrackers.gg/pathofexile/p/bc0f1173-questions-thread-january-29-2020)",
+        "Loom fixture cost-attack-life-share-smite-templar.xml (P6-10b part 8): smite-templar.xml with an attack life share; Smite's main-hand rate in floored milliseconds (Q11, as smite-templar.xml's registered entries) carried into Speed, the hit's DPS, and the costs per second; the costs themselves equal PoB's.",
+        "The same difference as DIV-0274 (/main_output/TotalDPS), printed to one decimal (the 1.0 data run, D5b)."
+      ],
+      "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
+      "added": "2026-11-30",
+      "status": "accepted"
+    },
+    {
+      "id": "DIV-1263",
+      "mechanic": "A weapon's attack rate: the attack time in integer milliseconds, floored after local increased attack speed, rate 1000 / ms (Q11); PoB rounds the base rate and the local rate to two decimals. The registered value also carries the skill's attack speed multiplier and global modifiers in PoB's order; it holds only if open question Q12 confirms that order. The breakdown prints TotalDPS to one decimal, which now rounds the two values apart.",
+      "fixture": "smite-pride-aura-effect-templar.xml",
+      "field": "/breakdowns/TotalDPS/2",
+      "comparison": {
+        "type": "exact"
+      },
+      "oracle_value": "111.5",
+      "successor_value": "111.4",
+      "kind": "game-truth",
+      "evidence": [
+        "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
+        "Mark_GGG, Reddit questions thread 2020-01-29: weapons have an attack time in ms, rounded down to an integer value; attacks per second 1000 / ms (https://devtrackers.gg/pathofexile/p/bc0f1173-questions-thread-january-29-2020)",
+        "Loom fixture smite-pride-aura-effect-templar.xml (P6-11gn): a named skill's effect (Pride's aura effect, Vulnerability's curse effect) on the base fixture; every other field matches PoB; the weapon's attack time floored to whole milliseconds, as the base fixture",
+        "The same difference as DIV-0510 (/main_output/TotalDPS), printed to one decimal (the 1.0 data run, D5b)."
+      ],
+      "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
+      "added": "2026-11-30",
+      "status": "accepted"
+    },
+    {
+      "id": "DIV-1264",
+      "mechanic": "A weapon's attack rate: the attack time in integer milliseconds, floored after local increased attack speed, rate 1000 / ms (Q11); PoB rounds the base rate and the local rate to two decimals. The registered value also carries the skill's attack speed multiplier and global modifiers in PoB's order; it holds only if open question Q12 confirms that order. The breakdown prints TotalDPS to one decimal, which now rounds the two values apart.",
+      "fixture": "smite-blocked-recently-no-effect-templar.xml",
+      "field": "/breakdowns/TotalDPS/2",
+      "comparison": {
+        "type": "exact"
+      },
+      "oracle_value": "109.0",
+      "successor_value": "108.9",
+      "kind": "game-truth",
+      "evidence": [
+        "In-game weapon tooltip, maintainer, 2026-11-12: Siege Axe (667 ms) with 15% increased attack speed shows 1.72; PoB's model gives round(1.50 x 1.15, 2) = 1.73 (docs/phase-3/attack-hits.md, \"The switch\")",
+        "Mark_GGG, Reddit questions thread 2020-01-29: weapons have an attack time in ms, rounded down to an integer value; attacks per second 1000 / ms (https://devtrackers.gg/pathofexile/p/bc0f1173-questions-thread-january-29-2020)",
+        "Loom fixture smite-blocked-recently-no-effect-templar.xml (P6-11g): Speed and hit DPS -0.050% from the weapon's floored attack time; the armour if Blocked Recently (through the config's Blocked an Attack Recently) and every no-effect line match PoB",
+        "The same difference as DIV-0126 (/main_output/TotalDPS), printed to one decimal (the 1.0 data run, D5b)."
+      ],
+      "test": "crates/loom-calc/tests/attack.rs::the_weapons_attack_time_should_be_floored_to_whole_milliseconds",
+      "added": "2026-11-30",
       "status": "accepted"
     }
   ]

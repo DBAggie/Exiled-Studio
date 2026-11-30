@@ -5724,8 +5724,10 @@ fn one_skill(
     }
     // A skill that requires a shield is disabled without one in the off
     // hand (`CalcActiveSkill.lua` 269 to 273): no buff, its supports' none
-    // (`CalcPerform.lua` 2227 skips a disabled skill's buffs), but it still
-    // reserves (the reservation loop, 1939, does not check; P6-9e).
+    // (`CalcPerform.lua` 2306 skips a disabled skill's buffs), and since PoB
+    // v2.69.0 no reservation either (the reservation loop, 2064, checks
+    // `skillFlags.disable`; v2.67.2's, 1940, did not, and P6-9e followed it).
+    // The game cannot use the skill, so it reserves nothing.
     if s.types.contains("RequiresShield") {
         let disabled = match super::collect::hands(input).off_hand {
             super::collect::Held::Shield => false,
@@ -5741,7 +5743,6 @@ fn one_skill(
             | super::collect::Held::Other => true,
         };
         if disabled {
-            reservation(s, &active_source, totals, ingest);
             return;
         }
     }

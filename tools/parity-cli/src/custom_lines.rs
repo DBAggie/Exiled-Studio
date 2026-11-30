@@ -78,6 +78,14 @@ pub const PATTERN_MODS: &[(&str, &str, &str, Option<&str>)] = &[
     ("base-critical-strike-chance", "CritChance", "BASE", None),
     ("more-block-chance", "BlockChance", "MORE", None),
     ("more-damage", "Damage", "MORE", None),
+    // The 1.0 data run: PoB's `MaxPhysicalDamage` MORE, tagged
+    // `SkillType.Attack` (`skillType` 1).
+    (
+        "more-maximum-physical-attack-damage",
+        "MaxPhysicalDamage",
+        "MORE",
+        Some("skillType:1"),
+    ),
     ("more-spell-block-chance", "SpellBlockChance", "MORE", None),
     // The agent list: PoB's `CurseEffect` INC with the `SkillName` Punishment
     // (the fixture `ice-nova-punishment-curse-effect-witch.xml` shows its
@@ -90,9 +98,22 @@ pub const PATTERN_MODS: &[(&str, &str, &str, Option<&str>)] = &[
     ),
 ];
 
-/// Whether PoB's tags are none, or with `skill` only its `SkillName` tag
+/// Whether PoB's tags are none, with `skill` only its `SkillName` tag, or
+/// with `skillType:<n>` only that `SkillType` tag
 /// (`includeTransfigured` either way).
 fn tags_agree(tags: &serde_json::Value, skill: Option<&str>) -> bool {
+    // `skillType:<n>`: PoB's `SkillType` tag with that number alone.
+    if let Some(n) = skill.and_then(|s| s.strip_prefix("skillType:")) {
+        let tags: Vec<&serde_json::Value> = match tags {
+            serde_json::Value::Array(a) => a.iter().collect(),
+            serde_json::Value::Object(o) => o.values().collect(),
+            _ => return false,
+        };
+        return matches!(tags.as_slice(), [t]
+            if t.get("type").and_then(serde_json::Value::as_str) == Some("SkillType")
+                && t.get("skillType").and_then(serde_json::Value::as_i64).map(|v| v.to_string()).as_deref() == Some(n)
+                && t.as_object().is_some_and(|o| o.len() == 2));
+    }
     let tags: Vec<&serde_json::Value> = match tags {
         serde_json::Value::Array(a) => a.iter().collect(),
         serde_json::Value::Object(o) => o.values().collect(),

@@ -9,10 +9,13 @@
 //! the unmapped gem stats of the skill sweep, the public builds, and the
 //! corpus (`docs/phase-6/skill-data.md`). Each is `NoEffect`
 //! ([`super::mapping::Poe1Mapping`]). A stat the game reads that PoB does
-//! not is a difference shared with the oracle: none is known.
+//! not is a difference shared with the oracle: none is known. The 1.0 data
+//! run checked the list against PoB v2.69.0 (none named) and added 3.30's
+//! `skill_is_spell_totemified` (Spell Totem; only in the skills' constant
+//! stat lists, `Data/Skills/sup_str.lua` and `other.lua`).
 
 /// The stats, sorted (a test).
-pub const STATS: [&str; 153] = [
+pub const STATS: [&str; 154] = [
     "action_ignores_crit_tracking",
     "active_skill_additional_projectiles_fire_parallel_x_dist",
     "active_skill_area_of_effect_description_mode",
@@ -126,6 +129,7 @@ pub const STATS: [&str; 153] = [
     "skill_angle_+%_in_sand_stance",
     "skill_can_fire_wand_projectiles",
     "skill_display_single_base_projectile",
+    "skill_is_spell_totemified",
     "skill_maximum_travel_distance_+%",
     "skill_projectiles_cannot_return",
     "slice_and_dice_attack_speed_+%_final_on_final_strike",
