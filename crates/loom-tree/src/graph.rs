@@ -156,6 +156,9 @@ pub struct Tree {
     /// has its version's, the 3.30 node's when the pack read it whole with
     /// them: the 1.0 data run).
     pub buffs: BTreeMap<u32, Vec<PassiveBuff>>,
+    /// The passives a Putrid Seed grows, kept off the graph until a seed
+    /// grows them ([`crate::poe1::blight`]; 3.30 on, else empty).
+    pub blight: crate::poe1::blight::Layouts,
 }
 
 /// A passive off the graph that a cluster jewel's nodes copy
@@ -348,6 +351,7 @@ impl Tree {
                 .is_some_and(|x| x.blight_grown());
             node.cluster_area = nested_groups.contains(&node.group) || proxy || blight;
         }
+        let blight = crate::poe1::blight::Layouts::read(&passives, &mut nodes);
         let mut tree = Self {
             nodes,
             groups,
@@ -379,6 +383,7 @@ impl Tree {
                 .filter(|x| !x.buffs.is_empty())
                 .filter_map(|x| Some((u32::try_from(x.node).ok()?, x.buffs.clone())))
                 .collect(),
+            blight,
         };
         tree.templates = p
             .passives

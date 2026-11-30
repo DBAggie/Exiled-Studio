@@ -520,6 +520,7 @@ impl<'d, 'b> Resolver<'d, 'b> {
         self.typed_kinds(found.name, &mut out);
         if self.data.bundle().manifest.game() == Some(Game::Poe1) {
             self.reworded(&ctx, index, body, &mut out);
+            self.numbered(index, &mut out);
             self.item_notes(&mut out);
         }
         out.finish()
@@ -648,10 +649,20 @@ impl<'d, 'b> Resolver<'d, 'b> {
                     .resolve_lines_composed(&[current.as_str()], compositions)
                     .into_iter()
                     .next()?;
-                if composed.resolution.lines != 1 {
+                // Case-folded as a line read alone is (step 2): PoB writes
+                // "supported by" where 3.30 writes "Supported by" (the 1.0
+                // data run).
+                let resolution = tolerance::case_folded(
+                    index,
+                    &current,
+                    &composed.resolution,
+                    composed.composition.is_some(),
+                )
+                .unwrap_or(composed.resolution);
+                if resolution.lines != 1 {
                     return None;
                 }
-                let read = match composed.resolution.outcome {
+                let read = match resolution.outcome {
                     Outcome::Resolved(c) => c.stats,
                     Outcome::Ambiguous(cs) => {
                         let LineKind::Modifier(m) = &body.lines.get(n)?.kind else {
@@ -672,6 +683,52 @@ impl<'d, 'b> Resolver<'d, 'b> {
             out.no_template.remove(&n);
             out.ambiguous.remove(&n);
             out.resolved_stats(&[n], &read, Some(Adapted::Reworded));
+        }
+    }
+
+    /// Step 6b (PoE1; the 1.0 data run): a line still read alone as
+    /// ambiguous between the stats of one numbered family
+    /// ([`super::poe1::numbered`]: a Putrid Seed's anointments) is that
+    /// family's next number, in the item's line order, as the game and PoB
+    /// number them.
+    fn numbered(&self, index: &Index<'_>, out: &mut Lines) {
+        let compositions = self.data.compositions();
+        let mut next: BTreeMap<&'static str, u32> = BTreeMap::new();
+        let mut found = Vec::new();
+        for (&n, text) in &out.ambiguous {
+            let Some(composed) = index
+                .resolve_lines_composed(&[text.as_str()], compositions)
+                .into_iter()
+                .next()
+            else {
+                continue;
+            };
+            let mut resolution = composed.resolution;
+            let mut adapted = None;
+            if let Some(folded) =
+                tolerance::case_folded(index, text, &resolution, composed.composition.is_some())
+            {
+                resolution = folded;
+                adapted = Some(Adapted::CaseFolded);
+            }
+            let Outcome::Ambiguous(cs) = &resolution.outcome else {
+                continue;
+            };
+            if resolution.lines != 1 {
+                continue;
+            }
+            let Some(family) = super::poe1::numbered::family(cs) else {
+                continue;
+            };
+            let k = next.entry(family).or_insert(0);
+            *k += 1;
+            if let Some(read) = super::poe1::numbered::numbered(cs, family, *k) {
+                found.push((n, read, adapted));
+            }
+        }
+        for (n, read, adapted) in found {
+            out.ambiguous.remove(&n);
+            out.resolved_stats(&[n], &read, adapted);
         }
     }
 

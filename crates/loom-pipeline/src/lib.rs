@@ -40,6 +40,7 @@ use loom_parser::import::{BundleData, ItemBaseName, ItemData as _, Resolver};
 use loom_serialization::dto::calc::v1 as calc_dto;
 use loom_serialization::legacy::{pob_item, pob_xml, share_code};
 use loom_tree::Tree;
+use loom_tree::poe1::blight::{self, Seed};
 use loom_tree::poe1::cluster::{self, Jewel};
 use loom_tree::poe1::radius::{Centre, Leap};
 
@@ -403,6 +404,78 @@ pub fn cluster_jewels(build: &Build, spec: &PassiveSpec, tree: &Tree) -> BTreeMa
     out
 }
 
+/// A Putrid Seed's display line ("Grows four random Passive Skills when
+/// Anointed").
+const SEED_DISPLAY: &str = "blightcore_display_stat";
+
+/// The Putrid Seeds socketed in `spec` (the 1.0 data run;
+/// [`loom_tree::poe1::blight`]), by socket, read from their selected lines'
+/// stats (ADR-015): a jewel with the seed's display stat or an anointment
+/// (`local_jewel_blightcore_granted_passive_hash_<k>`, numbered by the
+/// parser in line order). An anointment's name the stat descriptions look
+/// up to several nodes is the tree's one notable outside the ascendancies
+/// (PoB's `notableMap`); none, or several, anoints nothing.
+#[must_use]
+pub fn seeds(build: &Build, spec: &PassiveSpec, tree: &Tree) -> BTreeMap<u32, Seed> {
+    let mut out = BTreeMap::new();
+    if tree.blight.sockets.is_empty() {
+        return out;
+    }
+    let family = loom_parser::import::poe1::numbered::PUTRID_SEED;
+    for socket in spec.jewel_sockets.typed() {
+        let Some(item) = socket
+            .item
+            .and_then(|id| build.items.items().find(|i| i.id == id))
+        else {
+            continue;
+        };
+        let mut seed = None::<Seed>;
+        for line in &item.body.lines {
+            let LineKind::Modifier(m) = &line.kind else {
+                continue;
+            };
+            let LineResolution::Resolved {
+                result: Resolved::Stats(stats),
+                ..
+            } = &m.resolution
+            else {
+                continue;
+            };
+            if !m.selected {
+                continue;
+            }
+            for s in stats {
+                if s.stat.as_str() == SEED_DISPLAY {
+                    seed.get_or_insert_default();
+                } else if let Some(k) = s
+                    .stat
+                    .as_str()
+                    .strip_prefix(family)
+                    .and_then(|k| k.parse::<u32>().ok())
+                {
+                    let seed = seed.get_or_insert_default();
+                    let notables: Vec<u32> = settled(&s.value)
+                        .into_iter()
+                        .filter_map(|h| u32::try_from(h).ok())
+                        .filter(|h| {
+                            tree.node(*h).is_some_and(|n| {
+                                n.kind == loom_tree::Kind::Notable && n.ascendancy.is_none()
+                            })
+                        })
+                        .collect();
+                    if let [h] = notables.as_slice() {
+                        seed.notables.insert(k, *h);
+                    }
+                }
+            }
+        }
+        if let Some(seed) = seed {
+            out.insert(socket.node.0, seed);
+        }
+    }
+    out
+}
+
 /// One cluster jewel's lines as a [`Jewel`] ([`cluster_jewels`]); `None`
 /// for a line it cannot read.
 fn cluster_jewel(
@@ -503,6 +576,28 @@ pub fn resolve_passives_with(
         expanded = cluster::expand(tree, &subgraphs);
         &expanded
     };
+    // A socketed Putrid Seed's passives (the 1.0 data run), on the tree
+    // the cluster jewels made.
+    let grown_tree = blight::grow(tree, &seeds(build, spec, tree));
+    let tree = grown_tree.as_ref().unwrap_or(tree);
+    // A grown notable an anointment named: "Allocates <notable>", through
+    // the engine's granted passives as PoB's `GrantedPassive`.
+    let grown: BTreeMap<u32, Vec<StatAmount>> = if grown_tree.is_some() {
+        tree.blight
+            .notables
+            .keys()
+            .filter_map(|id| {
+                let n = tree.node(*id)?;
+                (n.modelled
+                    && n.stats
+                        .iter()
+                        .any(|s| s.stat == blight::GRANTED_PASSIVE_STAT))
+                .then(|| (*id, n.stats.clone()))
+            })
+            .collect()
+    } else {
+        BTreeMap::new()
+    };
     let in_subgraph: BTreeMap<u32, &cluster::ClusterNode> = subgraphs
         .iter()
         .flat_map(|g| &g.nodes)
@@ -569,6 +664,16 @@ pub fn resolve_passives_with(
                     },
                 ))
             })
+            .chain(nodes.iter().filter_map(|n| {
+                let stats = grown.get(&n.0)?;
+                Some((
+                    *n,
+                    ClusterPassive {
+                        stats: stats.clone(),
+                        effect: 0,
+                    },
+                ))
+            }))
             .collect(),
         pack,
         changed: nodes

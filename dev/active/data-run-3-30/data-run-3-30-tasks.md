@@ -20,10 +20,10 @@ Last Updated: 2026-11-30
 - [x] D3 part 1: GGG's 3.30.0 export pinned, `tree-layout`, link markup in packs, the app's tree table.
 - [x] D3 part 2: the maintainer's decision (2026-11-30): option 1, a reviewed "nearby" rule. `tree-pack`: ranged templates, nodes read whole after rewordings, every accepted rewording applies, the `stats` list. Packs 3_29 to 3_25 under 1% with nothing unreviewed. The Blightcore passives (`Passive::ui_art`, cluster areas). `tools/tree/parity.sh` for every version against v2.69.0 (`docs/tree/tree-packs.md`, "3.30").
 - [x] The 1.2 radius check on 3_30: data-parity's `jewel_radii` against v2.69.0, 15 compared, 0 differences (D2a's run).
-- [ ] Putrid Seed: grow the Blightcore passives from the socketed jewel (PoB v2.69.0 `PassiveSpec:BuildBlightcoreSubgraph`), with D5b.
+- [x] Putrid Seed: grow the Blightcore passives from the socketed jewel (PoB v2.69.0 `PassiveSpec:BuildBlightcoreSubgraph`), with D5b: `loom_tree::poe1::blight`, `loom_pipeline::seeds`, the parser's numbered families; three PoB-made mechanic fixtures match (`docs/tree/tree-packs.md`, "Growing them from a Putrid Seed").
 - [x] D4: the calc scope for 26856720 and 3_30.
 - [x] D5a (the register, 2026-11-30): format 2 (the oracle pin; each entry's history), `divergence-check` reads 1 and 2 (`docs/parity/README.md`, "Format 2"). 170 entries rebaselined (168 Q11, 2 PoB full-DPS; the same sign and size), 11 retired (`TotalDPS` breakdown totals now equal). 39 left in place: 34 fields partial, 5 breakdowns absent, from lines 3.30 words differently (custom "Nearby" lines, the timeless jewels; the maintainer's question). Game-truth entries against the 3.30.0 notes: both mechanics (Q11, Vaal Summon Skeletons' minion level) unchanged; every entry kept (`docs/parity/README.md`, "Format 2").
-- [ ] D5b: public and corpus calc-parity 0 unexpected. Done (2026-11-30), PoB v2.69.0 ported, each citing its lines:
+- [x] D5b: public and corpus calc-parity 0 unexpected. Done (2026-11-30), PoB v2.69.0 ported, each citing its lines:
   - converted damage fractional until its final type (`calcDamage` `convDst`);
   - each conversion destination a whole percent, the kept share from their sum;
   - crit chance rounded to a permyriad;
@@ -36,9 +36,10 @@ Last Updated: 2026-11-30
   - [x] the register: 4 + 8 more entries rebaselined, 6 breakdown entries added (DIV-1259 to DIV-1264, the Q11 difference printed to one decimal);
   - [x] tree packs read a node whole with the 3.30 node's buffs when its stats and buffs print as its lines (`docs/tree/tree-packs.md`, "Buffs"); the engine reads a pack node's buffs;
   - [x] the Life Mastery condition: on an item that is not unique, a unique mod counts only as the base's implicit (3.30's Viscera mods carry `base_maximum_life` untagged); corpus complete fields 138 to 319;
-  - Result: public and corpus **0 unexpected differences**; 557 builds without a difference. One fixture misses its targets: `ice-nova-item-increased-critical-damage-witch.xml` (a magic Plate Vest with "Socketed Gems are supported by Level 20 Increased Critical Damage", a line no magic item rolls; 3.30 writes two stats with that text, both `SupportIncreasedCriticalDamage`, so without a mod to filter by the line stays ambiguous; real items settle it);
+  - Result: public and corpus **0 unexpected differences**; 557 builds without a difference.
+  - [x] the critical-damage fixture: `ice-nova-item-increased-critical-damage-witch.xml` had "Socketed Gems are supported by Level 20 Increased Critical Damage" on a magic Plate Vest, a line no game mod rolls. It is now the game's corrupted dagger implicit at level 14 (`SupportedByCriticalMultiplierCorrupted`), re-run on the oracle: 87 targets match. The granted-effect rewording now case-folds its current form (PoB writes "supported by"; `docs/spikes/spike-b-resolution.md`, D2e).
   - [x] minion energy shield: `floor(floor(table x life) x energyShield x EnergyShieldRatioOfLife / 100)`, a spectre on its monster table (v2.69.0 `CalcPerform.lua` 1204 to 1211);
   - [x] Bloodrend's Fleshrend debuff: the enemy's `DamageTakenOverTime` INC per stack, at most 3 (`fleshrendStacks`), read by damage over time; data-parity 0 uncategorized;
-  - [ ] Putrid Seed growth (PoB v2.69.0 `PassiveSpec:BuildBlightcoreSubgraph`): no public fixture has one.
+  - [x] Putrid Seed growth (PoB v2.69.0 `PassiveSpec:BuildBlightcoreSubgraph`): three mechanic fixtures, 231 fields matching.
 - [ ] D6: the signed bundle (the maintainer signs); `patches.json`'s row for 26856720; the bench.
-- [ ] D7: docs and the report `docs/release/data-run-3-30.md`.
+- [x] D7: docs and the report `docs/release/data-run-3-30.md` (2026-11-30); `AGENTS.md`, `CLAUDE.md`, the handoff, and `tools/oracle/data/README.md` name v2.69.0 and 26856720. The report lists what D6 leaves for the maintainer.

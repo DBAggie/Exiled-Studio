@@ -309,6 +309,36 @@
      "text": "Enemies within 6 metres have {0}% to all Resistances"
     }
    ]
+  },
+  {
+   "handed": false,
+   "line": 21,
+   "name": null,
+   "off_hand_stats": null,
+   "stats": [
+    "test_socketed_support_level"
+   ],
+   "variants": [
+    {
+     "conditions": [
+      {
+       "kind": "range",
+       "max": null,
+       "min": null
+      }
+     ],
+     "flags": [],
+     "handlers": [],
+     "line": 22,
+     "placeholders": [
+      {
+       "format": "",
+       "index": 0
+      }
+     ],
+     "text": "Socketed Gems are Supported by Level {0} Test Support"
+    }
+   ]
   }
  ],
  "file_flags": [],

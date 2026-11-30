@@ -10,12 +10,13 @@
 //! 70: a bloodline node (not modelled); 71: a node the tree lacks.
 //! 80: a jewel socket linked to 13; 81: a nested expansion socket in a
 //! group with 82, a proxy linked to 80; 83: a proxy alone, linked to 81;
-//! 84: a passive a Putrid Seed grows (3.30), linked to 80.
+//! 84: a passive a Putrid Seed grows (3.30), linked to 80; 85: a grown
+//! notable (number 2), linked to 84.
 //! ```
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use loom_data::bundle::passives::PassiveTables;
+use loom_data::bundle::passives::{PassiveTables, StatAmount};
 use serde_json::json;
 
 use super::*;
@@ -82,6 +83,11 @@ fn tree() -> Tree {
                 84,
                 &json!({"ui_art": "BlightAlternateTree", "stats": [{"stat": "s", "value": 1}]})
             ),
+            passive(
+                85,
+                &json!({"id": "blight_grown_notable_2_left", "notable": true,
+                    "ui_art": "BlightAlternateTree"})
+            ),
         ])),
         mastery_groups: de(json!([{"id": "life", "effects": ["e100", "e101"]}])),
         mastery_effects: de(json!([{"id": "e100", "hash": 100}, {"id": "e101", "hash": 101}])),
@@ -99,7 +105,7 @@ fn tree() -> Tree {
                 {"x": 0, "y": 0, "nodes": [node(80, &[13])]},
                 {"x": 0, "y": 0, "nodes": [node(81, &[82]), node(82, &[80])]},
                 {"x": 0, "y": 0, "nodes": [node(83, &[81])]},
-                {"x": 0, "y": 0, "nodes": [node(84, &[80])]},
+                {"x": 0, "y": 0, "nodes": [node(84, &[80]), node(85, &[84])]},
             ]
         })),
     };
@@ -413,7 +419,7 @@ fn a_cluster_area_should_be_neither_modelled_nor_reached() {
     let t = tree();
     assert!(t.nodes[&80].modelled && !t.nodes[&80].cluster_area);
     // 84: a passive a Putrid Seed grows (3.30's Blightcore), linked to 80.
-    for n in [81, 82, 83, 84] {
+    for n in [81, 82, 83, 84, 85] {
         assert!(t.nodes[&n].cluster_area, "{n}");
         assert!(!t.nodes[&n].modelled, "{n}");
     }
@@ -421,6 +427,52 @@ fn a_cluster_area_should_be_neither_modelled_nor_reached() {
     assert_eq!(allocate(&t, &s, 81), Err(EditError::NotModelled(81)));
     assert_eq!(allocate(&t, &s, 82), Err(EditError::NotModelled(82)));
     assert_eq!(allocate(&t, &s, 84), Err(EditError::NotModelled(84)));
+}
+
+#[test]
+fn a_putrid_seed_should_grow_its_sockets_passives_only() {
+    let t = tree();
+    // Read off the graph: socket 80's two passives, 85 notable number 2.
+    assert_eq!(t.blight.sockets, BTreeMap::from([(80, vec![84, 85])]));
+    assert_eq!(t.blight.notables, BTreeMap::from([(85, 2)]));
+    assert_eq!(t.blight.links, vec![(80, 84), (84, 85)]);
+    assert!(!t.nodes[&80].neighbours.contains(&84));
+    assert!(t.nodes[&84].neighbours.is_empty());
+    // Without a seed they are not reached.
+    let s = spec(1, 0, &[1, 10, 11, 12, 13, 80, 84]);
+    assert!(!connected_to_start(&t, &s.nodes).contains(&84));
+    // A seed elsewhere grows nothing.
+    assert!(blight::grow(&t, &BTreeMap::from([(81, blight::Seed::default())])).is_none());
+    // A seed in 80 anointed with 12 as its second notable.
+    let seed = blight::Seed {
+        notables: BTreeMap::from([(2, 12)]),
+    };
+    let Some(g) = blight::grow(&t, &BTreeMap::from([(80, seed)])) else {
+        panic!("grows");
+    };
+    for n in [84, 85] {
+        assert!(g.nodes[&n].modelled && !g.nodes[&n].cluster_area, "{n}");
+    }
+    assert_eq!(g.nodes[&85].name, "N12");
+    assert_eq!(
+        g.nodes[&85].stats,
+        vec![StatAmount {
+            stat: blight::GRANTED_PASSIVE_STAT.to_owned(),
+            value: 12
+        }]
+    );
+    assert_eq!(g.nodes[&80].neighbours, vec![13, 82, 84]);
+    assert!(connected_to_start(&g, &s.nodes).contains(&84));
+    let Ok(a) = allocate(&g, &s, 85) else {
+        panic!("allocates");
+    };
+    assert_eq!(a.path, vec![85]);
+    // A seed without anointments grows its passives as they are.
+    let Some(g) = blight::grow(&t, &BTreeMap::from([(80, blight::Seed::default())])) else {
+        panic!("grows");
+    };
+    assert_eq!(g.nodes[&85].name, "N85");
+    assert!(g.nodes[&85].stats.is_empty());
 }
 
 #[test]

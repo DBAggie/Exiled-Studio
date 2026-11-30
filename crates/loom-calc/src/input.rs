@@ -788,8 +788,10 @@ pub struct ResolvedPassives {
     /// Each allocated node's state.
     pub nodes: BTreeMap<NodeId, PassiveState>,
     /// The nodes the socketed cluster jewels add (passive tree plan, T-i:
-    /// `loom_tree::poe1::cluster`), with their stats: a node listed here
-    /// takes these, not the passives table's.
+    /// `loom_tree::poe1::cluster`), and the notables a socketed Putrid Seed
+    /// grows with an anointment (the 1.0 data run,
+    /// `loom_tree::poe1::blight`: "Allocates <notable>"), with their stats:
+    /// a node listed here takes these, not the passives table's.
     pub cluster: BTreeMap<NodeId, ClusterPassive>,
     /// The tree version's own stats, when the host resolved the spec
     /// against an older version than the data's (a tree pack; passive tree

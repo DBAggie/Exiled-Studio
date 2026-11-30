@@ -31,6 +31,7 @@
 //!   path, and counts as connected while the jewel's socket does; no path
 //!   starts from it (PoB's `intuitiveLeapLikesAffecting`).
 
+pub mod blight;
 pub mod cluster;
 pub mod radius;
 pub mod url;

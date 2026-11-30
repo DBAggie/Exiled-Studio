@@ -12577,6 +12577,14 @@ pub const NO_EFFECT_PREFIXES: &[(&str, &str)] = &[
         "timeless jewel: acts through its conquered nodes",
     ),
     ("local_is_alternate_tree_jewel", "timeless jewel: Historic"),
+    // The 1.0 data run: a Putrid Seed's anointments and display line, read
+    // by `loom_pipeline::seeds`; they act through the passives the seed
+    // grows (`loom_tree::poe1::blight`).
+    (
+        "local_jewel_blightcore_granted_passive_hash_",
+        "putrid seed: acts through its grown passives",
+    ),
+    ("blightcore_display_stat", "putrid seed: display"),
 ];
 
 /// Whether `stat` has no effect by a rule rather than a [`NO_EFFECT`] row:

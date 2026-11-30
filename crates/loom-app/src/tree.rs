@@ -59,18 +59,26 @@ pub fn spec_of(build: &Build, id: u32) -> Result<&PassiveSpec, AppError> {
 
 /// The tree `spec` is edited on: `tree` with the nodes of the cluster
 /// jewels the spec socketed added (`loom_tree::poe1::cluster::expand`;
-/// passive tree plan, T5b), else `tree` itself.
+/// passive tree plan, T5b) and the passives its Putrid Seeds grow
+/// (`loom_tree::poe1::blight::grow`; the 1.0 data run), else `tree` itself.
 #[must_use]
 pub fn spec_tree<'t>(build: &Build, spec: &PassiveSpec, tree: &'t Tree) -> Cow<'t, Tree> {
     let jewels = loom_pipeline::cluster_jewels(build, spec, tree);
-    if jewels.is_empty() {
-        return Cow::Borrowed(tree);
-    }
-    let subgraphs = cluster::subgraphs(tree, &jewels);
-    if subgraphs.is_empty() {
+    let subgraphs = if jewels.is_empty() {
+        Vec::new()
+    } else {
+        cluster::subgraphs(tree, &jewels)
+    };
+    let expanded = if subgraphs.is_empty() {
         Cow::Borrowed(tree)
     } else {
         Cow::Owned(cluster::expand(tree, &subgraphs))
+    };
+    // A socketed Putrid Seed's passives (the 1.0 data run), on the tree
+    // the cluster jewels made.
+    match loom_tree::poe1::blight::grow(&expanded, &loom_pipeline::seeds(build, spec, &expanded)) {
+        Some(grown) => Cow::Owned(grown),
+        None => expanded,
     }
 }
 

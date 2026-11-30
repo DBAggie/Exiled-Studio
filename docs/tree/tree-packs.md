@@ -213,7 +213,27 @@ The first tree parity on the 3.30 bundle allocated through them: 186 differences
 
 So the bundle's passives gain `ui_art`, written only when the game names one (`loom_data::bundle::passives::Passive::ui_art`; additive, older bundles read unchanged). The tree counts these passives in its cluster areas: never drawn, never allocated (`loom_tree::graph`). A tree pack marks them from the export's proxy key. Allocation against v2.69.0's 3_30 then matches on all 2,000 requests (`docs/tree/records/alloc.json`).
 
-Growing the passives from a socketed Putrid Seed, as PoB's `BuildBlightcoreSubgraph` does, is not built yet: D5b's work (`dev/active/data-run-3-30/`).
+#### Growing them from a Putrid Seed (the 1.0 data run, D5b)
+
+`loom_tree::poe1::blight` grows them as PoB v2.69.0's `BuildBlightcoreSubgraph` does (`PassiveSpec.lua` 1911 to 1966):
+
+- **Off the graph until grown.** The tree reads the 72 passives into `Tree::blight` and cuts their links out of its graph. Before this, a spec that listed one could reach it from its Large Jewel Socket without a seed, which PoB does not allow. Each Large Jewel Socket gets the passives whose links reach it: 12 at each of the six sockets (PoB's `blightcoreLayouts`, grouped there by the export's `proxyKey`). Each notable gets its number, 1 to 4, from its passive ID `blight_grown_notable_<n>_…`, as PoB's `Export/Scripts/cluster.lua` reads it into `blightcoreNotableIndex`.
+- **The seed's lines.** A seed's anointments are the game's stats `local_jewel_blightcore_granted_passive_hash_1` to `_4`. All four have the same text, "1 added passive skill is {0}", with the passive's name. One such line therefore reads as all four (ambiguous). A PoE1 parser step (`loom_parser::import::poe1::numbered`, step 6b) gives the `k`-th such line of an item the stat numbered `k`. PoB reads them in the same order (`Item.lua` 2515 to 2518, `jewelData.blightcoreNotables`). PoB writes the line as "1 Added Passive Skill is …", so it is read case-folded.
+- **Growing.** `loom_pipeline::seeds` finds the socketed seeds: a jewel with the seed's display stat or an anointment. The anointed name resolves to the tree's one notable outside the ascendancies (PoB's `notableMap`). `blight::grow` then puts the socket's 12 passives back, modelled, linked to each other and to the socket. This runs after the cluster jewels' expansion, both in the calculation (`resolve_passives`) and in the editor (`loom_app::tree::spec_tree`).
+- **Grown notables.** The notable numbered `k` takes the `k`-th anointment's name and the stat "Allocates <notable>" (`mod_granted_passive_hash`; PoB's `sd = { "Allocates " .. notable.dn }`). The engine adds the anointed notable through its granted passives, as PoB's `GrantedPassive` does: once, even if the tree allocates it too. A notable without an anointment stays a "Mycelial Growth" with no stats. The small passives keep their own stats.
+- **Mapping.** The seed's own lines (the anointments and "Grows four random Passive Skills when Anointed") have no effect of their own. They act through the passives the seed grows (`NO_EFFECT_PREFIXES`).
+
+**Evidence.** Three mechanic fixtures made and saved by the pinned PoB itself (its `AllocNode` and `BuildClusterJewelGraphs`), each 3/3 identical on the oracle. All three have a level 27 Witch with the path to socket 2491 and a seed anointed with Constitution and Heart of Oak.
+
+| Fixture | Grown passives allocated | Life (PoB and ours) |
+|---|---|---|
+| `putrid-seed-small-witch.xml` | 17101 (14% increased Armour) | 376 |
+| `putrid-seed-notable-witch.xml` | 17101 and the notable 45087 (number 1, Constitution) | 449 |
+| `putrid-seed-two-notables-witch.xml` | 17101 and the notables 45087 and 12572 (numbers 1 and 2, Constitution and Heart of Oak) | 524 |
+
+Before this work, the second and third gave 388 and 424 with two ambiguous lines each. Now all 231 computed fields of the three match PoB. The 33 not computed are skill fields (the builds have no skill).
+
+Unit tests: `loom-tree`'s `a_putrid_seed_should_grow_its_sockets_passives_only`, and the real 3.30 bundle's six layouts of 12, each numbered 1 to 4 (`tests/real_bundle.rs`, maintainer-run). `loom-parser`'s `numbered` tests cover the family rule.
 
 The lines left are mechanics 3.30's descriptions do not have, as before: values 3.30 changed (Heartstopper's 40% to 50% and 75%), lines on reworked nodes, and the lines of rejected rewordings. Lines whose effects live in the bundle's buffs and that GGG's export still prints as "nearby" also stay; 3.29 did not read them either.
 

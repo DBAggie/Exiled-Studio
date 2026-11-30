@@ -123,3 +123,39 @@ fn the_real_tree_should_be_placed_modelled_and_allocatable_from_every_class() {
         assert!(poe1::url::encode(&t, &spec, 0).is_some());
     }
 }
+
+#[test]
+#[ignore = "needs a real bundle with the layout (maintainer-run)"]
+fn a_real_3_30_tree_should_keep_six_seed_layouts_of_twelve() {
+    let t = tree();
+    if t.blight.sockets.is_empty() {
+        println!("no passives a Putrid Seed grows (a tree before 3.30)");
+        return;
+    }
+    // PoB v2.69.0's six blightcoreLayouts, each with notables 1 to 4.
+    assert_eq!(t.blight.sockets.len(), 6);
+    for (socket, layout) in &t.blight.sockets {
+        assert_eq!(layout.len(), 12, "{socket}");
+        assert!(
+            matches!(
+                t.nodes[socket].kind,
+                Kind::JewelSocket | Kind::ClusterSocket
+            ),
+            "{socket}"
+        );
+        let mut numbers: Vec<u32> = layout
+            .iter()
+            .filter_map(|n| t.blight.notables.get(n).copied())
+            .collect();
+        numbers.sort_unstable();
+        assert_eq!(numbers, vec![1, 2, 3, 4], "{socket}");
+        assert!(
+            layout
+                .iter()
+                .all(|n| t.nodes[n].neighbours.is_empty() && !t.nodes[n].modelled)
+        );
+    }
+    // PoB's own test socket: the lowest, 2491, whose notable 1 is 45087.
+    assert_eq!(t.blight.sockets.keys().next(), Some(&2491));
+    assert_eq!(t.blight.notables.get(&45087), Some(&1));
+}
