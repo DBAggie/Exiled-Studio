@@ -78,9 +78,9 @@ Each check lets an agent map the line with a `game-truth` register entry. Backgr
 
 ## G. Decisions
 - [ ] G1. **Claude in the application, before 1.0** (decided 2026-11-30; plan `dev/active/claude-in-app/`). Still yours:
-  - [ ] Accept ADR-017 Amendment 2 (`docs/adr/017-mcp-reference-addon.md`, proposed 2026-11-30), or ask for changes. No code starts before this.
+  - [x] Accept ADR-017 Amendment 2. Done 2026-11-30, as written.
   - [ ] Check that Anthropic's current terms allow a desktop app to run the user's own installed Claude Code (the plan's open question 1), and tell the agent the date and the answer. If not, the Claude Code engine moves to 1.x.
-  - [ ] Choose a spending warning (the default) or a hard per-session cap (open question 4), before the mockups.
+  - [x] Spending: a warning only. Done 2026-11-30.
   - [ ] Approve the panel's mockups (step C2) and the consent wording, when the agent shows them.
   - [ ] Run the eval (step C9): 20 build questions, with your API key and with Claude Code. This costs a little API spend.
 - [ ] G2. **RV-15, the pull request test build.** Keep CI's zip with the `portable` marker, or make the test build an installer and remove the marker code (`loom_tauri::release`, `tools/knowledge-mcp`). ADR-018's text was reworded on 2026-11-30 to match Amendment 1: no portable zip ships.

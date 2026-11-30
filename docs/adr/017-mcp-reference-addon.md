@@ -1,6 +1,6 @@
 # ADR-017: Local MCP Server as Reference Addon
 
-- Status: Accepted; Amendment 1 (a token kept between starts, accepted 2026-11-14); Amendment 2 (Claude in the application, proposed 2026-11-30)
+- Status: Accepted; Amendment 1 (a token kept between starts, accepted 2026-11-14); Amendment 2 (Claude in the application, proposed and accepted as written by the maintainer 2026-11-30)
 - Date: 2026-11-08
 
 ## Decision
@@ -38,8 +38,8 @@ UX-26: the server takes a new port and a new token at every start, so the user r
 - The shell (`loom-tauri`) starts the server with the kept token (`Server::start_with`) and has `mcp_rotate`: a new token, kept, and a running server restarted on its port with it. `McpStatus.token_kept` (app API v1, additive) tells the screen which case it is in; the screen has **Rotate token**.
 - Linux: the kernel keyring keeps the token for the login session, not across a reboot; after one, a new token is made and kept. Tests and the `e2e` build use `NoStore`, so they never touch the user's credentials.
 
-## Amendment 2 (proposed 2026-11-30): Claude in the application
-Proposed with the plan `dev/active/claude-in-app/`. Not accepted yet; no code for it starts before the maintainer accepts it.
+## Amendment 2 (proposed 2026-11-30, accepted 2026-11-30): Claude in the application
+Proposed with the plan `dev/active/claude-in-app/` (PR #190); **accepted as written by the maintainer 2026-11-30**, who chose a spending warning (no hard cap) the same day.
 
 ### Context
 The maintainer decided on 2026-11-30 that Claude should work inside the application, before 1.0 ("We want to have claude integrated into the application"; "I would like it to be before 1.0"). The maintainer's answers:

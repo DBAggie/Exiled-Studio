@@ -90,4 +90,4 @@ The `plan-reviewer` agent's findings are applied in the plan and in the amendmen
 1. **Claude Code engine terms** (maintainer, at C0, before C5). Check that Anthropic's current terms allow a third-party desktop app to run the user's installed Claude Code with their subscription. The app never touches the user's credentials. If the terms do not allow it, the engine moves to 1.x (plan, fallback).
 2. **Consent wording:** reviewed with the mockups (C2).
 3. **Knowledge tools:** decided, through the sidecar (above).
-4. **Spending** (maintainer, before C2): a warning only (default), or a hard per-session cap?
+4. **Spending:** decided 2026-11-30, a warning only: an amount per session in settings; when it is reached the panel shows a notice and keeps working. No hard cap.
