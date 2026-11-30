@@ -14,17 +14,60 @@ use serde_json::Value;
 
 use crate::oracle_compare::COMPARED;
 
-/// The register format this reader knows.
-pub const FORMAT: u32 = 1;
+/// The newest register format this reader knows. Format 1 (no oracle pin,
+/// no history) is still read: `tools/oracle/fixtures/discrepancy-register.json`.
+pub const FORMAT: u32 = 2;
 
 /// `docs/parity/divergence-register.json`.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Register {
-    /// Register format; 1.
+    /// Register format; 1 or 2.
     pub format: u32,
+    /// The oracle the entries' `oracle_value`s are PoB's values at
+    /// (format 2; the 1.0 data run, D5a).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub oracle: Option<OraclePin>,
     /// The entries, in the order they were added.
     pub entries: Vec<Entry>,
+}
+
+/// The oracle a format 2 register is baselined on.
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct OraclePin {
+    /// PoB's tag, `v` and a version.
+    pub tag: String,
+    /// Its commit, 40 hex digits.
+    pub commit: String,
+}
+
+/// An entry's earlier baseline (format 2): its values before a change.
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Baseline {
+    /// Date of the change, `YYYY-MM-DD`.
+    pub date: String,
+    /// The oracle tag the earlier values were measured on.
+    pub oracle_tag: String,
+    /// The earlier `oracle_value`.
+    pub oracle_value: Value,
+    /// The earlier `successor_value`.
+    pub successor_value: Value,
+    /// `rebaselined` (new values, the same cause) or `retired`.
+    pub change: Change,
+    /// Why the change holds.
+    pub why: String,
+}
+
+/// What changed an entry.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Change {
+    /// New values for the same difference and cause.
+    Rebaselined,
+    /// The difference is gone.
+    Retired,
 }
 
 /// One accepted (or retired) difference.
@@ -57,6 +100,9 @@ pub struct Entry {
     pub added: String,
     /// Whether the entry covers differences.
     pub status: Status,
+    /// Earlier baselines, oldest first (format 2).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub history: Vec<Baseline>,
 }
 
 /// How an entry compares the two values of its field.
@@ -143,11 +189,25 @@ impl Register {
     /// Every rule the schema cannot express on its own, plus the schema's.
     fn problems(&self) -> Vec<String> {
         let mut problems = Vec::new();
-        if self.format != FORMAT {
-            problems.push(format!(
-                "format: this reader knows {FORMAT}, found {}",
-                self.format
-            ));
+        match (self.format, &self.oracle) {
+            (1, None) => {
+                if self.entries.iter().any(|e| !e.history.is_empty()) {
+                    problems.push("format 1 has no history; use format 2".to_owned());
+                }
+            }
+            (1, Some(_)) => problems.push("oracle: format 2 only".to_owned()),
+            (FORMAT, None) => problems.push("oracle: format 2 needs the oracle pin".to_owned()),
+            (FORMAT, Some(pin)) => {
+                if !pin.tag.starts_with('v') || pin.tag.len() < 2 {
+                    problems.push("oracle.tag: expected v and a version".to_owned());
+                }
+                if pin.commit.len() != 40 || !pin.commit.bytes().all(|b| b.is_ascii_hexdigit()) {
+                    problems.push("oracle.commit: expected 40 hex digits".to_owned());
+                }
+            }
+            (other, _) => problems.push(format!(
+                "format: this reader knows 1 and {FORMAT}, found {other}"
+            )),
         }
         let mut ids = BTreeSet::new();
         let mut covered = BTreeSet::new();
@@ -256,6 +316,22 @@ impl Entry {
         }
         if !is_date(&self.added) {
             problems.push("added: expected YYYY-MM-DD".to_owned());
+        }
+        for (n, b) in self.history.iter().enumerate() {
+            if !is_date(&b.date) {
+                problems.push(format!("history[{}].date: expected YYYY-MM-DD", n + 1));
+            }
+            if b.oracle_tag.trim().is_empty() || b.why.trim().is_empty() {
+                problems.push(format!("history[{}]: oracle_tag and why are needed", n + 1));
+            }
+            if b.change == Change::Retired
+                && (n + 1 != self.history.len() || self.status != Status::Retired)
+            {
+                problems.push(format!(
+                    "history[{}]: a retirement is the last change of a retired entry",
+                    n + 1
+                ));
+            }
         }
         problems
     }
@@ -453,11 +529,15 @@ mod tests {
             k.sort();
             k
         };
-        assert_eq!(keys(&schema["properties"]), ["entries", "format"]);
-        // Every field of a valid entry, which the reader requires.
+        assert_eq!(keys(&schema["properties"]), ["entries", "format", "oracle"]);
+        // Every field of a valid entry, which the reader requires, and the
+        // optional history (format 2).
         let expected = keys(&entry());
         let defined = &schema["$defs"]["entry"];
-        assert_eq!(keys(&defined["properties"]), expected);
+        let mut known = expected.clone();
+        known.push("history".to_owned());
+        known.sort();
+        assert_eq!(keys(&defined["properties"]), known);
         let mut required: Vec<String> = defined["required"]
             .as_array()
             .unwrap()
@@ -572,12 +652,49 @@ mod tests {
             problems.iter().any(|p| p.contains("duplicate id")),
             "{problems:?}"
         );
-        let other = json!({"format": 2, "entries": []}).to_string();
+        let other = json!({"format": 3, "entries": []}).to_string();
         let problems = Register::parse(other.as_bytes()).unwrap_err();
         assert!(problems[0].starts_with("format"), "{problems:?}");
+        let unpinned = json!({"format": 2, "entries": []}).to_string();
+        let problems = Register::parse(unpinned.as_bytes()).unwrap_err();
+        assert!(problems[0].contains("oracle pin"), "{problems:?}");
         let report = Register::check(b"{");
         assert_eq!(report.status, "invalid");
         assert_eq!(report.problems.len(), 1);
+    }
+
+    /// Format 2: the oracle pin, and each entry's earlier baselines; a
+    /// retirement only last, on a retired entry; format 1 has neither.
+    #[test]
+    fn format_2_should_pin_the_oracle_and_keep_each_entrys_history() {
+        let pin = json!({"tag": "v2.69.0", "commit": "5606cc64fa9f15694e69001a52b90aa968d01a86"});
+        let old = |change: &str| {
+            json!({"date": "2026-11-30", "oracle_tag": "v2.67.2", "oracle_value": 1.0,
+                "successor_value": 1.2, "change": change, "why": "the same cause"})
+        };
+        let mut moved = entry();
+        moved["history"] = json!([old("rebaselined")]);
+        let mut gone = entry();
+        gone["id"] = "DIV-0002".into();
+        gone["status"] = "retired".into();
+        gone["history"] = json!([old("rebaselined"), old("retired")]);
+        let v2 = json!({"format": 2, "oracle": pin, "entries": [moved, gone]}).to_string();
+        let r = Register::parse(v2.as_bytes()).unwrap();
+        assert_eq!(r.oracle.unwrap().tag, "v2.69.0");
+        assert_eq!(r.entries[1].history.len(), 2);
+        // A retirement on an accepted entry, or before another change.
+        let mut wrong = entry();
+        wrong["history"] = json!([old("retired")]);
+        let bad = json!({"format": 2, "oracle": pin, "entries": [wrong]}).to_string();
+        let problems = Register::parse(bad.as_bytes()).unwrap_err();
+        assert!(problems[0].contains("retirement"), "{problems:?}");
+        // Format 1 takes neither a pin nor a history.
+        let mut with_history = entry();
+        with_history["history"] = json!([old("rebaselined")]);
+        let v1 = json!({"format": 1, "entries": [with_history]}).to_string();
+        assert!(Register::parse(v1.as_bytes()).is_err());
+        let v1 = json!({"format": 1, "oracle": pin, "entries": []}).to_string();
+        assert!(Register::parse(v1.as_bytes()).is_err());
     }
 
     #[test]

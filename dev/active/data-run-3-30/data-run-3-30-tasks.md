@@ -22,9 +22,18 @@ Last Updated: 2026-11-30
 - [x] The 1.2 radius check on 3_30: data-parity's `jewel_radii` against v2.69.0, 15 compared, 0 differences (D2a's run).
 - [ ] Putrid Seed: grow the Blightcore passives from the socketed jewel (PoB v2.69.0 `PassiveSpec:BuildBlightcoreSubgraph`), with D5b.
 - [x] D4: the calc scope for 26856720 and 3_30.
-- [ ] D5a: register format 2 with the oracle tag; the re-baseline; game-truth entries checked against the 3.30 notes.
-- [ ] D5b: public and corpus calc-parity 0 unexpected. Known ports:
+- [ ] D5a (the register, 2026-11-30; open: the 3.30 notes): format 2 (the oracle pin; each entry's history), `divergence-check` reads 1 and 2 (`docs/parity/README.md`, "Format 2"). 170 entries rebaselined (168 Q11, 2 PoB full-DPS; the same sign and size), 11 retired (`TotalDPS` breakdown totals now equal). 39 left in place: 34 fields partial, 5 breakdowns absent, from lines 3.30 words differently (custom "Nearby" lines, the timeless jewels; the maintainer's question). Game-truth entries against the 3.30 notes: still to read.
+- [ ] D5b: public and corpus calc-parity 0 unexpected. Done (2026-11-30), PoB v2.69.0 ported, each citing its lines:
+  - converted damage fractional until its final type (`calcDamage` `convDst`);
+  - each conversion destination a whole percent, the kept share from their sum;
+  - crit chance rounded to a permyriad;
+  - upfront costs rounded to a whole number after efficiency;
+  - not ported (no slice field): the area of effect's client integer stages.
+  Result with the register re-baselined: public unexpected differences 444 to 34; builds without a difference 467 to 520; corpus 0. Left:
+  - the timeless jewels' lines: 3.30 writes the conqueror and keystone names by the handlers `alternate_tree_version_name` (`AlternateTreeVersions.Name` by row) and `alternate_tree_version_keystone` (no game table names the conquerors; 3.29's descriptions did);
+  - custom "Nearby" lines (3.30 words them otherwise; PoB still reads them);
   - minion energy shield (`EnergyShieldRatioOfLife`, the floor, a spectre's table; `CalcPerform.lua` 1204-1210);
-  - Bloodrend's Fleshrend debuff.
+  - Bloodrend's Fleshrend debuff;
+  - EHP (6 fields), Bear Trap's speed, Tempest Shield's mana unreserved, the rest of the 34.
 - [ ] D6: the signed bundle (the maintainer signs); `patches.json`'s row for 26856720; the bench.
 - [ ] D7: docs and the report `docs/release/data-run-3-30.md`.
