@@ -1,0 +1,6142 @@
+{
+  "inputs": {
+    "extract": {
+      "game": "poe1",
+      "steam_build_id": "26856720",
+      "manifest_sha256": "6b3bebe82e5694fea74a8a895028cc8e2b79d1e65b75b8c7543ae345ec3cdfc9"
+    },
+    "tool": {
+      "commit": "3fc3f071bc9edc00158c35496c8f8a63e052aa58",
+      "dirty": false
+    },
+    "builds": [
+      "2c336bb9f318a48a15c9bd03ca7884e4c60bdb493062614f7d95035110185f2e",
+      "2fcbf03a66d16bc8949db1f1fbfb39941803c438bb8b490a607fb68a642af98b",
+      "33d38652eb5d6d7b7714920252c4646512a63582e80142a864566fd026420bed",
+      "34e61d44e1a4114a53387cbdf976d7d979c13e6f9c255666602e10f23121ae2a",
+      "4d7d92ac906e8d053aa11da4e7ef6a84d69588e5ad2ed3f4f9d8285d6e91c853",
+      "59bb60144b724f801b8c2d881f20b7c54ec69fd61019c54ea60b6f78dfbfd575",
+      "5bc910b938478b1b2460adfa21c11c6232be5eccf36161539e975ff7cdcc9e14",
+      "6cdeea82eacaeb99a12f037e02362308a490e9461648da96e37fb781decc9e7b",
+      "7c666aff5a513810fc8c161bfb91bff83e390021cd53ed571752b834899a740f",
+      "8508853c2d0188c2b9a25279aea80ba426a8a2ad3b8ef911b27e1f214a4ebcd3",
+      "9068619d0a7332f32ac6d811b2967abc2196a93412d3b61cd0ad35341a9d9171",
+      "978a6e195aa9d893c884e094ab5387b8484c57cf1847389c48b35dd4d64bc143",
+      "a48870a459e8d82a7d5cb9c5cac714045518db15bf3ca5d1ba16c6f6f49da20e",
+      "a642e196787cae9a8d02549fb458ce5dc90f1efd610b128a8599d706f5c55e3b",
+      "aa3f3e5b1671460080eae1b6772fa2c034ed8fc8ae04df6f7dc4bd7a0ba9448f",
+      "b6098b6859e6be03cd4020386a5a8422e804d7d042e14cc45501ba7b13e2322a",
+      "d4cf2bcc2ccf2b75109d8619193d140f16fb1658918bc414462dd8457e935844",
+      "d5403cb1d96e669044bd1db2cb9f8cfdb99331e351813b5cb50d84765f24c94c",
+      "da30a1febcd3fe99c179ce1dfc3359cf15475382a741fe317e618090058708fb",
+      "e1004b49057737ee4cc8e5e9ac9275c453b5173b6537cc9299daac84b825044c",
+      "e1c3b79c837f85911bf0530eea9a5396e403cb7302ebe6ac761ed1554e83978c",
+      "ed8da49180a0e5f885fb6ce374f800ded852506223e6e79c961e696747171870"
+    ],
+    "pob": [
+      {
+        "tag": "v2.4.0",
+        "files": {
+          "ClusterJewels.lua": 126,
+          "EnchantmentBelt.lua": 15,
+          "EnchantmentBoots.lua": 48,
+          "EnchantmentGloves.lua": 60,
+          "EnchantmentHelmet.lua": 1216,
+          "ModFlask.lua": 61,
+          "ModItem.lua": 4937,
+          "ModJewel.lua": 414,
+          "ModJewelAbyss.lua": 723,
+          "ModJewelCluster.lua": 507,
+          "ModMaster.lua": 0,
+          "Uniques/Special/Generated.lua": 29,
+          "Uniques/Special/New.lua": 7,
+          "Uniques/Special/WatchersEye.lua": 0,
+          "Uniques/amulet.lua": 530,
+          "Uniques/axe.lua": 224,
+          "Uniques/belt.lua": 399,
+          "Uniques/body.lua": 651,
+          "Uniques/boots.lua": 486,
+          "Uniques/bow.lua": 272,
+          "Uniques/claw.lua": 187,
+          "Uniques/dagger.lua": 164,
+          "Uniques/fishing.lua": 11,
+          "Uniques/flask.lua": 209,
+          "Uniques/gloves.lua": 462,
+          "Uniques/helmet.lua": 670,
+          "Uniques/jewel.lua": 673,
+          "Uniques/mace.lua": 422,
+          "Uniques/quiver.lua": 159,
+          "Uniques/ring.lua": 617,
+          "Uniques/shield.lua": 552,
+          "Uniques/staff.lua": 316,
+          "Uniques/sword.lua": 504,
+          "Uniques/wand.lua": 180
+        },
+        "keys": 4580,
+        "sha256": "923eded4b1f40309b37f9815ab607a708f2ebbb2846922a6aa64a529f9bac8ab"
+      },
+      {
+        "tag": "v2.21.1",
+        "files": {
+          "ClusterJewels.lua": 130,
+          "EnchantmentBelt.lua": 15,
+          "EnchantmentBody.lua": 83,
+          "EnchantmentBoots.lua": 48,
+          "EnchantmentFlask.lua": 21,
+          "EnchantmentGloves.lua": 60,
+          "EnchantmentHelmet.lua": 1323,
+          "EnchantmentWeapon.lua": 187,
+          "ModFlask.lua": 340,
+          "ModItem.lua": 12004,
+          "ModJewel.lua": 423,
+          "ModJewelAbyss.lua": 728,
+          "ModJewelCluster.lua": 550,
+          "ModMaster.lua": 0,
+          "ModVeiled.lua": 347,
+          "Uniques/Special/Generated.lua": 31,
+          "Uniques/Special/New.lua": 27,
+          "Uniques/Special/WatchersEye.lua": 0,
+          "Uniques/Special/race.lua": 60,
+          "Uniques/amulet.lua": 615,
+          "Uniques/axe.lua": 218,
+          "Uniques/belt.lua": 433,
+          "Uniques/body.lua": 720,
+          "Uniques/boots.lua": 560,
+          "Uniques/bow.lua": 293,
+          "Uniques/claw.lua": 189,
+          "Uniques/dagger.lua": 168,
+          "Uniques/fishing.lua": 11,
+          "Uniques/flask.lua": 230,
+          "Uniques/gloves.lua": 521,
+          "Uniques/helmet.lua": 754,
+          "Uniques/jewel.lua": 713,
+          "Uniques/mace.lua": 430,
+          "Uniques/quiver.lua": 219,
+          "Uniques/ring.lua": 674,
+          "Uniques/shield.lua": 606,
+          "Uniques/staff.lua": 317,
+          "Uniques/sword.lua": 516,
+          "Uniques/wand.lua": 189
+        },
+        "keys": 5854,
+        "sha256": "fcaf5a651d04feb8e02e71b092cb8de03f06894d1ddc49a0c863335ef210568a"
+      },
+      {
+        "tag": "v2.35.3",
+        "files": {
+          "ClusterJewels.lua": 130,
+          "EnchantmentBelt.lua": 15,
+          "EnchantmentBody.lua": 83,
+          "EnchantmentBoots.lua": 48,
+          "EnchantmentFlask.lua": 21,
+          "EnchantmentGloves.lua": 60,
+          "EnchantmentHelmet.lua": 1338,
+          "EnchantmentWeapon.lua": 187,
+          "ModFlask.lua": 340,
+          "ModItem.lua": 12006,
+          "ModJewel.lua": 436,
+          "ModJewelAbyss.lua": 725,
+          "ModJewelCluster.lua": 556,
+          "ModMap.lua": 0,
+          "ModMaster.lua": 0,
+          "ModVeiled.lua": 347,
+          "Uniques/Special/Generated.lua": 34,
+          "Uniques/Special/New.lua": 42,
+          "Uniques/Special/WatchersEye.lua": 0,
+          "Uniques/Special/race.lua": 60,
+          "Uniques/amulet.lua": 659,
+          "Uniques/axe.lua": 230,
+          "Uniques/belt.lua": 466,
+          "Uniques/body.lua": 744,
+          "Uniques/boots.lua": 569,
+          "Uniques/bow.lua": 326,
+          "Uniques/claw.lua": 194,
+          "Uniques/dagger.lua": 175,
+          "Uniques/fishing.lua": 11,
+          "Uniques/flask.lua": 239,
+          "Uniques/gloves.lua": 552,
+          "Uniques/helmet.lua": 804,
+          "Uniques/jewel.lua": 657,
+          "Uniques/mace.lua": 436,
+          "Uniques/quiver.lua": 203,
+          "Uniques/ring.lua": 721,
+          "Uniques/shield.lua": 634,
+          "Uniques/staff.lua": 321,
+          "Uniques/sword.lua": 546,
+          "Uniques/wand.lua": 217
+        },
+        "keys": 5847,
+        "sha256": "0a318114452c6123d5e970b5ed4dcfc1a8a98cf2faf1581d3bdab9a17ea520e5"
+      },
+      {
+        "tag": "v2.48.0",
+        "files": {
+          "ClusterJewels.lua": 130,
+          "EnchantmentBelt.lua": 15,
+          "EnchantmentBody.lua": 83,
+          "EnchantmentBoots.lua": 48,
+          "EnchantmentFlask.lua": 21,
+          "EnchantmentGloves.lua": 60,
+          "EnchantmentHelmet.lua": 1338,
+          "EnchantmentWeapon.lua": 187,
+          "ModFlask.lua": 340,
+          "ModItem.lua": 12193,
+          "ModJewel.lua": 439,
+          "ModJewelAbyss.lua": 725,
+          "ModJewelCharm.lua": 255,
+          "ModJewelCluster.lua": 556,
+          "ModMap.lua": 0,
+          "ModMaster.lua": 0,
+          "ModNecropolis.lua": 51,
+          "ModTincture.lua": 72,
+          "ModVeiled.lua": 349,
+          "Uniques/Special/Generated.lua": 36,
+          "Uniques/Special/New.lua": 92,
+          "Uniques/Special/WatchersEye.lua": 0,
+          "Uniques/Special/race.lua": 60,
+          "Uniques/amulet.lua": 685,
+          "Uniques/axe.lua": 232,
+          "Uniques/belt.lua": 482,
+          "Uniques/body.lua": 764,
+          "Uniques/boots.lua": 587,
+          "Uniques/bow.lua": 327,
+          "Uniques/claw.lua": 194,
+          "Uniques/dagger.lua": 175,
+          "Uniques/fishing.lua": 11,
+          "Uniques/flask.lua": 246,
+          "Uniques/gloves.lua": 565,
+          "Uniques/helmet.lua": 830,
+          "Uniques/jewel.lua": 685,
+          "Uniques/mace.lua": 441,
+          "Uniques/quiver.lua": 203,
+          "Uniques/ring.lua": 774,
+          "Uniques/shield.lua": 647,
+          "Uniques/staff.lua": 360,
+          "Uniques/sword.lua": 553,
+          "Uniques/tincture.lua": 0,
+          "Uniques/wand.lua": 224
+        },
+        "keys": 6061,
+        "sha256": "2af0c142903998bf710b95227e0286b91e35e61ec2fe10b049d6c2416750ca32"
+      },
+      {
+        "tag": "v2.57.0",
+        "files": {
+          "ClusterJewels.lua": 130,
+          "EnchantmentBelt.lua": 15,
+          "EnchantmentBody.lua": 83,
+          "EnchantmentBoots.lua": 48,
+          "EnchantmentFlask.lua": 21,
+          "EnchantmentGloves.lua": 60,
+          "EnchantmentHelmet.lua": 1338,
+          "EnchantmentWeapon.lua": 187,
+          "ModFlask.lua": 340,
+          "ModItem.lua": 12306,
+          "ModJewel.lua": 441,
+          "ModJewelAbyss.lua": 725,
+          "ModJewelCharm.lua": 255,
+          "ModJewelCluster.lua": 556,
+          "ModMap.lua": 0,
+          "ModMaster.lua": 0,
+          "ModNecropolis.lua": 51,
+          "ModTincture.lua": 72,
+          "ModVeiled.lua": 382,
+          "Uniques/Special/BoundByDestiny.lua": 0,
+          "Uniques/Special/Generated.lua": 40,
+          "Uniques/Special/New.lua": 0,
+          "Uniques/Special/WatchersEye.lua": 0,
+          "Uniques/Special/race.lua": 60,
+          "Uniques/amulet.lua": 690,
+          "Uniques/axe.lua": 244,
+          "Uniques/belt.lua": 501,
+          "Uniques/body.lua": 788,
+          "Uniques/boots.lua": 601,
+          "Uniques/bow.lua": 331,
+          "Uniques/claw.lua": 196,
+          "Uniques/dagger.lua": 178,
+          "Uniques/fishing.lua": 11,
+          "Uniques/flask.lua": 255,
+          "Uniques/gloves.lua": 578,
+          "Uniques/helmet.lua": 890,
+          "Uniques/jewel.lua": 699,
+          "Uniques/mace.lua": 461,
+          "Uniques/quiver.lua": 227,
+          "Uniques/ring.lua": 819,
+          "Uniques/shield.lua": 661,
+          "Uniques/staff.lua": 381,
+          "Uniques/sword.lua": 563,
+          "Uniques/tincture.lua": 22,
+          "Uniques/wand.lua": 232
+        },
+        "keys": 6181,
+        "sha256": "d04511297b71f35c1511b5a0012353fa4749cfa98a60e674e6d4f1b7775138c6"
+      },
+      {
+        "tag": "v2.67.2",
+        "files": {
+          "ClusterJewels.lua": 130,
+          "EnchantmentBelt.lua": 15,
+          "EnchantmentBody.lua": 83,
+          "EnchantmentBoots.lua": 48,
+          "EnchantmentFlask.lua": 21,
+          "EnchantmentGloves.lua": 60,
+          "EnchantmentHelmet.lua": 1338,
+          "EnchantmentWeapon.lua": 187,
+          "ModCorrupted.lua": 375,
+          "ModDelve.lua": 190,
+          "ModEldritch.lua": 4086,
+          "ModExplicit.lua": 5130,
+          "ModFlask.lua": 340,
+          "ModFoulborn.lua": 378,
+          "ModGraft.lua": 503,
+          "ModItemExclusive.lua": 9899,
+          "ModJewel.lua": 442,
+          "ModJewelAbyss.lua": 725,
+          "ModJewelCharm.lua": 257,
+          "ModJewelCluster.lua": 558,
+          "ModMap.lua": 0,
+          "ModMaster.lua": 0,
+          "ModNecropolis.lua": 51,
+          "ModScourge.lua": 1262,
+          "ModSynthesis.lua": 1344,
+          "ModTincture.lua": 72,
+          "ModVeiled.lua": 384,
+          "Uniques/Special/BoundByDestiny.lua": 0,
+          "Uniques/Special/Generated.lua": 40,
+          "Uniques/Special/New.lua": 0,
+          "Uniques/Special/WatchersEye.lua": 0,
+          "Uniques/Special/race.lua": 60,
+          "Uniques/amulet.lua": 729,
+          "Uniques/axe.lua": 256,
+          "Uniques/belt.lua": 535,
+          "Uniques/body.lua": 797,
+          "Uniques/boots.lua": 607,
+          "Uniques/bow.lua": 319,
+          "Uniques/claw.lua": 203,
+          "Uniques/dagger.lua": 186,
+          "Uniques/fishing.lua": 11,
+          "Uniques/flask.lua": 268,
+          "Uniques/gloves.lua": 605,
+          "Uniques/graft.lua": 0,
+          "Uniques/helmet.lua": 927,
+          "Uniques/jewel.lua": 730,
+          "Uniques/mace.lua": 517,
+          "Uniques/quiver.lua": 232,
+          "Uniques/ring.lua": 924,
+          "Uniques/shield.lua": 694,
+          "Uniques/staff.lua": 421,
+          "Uniques/sword.lua": 600,
+          "Uniques/tincture.lua": 22,
+          "Uniques/wand.lua": 279
+        },
+        "keys": 7277,
+        "sha256": "a672e6b301b749666f705951bb8519afc1d8ccfce274004b785ed0891402ccb8"
+      },
+      {
+        "tag": "v2.69.0",
+        "files": {
+          "ClusterJewels.lua": 130,
+          "EnchantmentBelt.lua": 15,
+          "EnchantmentBody.lua": 83,
+          "EnchantmentBoots.lua": 48,
+          "EnchantmentFlask.lua": 21,
+          "EnchantmentGloves.lua": 60,
+          "EnchantmentHelmet.lua": 1338,
+          "EnchantmentWeapon.lua": 187,
+          "ModCorrupted.lua": 376,
+          "ModDelve.lua": 299,
+          "ModEldritch.lua": 4086,
+          "ModExplicit.lua": 5022,
+          "ModFlask.lua": 340,
+          "ModFoulborn.lua": 378,
+          "ModGraft.lua": 503,
+          "ModItemExclusive.lua": 10026,
+          "ModJewel.lua": 442,
+          "ModJewelAbyss.lua": 725,
+          "ModJewelCharm.lua": 257,
+          "ModJewelCluster.lua": 558,
+          "ModMap.lua": 0,
+          "ModMaster.lua": 0,
+          "ModMercenary.lua": 32,
+          "ModNecropolis.lua": 51,
+          "ModScourge.lua": 1262,
+          "ModSynthesis.lua": 1344,
+          "ModTincture.lua": 72,
+          "ModVeiled.lua": 439,
+          "Uniques/Special/BoundByDestiny.lua": 0,
+          "Uniques/Special/Generated.lua": 38,
+          "Uniques/Special/New.lua": 0,
+          "Uniques/Special/WatchersEye.lua": 0,
+          "Uniques/Special/race.lua": 60,
+          "Uniques/amulet.lua": 774,
+          "Uniques/axe.lua": 256,
+          "Uniques/belt.lua": 551,
+          "Uniques/body.lua": 822,
+          "Uniques/boots.lua": 615,
+          "Uniques/bow.lua": 321,
+          "Uniques/claw.lua": 228,
+          "Uniques/dagger.lua": 206,
+          "Uniques/fishing.lua": 9,
+          "Uniques/flask.lua": 273,
+          "Uniques/gloves.lua": 606,
+          "Uniques/graft.lua": 0,
+          "Uniques/helmet.lua": 936,
+          "Uniques/jewel.lua": 733,
+          "Uniques/mace.lua": 519,
+          "Uniques/quiver.lua": 230,
+          "Uniques/ring.lua": 941,
+          "Uniques/shield.lua": 705,
+          "Uniques/staff.lua": 438,
+          "Uniques/sword.lua": 609,
+          "Uniques/tincture.lua": 22,
+          "Uniques/wand.lua": 286
+        },
+        "keys": 7375,
+        "sha256": "1beab6d94d772268370e8c82386aca6fc057079553fa53bd91f537ef44a665fa"
+      }
+    ]
+  },
+  "lookup": {
+    "keys": {
+      "display_indexable_non_active_support": 164,
+      "display_indexable_skill": 288,
+      "display_indexable_support": 184,
+      "passive_hash": 6612,
+      "tree_expansion_jewel_passive": 55
+    },
+    "duplicate_keys": {},
+    "skipped_rows": {},
+    "unavailable": {
+      "affliction_reward_type": "no supported key form (see parity-cli lookup.rs)",
+      "mages_legacy_index": "no supported key form (see parity-cli lookup.rs)",
+      "mod_value_to_item_class": "no supported key form (see parity-cli lookup.rs)",
+      "passive_keystone_index": "no supported key form (see parity-cli lookup.rs)",
+      "specific_skill": "no supported key form (see parity-cli lookup.rs)",
+      "tempest_mod_text": "no supported key form (see parity-cli lookup.rs)",
+      "ultimatum_wager_type_hash": "no supported key form (see parity-cli lookup.rs)",
+      "weapon_tree_unique_base_type_name": "no supported key form (see parity-cli lookup.rs)"
+    }
+  },
+  "scopes": {
+    "graft_stat_descriptions": {
+      "indexed": 15603,
+      "multi_line": 431,
+      "lookup": 26,
+      "keys": 32283,
+      "max_lines": 8,
+      "gem_quality": 0,
+      "table_only": 0,
+      "bad_template": 0,
+      "empty_text": 1,
+      "lookup_unavailable": 13,
+      "lookup_multi": 0
+    },
+    "stat_descriptions": {
+      "indexed": 15437,
+      "multi_line": 431,
+      "lookup": 26,
+      "keys": 32119,
+      "max_lines": 8,
+      "gem_quality": 0,
+      "table_only": 0,
+      "bad_template": 0,
+      "empty_text": 1,
+      "lookup_unavailable": 13,
+      "lookup_multi": 0
+    },
+    "tincture_stat_descriptions": {
+      "indexed": 15564,
+      "multi_line": 436,
+      "lookup": 26,
+      "keys": 32240,
+      "max_lines": 8,
+      "gem_quality": 0,
+      "table_only": 0,
+      "bad_template": 0,
+      "empty_text": 1,
+      "lookup_unavailable": 13,
+      "lookup_multi": 0
+    }
+  },
+  "unreadable_builds": {},
+  "items": 1076,
+  "items_by_rarity": {
+    "magic": 260,
+    "normal": 9,
+    "rare": 573,
+    "relic": 7,
+    "unique": 227
+  },
+  "mod_range_items": 970,
+  "mod_range_elements": 5538,
+  "catalyst_items": 42,
+  "items_by_scope": {
+    "graft_stat_descriptions": 6,
+    "stat_descriptions": 1069,
+    "unknown-base/not-in-base-item-types": 1
+  },
+  "line_kinds": {
+    "base": 829,
+    "flag": 69,
+    "influence": 207,
+    "modifier": 6169,
+    "name": 1076,
+    "rarity": 1076,
+    "spec": 9697,
+    "variant-base": 5
+  },
+  "unknown_spec_keys": {},
+  "prefix_keys": {
+    "crafted": 757,
+    "custom": 54,
+    "eater": 42,
+    "exarch": 38,
+    "fractured": 32,
+    "mutated": 11,
+    "range": 1511,
+    "tags": 831,
+    "variant": 1611
+  },
+  "unknown_prefix_keys": {},
+  "non_unique": {
+    "lines": 4033,
+    "outcomes": {
+      "ambiguous": 31,
+      "excluded/author-note": 237,
+      "excluded/legacy-text": 60,
+      "excluded/not-a-modifier": 237,
+      "excluded/not-selected-variant": 2,
+      "excluded/pob-custom": 54,
+      "resolved": 3397,
+      "unknown-base/not-in-base-item-types": 8,
+      "unresolved/no-template": 6,
+      "unresolved/only-shadowed": 1
+    },
+    "by_section": {
+      "enchant": {
+        "excluded/legacy-text": 1,
+        "resolved": 267
+      },
+      "explicit": {
+        "ambiguous": 29,
+        "excluded/author-note": 237,
+        "excluded/legacy-text": 56,
+        "excluded/pob-custom": 54,
+        "resolved": 2611,
+        "unknown-base/not-in-base-item-types": 7,
+        "unresolved/no-template": 4,
+        "unresolved/only-shadowed": 1
+      },
+      "implicit": {
+        "ambiguous": 2,
+        "excluded/legacy-text": 3,
+        "excluded/not-selected-variant": 2,
+        "resolved": 519,
+        "unknown-base/not-in-base-item-types": 1,
+        "unresolved/no-template": 2
+      }
+    },
+    "with_shadowed_matches": 1
+  },
+  "unique": {
+    "lines": 2412,
+    "outcomes": {
+      "ambiguous": 16,
+      "excluded/author-note": 15,
+      "excluded/legacy-text": 71,
+      "excluded/not-a-modifier": 39,
+      "excluded/not-selected-variant": 1415,
+      "resolved": 844,
+      "unresolved/no-template": 7,
+      "unresolved/no-variant-fits": 5
+    },
+    "by_section": {
+      "enchant": {
+        "resolved": 28
+      },
+      "explicit": {
+        "ambiguous": 16,
+        "excluded/author-note": 15,
+        "excluded/legacy-text": 71,
+        "excluded/not-selected-variant": 1387,
+        "resolved": 728,
+        "unresolved/no-template": 7,
+        "unresolved/no-variant-fits": 4
+      },
+      "implicit": {
+        "excluded/not-selected-variant": 28,
+        "resolved": 88,
+        "unresolved/no-variant-fits": 1
+      }
+    },
+    "with_shadowed_matches": 0
+  },
+  "rate": {
+    "denominator": 3443,
+    "resolved": 3397,
+    "rate": 0.9866395585245425,
+    "excluded": 590,
+    "excluded_share": 0.1462930820728986,
+    "distinct": 1384,
+    "distinct_resolved": 1354,
+    "distinct_rate": 0.9783236994219653,
+    "distinct_with_mixed_outcomes": 1,
+    "meets_rate": true,
+    "stat_resolved": 3378,
+    "stat_rate": 0.9811211153064188
+  },
+  "ambiguous": {
+    "(10-20)% increased Reservation Efficiency of Skills": {
+      "non_unique": 0,
+      "unique": 1,
+      "detail": [
+        "base_reservation_efficiency_+%",
+        "reservation_efficiency_-2%_per_1"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "(16-22)% Chance to Block Spell Damage": {
+      "non_unique": 0,
+      "unique": 1,
+      "detail": [
+        "base_spell_block_%",
+        "old_do_not_use_spell_block_%_from_assumed_block_value"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "+1 to maximum number of Skeletons": {
+      "non_unique": 2,
+      "unique": 0,
+      "detail": [
+        "base_number_of_skeletons_allowed,quality_display_summon_skeleton_is_gem",
+        "number_of_skeletons_allowed_per_2_old"
+      ],
+      "reasons": [
+        "ambiguous/several-backed",
+        "crafted-no-spawn-tags"
+      ]
+    },
+    "-(15-25)% to all Elemental Resistances": {
+      "non_unique": 0,
+      "unique": 4,
+      "detail": [
+        "base_resist_all_elements_%",
+        "local_unique_jewel_nearby_disconnected_passives_can_be_allocated,unique_thread_of_hope_base_resist_all_elements_%"
+      ],
+      "reasons": [
+        "ambiguous/several-backed",
+        "local-stat-unique-not-a-pair"
+      ]
+    },
+    "0.2% of Fire Damage Leeched as Life": {
+      "non_unique": 1,
+      "unique": 0,
+      "detail": [
+        "base_life_leech_from_fire_damage_permyriad",
+        "horrible_ugly_life_leech_from_fire_damage_perhundredthousand"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "10% increased Mana Reservation Efficiency of Skills": {
+      "non_unique": 1,
+      "unique": 0,
+      "detail": [
+        "base_mana_reservation_efficiency_+%",
+        "mana_reservation_efficiency_-2%_per_1"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "17% Chance to Block Spell Damage": {
+      "non_unique": 0,
+      "unique": 1,
+      "detail": [
+        "base_spell_block_%",
+        "old_do_not_use_spell_block_%_from_assumed_block_value"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "Projectiles Pierce an additional Target": {
+      "non_unique": 1,
+      "unique": 0,
+      "detail": [
+        "projectile_base_number_of_targets_to_pierce",
+        "quiver_projectiles_pierce_1_additional_target"
+      ],
+      "reasons": [
+        "ambiguous/several-backed",
+        "influence-tags-unknown"
+      ]
+    },
+    "Socketed Gems are Supported by Level 15 Added Cold Damage": {
+      "non_unique": 0,
+      "unique": 1,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "Socketed Gems are Supported by Level 15 Bonechill": {
+      "non_unique": 0,
+      "unique": 1,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "Socketed Gems are Supported by Level 15 Cold Penetration": {
+      "non_unique": 0,
+      "unique": 1,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "Socketed Gems are Supported by Level 15 Hypothermia": {
+      "non_unique": 0,
+      "unique": 1,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "Socketed Gems are Supported by Level 15 Ice Bite": {
+      "non_unique": 0,
+      "unique": 1,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "Socketed Gems are Supported by Level 15 Inspiration": {
+      "non_unique": 0,
+      "unique": 1,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "Socketed Gems are Supported by Level 16 Burning Damage": {
+      "non_unique": 3,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 16 Concentrated Effect": {
+      "non_unique": 2,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 16 Hypothermia": {
+      "non_unique": 1,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 16 Minion Damage": {
+      "non_unique": 2,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 18 Burning Damage": {
+      "non_unique": 2,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 18 Concentrated Effect": {
+      "non_unique": 4,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 18 Immolate": {
+      "non_unique": 1,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 20 Burning Damage": {
+      "non_unique": 3,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 20 Concentrated Effect": {
+      "non_unique": 2,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 20 Immolate": {
+      "non_unique": 2,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 25 Burning Damage": {
+      "non_unique": 2,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by Level 25 Trap And Mine Damage": {
+      "non_unique": 2,
+      "unique": 0,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/no-backed-candidate"
+      ]
+    },
+    "Socketed Gems are Supported by level 15 Pierce": {
+      "non_unique": 0,
+      "unique": 1,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    },
+    "Socketed Gems are Supported by level 20 Spell Totem": {
+      "non_unique": 0,
+      "unique": 2,
+      "detail": [
+        "local_random_support_gem_level,local_random_support_gem_index",
+        "local_random_support_gem_level_1,local_random_support_gem_index_1"
+      ],
+      "reasons": [
+        "ambiguous/several-backed"
+      ]
+    }
+  },
+  "categories": {
+    "non_unique": {
+      "data-gap/legacy-text": 60,
+      "data-gap/other-scope": 1,
+      "excluded/not-selected-variant": 2,
+      "parser-gap/ambiguous": 31,
+      "parser-gap/client-string": 2,
+      "parser-gap/near-miss": 3,
+      "parser-gap/only-shadowed": 1,
+      "special-case/author-note": 237,
+      "special-case/not-a-modifier": 237,
+      "special-case/pob-custom": 54,
+      "special-case/unknown-base": 8
+    },
+    "unique": {
+      "data-gap/legacy-text": 71,
+      "excluded/not-selected-variant": 1415,
+      "parser-gap/ambiguous": 16,
+      "parser-gap/near-miss": 11,
+      "special-case/author-note": 15,
+      "special-case/item-property": 1,
+      "special-case/not-a-modifier": 39
+    }
+  },
+  "categorized": {
+    "data-gap/legacy-text": {
+      "(10-20)% increased Rarity of Items found": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "(10-30)% increased Rarity of Items found": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "(20-30)% increased Rarity of Items found during Effect": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "pob v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "(30-40)% chance when you Kill a Scorched Enemy to Burn Each surrounding Enemy for 4 seconds, dealing 8% of the Killed Enemy's Life as Fire Damage per second": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "+1 to Maximum Frenzy Charge": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "+1 to maximum number of Golems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "+2 to Melee Weapon Range per White Socket": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0"
+        ]
+      },
+      "+3 to maximum number of Golems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "1 Life Regenerated per second per Level": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "10% increased Area of Effect of Area Skills": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "10% increased Movement Speed during Flask effect": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "11% increased Rarity of Items found": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "12% increased Cast Speed during Flask effect": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "20% increased Stun Recovery": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "20% reduced Charges used": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "23% reduced Charges used": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "25% increased Physical Damage with Weapons per Red Socket": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0"
+        ]
+      },
+      "25% reduced Bleed duration": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "25% reduced Charges used": {
+        "non_unique": 5,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "27% additional Elemental Resistances during Flask effect": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "45% increased Armour during Flask effect": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "50% reduced Effect of Curses on you during Flask Effect": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "pob v2.21.1"
+        ]
+      },
+      "60% increased Armour during Flask effect": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "70% increased Armour during Flask effect": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "70% increased Evasion Rating during Flask effect": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "75% increased Evasion Rating during Flask effect": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "8% additional Chance to Block while Dual Wielding": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "85% increased Critical Strike Chance for Spells": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "9% increased Rarity of Items found": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Added Small Passive Skills grant: +4% to Physical Damage over Time Multiplier": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0"
+        ]
+      },
+      "Bathed in the blood of (100-8000) sacrificed in the name of Doryani": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Can Consume 4 Support Gems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "Can have up to 1 additional Totem summoned at a time": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.4.0"
+        ]
+      },
+      "Cannot have Minions other than Summoned Golems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Carved to glorify (2000-10000) new faithful converted by High Templar Avarius": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Chill Enemy for 1 second when Hit": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "Commanded leadership over 13927 warriors under Akoya": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Commanded leadership over 14535 warriors under Akoya": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Commanded leadership over 15642 warriors under Akoya": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Commissioned (2000-160000) coins to commemorate Caspiro": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Consumes Socketed Support Gems when they reach Maximum Level": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "Corrupted": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Curse Enemies with Flammability on Hit, with 20% increased Effect": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "Denoted service of 2187 dekhara in the akhara of Asenath": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Flask Effect does not Queue": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "Flask Effect is not removed at Full Mana": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0"
+        ]
+      },
+      "Grants Level 20 Approaching Flames Skill": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Grants Level 30 Herald of the Hive Skill": {
+        "non_unique": 0,
+        "unique": 3,
+        "detail": [
+          "pob v2.67.2"
+        ]
+      },
+      "Grants Level 30 Reckoning Skill": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3"
+        ]
+      },
+      "Hits against Nearby Enemies have 50% increased Critical Strike Chance": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Immune to Curses during Flask effect": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0"
+        ]
+      },
+      "Immunity to Bleeding and Corrupted Blood during Flask effect": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "Immunity to Freeze and Chill during Flask effect": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "Immunity to Shock during Flask effect": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "Inflicts a random Hex on you when your Totems die, with 80% more Effect": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      },
+      "Maximum number of Summoned Golems is Doubled": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Minions have (6-8)% increased Area of Effect of Area Skills": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "Nearby Enemies Convert 25% of their Physical Damage to Fire": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Nearby Enemies Killed by anyone count as being Killed by you instead": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Nearby Enemies are Intimidated": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Nearby Enemies are Scorched": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Nearby Enemies grant 25% increased Flask Charges": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Nearby Enemies have 18% increased Effect of Curses on them": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Nearby allies gain 18% increased Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Only affects Passives in Massive Ring": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Only affects Passives in Medium Ring": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Passives in Radius can be Allocated without being connected to your tree": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0"
+        ]
+      },
+      "Passives in radius are Conquered by the Eternal Empire": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Passives in radius are Conquered by the Karui": {
+        "non_unique": 0,
+        "unique": 3,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Passives in radius are Conquered by the Maraketh": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Passives in radius are Conquered by the Templars": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Passives in radius are Conquered by the Vaal": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Reflects your other Ring": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.21.1 v2.35.3 v2.48.0"
+        ]
+      },
+      "Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is Nearby": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "pob v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Removes Bleeding and Corrupted Blood on use": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0"
+        ]
+      },
+      "Removes Freeze and Chill on use": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0"
+        ]
+      },
+      "Removes Shock on use": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0"
+        ]
+      },
+      "Shock nearby Enemies for 4 Seconds when you Focus": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "Taunts nearby Enemies on use": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "pob v2.67.2"
+        ]
+      },
+      "Totems Reflect 25% of their maximum Life as Fire Damage to nearby Enemies when Hit": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "Wave of Conviction's Exposure applies -6% Elemental Resistance": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "pob v2.4.0"
+        ]
+      },
+      "When you Kill a Shocked Enemy, inflict an equivalent Shock on each nearby Enemy": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2 v2.69.0"
+        ]
+      },
+      "You and nearby allies gain 50% increased Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "pob v2.4.0 v2.21.1 v2.35.3 v2.48.0 v2.57.0 v2.67.2"
+        ]
+      },
+      "You are Cursed with Vulnerability, with 80% increased Effect": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "pob v2.4.0 v2.21.1"
+        ]
+      }
+    },
+    "data-gap/other-scope": {
+      "Abyss": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "metadata/statdescriptions/atlas_variant_stat_descriptions.csd"
+        ]
+      }
+    },
+    "parser-gap/ambiguous": {
+      "(10-20)% increased Reservation Efficiency of Skills": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "(16-22)% Chance to Block Spell Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "+1 to maximum number of Skeletons": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "ambiguous/several-backed crafted-no-spawn-tags"
+        ]
+      },
+      "-(15-25)% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 4,
+        "detail": [
+          "ambiguous/several-backed local-stat-unique-not-a-pair"
+        ]
+      },
+      "0.2% of Fire Damage Leeched as Life": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "10% increased Mana Reservation Efficiency of Skills": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "17% Chance to Block Spell Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "Projectiles Pierce an additional Target": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "ambiguous/several-backed influence-tags-unknown"
+        ]
+      },
+      "Socketed Gems are Supported by Level 15 Added Cold Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "Socketed Gems are Supported by Level 15 Bonechill": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "Socketed Gems are Supported by Level 15 Cold Penetration": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "Socketed Gems are Supported by Level 15 Hypothermia": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "Socketed Gems are Supported by Level 15 Ice Bite": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "Socketed Gems are Supported by Level 15 Inspiration": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "Socketed Gems are Supported by Level 16 Burning Damage": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 16 Concentrated Effect": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 16 Hypothermia": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 16 Minion Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 18 Burning Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 18 Concentrated Effect": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 18 Immolate": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 20 Burning Damage": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 20 Concentrated Effect": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 20 Immolate": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 25 Burning Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by Level 25 Trap And Mine Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "ambiguous/no-backed-candidate"
+        ]
+      },
+      "Socketed Gems are Supported by level 15 Pierce": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      },
+      "Socketed Gems are Supported by level 20 Spell Totem": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "ambiguous/several-backed"
+        ]
+      }
+    },
+    "parser-gap/client-string": {
+      "Uses level (1-30) Hardening Uulgraft": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "ClientStrings:BrequelGraftSkillString (the composed remainder is not resolved)"
+        ]
+      },
+      "Uses level (1-30) Impaling Uulgraft": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "ClientStrings:BrequelGraftSkillString (the composed remainder is not resolved)"
+        ]
+      }
+    },
+    "parser-gap/near-miss": {
+      "(4-6)% Chance to Block Spell Damage during Effect": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "sign-mismatch"
+        ]
+      },
+      "(8-12)% Chance to Block Attack Damage during Effect": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "sign-mismatch"
+        ]
+      },
+      "+1 to Maximum number of Sacred Wisps": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "metadata/statdescriptions/stat_descriptions.csd:191377"
+        ]
+      },
+      "+1 to number of Sacred Wisps Summoned": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "metadata/statdescriptions/stat_descriptions.csd:191377"
+        ]
+      },
+      "18% Chance to Block Attack Damage while wielding a Staff": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "sign-mismatch"
+        ]
+      },
+      "Passive Skills in Radius can be Allocated without being connected to your tree": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "metadata/statdescriptions/stat_descriptions.csd:421275"
+        ]
+      },
+      "Socketed Gems Have no Reservation": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "metadata/statdescriptions/stat_descriptions.csd:10660"
+        ]
+      },
+      "Socketed Gems are Supported by Level 10 Endurance Charge on Melee Stun Support": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "metadata/statdescriptions/stat_descriptions.csd:9892"
+        ]
+      },
+      "Summoned Skeleton Warriors are Permanent and Follow you": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "metadata/statdescriptions/stat_descriptions.csd:393537"
+        ]
+      },
+      "Trigger a Socketed Spell when you Use a Skill, with a 8 second Cooldown": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "metadata/statdescriptions/stat_descriptions.csd:19409"
+        ]
+      }
+    },
+    "parser-gap/only-shadowed": {
+      "24% increased effect of Offerings": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "every match is shadowed"
+        ]
+      }
+    },
+    "special-case/author-note": {
+      "sha256:0132e4b2ffc6f009": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:0303f6e0a6dd0731": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:046fd1cea5fdeae4": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:04d8c909baf55ee1": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:09d8cfc529824b1f": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:0d8c38df51743574": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:0e6263df5b4b2087": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:11c6fc5b458c81b2": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:140a35bbb3c5793f": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:140b67eee017e1e3": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:15502f0b4d9fdf60": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:15e5e9c68b4d6a98": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:1892d940797db22f": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:1abfccef3a3a2b68": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:1be374a9c625e944": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:1cf63c2d67893b89": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:1d373de48c242a29": {
+        "non_unique": 24,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:1d7bf3205c7f56ea": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:1dfb934b417686cd": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:1e7da5eaa3f8d2f8": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:1e9179e4f09d7407": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:1ea7db8002be9d59": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:204c1f867bfa22bd": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:235621ee516ab08d": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:239d6fa63c44a10b": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:2bb0f441a84db6b6": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:2e6b1bd9e8cb2e61": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "pob-note-spec"
+        ]
+      },
+      "sha256:3290b73378020fb3": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:353ff3d0eea2470f": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:3553324dda3a9c89": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:38abd8471b7c41ff": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:391607581dffe2a5": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:3b59923f52e53b08": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:3d9f0ba646895ce2": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:3e36f9d037a07fa1": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:3f163d9a311d03ec": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:422c6203a7f32405": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:42db1a23a9c64f7a": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:438fd3e571938ac2": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:44a3ced90889d27f": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:45b0e748d9a68630": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:4c6d314949b8377a": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:4ea11232927209d7": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:51273e6b276a5fbb": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:525bf575f6cfc420": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:552ee5b45f5c51f8": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:568c8708d7a9088a": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:582325f40087503f": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:58652bfbecfbc687": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:592a51a85124711c": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:59526cd80d8cb50c": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:5a45779bfef5d40a": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:5ac793412abc67bc": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:5b5df646739ce159": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:5c5082a4d6042e02": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:5d80f680f8605f12": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:601172c5ff8da310": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:60bb6c072a7ea914": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:61dd7057afde34a3": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:63116dc2be1052de": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:642d8502d6e55b53": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:6441edc7c4dc34a5": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:671355ebd911f5c7": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:67dd0ab619219bfa": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:6876f5dc153aa5eb": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:6949b4caec51abd0": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:6a36df54466608c9": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:70582c2dc1a15771": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:713840ead0fe5dbc": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:757e9a94591dd4ba": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:7596bfd9a792f353": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:763e9a80d0f92773": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:7900db9c9b99dceb": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:7920164935a76db7": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:79d756d7eb6b2967": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:79ec35d890b31526": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:7a0f84df889b53bc": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:7a666771f64a0a0b": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:7c6be38326673ee5": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:7c8d13f2514d06a4": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:7de352413a87ae40": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:804455ee26e819ed": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:81244af62be3602b": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:822cd4701d372cc7": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:8305e8924b446334": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:868f9721bf1badcf": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:88948f1ee6b12b19": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:88c416793f60232d": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:89c75b971fe3dd62": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:8b75f4f0f13050be": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:8cb07dd9b50c45c2": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:8ffe9d6786a446c5": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:90ae080f17c70546": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:92ccbbe1001c8f55": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:975644b6970ffcec": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:981f70a48866730e": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:987b61efe3df447d": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:9881ec87992ba641": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:9b4cdafad9de9244": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:9db4e7307c15aa28": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:9e0289e46cc13de7": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:a01217c651ef4b9c": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:a14d16be0af504c5": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:a1a347f530c2e520": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:a1de44538693cc03": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:a2fa2c55415df447": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:a4717d127ef25be2": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:a48fd6407e3d9c41": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:a5c526336b5b1d13": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:a66dfea77a5d13d7": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:acf8dceaa8618d48": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:b45493719b63c60a": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:b464313ddd570203": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:b49b2bf9769f8267": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:b4c2ce6caab53e5b": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:b64a95e3a3667b42": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:b780354a10d6a816": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:b9077942c23bb36f": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:b94a9cbb82d6c287": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:bb0b170adf9aae37": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:bbcb8866204a357d": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:bd59214aab354050": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:bfc88d198d42d96c": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:c0d962071cb23b16": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:c10e43e58d2c8dd7": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:c40f6acdff651f30": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:c5d31eec05e7f104": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:c85655da2219c768": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:ca4991c81e636476": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:cb11358cd2bedc0b": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:cf6f407eaf739961": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:d0c52962c3855b0f": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:d34411d7ed9480d4": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:d3896c9efb93ea4e": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:d5ca7b9ae10c2f02": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:d63735a531dc3eb9": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:d80a2acd936e8b13": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:d85dca2ad4b474ca": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:db9575036437d334": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:dc348852a2b299cc": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:dda39e821fe09a59": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:de3787b347aeb5c1": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:de67e98132754a72": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:df6f35a95d373937": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:e2bd25645f01d72b": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:e4f7429e77897f2c": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:eb01b40a53b9f42e": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:eba9474100dba61c": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:ec70c403d130a694": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:ee05e077087dd0a9": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:ee6db706f0838e48": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:f03ed072cfb43e8e": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      },
+      "sha256:f44112645f2df8c3": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:f569b4a1d06dea6a": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:f59880926df2f3fa": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:f86ff6a37776613a": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:f9b04e39b01f4e84": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:fea7faf91a55f11c": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "no-game-text"
+        ]
+      },
+      "sha256:ffb598aa1df65329": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "color-code"
+        ]
+      }
+    },
+    "special-case/item-property": {
+      "Has not Consumed any Gems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "ClientStrings:ItemDisplayHasEffect"
+        ]
+      }
+    },
+    "special-case/pob-custom": {
+      "sha256:03605509f631531e": {
+        "non_unique": 5,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:05fcbaebf2b16b47": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:0c05dc0b7ab2e731": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:1a51873a5bcc218a": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:295d7900a9cf950a": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:2c614dd986046401": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:2fa01a1c014a59f3": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:3b6b8da966f0f202": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:3e76ad084788d62d": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:42854d60b2a2d42b": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:4748c1287ac2af59": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:524a3b5e12880808": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:528f7e5c67e5c88b": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:63203bf7298f8acf": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:64a222f48a71dd37": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:72347035f1d104a9": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:752ea63df19d91e5": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:77c18db6f8a305f4": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:79731d958b7ed9ba": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:79862dd1e7539b38": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:7c69e31d18bbd7cb": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:7d41a24a8eb0baae": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:88f7978a50fda721": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:8e238da2de17bcd4": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:929b3deca52350b9": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:9d35ba620b7a3fa2": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:9d807d9175efe1ce": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:ad56b44ada811f50": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:bb9150e35257b03d": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:cbd118952b818c0a": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:d10195c05f821060": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:ddbd37faa4afd581": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:e5b3f924bcd649c1": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:ea35fc16c89575ed": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      },
+      "sha256:f7cc0f8b739aa121": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": []
+      }
+    },
+    "special-case/unknown-base": {
+      "sha256:4f322adfa0867f5b": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "not-in-base-item-types"
+        ]
+      },
+      "sha256:6e8fdc6aa408ea0d": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "not-in-base-item-types"
+        ]
+      },
+      "sha256:77064fadc4590a32": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "not-in-base-item-types"
+        ]
+      },
+      "sha256:9a2ab5725eace757": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "not-in-base-item-types"
+        ]
+      },
+      "sha256:a1f216a9fc6a7870": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "not-in-base-item-types"
+        ]
+      },
+      "sha256:a24091e2c9a328d4": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "not-in-base-item-types"
+        ]
+      },
+      "sha256:bd8cea6c3cb9b868": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "not-in-base-item-types"
+        ]
+      },
+      "sha256:cc3faef9cf967db8": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "not-in-base-item-types"
+        ]
+      }
+    }
+  },
+  "colour_code_in_game_text": false,
+  "compositions": [
+    [
+      "InfluenceStatConditionPresenceUniqueMonster",
+      "local_influence_mod_requires_unique_monster_presence"
+    ],
+    [
+      "InfluenceStatConditionPresenceCelestialBoss",
+      "local_influence_mod_requires_celestial_boss_presence"
+    ]
+  ],
+  "graft_bases": 16,
+  "graft_inputs": {
+    "wrapper": true,
+    "levels": [
+      1,
+      30
+    ],
+    "conflicts": []
+  },
+  "resolved_kinds": {
+    "non_unique/catalyst-quality": 4,
+    "non_unique/granted-skill": 4,
+    "non_unique/item-property": 11,
+    "unique/catalyst-quality": 1,
+    "unique/item-property": 6
+  },
+  "adapted": {
+    "non_unique/case-folded": 11,
+    "non_unique/split-section": 4,
+    "unique/case-folded": 11
+  },
+  "property_inputs": [
+    8,
+    1,
+    18
+  ],
+  "property_missing": [],
+  "compositions_missing": [],
+  "composition_rows": {
+    "local_influence_mod_requires_celestial_boss_presence": [
+      1362,
+      1362
+    ],
+    "local_influence_mod_requires_unique_monster_presence": [
+      1362,
+      1362
+    ]
+  },
+  "gate": {
+    "resolution": true,
+    "unresolved_allowed": 68,
+    "unresolved": 46,
+    "uncategorized": 0,
+    "inputs_recorded": true,
+    "met": true
+  },
+  "pob_base_suffix_removed": 10,
+  "duplicate_builds": 0,
+  "items_with_several_texts": 0,
+  "unsupported_features": {},
+  "class_requirement_lines": 0,
+  "mods_rows": 41336,
+  "mods_bad_spawn_rows": 0,
+  "essence_rows_known": 338,
+  "essence_rows_unknown": 125,
+  "bases_with_unknown_tags": 0,
+  "filter": {
+    "non_unique": {
+      "ambiguous/no-backed-candidate": 26,
+      "ambiguous/several-backed": 5,
+      "resolved/base-implicit": 18,
+      "resolved/local-stat": 162,
+      "resolved/mods": 106,
+      "resolved/spawn-tags": 21,
+      "resolved/spawn-values": 5,
+      "resolved/unset-fit+numbered-stat": 36,
+      "resolved/values": 14
+    },
+    "unique": {
+      "ambiguous/several-backed": 16,
+      "resolved/base-implicit": 4,
+      "resolved/local-stat": 42,
+      "resolved/mods": 22,
+      "resolved/spawn-tags": 2,
+      "resolved/unset-fit+numbered-stat": 7,
+      "resolved/values": 20
+    },
+    "notes": {
+      "non_unique/crafted-no-spawn-tags": 2,
+      "non_unique/influence-tags-unknown": 1,
+      "non_unique/numbered-stat-equivalents": 36,
+      "non_unique/row-value-unset": 36,
+      "unique/local-stat-unique-not-a-pair": 25,
+      "unique/numbered-stat-equivalents": 7,
+      "unique/row-value-unset": 7
+    },
+    "resolved": {
+      "(130-170)% increased Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=(130..170)"
+        ]
+      },
+      "(15-20)% increased Evasion Rating": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: evasion_rating_+%=(15..20)"
+        ]
+      },
+      "(18-21)% increased Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=(18..21)"
+        ]
+      },
+      "(20-25)% chance to Avoid being Stunned": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_avoid_stun_%=(20..25)"
+        ]
+      },
+      "(200-250)% increased Armour": {
+        "non_unique": 0,
+        "unique": 3,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=(200..250)"
+        ]
+      },
+      "(4-12)% chance to Impale Enemies on Hit with Attacks": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: attacks_impale_on_hit_%_chance=(4..12)"
+        ]
+      },
+      "(4-5)% Chance to Block Spell Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_spell_block_%=(4..5)"
+        ]
+      },
+      "(41-50)% increased Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=(41..50)"
+        ]
+      },
+      "(56-74)% increased Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=(56..74)"
+        ]
+      },
+      "(6-9)% increased Attack Speed": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: attack_speed_+%=(6..9)"
+        ]
+      },
+      "(7-10)% increased Attack Speed": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "local-stat: attack_speed_+%=(7..10)"
+        ]
+      },
+      "(7-12)% increased Attack Speed": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "local-stat: attack_speed_+%=(7..12)"
+        ]
+      },
+      "(8-10)% increased Attack Speed": {
+        "non_unique": 9,
+        "unique": 0,
+        "detail": [
+          "base-implicit: attack_speed_+%=(8..10)",
+          "local-stat: local_attack_speed_+%=(8..10)"
+        ]
+      },
+      "(8-12)% chance to gain Onslaught for 4 seconds on Kill": {
+        "non_unique": 9,
+        "unique": 0,
+        "detail": [
+          "mods: chance_to_gain_onslaught_on_kill_%=(8..12)",
+          "mods: onslaught_time_granted_on_kill_ms=hidden:0"
+        ]
+      },
+      "(80-100)% increased Evasion Rating": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_evasion_rating_+%=(80..100)"
+        ]
+      },
+      "(80-120)% increased Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=(80..120)"
+        ]
+      },
+      "+(1-2) to Level of Socketed Gems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: local_socketed_gem_level_+=(1..2)"
+        ]
+      },
+      "+(10-20) to maximum Energy Shield": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "local-stat: local_energy_shield=(10..20)"
+        ]
+      },
+      "+(10-30)% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: base_resist_all_elements_%=(10..30)"
+        ]
+      },
+      "+(15-25) to maximum Energy Shield": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=(15..25)"
+        ]
+      },
+      "+(15-25)% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: base_resist_all_elements_%=(15..25)"
+        ]
+      },
+      "+(16-24) to Strength and Intelligence": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "mods: additional_strength_and_intelligence=(16..24)"
+        ]
+      },
+      "+(180-220) to Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=(180..220)"
+        ]
+      },
+      "+(20-30)% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: base_resist_all_elements_%=(20..30)"
+        ]
+      },
+      "+(21-25) to Strength and Intelligence": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: additional_strength_and_intelligence=(21..25)"
+        ]
+      },
+      "+(42-48)% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "spawn-tags: base_resist_all_elements_%=(42..48)"
+        ]
+      },
+      "+(5-10)% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: base_resist_all_elements_%=(5..10)"
+        ]
+      },
+      "+(5-20)% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "values: base_resist_all_elements_%=(5..20)"
+        ]
+      },
+      "+(50-100) to maximum Energy Shield": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_energy_shield=(50..100)"
+        ]
+      },
+      "+(6-15)% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: base_resist_all_elements_%=(6..15)"
+        ]
+      },
+      "+(60-80) to maximum Energy Shield": {
+        "non_unique": 5,
+        "unique": 0,
+        "detail": [
+          "base-implicit: base_maximum_energy_shield=(60..80)"
+        ]
+      },
+      "+(8-12)% to all Elemental Resistances": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "base-implicit: base_resist_all_elements_%=(8..12)"
+        ]
+      },
+      "+(9-20) to maximum Energy Shield": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "base-implicit: base_maximum_energy_shield=(9..20)"
+        ]
+      },
+      "+1 to Level of Socketed Gems": {
+        "non_unique": 4,
+        "unique": 1,
+        "detail": [
+          "mods: local_socketed_gem_level_+=1"
+        ]
+      },
+      "+1 to Level of all Raise Spectre Gems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: raise_spectre_gem_level_+=1"
+        ]
+      },
+      "+1 to Level of all Raise Zombie Gems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: raise_zombie_gem_level_+=1"
+        ]
+      },
+      "+1 to maximum Energy Shield": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=1"
+        ]
+      },
+      "+1 to maximum number of Summoned Totems": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: number_of_additional_totems_allowed=1"
+        ]
+      },
+      "+10 to Strength and Intelligence": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: additional_strength_and_intelligence=10"
+        ]
+      },
+      "+10% to all Elemental Resistances": {
+        "non_unique": 7,
+        "unique": 3,
+        "detail": [
+          "mods: base_resist_all_elements_%=10",
+          "values: base_resist_all_elements_%=10"
+        ]
+      },
+      "+100 to Accuracy Rating": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: accuracy_rating=100"
+        ]
+      },
+      "+100 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=100"
+        ]
+      },
+      "+101 to Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=101"
+        ]
+      },
+      "+101 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=101"
+        ]
+      },
+      "+105 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=105"
+        ]
+      },
+      "+11 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=11"
+        ]
+      },
+      "+11% to all Elemental Resistances": {
+        "non_unique": 1,
+        "unique": 3,
+        "detail": [
+          "mods: base_resist_all_elements_%=11",
+          "values: base_resist_all_elements_%=11"
+        ]
+      },
+      "+111 to Armour": {
+        "non_unique": 7,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=111"
+        ]
+      },
+      "+116 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=116"
+        ]
+      },
+      "+12% chance to Suppress Spell Damage": {
+        "non_unique": 17,
+        "unique": 0,
+        "detail": [
+          "spawn-tags: base_spell_suppression_chance_%=12",
+          "spawn-values: base_spell_suppression_chance_%=12"
+        ]
+      },
+      "+12% to all Elemental Resistances": {
+        "non_unique": 1,
+        "unique": 1,
+        "detail": [
+          "base-implicit: base_resist_all_elements_%=12",
+          "mods: base_resist_all_elements_%=12"
+        ]
+      },
+      "+126 to Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=126"
+        ]
+      },
+      "+13 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=13"
+        ]
+      },
+      "+13% chance to Suppress Spell Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "spawn-tags: base_spell_suppression_chance_%=13"
+        ]
+      },
+      "+13% to Item Rarity": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_item_found_rarity_+%=13"
+        ]
+      },
+      "+14% to all Elemental Resistances": {
+        "non_unique": 3,
+        "unique": 2,
+        "detail": [
+          "mods: base_resist_all_elements_%=14",
+          "spawn-tags: base_resist_all_elements_%=14",
+          "values: base_resist_all_elements_%=14"
+        ]
+      },
+      "+146 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=146"
+        ]
+      },
+      "+15% chance to Suppress Spell Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "spawn-tags: base_spell_suppression_chance_%=15"
+        ]
+      },
+      "+150 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=150"
+        ]
+      },
+      "+151 to Evasion Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_evasion_rating=151"
+        ]
+      },
+      "+16% to Item Rarity": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_item_found_rarity_+%=16"
+        ]
+      },
+      "+16% to all Elemental Resistances": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "mods: base_resist_all_elements_%=16"
+        ]
+      },
+      "+18 to maximum Energy Shield": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=18"
+        ]
+      },
+      "+180 to Accuracy Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: accuracy_rating=180"
+        ]
+      },
+      "+188 to Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: base_physical_damage_reduction_rating=188"
+        ]
+      },
+      "+19 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=19"
+        ]
+      },
+      "+19% chance to Suppress Spell Damage": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "spawn-tags: base_spell_suppression_chance_%=19"
+        ]
+      },
+      "+19% to all Elemental Resistances": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_resist_all_elements_%=19"
+        ]
+      },
+      "+196 to Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: base_physical_damage_reduction_rating=196"
+        ]
+      },
+      "+199 to Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: base_physical_damage_reduction_rating=199"
+        ]
+      },
+      "+2 to Level of Socketed Curse Gems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: local_socketed_curse_gem_level_+=2"
+        ]
+      },
+      "+2 to Level of Socketed Gems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: local_socketed_gem_level_+=2"
+        ]
+      },
+      "+2% Chance to Block Attack Damage while holding a Shield": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mods: shield_block_%=2"
+        ]
+      },
+      "+20 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=20"
+        ]
+      },
+      "+20% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: base_resist_all_elements_%=20"
+        ]
+      },
+      "+201 to Accuracy Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_accuracy_rating=201"
+        ]
+      },
+      "+21 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=21"
+        ]
+      },
+      "+216 to Accuracy Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: accuracy_rating=216"
+        ]
+      },
+      "+230 to Accuracy Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: accuracy_rating=230"
+        ]
+      },
+      "+235 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=235"
+        ]
+      },
+      "+24 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=24"
+        ]
+      },
+      "+25 to Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=25"
+        ]
+      },
+      "+25 to Strength and Intelligence": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: additional_strength_and_intelligence=25"
+        ]
+      },
+      "+25 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=25"
+        ]
+      },
+      "+25% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: base_resist_all_elements_%=25"
+        ]
+      },
+      "+250 to Accuracy Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: accuracy_rating=250"
+        ]
+      },
+      "+251 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=251"
+        ]
+      },
+      "+257 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=257"
+        ]
+      },
+      "+26 to Strength and Intelligence": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: additional_strength_and_intelligence=26"
+        ]
+      },
+      "+26 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=26"
+        ]
+      },
+      "+277 to Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_physical_damage_reduction_rating=277"
+        ]
+      },
+      "+28 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=28"
+        ]
+      },
+      "+283 to Evasion Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_evasion_rating=283"
+        ]
+      },
+      "+29% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: base_resist_all_elements_%=29"
+        ]
+      },
+      "+290 to Accuracy Rating": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_accuracy_rating=290"
+        ]
+      },
+      "+292 to Accuracy Rating": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_accuracy_rating=292"
+        ]
+      },
+      "+294 to Accuracy Rating": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_accuracy_rating=294"
+        ]
+      },
+      "+3 to Level of Socketed Curse Gems": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: local_socketed_curse_gem_level_+=3"
+        ]
+      },
+      "+3% Chance to Block Attack Damage while holding a Shield": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "mods: shield_block_%=3"
+        ]
+      },
+      "+30 to Accuracy Rating": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_accuracy_rating=30"
+        ]
+      },
+      "+30 to Strength and Intelligence": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: additional_strength_and_intelligence=30"
+        ]
+      },
+      "+30 to maximum energy shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_maximum_energy_shield=30"
+        ]
+      },
+      "+33 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=33"
+        ]
+      },
+      "+330 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=330"
+        ]
+      },
+      "+332 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=332"
+        ]
+      },
+      "+34 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=34"
+        ]
+      },
+      "+342 to Accuracy Rating": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: accuracy_rating=342"
+        ]
+      },
+      "+35 to maximum Energy Shield": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=35",
+          "local-stat: local_energy_shield=35"
+        ]
+      },
+      "+37 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=37"
+        ]
+      },
+      "+375 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=375"
+        ]
+      },
+      "+38 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=38"
+        ]
+      },
+      "+38 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=38"
+        ]
+      },
+      "+39 to maximum Energy Shield": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=39",
+          "local-stat: local_energy_shield=39"
+        ]
+      },
+      "+40 to Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_physical_damage_reduction_rating=40"
+        ]
+      },
+      "+40 to maximum energy shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=40"
+        ]
+      },
+      "+400 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=400"
+        ]
+      },
+      "+407 to Evasion Rating": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: base_evasion_rating=407"
+        ]
+      },
+      "+41 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=41"
+        ]
+      },
+      "+42 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=42"
+        ]
+      },
+      "+429 to Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: base_physical_damage_reduction_rating=429"
+        ]
+      },
+      "+45 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=45"
+        ]
+      },
+      "+45 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=45"
+        ]
+      },
+      "+456 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_physical_damage_reduction_rating=456"
+        ]
+      },
+      "+459 to Accuracy Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: accuracy_rating=459"
+        ]
+      },
+      "+46 to maximum Energy Shield": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=46"
+        ]
+      },
+      "+475 to Accuracy Rating": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "base-implicit: local_accuracy_rating=475"
+        ]
+      },
+      "+48 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=48"
+        ]
+      },
+      "+481 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=481"
+        ]
+      },
+      "+49 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=49"
+        ]
+      },
+      "+5% to all Elemental Resistances": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_resist_all_elements_%=5"
+        ]
+      },
+      "+50 to Evasion Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_evasion_rating=50"
+        ]
+      },
+      "+50 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=50"
+        ]
+      },
+      "+51 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=51"
+        ]
+      },
+      "+515 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=515"
+        ]
+      },
+      "+52 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_maximum_energy_shield=52"
+        ]
+      },
+      "+539 to Accuracy Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: accuracy_rating=539"
+        ]
+      },
+      "+55 to Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=55"
+        ]
+      },
+      "+595 to Accuracy Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: accuracy_rating=595"
+        ]
+      },
+      "+6% to all Elemental Resistances": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_resist_all_elements_%=6"
+        ]
+      },
+      "+66 to Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_physical_damage_reduction_rating=66"
+        ]
+      },
+      "+664 to Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: base_physical_damage_reduction_rating=664"
+        ]
+      },
+      "+680 to Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: base_physical_damage_reduction_rating=680"
+        ]
+      },
+      "+75 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=75"
+        ]
+      },
+      "+78 to Evasion Rating": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: base_evasion_rating=78"
+        ]
+      },
+      "+8% to all Elemental Resistances": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mods: base_resist_all_elements_%=8"
+        ]
+      },
+      "+80 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=80"
+        ]
+      },
+      "+85 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=85"
+        ]
+      },
+      "+88 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=88"
+        ]
+      },
+      "+93 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_base_physical_damage_reduction_rating=93"
+        ]
+      },
+      "+94 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=94"
+        ]
+      },
+      "+97 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_energy_shield=97"
+        ]
+      },
+      "-(20-10)% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 3,
+        "detail": [
+          "mods: base_resist_all_elements_%=(-20..-10)"
+        ]
+      },
+      "-(80-70)% to All Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: base_resist_all_elements_%=(-80..-70)"
+        ]
+      },
+      "-21% to all Elemental Resistances": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: base_resist_all_elements_%=-21"
+        ]
+      },
+      "0.23% of Physical Attack Damage Leeched as Life": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: life_leech_from_physical_attack_damage_permyriad=23"
+        ]
+      },
+      "0.29% of Physical Attack Damage Leeched as Life": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: life_leech_from_physical_attack_damage_permyriad=29"
+        ]
+      },
+      "0.3% of Fire Damage Leeched as Life": {
+        "non_unique": 5,
+        "unique": 0,
+        "detail": [
+          "mods: horrible_ugly_life_leech_from_fire_damage_perhundredthousand=300",
+          "values: horrible_ugly_life_leech_from_fire_damage_perhundredthousand=300"
+        ]
+      },
+      "0.32% of Attack Damage Leeched as Mana": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: base_mana_leech_from_attack_damage_permyriad=32"
+        ]
+      },
+      "0.4% of Physical Attack Damage Leeched as Mana": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: mana_leech_from_physical_attack_damage_permyriad=40"
+        ]
+      },
+      "0.5% of Fire Damage Leeched as Life": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_life_leech_from_fire_damage_permyriad=50"
+        ]
+      },
+      "0.63% of Attack Damage Leeched as Life": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: base_life_leech_from_attack_damage_permyriad=63"
+        ]
+      },
+      "10% increased Attack Speed": {
+        "non_unique": 1,
+        "unique": 1,
+        "detail": [
+          "base-implicit: attack_speed_+%=10",
+          "local-stat: local_attack_speed_+%=10"
+        ]
+      },
+      "103% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=103"
+        ]
+      },
+      "12% increased Attack Speed": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_attack_speed_+%=12"
+        ]
+      },
+      "13% Chance to Block Spell Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "spawn-tags: base_spell_block_%=13"
+        ]
+      },
+      "13% chance to gain a Flask Charge when you deal a Critical Strike": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: local_recharge_on_crit_%=13"
+        ]
+      },
+      "13% increased Attack Speed": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: attack_speed_+%=13",
+          "local-stat: local_attack_speed_+%=13"
+        ]
+      },
+      "136% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=136"
+        ]
+      },
+      "14% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: physical_damage_reduction_rating_+%=14"
+        ]
+      },
+      "14% increased Attack Speed": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_attack_speed_+%=14"
+        ]
+      },
+      "15% chance to gain Onslaught for 4 seconds on Kill": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: chance_to_gain_onslaught_on_kill_%=15",
+          "mods: onslaught_time_granted_on_kill_ms=hidden:0"
+        ]
+      },
+      "15% increased Attack Speed": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: attack_speed_+%=15",
+          "local-stat: local_attack_speed_+%=15"
+        ]
+      },
+      "151% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=151"
+        ]
+      },
+      "152% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=152"
+        ]
+      },
+      "16% increased Attack Speed": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: attack_speed_+%=16"
+        ]
+      },
+      "18% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: physical_damage_reduction_rating_+%=18"
+        ]
+      },
+      "19% Chance to Block Spell Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "values: base_spell_block_%=19"
+        ]
+      },
+      "19% increased Attack Speed": {
+        "non_unique": 5,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_attack_speed_+%=19"
+        ]
+      },
+      "2% increased Mana Reservation Efficiency of Skills": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "spawn-tags: base_mana_reservation_efficiency_+%=2"
+        ]
+      },
+      "21% increased Attack Speed": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_attack_speed_+%=21"
+        ]
+      },
+      "23% chance to gain a Flask Charge when you deal a Critical Strike": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: local_recharge_on_crit_%=23"
+        ]
+      },
+      "25% chance to Poison on Hit": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_poison_on_hit_%=25"
+        ]
+      },
+      "25% reduced Light Radius": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: light_radius_+%=-25"
+        ]
+      },
+      "27% chance to gain a Flask Charge when you deal a Critical Strike": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: local_recharge_on_crit_%=27"
+        ]
+      },
+      "30% chance to Avoid being Chilled during Effect": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: local_unique_flask_avoid_chill_%_while_healing=30"
+        ]
+      },
+      "30% chance to Avoid being Frozen during Effect": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: local_unique_flask_avoid_freeze_%_while_healing=30"
+        ]
+      },
+      "30% increased Global Critical Strike Chance": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "base-implicit: critical_strike_chance_+%=30"
+        ]
+      },
+      "32% increased Stun Duration on Enemies": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_stun_duration_+%=32"
+        ]
+      },
+      "33% increased Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=33"
+        ]
+      },
+      "33% increased Energy Shield Recharge Rate": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: energy_shield_recharge_rate_+%=33"
+        ]
+      },
+      "34% chance to Avoid being Chilled during Effect": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mods: local_avoid_chill_%_during_flask_effect=34"
+        ]
+      },
+      "35% chance to Avoid being Frozen during Effect": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mods: local_avoid_freeze_%_during_flask_effect=35"
+        ]
+      },
+      "35% reduced Ignite Duration on you": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_self_ignite_duration_-%=35"
+        ]
+      },
+      "392% increased Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=392"
+        ]
+      },
+      "4% increased Attack Speed": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: attack_speed_+%=4"
+        ]
+      },
+      "40% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=40"
+        ]
+      },
+      "45% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=45"
+        ]
+      },
+      "5% increased Attack Speed": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: attack_speed_+%=5"
+        ]
+      },
+      "50% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=50"
+        ]
+      },
+      "50% increased Light Radius": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: light_radius_+%=50"
+        ]
+      },
+      "50% reduced Light Radius": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: light_radius_+%=-50"
+        ]
+      },
+      "51% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=51"
+        ]
+      },
+      "57% faster start of Energy Shield Recharge": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: energy_shield_delay_-%=57"
+        ]
+      },
+      "58% faster start of Energy Shield Recharge": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: energy_shield_delay_-%=58"
+        ]
+      },
+      "6% increased Attack Speed while holding a Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: attack_speed_+%_while_holding_shield=6"
+        ]
+      },
+      "67% increased Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=67"
+        ]
+      },
+      "7% increased Attack Speed": {
+        "non_unique": 1,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_attack_speed_+%=7"
+        ]
+      },
+      "74% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=74"
+        ]
+      },
+      "8% Chance to Block Spell Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mods: base_spell_block_%=8"
+        ]
+      },
+      "8% increased Attack Speed": {
+        "non_unique": 1,
+        "unique": 2,
+        "detail": [
+          "local-stat: attack_speed_+%=8",
+          "local-stat: local_attack_speed_+%=8"
+        ]
+      },
+      "8% increased Mana Reservation Efficiency of Skills": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mods: base_mana_reservation_efficiency_+%=8"
+        ]
+      },
+      "84% increased Armour": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=84"
+        ]
+      },
+      "89% increased Armour": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=89"
+        ]
+      },
+      "9% chance to gain Onslaught for 4 seconds on Kill": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: chance_to_gain_onslaught_on_kill_%=9",
+          "mods: onslaught_time_granted_on_kill_ms=hidden:0"
+        ]
+      },
+      "97% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_physical_damage_reduction_rating_+%=97"
+        ]
+      },
+      "Adds (20-24) to (38-46) Fire Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_maximum_added_fire_damage=(38..46)",
+          "local-stat: local_minimum_added_fire_damage=(20..24)"
+        ]
+      },
+      "Adds (60-70) to (71-80) Physical Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_maximum_added_physical_damage=(71..80)",
+          "local-stat: local_minimum_added_physical_damage=(60..70)"
+        ]
+      },
+      "Adds (76-98) to (161-176) Fire Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_maximum_added_fire_damage=(161..176)",
+          "local-stat: local_minimum_added_fire_damage=(76..98)"
+        ]
+      },
+      "Adds 102 to 184 Fire Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_fire_damage=184",
+          "local-stat: local_minimum_added_fire_damage=102"
+        ]
+      },
+      "Adds 103 to 204 Cold Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_cold_damage=204",
+          "local-stat: local_minimum_added_cold_damage=103"
+        ]
+      },
+      "Adds 111 to 200 Cold Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_cold_damage=200",
+          "local-stat: local_minimum_added_cold_damage=111"
+        ]
+      },
+      "Adds 115 to 206 Fire Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_fire_damage=206",
+          "local-stat: local_minimum_added_fire_damage=115"
+        ]
+      },
+      "Adds 12 to 212 Lightning Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_lightning_damage=212",
+          "local-stat: local_minimum_added_lightning_damage=12"
+        ]
+      },
+      "Adds 12 to 23 Physical Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: local_maximum_added_physical_damage=23",
+          "mods: local_minimum_added_physical_damage=12"
+        ]
+      },
+      "Adds 120 to 226 Fire Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_fire_damage=226",
+          "local-stat: local_minimum_added_fire_damage=120"
+        ]
+      },
+      "Adds 17 to 305 Lightning Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_lightning_damage=305",
+          "local-stat: local_minimum_added_lightning_damage=17"
+        ]
+      },
+      "Adds 176 to 296 Fire Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_fire_damage=296",
+          "local-stat: local_minimum_added_fire_damage=176"
+        ]
+      },
+      "Adds 19 to 32 Fire Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_fire_damage=32",
+          "local-stat: local_minimum_added_fire_damage=19"
+        ]
+      },
+      "Adds 23 to 399 Lightning Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_lightning_damage=399",
+          "local-stat: local_minimum_added_lightning_damage=23"
+        ]
+      },
+      "Adds 3 to 7 Cold Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_cold_damage=7",
+          "local-stat: local_minimum_added_cold_damage=3"
+        ]
+      },
+      "Adds 32 to 65 Fire Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_fire_damage=65",
+          "local-stat: local_minimum_added_fire_damage=32"
+        ]
+      },
+      "Adds 43 to 70 Physical Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_maximum_added_physical_damage=70",
+          "local-stat: local_minimum_added_physical_damage=43"
+        ]
+      },
+      "Adds 43 to 74 Cold Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_cold_damage=74",
+          "local-stat: local_minimum_added_cold_damage=43"
+        ]
+      },
+      "Adds 6 to 109 Lightning Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_lightning_damage=109",
+          "local-stat: local_minimum_added_lightning_damage=6"
+        ]
+      },
+      "Adds 63 to 89 Physical Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_maximum_added_physical_damage=89",
+          "local-stat: local_minimum_added_physical_damage=63"
+        ]
+      },
+      "Adds 63 to 91 Physical Damage": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "local-stat: local_maximum_added_physical_damage=91",
+          "local-stat: local_minimum_added_physical_damage=63"
+        ]
+      },
+      "Adds 75 to 130 Cold Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_cold_damage=130",
+          "local-stat: local_minimum_added_cold_damage=75"
+        ]
+      },
+      "Adds 90 to 183 Fire Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local-stat: local_maximum_added_fire_damage=183",
+          "local-stat: local_minimum_added_fire_damage=90"
+        ]
+      },
+      "Allocates Aggressive Bastion": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:861"
+        ]
+      },
+      "Allocates As The Mountain": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:44191"
+        ]
+      },
+      "Allocates Ash, Frost and Storm": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:45317"
+        ]
+      },
+      "Allocates Charisma": {
+        "non_unique": 0,
+        "unique": 3,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:6799"
+        ]
+      },
+      "Allocates Cleaving": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:4940"
+        ]
+      },
+      "Allocates Corruption": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:26620"
+        ]
+      },
+      "Allocates Dirty Techniques": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:59766"
+        ]
+      },
+      "Allocates Disciple of the Unyielding": {
+        "non_unique": 9,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:64882"
+        ]
+      },
+      "Allocates Dreamer": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:10835"
+        ]
+      },
+      "Allocates Entrench": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:59866"
+        ]
+      },
+      "Allocates Farsight": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:47743"
+        ]
+      },
+      "Allocates Fervour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:48614"
+        ]
+      },
+      "Allocates Fury Bolts": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:60002"
+        ]
+      },
+      "Allocates Hardened Scars": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:56207"
+        ]
+      },
+      "Allocates High Voltage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:58168"
+        ]
+      },
+      "Allocates Sanctuary": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:20832|39790"
+        ]
+      },
+      "Allocates Testudo": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:44207"
+        ]
+      },
+      "Allocates Undertaker": {
+        "non_unique": 4,
+        "unique": 2,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:25439"
+        ]
+      },
+      "Allocates Utmost Might": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:49772"
+        ]
+      },
+      "Allocates Vampirism": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:11784"
+        ]
+      },
+      "Allocates Whispers of Doom": {
+        "non_unique": 1,
+        "unique": 1,
+        "detail": [
+          "unset-fit+numbered-stat: mod_granted_passive_hash=keys:22535"
+        ]
+      },
+      "Curse Enemies with Flammability on Hit": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: curse_on_hit_level_flammability=hidden:1"
+        ]
+      },
+      "Gain (2-3) Life per Enemy Hit with Attacks": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "mods: base_life_gain_per_target=(2..3)"
+        ]
+      },
+      "Gain (6-8) Life per Enemy Hit with Attacks": {
+        "non_unique": 0,
+        "unique": 2,
+        "detail": [
+          "mods: base_life_gain_per_target=(6..8)"
+        ]
+      },
+      "Gain 2 Life per Enemy Hit with Attacks": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: base_life_gain_per_target=2"
+        ]
+      },
+      "Ignites you inflict spread to other Enemies within 1.2 metres": {
+        "non_unique": 10,
+        "unique": 0,
+        "detail": [
+          "mods: gloves_ignite_proliferation_radius=12"
+        ]
+      },
+      "Ignites you inflict spread to other Enemies within 1.4 metres": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mods: gloves_ignite_proliferation_radius=14"
+        ]
+      },
+      "Instant Recovery": {
+        "non_unique": 11,
+        "unique": 0,
+        "detail": [
+          "values: local_flask_recovers_instantly=hidden:1"
+        ]
+      },
+      "Minions deal (15-20)% increased Damage": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "mods: minion_damage_+%=(15..20)"
+        ]
+      },
+      "Minions deal (26-30)% increased Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: minion_damage_+%=(26..30)"
+        ]
+      },
+      "Minions deal (5-10)% increased Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: minion_damage_+%=(5..10)"
+        ]
+      },
+      "Minions deal 15% increased Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: minion_damage_+%=15"
+        ]
+      },
+      "Minions deal 18% increased Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: minion_damage_+%=18"
+        ]
+      },
+      "Minions deal 54% increased Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: minion_damage_+%=54"
+        ]
+      },
+      "Minions deal 67% increased Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: minion_damage_+%=67"
+        ]
+      },
+      "Onslaught": {
+        "non_unique": 0,
+        "unique": 1,
+        "detail": [
+          "mods: base_should_have_onslaught_from_stat=hidden:1"
+        ]
+      },
+      "Projectiles Pierce an additional Target": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mods: projectile_base_number_of_targets_to_pierce=hidden:1"
+        ]
+      },
+      "While a Unique Enemy is in your Presence, Drops Scorched Ground while moving, lasting 5 seconds": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mods: boots_implicit_ground_scorched_duration_ms=5000",
+          "mods: local_influence_mod_requires_unique_monster_presence=1"
+        ]
+      }
+    }
+  },
+  "mod_backed": {
+    "resolved": 3374,
+    "backed": 3185,
+    "share": 0.9439834024896265,
+    "template_resolved": 3012,
+    "template_backed": 2867,
+    "template_share": 0.951859229747676,
+    "equal": 2892,
+    "hybrid": 293,
+    "not_backed": {
+      "no-fitting-row": 8,
+      "no-row-with-stats": 5,
+      "row-value-unset": 127,
+      "values-outside": 49
+    },
+    "not_backed_texts": {
+      "+101 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_energy_shield=101"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+26 to Strength and Intelligence": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "additional_strength_and_intelligence=26"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+3 to Strength": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "additional_strength=3"
+        ],
+        "reasons": [
+          "no-fitting-row"
+        ]
+      },
+      "+30 to Strength and Dexterity": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "additional_strength_and_dexterity=30"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+30 to Strength and Intelligence": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "additional_strength_and_intelligence=30"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+36% to Chaos Resistance": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "base_chaos_damage_resistance_%=36"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+4% to Global Critical Strike Multiplier": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "base_critical_strike_multiplier_+=4"
+        ],
+        "reasons": [
+          "no-fitting-row"
+        ]
+      },
+      "+40% to Chaos Resistance": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "base_chaos_damage_resistance_%=40"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+41% to Chaos Resistance": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "base_chaos_damage_resistance_%=41"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+47% to Chaos Resistance": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "base_chaos_damage_resistance_%=47"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+50% to Fire Resistance": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "base_fire_damage_resistance_%=50"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+51% to Lightning Resistance": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "base_lightning_damage_resistance_%=51"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+515 to Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_base_physical_damage_reduction_rating=515"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+52 to maximum Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "base_maximum_energy_shield=52"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+54% to Cold Resistance": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "base_cold_damage_resistance_%=54"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+54% to Fire Resistance": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "base_fire_damage_resistance_%=54"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+56% to Fire Resistance": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "base_fire_damage_resistance_%=56"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+57% to Fire Resistance": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "base_fire_damage_resistance_%=57"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+65% to Fire Resistance": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "base_fire_damage_resistance_%=65"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+75 to Strength": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "additional_strength=75"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "+79 to Strength": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "additional_strength=79"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "117% increased Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_energy_shield_+%=117"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "123% increased Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_energy_shield_+%=123"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "136% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_physical_damage_reduction_rating_+%=136"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "139% increased Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_energy_shield_+%=139"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "142% increased Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_energy_shield_+%=142"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "151% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_physical_damage_reduction_rating_+%=151"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "151% increased Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_energy_shield_+%=151"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "152% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_physical_damage_reduction_rating_+%=152"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "152% increased Armour and Energy Shield": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_armour_and_energy_shield_+%=152"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "18% of Damage taken Recouped as Life": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "damage_taken_goes_to_life_over_4_seconds_%=18"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "23% increased Graftblood gained": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "brequel_resource_gained_+%=23"
+        ],
+        "reasons": [
+          "no-row-with-stats"
+        ]
+      },
+      "3% increased Melee Damage": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "melee_damage_+%=3"
+        ],
+        "reasons": [
+          "no-fitting-row"
+        ]
+      },
+      "33% increased chance to find Lavish Wombgifts": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "brequel_currency_fruit_found_chance_+%=33"
+        ],
+        "reasons": [
+          "no-row-with-stats"
+        ]
+      },
+      "4% increased Cold Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "cold_damage_+%=4"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "4% increased Fire Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "fire_damage_+%=4"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "6% increased Fire Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "fire_damage_+%=6"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "85% increased Graftblood stored": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_maximum_brequel_resource_+%=85"
+        ],
+        "reasons": [
+          "no-row-with-stats"
+        ]
+      },
+      "Added Small Passive Skills grant: 10% increased Damage over Time": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:21"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 10% increased Spell Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:9"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 12% increased Attack Damage while holding a Shield": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:7"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 12% increased Burning Damage": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:17"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 12% increased Chaos Damage": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:15"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 12% increased Cold Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:14"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 12% increased Fire Damage": {
+        "non_unique": 5,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:12"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 12% increased Physical Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:11"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 12% increased Totem Damage": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:33"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 15% increased Armour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:41"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 15% increased Critical Strike Chance": {
+        "non_unique": 3,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:28"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 2% Chance to Block Spell Damage": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:44"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 4% increased maximum Life": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:38"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 6% increased Flask Effect Duration": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:36"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: 6% increased Mana Reservation Efficiency of Skills": {
+        "non_unique": 10,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:53"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: Minions deal 10% increased Damage": {
+        "non_unique": 9,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:16"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Added Small Passive Skills grant: Minions have 12% increased maximum Life": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_index=keys:29"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Adds 2 Passive Skills": {
+        "non_unique": 6,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_count=2"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Adds 3 Passive Skills": {
+        "non_unique": 8,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_count=3"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Adds 5 Passive Skills": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_count=5"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Adds 6 to 12 Fire Damage to Spells": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "spell_maximum_added_fire_damage=12",
+          "spell_minimum_added_fire_damage=6"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "Adds 8 Passive Skills": {
+        "non_unique": 24,
+        "unique": 0,
+        "detail": [
+          "local_jewel_expansion_passive_node_count=8"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Aggressive Bastion": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:861"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates As The Mountain": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:44191"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Ash, Frost and Storm": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:45317"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Cleaving": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:4940"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Corruption": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:26620"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Dirty Techniques": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:59766"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Disciple of the Unyielding": {
+        "non_unique": 9,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:64882"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Dreamer": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:10835"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Entrench": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:59866"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Farsight": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:47743"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Fervour": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:48614"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Fury Bolts": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:60002"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Hardened Scars": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:56207"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates High Voltage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:58168"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Testudo": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:44207"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Undertaker": {
+        "non_unique": 4,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:25439"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Utmost Might": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:49772"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Vampirism": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:11784"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Allocates Whispers of Doom": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "mod_granted_passive_hash=keys:22535"
+        ],
+        "reasons": [
+          "row-value-unset"
+        ]
+      },
+      "Gain 1 Mana per Enemy Killed": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "base_mana_gained_on_enemy_death=1"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "Non-Channelling Skills have -8 to Total Mana Cost": {
+        "non_unique": 2,
+        "unique": 0,
+        "detail": [
+          "skill_mana_cost_+_with_non_channelling_skills=-8"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "Skills Supported by Spellslinger have 15% reduced Mana Reservation": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "spellslinger_mana_reservation_+%=-15"
+        ],
+        "reasons": [
+          "no-row-with-stats"
+        ]
+      },
+      "Spectral Shield Throw fires 5 additional Shard Projectiles": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "spectral_shield_throw_num_of_additional_projectiles=5"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "You and your Minions take 50% reduced Reflected Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "reflect_damage_taken_and_minion_reflect_damage_taken_+%=-50"
+        ],
+        "reasons": [
+          "values-outside"
+        ]
+      },
+      "Your Chilling Towers deal 25% increased Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "blight_chilling_tower_damage_+%=25"
+        ],
+        "reasons": [
+          "no-fitting-row"
+        ]
+      },
+      "Your Chilling Towers freeze enemies for 0.2 seconds while they are affected by chilling beams": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "blight_chilling_tower_freeze_for_ms=200"
+        ],
+        "reasons": [
+          "no-fitting-row"
+        ]
+      },
+      "Your Seismic Towers deal 25% increased Damage": {
+        "non_unique": 1,
+        "unique": 0,
+        "detail": [
+          "blight_seismic_tower_damage_+%=25"
+        ],
+        "reasons": [
+          "no-fitting-row"
+        ]
+      }
+    }
+  }
+}
