@@ -986,6 +986,8 @@ fn pob_name(q: Quantity) -> String {
         Quantity::DotMultiplier => "DotMultiplier".into(),
         // Punishment's (P6-9e).
         Quantity::Poe1(Poe1Quantity::EnemyDamageTaken) => "DamageTaken".into(),
+        // The 1.0 data run: Bloodrend's Fleshrend debuff, on the enemy.
+        Quantity::Poe1(Poe1Quantity::EnemyDamageTakenOverTime) => "DamageTakenOverTime".into(),
         // The marks' rows on the enemy (P6-9e).
         Quantity::Poe1(Poe1Quantity::EnemyProjectileDamageTaken) => "ProjectileDamageTaken".into(),
         Quantity::Poe1(Poe1Quantity::EnemyTrapMineDamageTaken) => "TrapMineDamageTaken".into(),

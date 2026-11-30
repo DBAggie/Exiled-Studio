@@ -178,7 +178,7 @@ Data schema 6 carries each passive's buffs (`PassiveSkillBuffs` to `BuffTemplate
 
 1.0's data run (`dev/active/data-run-3-30/`; the oracle move, `docs/parity/oracle-pins.md`). Bundle from the 3.30.0.1 extract (data schema 6; `timeless-pack` on v2.69.0's timeless files); PoB's export of v2.69.0, format 17, tree `3_30`.
 
-**Result:** 746 differences; not-carried 185, patch-delta 19, pob-derivation 355, representation 186, uncategorized 1; 0 failed rules. The uncategorized one is `gem_effects` `TriggeredBloodrend`. v2.69.0 gives Bloodrend an enemy debuff (`DamageTakenOverTime` per Fleshrend stack, up to 3; `Data/Skills/other.lua` 3386-3388), and the engine's gem table has it `Inert`. It is ported with the calculation (plan step D5b).
+**Result:** 746 differences; not-carried 185, patch-delta 19, pob-derivation 355, representation 186, uncategorized 1; 0 failed rules. The uncategorized one is `gem_effects` `TriggeredBloodrend`. v2.69.0 gives Bloodrend an enemy debuff (`DamageTakenOverTime` per Fleshrend stack, up to 3; `Data/Skills/other.lua` 3386-3388), and the engine's gem table has it `Inert`. It is ported with the calculation (plan step D5b): done 2026-11-30, `poe1::gems`' `TriggeredBloodrend` is a per-stack enemy debuff of `Poe1Quantity::EnemyDamageTakenOverTime` (PoB's `DamageTakenOverTime`). Data-parity on the 3.30 bundle with the tree packs: **0 uncategorized**, 0 failed rules, exit 0.
 
 **The export, format 17** (`tools/oracle/data/pob_data.lua`):
 - **Keys defined twice.** v2.69.0's data defines some minions twice; for example, `Spectres.txt` lists `CrabNimble_` on lines 495 and 503. Lua keeps the last definition in `data.minions`, so the export keeps the last one too, and lists each key under `duplicates`: 15 mod lists and the templates.

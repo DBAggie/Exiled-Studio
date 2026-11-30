@@ -119,6 +119,11 @@ pub enum Poe1Quantity {
     /// the enemy): its `Increased` and `More` effects scale each hit
     /// ([`damage_taken`]).
     EnemyDamageTaken,
+    /// The enemy's damage taken over time (PoB's `DamageTakenOverTime` on
+    /// the enemy; the 1.0 data run, Bloodrend's Fleshrend debuff):
+    /// `Increased`, added to a damage over time's `takenInc` ([`hit`]'s
+    /// `dot_enemy_effect`, which ailments share).
+    EnemyDamageTakenOverTime,
     /// "Nearby Enemies are Intimidated" (close-out M5; PoB's
     /// `EnemyModifier` of `Condition:Intimidated`): a `Flag`, which
     /// [`damage_taken`] reads as the config's Intimidate.
@@ -1733,6 +1738,7 @@ impl core::fmt::Display for Poe1Quantity {
                 f.write_str("maximum-physical-damage-reduction")
             }
             Self::EnemyDamageTaken => f.write_str("enemy-damage-taken"),
+            Self::EnemyDamageTakenOverTime => f.write_str("enemy-damage-taken-over-time"),
             Self::EnemyIntimidated => f.write_str("enemy-intimidated"),
             Self::EnemyEvasion => f.write_str("enemy-evasion"),
             Self::EnemyResistance(t) => write!(f, "enemy-resistance.{}", t.name()),

@@ -47,8 +47,12 @@
 //! [`BASE_RULE`]:
 //! - life: `floor(table[level] x life)`, the table `monsterLifeTable2` or
 //!   `3` for `AltLife1` or `AltLife2`, else `monsterAllyLifeTable`;
-//! - energy shield, when the type has any: `floor(monsterAllyLifeTable[level]
-//!   x life x energyShield)`, `energyShield = 0.4 x EnergyShield / 100`;
+//! - energy shield, when the type has any: `floor(floor(table[level] x
+//!   life) x energyShield x EnergyShieldRatioOfLife / 100)`, `energyShield =
+//!   EnergyShield / 100`, the ratio the game constant (40), the table a
+//!   spectre's monster table, else `monsterAllyLifeTable` (PoB v2.69.0,
+//!   `CalcPerform.lua` 1204 to 1211; v2.67.2 floored once, on the ally
+//!   table);
 //! - armour and evasion: `round(table[level] x (multiplier or 1))`: PoB's
 //!   exporter omits a zero multiplier, so such a minion gets the whole
 //!   table (a `pob-derivation` with an open question);
@@ -1166,6 +1170,7 @@ fn base_numbers(
     armour: f64,
     evasion: i64,
     spectre: bool,
+    es_ratio: Option<f64>,
 ) -> Option<BaseNumbers> {
     #[expect(clippy::cast_precision_loss, reason = "game integers, exact as f64")]
     let f = |v: i64| v as f64;
@@ -1177,11 +1182,15 @@ fn base_numbers(
         None if spectre => lives.life,
         None => lives.ally,
     };
-    // The ally table even for an AltLife type (`initMinionModDB` 1127).
-    let energy_shield = (ty.energy_shield != 0).then(|| {
-        let es = lua_number(0.4 * f(ty.energy_shield) / 100.0);
-        math::floor(f(lives.ally) * life_mult * es)
-    });
+    // A spectre's monster table, else the ally table, even for an AltLife
+    // type (`initMinionModDB`, v2.69.0 1205); the life part floored first.
+    let energy_shield = if ty.energy_shield == 0 {
+        None
+    } else {
+        let es_table = if spectre { lives.life } else { lives.ally };
+        let es = lua_number(f(ty.energy_shield) / 100.0) * es_ratio?;
+        Some(math::floor(math::floor(f(es_table) * life_mult) * es))
+    };
     let or_one = |v: i64| {
         if v == 0 {
             1.0
@@ -1214,6 +1223,13 @@ fn base_values(
         super::enemy::monster_armour(data, level)?,
         data.monster_level(level)?.evasion,
         spectre,
+        data.game_constant("EnergyShieldRatioOfLife")
+            .filter(|(_, d)| *d != 0)
+            .map(|(v, d)| {
+                #[expect(clippy::cast_precision_loss, reason = "game integers, exact as f64")]
+                let r = v as f64 / d as f64 / 100.0;
+                r
+            }),
     )?;
     ingest.effect(base(Quantity::Life, Op::Base, n.life));
     if let Some(es) = n.energy_shield {
@@ -1979,10 +1995,13 @@ mod tests {
     }
 
     /// `initMinionModDB`: life on the ally table (or an AltLife one),
-    /// floored; energy shield on the ally table, only for a type with some;
+    /// floored; energy shield on the ally table (a spectre's monster table),
+    /// only for a type with some;
     /// armour and evasion rounded, the whole table for a zero multiplier.
     #[test]
     fn base_numbers_should_follow_init_minion_mod_db() {
+        // `EnergyShieldRatioOfLife` 40.
+        const R: Option<f64> = Some(0.4);
         let lives = crate::input::MonsterLife {
             life: 1000,
             ally: 400,
@@ -1990,7 +2009,16 @@ mod tests {
             alt2: 200,
         };
         // Life 1.05: floor(400 x 1.05) = 420; no ES; `or 1`.
-        let n = base_numbers(105, &ty(0, 0, 0, false, false), lives, 1001.0, 501, false).unwrap();
+        let n = base_numbers(
+            105,
+            &ty(0, 0, 0, false, false),
+            lives,
+            1001.0,
+            501,
+            false,
+            R,
+        )
+        .unwrap();
         assert_eq!(n.life, 420.0);
         assert_eq!(n.energy_shield, None);
         assert_eq!((n.armour, n.evasion), (1001.0, 501.0));
@@ -2003,22 +2031,31 @@ mod tests {
             1001.0,
             501,
             false,
+            R,
         )
         .unwrap();
         assert_eq!(n.energy_shield, Some(84.0));
         assert_eq!(n.armour, 501.0);
         assert_eq!(n.evasion, 165.0);
+        // A spectre's on its monster table (v2.69.0): floor(floor(1000 x
+        // 1.05) x 0.2) = 210; without the ratio, nothing is known.
+        let n = base_numbers(105, &ty(50, 0, 0, false, false), lives, 1.0, 1, true, R).unwrap();
+        assert_eq!(n.energy_shield, Some(210.0));
+        assert_eq!(
+            base_numbers(105, &ty(50, 0, 0, false, false), lives, 1.0, 1, false, None),
+            None
+        );
         // AltLife1 and AltLife2 (the second wins); ES stays on the ally table.
-        let n = base_numbers(100, &ty(50, 0, 0, true, false), lives, 1.0, 1, false).unwrap();
+        let n = base_numbers(100, &ty(50, 0, 0, true, false), lives, 1.0, 1, false, R).unwrap();
         assert_eq!((n.life, n.energy_shield), (300.0, Some(80.0)));
-        let n = base_numbers(100, &ty(0, 0, 0, true, true), lives, 1.0, 1, false).unwrap();
+        let n = base_numbers(100, &ty(0, 0, 0, true, true), lives, 1.0, 1, false, R).unwrap();
         assert_eq!(n.life, 200.0);
         let no_alt1 = crate::input::MonsterLife {
             alt1: None,
             ..lives
         };
         assert_eq!(
-            base_numbers(100, &ty(0, 0, 0, true, false), no_alt1, 1.0, 1, false),
+            base_numbers(100, &ty(0, 0, 0, true, false), no_alt1, 1.0, 1, false, R),
             None
         );
     }
@@ -2130,7 +2167,8 @@ mod tests {
     }
 
     /// RV-12: a spectre's life comes from the monsters' table, an `AltLife`
-    /// type's from its own as before; its energy shield from the allies'.
+    /// type's from its own as before; its energy shield (since PoB v2.69.0)
+    /// from the monster table too.
     #[test]
     fn a_spectres_life_should_come_from_the_monsters_table() {
         let lives = crate::input::MonsterLife {
@@ -2140,13 +2178,13 @@ mod tests {
             alt2: 7000,
         };
         let plain = ty(0, 0, 0, false, false);
-        let minion = base_numbers(100, &plain, lives, 1.0, 1, false).unwrap();
-        let spectre = base_numbers(100, &plain, lives, 1.0, 1, true).unwrap();
+        let minion = base_numbers(100, &plain, lives, 1.0, 1, false, Some(0.4)).unwrap();
+        let spectre = base_numbers(100, &plain, lives, 1.0, 1, true, Some(0.4)).unwrap();
         assert!((minion.life - 1000.0).abs() < f64::EPSILON);
         assert!((spectre.life - 3000.0).abs() < f64::EPSILON);
         let alt = ty(0, 0, 0, true, false);
-        let a = base_numbers(100, &alt, lives, 1.0, 1, false).unwrap();
-        let b = base_numbers(100, &alt, lives, 1.0, 1, true).unwrap();
+        let a = base_numbers(100, &alt, lives, 1.0, 1, false, Some(0.4)).unwrap();
+        let b = base_numbers(100, &alt, lives, 1.0, 1, true, Some(0.4)).unwrap();
         assert!((a.life - b.life).abs() < f64::EPSILON);
     }
 

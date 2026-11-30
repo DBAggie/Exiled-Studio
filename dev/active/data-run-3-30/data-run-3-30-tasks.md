@@ -37,6 +37,8 @@ Last Updated: 2026-11-30
   - [x] tree packs read a node whole with the 3.30 node's buffs when its stats and buffs print as its lines (`docs/tree/tree-packs.md`, "Buffs"); the engine reads a pack node's buffs;
   - [x] the Life Mastery condition: on an item that is not unique, a unique mod counts only as the base's implicit (3.30's Viscera mods carry `base_maximum_life` untagged); corpus complete fields 138 to 319;
   - Result: public and corpus **0 unexpected differences**; 557 builds without a difference. One fixture misses its targets: `ice-nova-item-increased-critical-damage-witch.xml` (a magic Plate Vest with "Socketed Gems are supported by Level 20 Increased Critical Damage", a line no magic item rolls; 3.30 writes two stats with that text, both `SupportIncreasedCriticalDamage`, so without a mod to filter by the line stays ambiguous; real items settle it);
-  - minion energy shield (`EnergyShieldRatioOfLife`), Bloodrend's Fleshrend debuff, Putrid Seed growth: no public difference shows them; still to port.
+  - [x] minion energy shield: `floor(floor(table x life) x energyShield x EnergyShieldRatioOfLife / 100)`, a spectre on its monster table (v2.69.0 `CalcPerform.lua` 1204 to 1211);
+  - [x] Bloodrend's Fleshrend debuff: the enemy's `DamageTakenOverTime` INC per stack, at most 3 (`fleshrendStacks`), read by damage over time; data-parity 0 uncategorized;
+  - [ ] Putrid Seed growth (PoB v2.69.0 `PassiveSpec:BuildBlightcoreSubgraph`): no public fixture has one.
 - [ ] D6: the signed bundle (the maintainer signs); `patches.json`'s row for 26856720; the bench.
 - [ ] D7: docs and the report `docs/release/data-run-3-30.md`.

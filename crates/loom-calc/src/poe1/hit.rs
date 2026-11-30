@@ -5444,13 +5444,27 @@ pub(super) fn dot_enemy_effect(
     enemy_reasons(enemy, false, reasons);
     let all = Quantity::Poe1(Poe1Quantity::EnemyDamageTaken);
     let typed = Quantity::Poe1(Poe1Quantity::EnemyTypeDamageTaken(t));
-    if !phases::has(calc, all) && !phases::has(calc, typed) {
+    let over_time = Quantity::Poe1(Poe1Quantity::EnemyDamageTakenOverTime);
+    if !phases::has(calc, all) && !phases::has(calc, typed) && !phases::has(calc, over_time) {
         return Ok(effect);
     }
     // `effMult = (1 - resist / 100) x (1 + takenInc / 100) x takenMore`, in
-    // PoB's order; `takenInc` one sum of the names, `takenMore` their
-    // product.
-    let [inc, more_all, more_typed] = taken_parts(calc, cx, t, None, reasons)?;
+    // PoB's order; `takenInc` one sum of the names (`DamageTakenOverTime`
+    // among them, `CalcOffence.lua` `calcDamageTakenMult`), `takenMore`
+    // their product.
+    let extra = if phases::has(calc, over_time) {
+        Some(sum_in(
+            calc,
+            over_time,
+            Op::Increased,
+            cx,
+            Term::Step("enemy-damage-taken-over-time-increased"),
+            reasons,
+        )?)
+    } else {
+        None
+    };
+    let [inc, more_all, more_typed] = taken_parts(calc, cx, t, extra, reasons)?;
     let taken_more = phases::product(calc, &[more_all, more_typed], Term::More)?;
     phases::product(
         calc,

@@ -2895,8 +2895,32 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("TentacleSmash", Kind::Inert),
     ("Tornado", Kind::Inert),
     ("ToxicRain", Kind::Inert),
-    // P6-11fr: Bloodrend (an item's triggered spell): no stat map in PoB.
-    ("TriggeredBloodrend", Kind::Inert),
+    // The 1.0 data run: Bloodrend's Fleshrend debuff (PoB v2.69.0,
+    // `other.lua` 3386 to 3388): the enemy's `DamageTakenOverTime` INC per
+    // Fleshrend stack, at most 3 (`effectStackVar = "FleshrendCount"`, the
+    // stacks the config's `fleshrendStacks`), read by damage over time
+    // ([`super::hit`]'s `dot_enemy_effect`). v2.67.2 had no stat map.
+    (
+        "TriggeredBloodrend",
+        Kind::Debuff {
+            name: "Fleshrend",
+            stats: &[(
+                "bloodrend_debuff_damage_over_time_taken_+%_per_stack",
+                BuffStat::PerStack {
+                    input: "fleshrendStacks",
+                    var: "FleshrendCount",
+                    limit: 3,
+                    rows: &[(
+                        Quantity::Poe1(Poe1Quantity::EnemyDamageTakenOverTime),
+                        Op::Increased,
+                        1.0,
+                        NONE,
+                        NONE,
+                    )],
+                },
+            )],
+        },
+    ),
     ("TriggeredMoltenStrike", Kind::Inert),
     ("TriggeredStarfall", Kind::Inert),
     // P6-9f: no global effect and no reservation in PoB's skill data (the
