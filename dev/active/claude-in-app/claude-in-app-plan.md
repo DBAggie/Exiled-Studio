@@ -1,4 +1,4 @@
-Last Updated: 2026-11-30
+Last Updated: 2026-11-30 (PR #190, branch `feat/claude-in-app`, stacked on #189)
 
 # Claude in the application: plan
 
