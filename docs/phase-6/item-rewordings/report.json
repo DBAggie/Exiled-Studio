@@ -1,11 +1,11 @@
 {
   "counts": {
-    "accepted": 20,
+    "accepted": 21,
     "accepted-ambiguous": 1,
     "rejected-pob-agrees": 3,
-    "rejected-pob-differs": 5,
+    "rejected-pob-differs": 4,
     "reworded": 10,
-    "unread": 37
+    "unread": 79
   },
   "pairs": [
     {
@@ -630,6 +630,31 @@
       ]
     },
     {
+      "old": "#% of Damage from Hits is taken from your Spectres' Life before you",
+      "current": "#% of Damage from Hits is taken from your Raised Spectres' Life before you",
+      "category": "accepted",
+      "pob_old": [
+        {
+          "name": "takenFromSpectresBeforeYou",
+          "type": "BASE",
+          "value": 7,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ],
+      "pob_current": [
+        {
+          "name": "takenFromSpectresBeforeYou",
+          "type": "BASE",
+          "value": 7,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
       "old": "#% reduced Mana Reserved",
       "current": "#% increased Mana Reservation Efficiency of Skills",
       "category": "rejected-pob-differs",
@@ -694,22 +719,6 @@
       "current": "Projectiles cannot collide with Enemies in Close Range",
       "category": "rejected-pob-differs",
       "pob_old": null,
-      "pob_current": null
-    },
-    {
-      "old": "#% of Damage from Hits is taken from your Spectres' Life before you",
-      "current": "#% of Damage from Hits is taken from your Raised Spectres' Life before you",
-      "category": "rejected-pob-differs",
-      "pob_old": [
-        {
-          "name": "takenFromSpectresBeforeYou",
-          "type": "BASE",
-          "value": 7,
-          "flags": 0,
-          "keywordFlags": 0,
-          "tags": {}
-        }
-      ],
       "pob_current": null
     },
     {
@@ -870,7 +879,17 @@
     },
     {
       "line": "+1 to number of Sacred Wisps Summoned",
-      "category": "unread"
+      "category": "unread",
+      "pob": [
+        {
+          "name": "SacredWispsSummoned",
+          "type": "BASE",
+          "value": 1,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
     },
     {
       "line": "+2 Life gained for each Enemy hit by your Attacks",
@@ -888,6 +907,25 @@
       ]
     },
     {
+      "line": "+36% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "CritMultiplier",
+          "type": "BASE",
+          "value": 36,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "actor": "enemy",
+              "type": "ActorCondition"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "line": "+6 Life gained on Kill",
       "category": "unread"
     },
@@ -899,6 +937,20 @@
           "name": "takenFromSpectresBeforeYou",
           "type": "BASE",
           "value": 10,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "11% increased Rarity of Items found",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "LootRarity",
+          "type": "INC",
+          "value": 11,
           "flags": 0,
           "keywordFlags": 0,
           "tags": {}
@@ -934,6 +986,20 @@
           "name": "CooldownRecovery",
           "type": "INC",
           "value": 20,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "21% increased Rarity of Items found",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "LootRarity",
+          "type": "INC",
+          "value": 21,
           "flags": 0,
           "keywordFlags": 0,
           "tags": {}
@@ -1081,6 +1147,210 @@
       "category": "unread"
     },
     {
+      "line": "Bathed in the blood of 1200 sacrificed in the name of Ahuana",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Bathed in the blood of 2365 sacrificed in the name of Ahuana",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Bathed in the blood of 2829 sacrificed in the name of Doryani",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Binding 7300 souls to phylacteries to sustain Zorath",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Cannot have Minions other than Raised Spiders",
+      "category": "unread"
+    },
+    {
+      "line": "Carved to glorify (2000-10000) new faithful converted by High Templar Dominus",
+      "category": "unread"
+    },
+    {
+      "line": "Carved to glorify 3191 new faithful converted by High Templar Dominus",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Commanded leadership over 11230 warriors under Akoya",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Commanded leadership over 12111 warriors under Kaom",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Commanded leadership over 13513 warriors under Kiloava",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Commanded leadership over 17569 warriors under Akoya",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Commissioned (2000-160000) coins to commemorate Caspiro",
+      "category": "unread"
+    },
+    {
+      "line": "Commissioned 40100 coins to commemorate Caspiro",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Commissioned 79920 coins to commemorate Caspiro",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Commissioned 98580 coins to commemorate Cadiro",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
       "line": "Curse Enemies with Vulnerability on Hit, with 44% increased Effect",
       "category": "unread",
       "pob": [
@@ -1113,6 +1383,22 @@
       ]
     },
     {
+      "line": "Denoted service of 5000 dekhara in the akhara of Asenath",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
       "line": "Enemies can have 1 additional Curse",
       "category": "unread",
       "pob": [
@@ -1129,6 +1415,23 @@
     {
       "line": "Flask Effect is not removed at Full Mana",
       "category": "unread"
+    },
+    {
+      "line": "Grants Level 10 Enduring Cry Skill",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "ExtraSkill",
+          "type": "LIST",
+          "value": {
+            "level": 10,
+            "skillId": "EnduringCry"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
     },
     {
       "line": "Grants Level 21 Despair Curse Aura during Flask Effect",
@@ -1150,6 +1453,40 @@
               "var": "UsingFlask"
             }
           ]
+        }
+      ]
+    },
+    {
+      "line": "Grants Level 30 Herald of the Hive Skill",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "ExtraSkill",
+          "type": "LIST",
+          "value": {
+            "level": 30,
+            "skillId": "HeraldOfTheBreach"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Grants Level 30 Precision Skill",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "ExtraSkill",
+          "type": "LIST",
+          "value": {
+            "level": 30,
+            "skillId": "Precision"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
         }
       ]
     },
@@ -1220,6 +1557,35 @@
       "category": "unread"
     },
     {
+      "line": "Maximum number of Raised Spiders is Doubled",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "ActiveSpiderLimit",
+          "type": "MORE",
+          "value": 100,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "globalLimit": 100,
+              "globalLimitKey": "ActiveSpiderLimitDoubledLimit",
+              "type": "Multiplier",
+              "var": "ActiveSpiderLimitDoubled"
+            }
+          ]
+        },
+        {
+          "name": "Multiplier:ActiveSpiderLimitDoubled",
+          "type": "OVERRIDE",
+          "value": 1,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
       "line": "Minions have (6-8)% increased Area of Effect of Area Skills",
       "category": "unread"
     },
@@ -1246,6 +1612,52 @@
       ]
     },
     {
+      "line": "Nearby Enemies have -12% to Chaos Resistance",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {},
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Nearby Enemies have -9% to Chaos Resistance",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {},
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Nearby Enemies have -9% to Cold Resistance",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "EnemyModifier",
+          "type": "LIST",
+          "value": {},
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Passives affected are Conquered by the Abyssal",
+      "category": "unread"
+    },
+    {
       "line": "Passives in Radius can be Allocated without being connected to your tree",
       "category": "unread",
       "pob": [
@@ -1261,6 +1673,30 @@
           "tags": {}
         }
       ]
+    },
+    {
+      "line": "Passives in radius are Conquered by the Eternal Empire",
+      "category": "unread"
+    },
+    {
+      "line": "Passives in radius are Conquered by the Kalguur",
+      "category": "unread"
+    },
+    {
+      "line": "Passives in radius are Conquered by the Karui",
+      "category": "unread"
+    },
+    {
+      "line": "Passives in radius are Conquered by the Maraketh",
+      "category": "unread"
+    },
+    {
+      "line": "Passives in radius are Conquered by the Templars",
+      "category": "unread"
+    },
+    {
+      "line": "Passives in radius are Conquered by the Vaal",
+      "category": "unread"
     },
     {
       "line": "Passives in radius of Perfect Agony can be allocated without being connected to your tree",
@@ -1297,6 +1733,41 @@
     {
       "line": "Recovers 374 Mana over 6.50 Seconds",
       "category": "unread"
+    },
+    {
+      "line": "Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "EnergyShieldRegen",
+          "type": "BASE",
+          "value": 150,
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "actor": "enemy",
+              "type": "ActorCondition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Remembrancing 5000 songworthy deeds by the line of Vorana",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
     },
     {
       "line": "Skills fire 2 additional Projectiles during Flask Effect",
@@ -1343,6 +1814,96 @@
       "category": "unread"
     },
     {
+      "line": "Socketed Gems are Supported by Level 30 Greater Spell Echo",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "ExtraSupport",
+          "type": "LIST",
+          "value": {
+            "level": 30,
+            "skillId": "SupportGreaterSpellEcho"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": [
+            {
+              "slotName": "{SlotName}",
+              "type": "SocketedIn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Subjugating 3860 souls in the thrall of Ulaman",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Subjugating 521 souls in the thrall of Kurgal",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Subjugating 597 souls in the thrall of Tecrod",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Subjugating 7805 souls in the thrall of Amanamu",
+      "category": "unread",
+      "pob": [
+        {
+          "name": "JewelData",
+          "type": "LIST",
+          "value": {
+            "key": "conqueredBy"
+          },
+          "flags": 0,
+          "keywordFlags": 0,
+          "tags": {}
+        }
+      ]
+    },
+    {
+      "line": "Taunts nearby Enemies on use",
+      "category": "unread"
+    },
+    {
       "line": "Trigger Level 12 Assassin's Mark when you Hit a Rare or Unique Enemy",
       "category": "unread",
       "pob": [
@@ -1377,6 +1938,10 @@
           "tags": {}
         }
       ]
+    },
+    {
+      "line": "When you Kill an Ignited Enemy, inflict an equivalent Ignite on each nearby Enemy",
+      "category": "unread"
     },
     {
       "line": "Zealotry has 15% reduced Mana Reservation",

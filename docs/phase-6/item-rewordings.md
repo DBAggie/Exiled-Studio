@@ -101,6 +101,14 @@ Not candidates: lines whose mechanic changed ("reduced Mana Reserved", "Zealotry
 
 **Evidence** (`local/p6/rw2e` on `b-pb`, against `local/p6/pw`): public 0 unexpected, `Complete` 53,775 to 53,952; 4 values moved, all toward PoB, 2 now equal: `Generals Perforate Zerker.xml`'s movement speed 1.6 to PoB's 1.832, `Dual Wield Cospris CoC.xml`'s 1.82 to 2.19 (PoB 3.34). Corpus 0 unexpected, no document changed.
 
+## The 3.30 data run (2026-11-30)
+
+The check was run again on PoB v2.69.0 and the 3.30 bundle with the tree packs (`dev/active/data-run-3-30/`, D2b). The further lines are the 47 of the previous run plus the 81 no-template item lines of the public run on that bundle (91 distinct lines). `lines.txt` has 147 lines, and `pob-parse.json` is byte-identical over two runs.
+
+- **Result:** 21 `accepted`, 1 `accepted-ambiguous`, 3 `rejected-pob-agrees`, 4 `rejected-pob-differs`, 10 `reworded` lines, 79 `unread`, exit 0. Every accepted pair still parses the same on v2.69.0.
+- **One pair moved to accepted:** "#% of Damage from Hits is taken from your Spectres' Life before you" to "…your Raised Spectres' Life before you". It had been rejected only because v2.67.2 did not read the current wording. v2.69.0 reads both as `takenFromSpectresBeforeYou` BASE, and the game's stat is the same (`damage_removed_from_spectres_before_life_or_es_%`), so the change is in wording alone.
+- **`unread` rose from 37 to 79,** mostly from the 44 further lines this run adds. The new lines are the public run's no-template lines on the 3.30 bundle. They are resolver work, as before (see "Left open"), and D5b's.
+
 ## How to run it again
 
 ```sh

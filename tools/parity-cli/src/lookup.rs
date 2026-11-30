@@ -49,7 +49,7 @@ use crate::extract::{Extract, Read, Table};
 const PASSIVE_DESCRIPTIONS: &str = "passive_skill_stat_descriptions";
 
 /// Whether `path`'s file name is `stem` with any extension, in any case.
-fn has_stem(path: &str, stem: &str) -> bool {
+pub(crate) fn has_stem(path: &str, stem: &str) -> bool {
     let name = path.rsplit('/').next().unwrap_or(path);
     name.split_once('.')
         .map_or(name, |(s, _)| s)

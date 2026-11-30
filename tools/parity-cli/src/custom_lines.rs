@@ -71,18 +71,46 @@ impl PobLine {
     }
 }
 
-/// The PoB mod each curated pattern stands for: `(pattern, mod name, type)`;
-/// the value is the pattern's value.
-pub const PATTERN_MODS: &[(&str, &str, &str)] = &[
-    ("base-critical-strike-chance", "CritChance", "BASE"),
-    ("more-block-chance", "BlockChance", "MORE"),
-    ("more-damage", "Damage", "MORE"),
-    ("more-spell-block-chance", "SpellBlockChance", "MORE"),
+/// The PoB mod each curated pattern stands for: `(pattern, mod name, type,
+/// skill)`; the value is the pattern's value. The mod has no tag, or with a
+/// skill only PoB's `SkillName` tag for it.
+pub const PATTERN_MODS: &[(&str, &str, &str, Option<&str>)] = &[
+    ("base-critical-strike-chance", "CritChance", "BASE", None),
+    ("more-block-chance", "BlockChance", "MORE", None),
+    ("more-damage", "Damage", "MORE", None),
+    ("more-spell-block-chance", "SpellBlockChance", "MORE", None),
     // The agent list: PoB's `CurseEffect` INC with the `SkillName` Punishment
-    // (the tag is not compared here; the fixture
-    // `ice-nova-punishment-curse-effect-witch.xml` shows its effect).
-    ("punishment-curse-effect", "CurseEffect", "INC"),
+    // (the fixture `ice-nova-punishment-curse-effect-witch.xml` shows its
+    // effect).
+    (
+        "punishment-curse-effect",
+        "CurseEffect",
+        "INC",
+        Some("Punishment"),
+    ),
 ];
+
+/// Whether PoB's tags are none, or with `skill` only its `SkillName` tag
+/// (`includeTransfigured` either way).
+fn tags_agree(tags: &serde_json::Value, skill: Option<&str>) -> bool {
+    let tags: Vec<&serde_json::Value> = match tags {
+        serde_json::Value::Array(a) => a.iter().collect(),
+        serde_json::Value::Object(o) => o.values().collect(),
+        _ => return false,
+    };
+    match (skill, tags.as_slice()) {
+        (None, []) => true,
+        (Some(skill), [t]) => {
+            t.get("type").and_then(serde_json::Value::as_str) == Some("SkillName")
+                && t.get("skillName").and_then(serde_json::Value::as_str) == Some(skill)
+                && t.as_object().is_some_and(|o| {
+                    o.keys()
+                        .all(|k| matches!(k.as_str(), "type" | "skillName" | "includeTransfigured"))
+                })
+        }
+        _ => false,
+    }
+}
 
 /// One line's entry in the report.
 #[derive(Debug, Serialize)]
@@ -167,7 +195,7 @@ fn describe(r: &LineResolution) -> String {
 /// Whether a pattern's reading equals PoB's mods: one mod, of the
 /// pattern's name and type, with the pattern's value.
 fn pattern_agrees(pattern: &str, value: &str, pob: &[PobMod]) -> bool {
-    let Some(&(_, name, kind)) = PATTERN_MODS.iter().find(|(p, ..)| *p == pattern) else {
+    let Some(&(_, name, kind, skill)) = PATTERN_MODS.iter().find(|(p, ..)| *p == pattern) else {
         return false;
     };
     let Ok(ours) = value.parse::<f64>() else {
@@ -180,11 +208,7 @@ fn pattern_agrees(pattern: &str, value: &str, pob: &[PobMod]) -> bool {
                 && m.flags == 0
                 && m.keyword_flags == 0
                 && m.value.as_f64() == Some(ours)
-                && match &m.tags {
-                    serde_json::Value::Array(a) => a.is_empty(),
-                    serde_json::Value::Object(o) => o.is_empty(),
-                    _ => false,
-                }
+                && tags_agree(&m.tags, skill)
         }
         _ => false,
     }
@@ -302,6 +326,35 @@ mod tests {
             &[m("Damage", "MORE", 21.0)]
         ));
         assert!(!pattern_agrees("more-damage", "20", &[]));
+        // A pattern for one skill takes only that skill's tag.
+        let tagged = |skill: &str| PobMod {
+            tags: serde_json::json!([{ "type": "SkillName", "skillName": skill,
+                "includeTransfigured": true }]),
+            ..m("CurseEffect", "INC", -50.0)
+        };
+        assert!(pattern_agrees(
+            "punishment-curse-effect",
+            "-50",
+            &[tagged("Punishment")]
+        ));
+        assert!(!pattern_agrees(
+            "punishment-curse-effect",
+            "-50",
+            &[tagged("Flammability")]
+        ));
+        assert!(!pattern_agrees(
+            "punishment-curse-effect",
+            "-50",
+            &[m("CurseEffect", "INC", -50.0)]
+        ));
+        assert!(!pattern_agrees(
+            "more-damage",
+            "20",
+            &[PobMod {
+                tags: serde_json::json!([{ "type": "SkillName", "skillName": "Smite" }]),
+                ..m("Damage", "MORE", 20.0)
+            }]
+        ));
         assert!(!pattern_agrees(
             "unknown",
             "20",

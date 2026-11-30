@@ -1,8 +1,8 @@
 //! The game copy converter on the maintainer's in-game copies
 //! (`docs/ui/b2-data/game-copies/`, B-2 item evidence): every line ends in
 //! one outcome, PoB's reader recognizes every converted line, each
-//! conversion equals its recorded PoB text, and our reading equals PoB
-//! v2.67.2's own reading of each copy (`pob-oracle/`) apart from the listed
+//! conversion equals its recorded PoB text, and our reading equals the
+//! pinned version's own reading of each copy (`pob-oracle/`) apart from the listed
 //! differences (`docs/ui/b2-data/item-evidence.md`).
 
 #![expect(
@@ -328,7 +328,7 @@ fn reading(text: &str) -> Reading {
     }
 }
 
-/// PoB v2.67.2's own reading of each copy (`tools/oracle/data/pob_items.lua`,
+/// The pinned PoB's own reading of each copy (`tools/oracle/data/pob_items.lua`,
 /// recorded in `game-copies/pob-oracle/`) and ours of the converted text
 /// agree, line for line, apart from the differences listed in
 /// `docs/ui/b2-data/item-evidence.md` ("PoB's reading").
@@ -336,7 +336,7 @@ fn reading(text: &str) -> Reading {
 fn our_reading_should_equal_pobs_reading_of_each_copy() {
     let oracle = dir().join("pob-oracle");
     // (copy, modifier lines only we read, modifier lines only PoB reads).
-    let known: [(&str, &[&str], &[&str]); 4] = [
+    let known: [(&str, &[&str], &[&str]); 5] = [
         // PoB reads the item class word of a magic or unique weapon as a
         // modifier; the game shows it as a property.
         (
@@ -357,6 +357,14 @@ fn our_reading_should_equal_pobs_reading_of_each_copy() {
             "replica-dreamfeather",
             &["Implicit Melee Hits have 15% chance to Fortify"],
             &["Implicit Melee Hits have 13% chance to Fortify"],
+        ),
+        // The same since PoB v2.69.0: its `modLib.parseMod` no longer reads
+        // the game's "(...)" after the general's name (v2.67.2 did), so the
+        // seed loses its roll; the game rolled 13927.
+        (
+            "lethal-pride",
+            &["Explicit Commanded leadership over 13927 warriors under Akoya(...)"],
+            &["Explicit Commanded leadership over 14000 warriors under Akoya(...)"],
         ),
     ];
     let only = |a: &Reading, b: &Reading| -> Vec<String> {

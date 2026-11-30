@@ -65,7 +65,7 @@
     {
       "old": "All Damage can Ignite",
       "current": "All Damage with Hits can Ignite",
-      "why": "Accepted by the maintainer 2026-11-26 (rejected before as a narrower scope): the current stat all_damage_can_ignite keeps the old wording in its ID; PoB v2.67.2 parses both to the same four flags (ModParser.lua 2794 to 2805); ignite is inflicted by hits only, so \"with Hits\" changes no mechanic."
+      "why": "Accepted by the maintainer 2026-11-26 (rejected before as a narrower scope): the current stat all_damage_can_ignite keeps the old wording in its ID; PoB v2.67.2 parses both to the same four flags (ModParser.lua 2794 to 2805), and v2.69.0 too (2849 to 2860); ignite is inflicted by hits only, so \"with Hits\" changes no mechanic."
     },
     {
       "old": "All Damage can Shock",

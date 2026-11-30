@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "about": "Reviewed rewordings for PoE1 item lines (ADR-015 Amendment 3; docs/phase-6/item-rewordings.md). A line no stat description reads is tried here after the other tolerances: its template (each number, or each range written (a-b), as #) is looked up in `accepted`, and the line is read again in the current wording with the same numbers in the same order, carrying the tolerance `reworded`. A pair is accepted only when PoB v2.67.2 parses both wordings, at the same numbers, into identical mods with no text left over (`loom-parity-cli item-rewordings check`, maintainer-run with the oracle) and a review finds the change one of wording alone. `rejected` records the pairs looked at and why each was not accepted; a rejected or unlisted line stays `no-template`.",
+  "about": "Reviewed rewordings for PoE1 item lines (ADR-015 Amendment 3; docs/phase-6/item-rewordings.md). A line no stat description reads is tried here after the other tolerances: its template (each number, or each range written (a-b), as #) is looked up in `accepted`, and the line is read again in the current wording with the same numbers in the same order, carrying the tolerance `reworded`. A pair is accepted only when the pinned PoB (v2.69.0 since the 3.30 data run) parses both wordings, at the same numbers, into identical mods with no text left over (`loom-parity-cli item-rewordings check`, maintainer-run with the oracle) and a review finds the change one of wording alone. `rejected` records the pairs looked at and why each was not accepted; a rejected or unlisted line stays `no-template`.",
   "accepted": [
     {
       "old": "+# to Maximum Endurance Charge",
@@ -106,6 +106,11 @@
       "old": "#% of Chaos Damage Leeched as Life during Flask effect",
       "current": "#% of Chaos Damage Leeched as Life during Effect",
       "why": "a flask's \"during Flask effect\" became \"during Effect\" (as the accepted Attack Speed pair). PoB: ChaosDamageLifeLeech BASE while UsingFlask for both."
+    },
+    {
+      "old": "#% of Damage from Hits is taken from your Spectres' Life before you",
+      "current": "#% of Damage from Hits is taken from your Raised Spectres' Life before you",
+      "why": "damage_removed_from_spectres_before_life_or_es_%: the stat is the same, the description now says \"Raised Spectres\"; PoB v2.69.0: takenFromSpectresBeforeYou BASE for both (v2.67.2 read only the old wording, so the pair was rejected until the 3.30 data run)."
     }
   ],
   "rejected": [
@@ -123,11 +128,6 @@
       "old": "Projectiles cannot collide with Enemies at Close Range",
       "current": "Projectiles cannot collide with Enemies in Close Range",
       "why": "PoB parses neither wording, so its parse is no evidence for the pair."
-    },
-    {
-      "old": "#% of Damage from Hits is taken from your Spectres' Life before you",
-      "current": "#% of Damage from Hits is taken from your Raised Spectres' Life before you",
-      "why": "PoB parses only the old wording (takenFromSpectresBeforeYou); the current one it does not read, so the two parses differ."
     },
     {
       "old": "Wave of Conviction's Exposure applies -#% Elemental Resistance",

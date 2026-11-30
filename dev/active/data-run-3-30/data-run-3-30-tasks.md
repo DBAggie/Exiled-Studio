@@ -1,4 +1,4 @@
-Last Updated: 2026-11-28
+Last Updated: 2026-11-30
 
 # Data run on 3.30 and the oracle at PoB v2.69.0 (tasks)
 
@@ -6,14 +6,16 @@ Last Updated: 2026-11-28
 - [x] D1: the oracle at v2.69.0 (manifest, opaque `sourceSkill`, shims re-checked, the decision record, determinism on both platforms, the corpus records from a clean tree).
 - [x] D2a: data-parity against v2.69.0. Export format 17. The rules moved to 26856720 and v2.69.0. 1 uncategorized left, which D5b closes.
 - [x] D2b: `pob_skills.rs`, `pob_minions.rs`.
-- [ ] D2b rest:
-  - the config options catalogue (`tools/oracle/config-options.ps1`) and `ui/src/data/POB-LICENSE.txt`;
-  - the game copies (`pob_items.lua`);
-  - `tools/tree/rewordings.json` citations;
-  - `skill_stats.py`, `custom_lines.py`, `minion_skill_globals.py`;
-  - the item rewordings check.
-- [ ] D2c: the XML writer and share codes against v2.69.0's sorted attributes; import fixtures saved by v2.69.0.
-- [ ] D2d: Spike B's `resolve-corpus` on the 3.30 bundle (98% or more, `uncategorized` 0).
+- [x] D2b rest (2026-11-30):
+  - the config options catalogue: 578 to 594 options (16 new 3.30 inputs, for D5b), the notice at v2.69.0;
+  - the game copies: `pob_items.lua` takes v2.69.0's `new("Item"):Item(raw)`; Lethal Pride is a fifth listed difference (v2.69.0's parser no longer reads "Akoya(...)", so the seed takes the 0.5 default; ours is the game's 13927);
+  - `tools/tree/rewordings.json`: the ignite citation checked on v2.69.0;
+  - `skill_stats.py`'s conditions on the 153 `skill_no_output` stats: none is named by v2.69.0 (nor v2.67.2); `minion_skill_globals.py`: identical on both exports;
+  - `custom_lines.py` over every fixture (802 lines; 242 before): the check now compares a pattern's skill tag; 46 notes, 7 patterns, exit 0 (`docs/phase-3/custom-lines.md`, "The 3.30 data run");
+  - the item rewordings check: exit 0; the Spectres pair accepted (v2.69.0 reads both wordings the same) (`docs/phase-6/item-rewordings.md`, "The 3.30 data run").
+- [x] D2c: share codes made by v2.69.0 (now reproducible byte for byte: v2.69.0 sorts attributes); its saves round-trip (`pob_xml_fixtures`) and import (`share_code_fixtures`); our writer's attribute order kept (PoB's reader does not depend on it).
+- [ ] D2d: Spike B's `resolve-corpus` on the 3.30 extract: it now finds `.csd` descriptions. Rate 98.7%, `uncategorized` 0, 46 unresolved (68 allowed); the committed summary from a clean tree is next.
+- [x] cargo-deny: RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3): `ed25519-dalek` 3.0, `curve25519-dalek` 5.1.
 - [x] D3 part 1: GGG's 3.30.0 export pinned, `tree-layout`, link markup in packs, the app's tree table.
 - [x] D3 part 2: the maintainer's decision (2026-11-30): option 1, a reviewed "nearby" rule. `tree-pack`: ranged templates, nodes read whole after rewordings, every accepted rewording applies, the `stats` list. Packs 3_29 to 3_25 under 1% with nothing unreviewed. The Blightcore passives (`Passive::ui_art`, cluster areas). `tools/tree/parity.sh` for every version against v2.69.0 (`docs/tree/tree-packs.md`, "3.30").
 - [x] The 1.2 radius check on 3_30: data-parity's `jewel_radii` against v2.69.0, 15 compared, 0 differences (D2a's run).

@@ -230,11 +230,18 @@ mod tests {
     fn reword_should_leave_an_unlisted_or_rejected_line() {
         assert_eq!(reword("+1 to Maximum Endurance Charges"), None);
         assert_eq!(reword("7% reduced Mana Reserved"), None);
-        assert_eq!(
-            reword("10% of Damage from Hits is taken from your Spectres' Life before you"),
-            None
-        );
+        assert_eq!(reword("+5 Life gained on Kill"), None);
         assert_eq!(reword("Essence of Envy"), None);
+    }
+
+    /// Accepted in the 3.30 data run, once PoB v2.69.0 read both wordings.
+    #[test]
+    fn reword_should_read_the_spectres_line_in_its_current_wording() {
+        assert_eq!(
+            reword("10% of Damage from Hits is taken from your Spectres' Life before you")
+                .as_deref(),
+            Some("10% of Damage from Hits is taken from your Raised Spectres' Life before you")
+        );
     }
 
     #[test]

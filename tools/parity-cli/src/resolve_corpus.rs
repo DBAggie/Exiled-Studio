@@ -1299,16 +1299,12 @@ fn extract_inputs<'i>(
 ) -> Result<PipelineInputs<'i>, String> {
     let mut scopes: BTreeMap<&str, Scope<'_>> = BTreeMap::new();
     for name in bases.item_rules().scopes() {
-        let file = format!("{name}.txt");
+        // `.txt` until 3.30.0.1, `.csd` since (Steam build 26856720).
         let path = extract
             .files
             .iter()
-            .find(|p| {
-                p.rsplit('/')
-                    .next()
-                    .is_some_and(|f| f.eq_ignore_ascii_case(&file))
-            })
-            .ok_or_else(|| format!("{file}: not in the extract"))?;
+            .find(|p| crate::lookup::has_stem(p, name))
+            .ok_or_else(|| format!("{name}: not in the extract"))?;
         let scope = extract
             .set
             .scope(path)

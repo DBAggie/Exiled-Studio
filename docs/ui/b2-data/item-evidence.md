@@ -8,7 +8,7 @@ The maintainer copied 27 items in the game on 2026-11-15 (PoE1, the build of the
 |---|---|
 | `game-copies/<item>.txt` | Each copy as the game wrote it. Lines from the chat around the copies were removed. There are no notes, account names, or character names. |
 | `game-copies/pob/<item>.txt` | Our conversion of each copy into PoB's item text (`loom_serialization::legacy::game_copy::poe1`). Tests check it; rewrite it with `LOOM_BLESS=1` after a reviewed change. |
-| `game-copies/pob-oracle/<item>.txt` | PoB v2.67.2's own reading of each copy: `ItemClass:ParseRaw`, then `BuildRaw`, by `tools/oracle/data/pob_items.lua` on the pinned oracle. |
+| `game-copies/pob-oracle/<item>.txt` | The pinned PoB's own reading (v2.69.0 since the 3.30 data run) of each copy: `ItemClass:ParseRaw`, then `BuildRaw`, by `tools/oracle/data/pob_items.lua` on the pinned oracle. |
 
 **Flavour text.** The maintainer decided on 2026-11-15: "We can copy the flavour text." So the copies keep their flavour sections.
 
@@ -67,14 +67,15 @@ The converter's rules are in its module docs. Each follows PoB's `ParseRaw`, whi
 
 ## PoB's reading against ours
 
-`crates/loom-serialization/tests/game_copy_fixtures.rs` reads both texts with the PoB item reader. It compares name, rarity, base, specs, flags, and each modifier's section and shown value. All 28 item copies agree except the four lines below, which the test lists exactly:
+`crates/loom-serialization/tests/game_copy_fixtures.rs` reads both texts with the PoB item reader. It compares name, rarity, base, specs, flags, and each modifier's section and shown value. All 28 item copies agree except the five lines below, which the test lists exactly (PoB v2.69.0's reading since the 3.30 data run; v2.67.2's had only the first four):
 
 | Copy | PoB's reading | Ours | Which is right |
 |---|---|---|---|
 | Combatant's Iron Staff of Absorption | the property word "Warstaff" as a modifier | dropped | The game shows a property. |
 | Widowmaker | "Rune Dagger" as a modifier | dropped | The game shows a property. |
 | Continuous Divine Life Flask of Quashing | "Recovers 2400 Life over 3.50 Seconds" as a modifier | dropped | It is the flask's property. |
-| Replica Dreamfeather | "Melee Hits have 13% chance to Fortify" | 15% | The game rolled 15. PoB cannot parse the line, and `ParseRaw` then sets its roll to the default 0.5 (`Item.lua:1321`). |
+| Replica Dreamfeather | "Melee Hits have 13% chance to Fortify" | 15% | The game rolled 15. PoB cannot parse the line, and `ParseRaw` then sets its roll to the default 0.5 (`Item.lua:1321`; 1357 at v2.69.0). |
+| Lethal Pride | "Commanded leadership over 14000 warriors under Akoya(...)" | 13927 | The game rolled 13927. v2.69.0's `modLib.parseMod` no longer reads the game's "(...)" after the general's name (v2.67.2 did), so the line takes the same default 0.5. |
 
 Other differences:
 - **Quality on paste.** PoB's paste also runs `NormaliseQuality`, which raises quality to 20% on items that are not unique or corrupted. We keep the copy's quality: the game's.
