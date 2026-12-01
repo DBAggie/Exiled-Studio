@@ -26,6 +26,7 @@ Phase 0 (bootstrap) is done. Spike A (game-data extraction, `docs/plan/ACTION-PL
 ## Workflow
 - Persistent task docs: `/dev-docs <task>` creates `dev/active/<task>/`; `/dev-docs-update` refreshes them before a context reset.
 - Review plans with the `plan-reviewer` agent before implementing; review code with the `code-architecture-reviewer` agent before opening a PR.
+- **Before every push: `sh tools/ci/local-checks.sh`** (`--quick` without the round-trip and oracle). A PR's CI runs on Linux only; this is where Windows is checked (maintainer 2026-12-01, `docs/release/ci.md`). Label a PR `full-ci` for packaging, platform, or UI shell changes.
 - Rust code follows the `rust-best-practices` skill. Lint: `cargo clippy --all-targets --all-features --locked -- -D warnings`. Use `#[expect(...)]` with a reason instead of `#[allow(...)]`.
 
 ## Maintainer workstation

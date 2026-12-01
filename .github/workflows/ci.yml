@@ -1,9 +1,20 @@
 name: CI
 
+# What a run covers (maintainer decision 2026-12-01, docs/release/ci.md): a
+# pull request runs on Linux; the push to dev after a merge, and a pull
+# request labelled `full-ci`, add Windows, the packages, and the e2e; macOS
+# runs on pushes to main and experimental, weekly, and by hand. Windows is
+# checked on the workstation before a push (tools/ci/local-checks.sh). A pull
+# request that changes only Markdown outside the source trees skips the
+# builds. The `plan` job decides (.github/scripts/ci-plan.py).
 on:
   pull_request:
+    # `labeled`: adding `full-ci` (or `oracle-full`) reruns with it.
+    types: [opened, synchronize, reopened, labeled]
   push:
     branches: [main, experimental, dev]
+  schedule:
+    - cron: "41 5 * * 2" # weekly, with macOS
   workflow_dispatch:
 
 permissions:
@@ -20,6 +31,55 @@ env:
 
 # Third-party actions are pinned to commit SHAs (tag in the trailing comment).
 jobs:
+  plan:
+    name: plan
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.plan.outputs.code }}
+      full: ${{ steps.plan.outputs.full }}
+      os: ${{ steps.plan.outputs.os }}
+      pkg_os: ${{ steps.plan.outputs.pkg_os }}
+      rust_os: ${{ steps.plan.outputs.rust_os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the base branch, for the files a pull request changes
+      - name: Tests of the plan
+        run: python3 -m unittest discover -s .github/scripts -p 'test_ci_plan.py'
+      - name: Plan the run
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BASE: ${{ github.base_ref }}
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          python3 -I .github/scripts/ci-plan.py "$EVENT" "$REF" "$BASE" "$LABELS" | tee -a "$GITHUB_OUTPUT"
+
+  # The engine's CLI, built once per platform for the round-trip, oracle,
+  # and compare jobs (each built its own before 2026-12-01).
+  cli:
+    name: cli (${{ matrix.os }})
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.plan.outputs.os) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install # reads rust-toolchain.toml
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Build loom-parity-cli
+        run: cargo build --release --locked -p loom-parity-cli
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cli-${{ runner.os }}
+          path: target/release/loom-parity-cli${{ runner.os == 'Windows' && '.exe' || '' }}
+          if-no-files-found: error
+          retention-days: 3
+
   fmt:
     name: rustfmt
     runs-on: ubuntu-latest
@@ -30,13 +90,15 @@ jobs:
 
   rust:
     name: rust (${{ matrix.os }})
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
     runs-on: ${{ matrix.os }}
     # ADR-001/012: Windows and Linux gate; macOS is best-effort.
     continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ fromJSON(needs.plan.outputs.rust_os) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Tauri system dependencies (Linux)
@@ -77,10 +139,11 @@ jobs:
   # Phase 2 step 7: the build documents are byte-identical on Windows and
   # Linux (as in oracle cross-platform). Runs when a rust job failed too (and
   # then fails itself: a run is missing), but not when the run was cancelled.
+  # Only a run with Windows (a push, or `full-ci`) has both to compare.
   dto-compare:
     name: dto cross-platform
-    needs: [rust, round-trip]
-    if: ${{ !cancelled() }}
+    needs: [plan, rust, round-trip]
+    if: ${{ !cancelled() && needs.plan.outputs.code == 'true' && needs.plan.outputs.full == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -122,6 +185,8 @@ jobs:
   # the DTOs generate. Regenerates both and fails on any difference.
   schema:
     name: schema freshness
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -158,22 +223,25 @@ jobs:
   # in tools/parity-cli/src/main.rs (USAGE).
   round-trip:
     name: build round-trip (${{ matrix.os }})
+    needs: [plan, cli]
+    if: needs.plan.outputs.code == 'true'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: ${{ fromJSON(needs.plan.outputs.os) }}
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: rustup toolchain install # reads rust-toolchain.toml
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # Release: the mutation set runs thousands of import and export cycles.
-      - name: Build loom-parity-cli
-        run: cargo build --release --locked -p loom-parity-cli
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli-${{ runner.os }}
+          path: target/release
+      - run: chmod +x target/release/loom-parity-cli*
       - name: Public fixtures (no bundle)
         run: >-
           target/release/loom-parity-cli build-round-trip
@@ -208,9 +276,9 @@ jobs:
           target/release/loom-parity-cli calc-run tools/parity-cli/testdata/build-round-trip/synthetic-poe2.json --bundle crates/loom-data/tests/fixtures/bundle-poe2 --out out/round-trip/calc-poe2
           jq -e '.builds == 1 and .ok == 1 and .field_states.unsupported == 10 and .field_states.indeterminate == 41' out/round-trip/calc-poe1/summary.json
           jq -e '.builds == 1 and .ok == 1 and .build_states.unsupported == 1' out/round-trip/calc-poe2/summary.json
-      - name: No PoE1-only identifiers in shared code (gate 3c)
-        if: runner.os == 'Linux'
-        run: cargo test --locked -p loom-parser --test no_poe1_identifiers
+      # Gate 3c (no PoE1-only identifiers in shared code) is
+      # loom-parser's `no_poe1_identifiers` test, which the rust job's
+      # `cargo test --workspace` runs.
       - name: Summary
         if: always()
         run: |
@@ -245,10 +313,12 @@ jobs:
     # A pull request still runs only the fixtures it needs (since 2026-11-24),
     # dealt into the same shards.
     timeout-minutes: 60
+    needs: [plan, cli]
+    if: needs.plan.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: ${{ fromJSON(needs.plan.outputs.os) }}
         # Keep in step with SHARDS in the oracle-compare job.
         shard: [1, 2, 3, 4]
     defaults:
@@ -277,10 +347,11 @@ jobs:
             tools/oracle/fixtures/selected-${{ matrix.shard }}.json ${{ matrix.shard }} 4)
           test -f "$manifest"
           echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
-      - run: rustup toolchain install # reads rust-toolchain.toml
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - name: Build loom-parity-cli
-        run: cargo build --release --locked -p loom-parity-cli
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli-${{ runner.os }}
+          path: target/release
+      - run: chmod +x target/release/loom-parity-cli*
       # The runtime is built from the pinned sources; the key changes with the
       # pins or the scripts. A cached build is checked like a fresh one.
       - name: Restore the oracle runtime
@@ -338,13 +409,17 @@ jobs:
   # when the run was cancelled.
   oracle-compare:
     name: oracle cross-platform
-    needs: [oracle]
-    if: ${{ !cancelled() }}
+    needs: [plan, oracle]
+    # Only a run with Windows (a push, or `full-ci`) has both to compare.
+    if: ${{ !cancelled() && needs.plan.outputs.code == 'true' && needs.plan.outputs.full == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: rustup toolchain install # reads rust-toolchain.toml
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli-Linux
+          path: target/release
+      - run: chmod +x target/release/loom-parity-cli
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: oracle-*
@@ -356,7 +431,6 @@ jobs:
         env:
           SHARDS: 4 # keep in step with the oracle job's matrix
         run: |
-          cargo build --release --locked -p loom-parity-cli
           worst=0
           for k in $(seq 1 "$SHARDS"); do
             win=out/oracle-Windows-$k lin=out/oracle-Linux-$k
@@ -384,6 +458,8 @@ jobs:
 
   wasm:
     name: wasm32 core crates
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -397,6 +473,8 @@ jobs:
 
   deny:
     name: cargo-deny
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -414,6 +492,8 @@ jobs:
   # with a reason before anything merges.
   advisories:
     name: cargo-deny advisories
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -445,6 +525,8 @@ jobs:
   # bundle; a count 10% over tools/bench/baseline.json fails.
   bench:
     name: bench (instruction counts)
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -457,6 +539,8 @@ jobs:
   # fuzzing runs in fuzz.yml (weekly) and on the maintainer's machine.
   fuzz-build:
     name: fuzz targets build
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -470,6 +554,8 @@ jobs:
   # The project site's builder (tools/site/build.py; docs/release/channels.md).
   site:
     name: site builder
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -477,11 +563,13 @@ jobs:
 
   frontend:
     name: frontend (${{ matrix.os }})
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: ${{ fromJSON(needs.plan.outputs.os) }}
     defaults:
       run:
         working-directory: ui
@@ -517,6 +605,8 @@ jobs:
   # 2026-11-20, Phase 6 tasks file).
   e2e:
     name: e2e (${{ matrix.os }})
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true' && needs.plan.outputs.full == 'true'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -571,12 +661,14 @@ jobs:
   # workflow builds and installs all five.
   package:
     name: package (${{ matrix.os }})
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true' && needs.plan.outputs.full == 'true'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-latest]
+        os: ${{ fromJSON(needs.plan.outputs.pkg_os) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Tauri system dependencies (Linux)
@@ -640,7 +732,7 @@ jobs:
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [fmt, rust, dto-compare, schema, round-trip, oracle, oracle-compare, wasm, deny, advisories, secrets, fuzz-build, bench, site, frontend, e2e, package]
+    needs: [plan, cli, fmt, rust, dto-compare, schema, round-trip, oracle, oracle-compare, wasm, deny, advisories, secrets, fuzz-build, bench, site, frontend, e2e, package]
     runs-on: ubuntu-latest
     steps:
       - name: Require gated jobs

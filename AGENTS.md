@@ -67,6 +67,8 @@ Adding a crate to the core set means updating the CI `wasm` job, this list, and 
 ## Commands
 Toolchain: Rust pinned by `rust-toolchain.toml`; Node per `.node-version`; pnpm per `packageManager` in `ui/package.json`. Windows needs the MSVC C++ build tools and a Windows SDK; Linux needs the Tauri system packages listed in `.github/workflows/ci.yml`.
 
+**Before every push, run `sh tools/ci/local-checks.sh`** (maintainer decision 2026-12-01, `docs/release/ci.md`). A pull request's CI runs on Linux only, so this script is where Windows is checked before a merge: fmt, clippy, the workspace tests, wasm, the divergence register, the round-trip, the oracle on the fixtures a pull request would run, and the frontend. `--quick` leaves out the round-trip and the oracle, for a push that changes no engine, parser, or fixture. With `LOOM_BUNDLE_DIR` set, the real-bundle tests run too. Say in the PR's **Tests** section that it passed.
+
 ```sh
 # Rust (same as CI)
 cargo fmt --all --check
@@ -306,6 +308,11 @@ Write state as facts with dates and links (PR numbers, CI runs, file paths), not
   - The maintainer merges into `main`, which always holds the stable application. Stable releases are tagged there.
   - Both are protected alike (maintainer decision 2026-11-15; `docs/release/channels.md`).
 - Fill in every evidence section of `.github/pull_request_template.md`: **Tests**, **Parity / divergence**, **Coverage touched**, and **Handoff** (which documents above were updated). CI fails a PR with an empty section. Write `None: <reason>` when a section does not apply.
+- What CI runs (`docs/release/ci.md`):
+  - **A pull request:** Linux only. A PR that changes only Markdown outside the source trees skips the builds.
+  - **The label `full-ci`:** adds Windows, the packages, and the e2e. Use it for packaging, platform, or UI shell changes.
+  - **The push to `dev` after a merge:** runs everything on Linux and Windows.
+  - **macOS:** runs on pushes to `main` and `experimental`, weekly, and by hand.
 - All CI checks green. Two checks are required: `ci-ok` (`.github/workflows/ci.yml`) and `PR evidence` (`.github/workflows/pr-evidence.yml`). `PR evidence` re-runs when the description is edited, so fix an empty section by editing the PR, not by pushing. The check logic is `.github/scripts/check-pr-evidence.sh`; test it with `bash .github/scripts/test-check-pr-evidence.sh`. The maintainer reviews and merges; `main` is protected.
 - Architectural changes need an ADR or amendment (`docs/adr/README.md`).
 

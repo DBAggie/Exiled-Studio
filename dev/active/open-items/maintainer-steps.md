@@ -96,7 +96,7 @@ Each check lets an agent map the line with a `game-truth` register entry. Backgr
 - [ ] G2. **RV-15, the pull request test build.** Keep CI's zip with the `portable` marker, or make the test build an installer and remove the marker code (`loom_tauri::release`, `tools/knowledge-mcp`). ADR-018's text was reworded on 2026-11-30 to match Amendment 1: no portable zip ships.
 - [ ] G3. **RV-10.** Held by you: specific reasons on "Lines to review" (the nearest current line for an older wording).
 - [ ] G4. **RV-25.** Repowise's optional parts: the PR bot's review, runtime evidence uploads, and a line in `AGENTS.md`.
-- [ ] G5. **RV-17.** macOS pull request jobs are sometimes not picked up by a runner. Either accept an occasional rerun, or drop macOS from pull request runs.
+- [x] G5. **RV-17.** macOS pull request jobs are sometimes not picked up by a runner. Decided 2026-12-01 with the CI streamlining (`docs/release/ci.md`): macOS leaves pull requests and runs on pushes to `main` and `experimental`, weekly, and by hand.
 
 ## H. Full coverage (`dev/active/full-coverage/`, in 1.0 since 2026-12-01)
 - [x] H1. **The plan's open questions,** answered 2026-12-01:
