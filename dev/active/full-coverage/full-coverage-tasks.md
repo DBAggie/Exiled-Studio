@@ -2,7 +2,7 @@ Last Updated: 2026-12-01
 
 # Full coverage (tasks)
 
-Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5): everything PoB calculates. Branch `feat/full-coverage` from `dev`.
+Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5): everything PoB calculates. Branch `feat/full-coverage` from `dev`, PR #191 (M1).
 
 ## Investigation (done 2026-11-28)
 - [x] Probe every gem (main, beside a main skill, supports), unique, mod, passive and mastery, and config option through the engine at `8da2177e`.

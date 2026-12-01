@@ -27,7 +27,7 @@ The maintainer's request (2026-11-28): "look at each thing that must be complete
 - Legacy unique variants (Q7) and PvP (confirmed 2026-12-01, Q11). The main and off hand splits and loot are in.
 - PoE2.
 
-**Order.** The work starts now, on branch `feat/full-coverage` from `dev`, one PR per milestone. The maintainer's word of 2026-12-01 is the exception to CLAUDE.md's gate rule that this plan asked for. How it fits with the maintainer's 1.0 steps is in "Sequence with the 1.0 steps" below.
+**Order.** The work starts now, on branch `feat/full-coverage` from `dev` (M1, PR #191), one PR per milestone. The maintainer's word of 2026-12-01 is the exception to CLAUDE.md's gate rule that this plan asked for. How it fits with the maintainer's 1.0 steps is in "Sequence with the 1.0 steps" below.
 
 **The 1.x items it takes in.** These are now 1.0 work. Each one has a single owning step, so nothing is tracked twice:
 - S5: costs for mines, traps, and totems go to F7. Warcries go to F7 (cries). Sacred Wisps go to F6 (S1).
