@@ -33,6 +33,7 @@ The setup, the MSI, and the AppImage update themselves, within their channel, wh
 Exiled Studio has no account and no telemetry, and it works offline. It connects to the network only for these:
 - **The check for a new version and the check for new game data.** Each is an HTTPS request to GitHub, which hosts the releases and the download page (the experimental application reads its feeds from the download page's site). GitHub sees your IP address, and the request shows the application's version. Nothing else is sent. Under About, Updates, choose **manual** (check only when you ask) or **strict offline** (never connect).
 - **The local MCP server**, when you turn it on: loopback only, with a token, and changes need your approval.
+- **Claude, the optional assistant**, only after you agree and send a message: your message, the screen you are on, the parts of the build Claude reads, and game data it looks up go to Anthropic, with your own API key. Your key stays in your system's credential store; chats are not saved. Strict offline turns it off (`docs/assistant/README.md`).
 
 Logs and crash records stay on your computer. A diagnostic package is made only when you ask, and you see its contents before saving it.
 

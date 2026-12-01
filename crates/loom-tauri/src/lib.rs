@@ -880,6 +880,43 @@ impl<R: Runtime> FilePicker for Dialogs<R> {
     }
 }
 
+/// The assistant's model in an end-to-end run (feature `e2e` only): the
+/// fake server `LOOM_ASSISTANT_URL` names (`ui/e2e/workflow.mjs`), through
+/// the real client. Without the feature, or the variable, Anthropic's API.
+#[cfg(feature = "e2e")]
+fn e2e_assistant() -> Option<assistant::EngineHook> {
+    use loom_integrations::claude::api::{Client, Connect, Request};
+    use loom_integrations::claude::key::Secret;
+    use loom_integrations::claude::message::{Message, Progress};
+    use loom_integrations::claude::session::Engine;
+
+    struct Fake(String);
+    impl Engine for Fake {
+        fn send(
+            &self,
+            request: &Request,
+            cancel: &std::sync::atomic::AtomicBool,
+            progress: &mut dyn FnMut(Progress<'_>),
+        ) -> Result<Message, loom_integrations::claude::api::ApiError> {
+            let client = Client::with_base_url(&self.0)?;
+            let connect = Connect::from_mode(api::UpdateMode::AutomaticCheck)
+                .ok_or(loom_integrations::claude::api::ApiError::Cancelled)?;
+            let key = Secret::new("sk-ant-e2e-not-a-real-key-0000")
+                .ok_or(loom_integrations::claude::api::ApiError::Auth)?;
+            client.stream(&connect, &key, request, cancel, progress)
+        }
+    }
+    let url = std::env::var("LOOM_ASSISTANT_URL").ok()?;
+    Some(assistant::EngineHook(Arc::new(move || {
+        Box::new(Fake(url.clone()))
+    })))
+}
+
+#[cfg(not(feature = "e2e"))]
+const fn e2e_assistant() -> Option<assistant::EngineHook> {
+    None
+}
+
 /// The end-to-end test picker (feature `e2e` only): fixed files in the
 /// folder `LOOM_E2E_DIR` names, so WebDriver runs need no native dialog.
 #[cfg(feature = "e2e")]
@@ -932,7 +969,7 @@ pub fn run() -> tauri::Result<()> {
             // The installer's resources (`bundles/`), when it ships data.
             shipped: handle.path().resource_dir().ok().map(|d| d.join("bundles")),
             load_in_background: true,
-            assistant_engine: None,
+            assistant_engine: e2e_assistant(),
         },
         |handle| {
             #[cfg(feature = "e2e")]

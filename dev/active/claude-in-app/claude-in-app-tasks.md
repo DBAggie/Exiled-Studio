@@ -64,10 +64,10 @@ Last Updated: 2026-11-30
 - [x] Keyboard and screen reader: the panel is a labelled `complementary` region with a `log`, the composer labelled with the screen Claude sees, Enter sends and Shift+Enter breaks a line, errors are alerts and endings status; `a11y.test.tsx` covers the panel; the notices' colour pairs in `theme/pairs.ts`.
 
 ## C8. e2e and docs
-- [ ] CI `e2e` with the fake transport: a question, an edit approved, then undone.
-- [ ] `docs/assistant/README.md`; README; download page; privacy text.
-- [ ] AGENTS.md network paths list.
-- [ ] Handoff, CLAUDE.md, ACTION-PLAN updated.
+- [x] CI `e2e` with the fake transport: `ui/e2e/workflow.mjs` serves a fake Messages API (recorded streams: a `request_build_change` call, then an answer) at `LOOM_ASSISTANT_URL` (`run.sh`, `run.ps1`), which only an `e2e` build reads (`loom_tauri::e2e_assistant`, the real client with `with_base_url`); the run saves a key, asks, agrees (nothing sent before), approves the change from the panel, undoes it, and checks the requests' API version, key header, and streaming. Not run on this computer (no tauri-driver or msedgedriver here): CI's `e2e` job is its first run.
+- [x] `docs/assistant/README.md` (what is sent and to whom, what is kept, cost, engines, offline, safety, the code map); the README's Privacy section; the download page's lead and notes (`site/index.html`: it no longer says nothing is ever sent).
+- [x] AGENTS.md network paths list (the client wired through `assistant_send`; the knowledge server as a local child process).
+- [x] Handoff, CLAUDE.md, ACTION-PLAN updated.
 
 ## C9. Maintainer-run eval
 - [ ] 20 questions with expected facts and the rule for "right", written first (`docs/assistant/eval.md`).

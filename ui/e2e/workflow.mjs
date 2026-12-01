@@ -9,8 +9,10 @@
 // bundle.loombundle (the pack the "install game data" dialog returns); the
 // app saves saved.json and exports export.xml there (the e2e picker). The
 // caller starts tauri-driver on 127.0.0.1:4444 and sets LOOM_E2E_DIR,
-// LOOM_BUNDLE_DIR, and LOOM_DATA_DIR for the app.
+// LOOM_BUNDLE_DIR, and LOOM_DATA_DIR for the app, and LOOM_ASSISTANT_URL
+// for the assistant's fake Messages API, which this script serves.
 import { existsSync, readFileSync } from 'node:fs'
+import { createServer } from 'node:http'
 import { join } from 'node:path'
 
 const [app, work] = process.argv.slice(2)
@@ -39,6 +41,108 @@ async function wd(method, path, body) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+// The assistant's fake Messages API (ADR-017 Amendment 2, plan step C8):
+// recorded streams, no network. The first request gets a call of
+// request_build_change; the next, after its result, an answer.
+const ASSISTANT_PORT = 4455
+const assistantSeen = []
+
+function sse(events) {
+  return events
+    .map(
+      ([name, data]) =>
+        `event: ${name}\ndata: ${JSON.stringify({ type: name, ...data })}\n\n`,
+    )
+    .join('')
+}
+
+function recorded(stop, blocks) {
+  const events = [
+    [
+      'message_start',
+      {
+        message: {
+          id: 'msg_e2e',
+          model: 'claude-opus-5-5',
+          content: [],
+          usage: { input_tokens: 2000, output_tokens: 1 },
+        },
+      },
+    ],
+  ]
+  blocks.forEach((block, index) => {
+    if (block.type === 'tool_use') {
+      events.push([
+        'content_block_start',
+        { index, content_block: { ...block, input: {} } },
+      ])
+      events.push([
+        'content_block_delta',
+        {
+          index,
+          delta: {
+            type: 'input_json_delta',
+            partial_json: JSON.stringify(block.input),
+          },
+        },
+      ])
+    } else {
+      events.push([
+        'content_block_start',
+        { index, content_block: { type: 'text', text: '' } },
+      ])
+      events.push([
+        'content_block_delta',
+        { index, delta: { type: 'text_delta', text: block.text } },
+      ])
+    }
+    events.push(['content_block_stop', { index }])
+  })
+  events.push([
+    'message_delta',
+    { delta: { stop_reason: stop }, usage: { output_tokens: 120 } },
+  ])
+  events.push(['message_stop', {}])
+  return sse(events)
+}
+
+const assistantServer = createServer((req, res) => {
+  let body = ''
+  req.on('data', (c) => (body += c))
+  req.on('end', () => {
+    const json = JSON.parse(body || '{}')
+    assistantSeen.push({ headers: req.headers, body: json })
+    const answered = JSON.stringify(json.messages ?? []).includes('tool_result')
+    res.writeHead(200, { 'content-type': 'text/event-stream' })
+    res.end(
+      answered
+        ? recorded('end_turn', [
+            {
+              type: 'text',
+              text: 'I asked to set full life. Approve it to apply.',
+            },
+          ])
+        : recorded('tool_use', [
+            {
+              type: 'tool_use',
+              id: 'toolu_e2e',
+              name: 'request_build_change',
+              input: {
+                change: {
+                  'set-config-input': {
+                    name: 'conditionFullLife',
+                    value: { boolean: true },
+                  },
+                },
+                note: 'full life',
+              },
+            },
+          ]),
+    )
+  })
+})
+await new Promise((r) => assistantServer.listen(ASSISTANT_PORT, '127.0.0.1', r))
 
 async function until(what, f) {
   const start = Date.now()
@@ -223,6 +327,55 @@ try {
     throw new Error('export.xml does not have a cluster jewel node')
   }
 
+  step('ask Claude; approve the change it asks for, then undo it (C8)')
+  // A key first (the e2e build keeps it in memory only), then the panel.
+  await click(button('AI connection'), 'the AI connection page')
+  const keyBox = await until('the key box', () =>
+    find(`//input[@id='assistant-key']`),
+  )
+  await wd('POST', `/session/${session}/element/${keyBox}/value`, {
+    text: 'sk-ant-api03-e2e-test-key-0000-abcd',
+  })
+  await click(button('Save key'), 'save the key')
+  await text('Key saved')
+  await click(button('Ask Claude'), 'the assistant button')
+  const ask = await until('the message box', () =>
+    find(`//aside[@aria-label='Chat with Claude']//textarea`),
+  )
+  await wd('POST', `/session/${session}/element/${ask}/value`, {
+    text: 'Am I at full life?',
+  })
+  await click(button('Send'), 'send')
+  // Nothing is sent before the user agrees.
+  await text('Before you ask Claude')
+  if (assistantSeen.length !== 0) throw new Error('sent before consent')
+  await click(button('I agree, use Claude'), 'the consent')
+  await text('I asked to set full life.')
+  await text('conditionFullLife = enabled')
+  await click(
+    `//aside//button[starts-with(@aria-label, 'Approve request')]`,
+    'approve',
+  )
+  await until('the request applied', async () => {
+    const source = await wd('GET', `/session/${session}/source`)
+    return !source.includes('conditionFullLife = enabled')
+  })
+  await text('Up to date')
+  await click(button('Undo'), 'undo the change')
+  await text('Up to date')
+  if (assistantSeen.length !== 2) {
+    throw new Error(`the fake API saw ${assistantSeen.length} requests`)
+  }
+  for (const { headers, body } of assistantSeen) {
+    if (headers['anthropic-version'] !== '2026-10-21') {
+      throw new Error('no API version header')
+    }
+    if (headers['x-api-key'] === undefined || body.stream !== true) {
+      throw new Error('not a streamed, keyed request')
+    }
+  }
+  await click(button('Close the panel'), 'close the panel')
+
   step('install game data from a signed pack (Phase 5, P4)')
   // run.sh and run.ps1 pack the synthetic tree bundle signed with the
   // public test key, which an e2e build trusts; the e2e picker returns it.
@@ -253,4 +406,5 @@ try {
   if (session !== undefined) {
     await wd('DELETE', `/session/${session}`).catch(() => {})
   }
+  assistantServer.close()
 }
