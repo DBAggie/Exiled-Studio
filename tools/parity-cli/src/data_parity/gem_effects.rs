@@ -480,6 +480,9 @@ const POB_ROW_COMPANIONS: &[(&str, &str)] = &[
 ];
 
 const ALLOWED_BLOCKED: &[(&str, &str)] = &[
+    // Full coverage F1, batch 3: Cleave of Rage's double hits when dual
+    // wielding are its own hits' (its main-skill path is vetted on its own).
+    ("CleaveAltX", "doubleHitsWhenDualWielding"),
     // P6-11fw: a banner's `AuraEffect` MORE, -100 unless planted and per
     // Valour when planted: its rows are reasons when planted
     // (`gems::BANNER_PLANTED_INPUT`), nothing otherwise.
@@ -1148,6 +1151,11 @@ fn pob_name(q: Quantity) -> String {
             loom_calc::poe1::stacks::StackKind::Rage,
             loom_calc::poe1::stacks::StackValue::Effect,
         )) => "RageEffect".into(),
+        // Full coverage F1, batch 3: a skill's buff that lets you gain rage.
+        Quantity::Poe1(Poe1Quantity::Stack(
+            loom_calc::poe1::stacks::StackKind::Rage,
+            loom_calc::poe1::stacks::StackValue::CanGain,
+        )) => "Condition:CanGainRage".into(),
         // P6-10b part 9: leech.
         Quantity::Poe1(Poe1Quantity::DamageLeech(p, source)) => {
             let pool = match p {

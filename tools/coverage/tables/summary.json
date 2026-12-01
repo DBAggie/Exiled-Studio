@@ -14,7 +14,7 @@
   "C3 mode": 28
  },
  "gems": {
-  "active:G1": 60,
+  "active:G1": 57,
   "active:G2": 37,
   "active:G3": 222,
   "active:G4": 276,
@@ -33,7 +33,7 @@
    "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
    "steam_build": 26856720
   },
-  "commit": "50f2f1ebc3980121d15dd232081ae605b350fa16",
+  "commit": "67067cc137d0e0e9cafddb395d031e96479db4e3",
   "pob": "v2.69.0",
   "tree": "3_30"
  },
@@ -51,8 +51,8 @@
  "stats": {
   "by_class": {
    "W1 no-slice": 27,
-   "W2 row": 943,
-   "W3 row+state": 831,
+   "W2 row": 945,
+   "W3 row+state": 829,
    "W4 system": 675,
    "W5 skill-data": 569,
    "W6 pob-none": 553,

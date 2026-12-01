@@ -896,7 +896,51 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("BurningArrowAltX", Kind::Inert),
     ("CausticArrow", Kind::Inert),
     ("CausticArrowAltX", Kind::Inert),
+    // Full coverage F1: its buff "Rage" lets you gain rage (PoB v2.69.0:
+    // `Condition:CanGainRage` FLAG on `gain_x_rage_on_attack_hit`), `poe1::stacks`' can-gain.
+    (
+        "ChainHook",
+        Kind::Buff {
+            name: "Rage",
+            effect: EffectType::Buff,
+            stats: &[(
+                "gain_x_rage_on_attack_hit",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::Stack(
+                        super::stacks::StackKind::Rage,
+                        super::stacks::StackValue::CanGain,
+                    )),
+                    Op::Flag,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
     ("ChainHookAltX", Kind::Inert),
+    // Full coverage F1: its buff "Rage" lets you gain rage (PoB v2.69.0:
+    // `Condition:CanGainRage` FLAG on `chain_hook_attachment_rage_to_gain_per_hit`), `poe1::stacks`' can-gain.
+    (
+        "ChainHookAltY",
+        Kind::Buff {
+            name: "Rage",
+            effect: EffectType::Buff,
+            stats: &[(
+                "chain_hook_attachment_rage_to_gain_per_hit",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::Stack(
+                        super::stacks::StackKind::Rage,
+                        super::stacks::StackValue::CanGain,
+                    )),
+                    Op::Flag,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
     ("ChargedDash", Kind::Inert),
     ("ChargedDashAltX", Kind::Inert),
     (
@@ -917,6 +961,28 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     ("Cleave", Kind::Inert),
+    // Full coverage F1: its buff "Rage" lets you gain rage (PoB v2.69.0:
+    // `Condition:CanGainRage` FLAG on `gain_x_rage_on_attack_hit`), `poe1::stacks`' can-gain.
+    (
+        "CleaveAltX",
+        Kind::Buff {
+            name: "Rage",
+            effect: EffectType::Buff,
+            stats: &[(
+                "gain_x_rage_on_attack_hit",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::Stack(
+                        super::stacks::StackKind::Rage,
+                        super::stacks::StackValue::CanGain,
+                    )),
+                    Op::Flag,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
     ("CobraLash", Kind::Inert),
     ("ColdSnapAltX", Kind::Inert),
     ("Combust", Kind::Inert),

@@ -551,3 +551,9 @@ Plan: `dev/active/full-coverage/`, step F1. Before this batch, a gem that was no
 - Data-parity: 0 uncategorized.
 - Public and corpus: 0 unexpected, `Complete` unchanged.
 - Probes: G1 70 to 60, G2 47 to 37; the allowlist 15,321 to 15,301 entries.
+
+**Batch 3 (2026-12-01): rage from a skill's buff.**
+- **The skills:** Chain Hook, Chain Hook of Trarthus, and Cleave of Rage each have one global mod in PoB v2.69.0, `Condition:CanGainRage` FLAG in a buff named "Rage". Each is a `Kind::Buff` named "Rage" whose row is `poe1::stacks`' can-gain flag for rage (`Stack(Rage, CanGain)`, `Op::Flag`). With it, the config's rage (`multiplierRage`) applies to the main skill, as in PoB; before, the gem was `unmodelled-gem` and the rage did nothing.
+- **The check:** `gem_effects` maps that quantity to PoB's `Condition:CanGainRage`. Cleave of Rage's own double hits when dual wielding is allowed as its own hits'.
+- **Fixture:** `rage-from-chain-hook-smite-templar.xml` (Smite with Chain Hook beside it and 20 rage). Its average damage equals PoB's. Its attack rate and what follows from it are the registered Q11 difference, as for every Smite fixture: DIV-1265 to DIV-1270.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 60 to 57.

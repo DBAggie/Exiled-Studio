@@ -40,7 +40,8 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
     - The allowlist went from 15,734 to 15,321 entries.
     - Data-parity is at 0 uncategorized; public and corpus calc-parity at 0 unexpected, with public `Complete` unchanged (63,393).
   - [x] Batch 2 (2026-12-01): the 10 golem variants, each a `Buff` setting its golem condition (their minions checked as the golems' are); G1 70 to 60, G2 47 to 37; 0 unexpected; allowlist 15,321 to 15,301.
-  - [ ] Batch 3: rage and luck from a gem's buff (Chain Hook and its variant, Cleave of Rage: `CanGainRage`; Vaal Arc: `CanBeLucky`). A gem buff must set `poe1::stacks`' `CanGain`; a design step.
+  - [x] Batch 3 (2026-12-01): rage from a gem's buff. Chain Hook, Chain Hook of Trarthus, and Cleave of Rage set `CanGainRage` (a `Stack(Rage, CanGain)` flag row), so the config's rage applies as in PoB. Mechanic fixture `rage-from-chain-hook-smite-templar.xml` (average damage equal to PoB's; its Q11 entries DIV-1265 to DIV-1270). G1 60 to 57; 0 unexpected.
+  - [ ] Vaal Arc's lucky hits (`CanBeLucky`, a base mod): the engine models no lucky hits, so a named reason; how a base mod (`""`) reaches the buff loop is to check first.
   - [ ] Then the links (5), the mine auras and Vaal impurities (8), the rage-condition skills (4), the one-off buffs (about 20), and the 13 held back.
     - The 13: Cold Snap, Vaal Cold Snap, Glacial Hammer, Vaal Glacial Hammer, Shock Nova, Crackling Lance of Disintegration, Lightning Tendrils of Eccentricity, Wintertide Brand, and Siphoning Trap of Pressure (their chill or shock); Snipe's support part, Dark Ritual and its variant, and Intuitive Link's support part (they trigger skills).
 - [ ] F2: W1, the no-slice rows outside the chosen outputs.

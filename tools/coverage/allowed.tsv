@@ -1504,9 +1504,6 @@ gem-other-nofull	ArcaneLink	unmodelled-gem | {}		F1
 gem-other-nofull	Bladestorm	unmodelled-gem | {}		F1	
 gem-other-nofull	BladestormAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	BrandRecall	unmodelled-gem | {}		F1	
-gem-other-nofull	ChainHook	unmodelled-gem | {}		F1	
-gem-other-nofull	ChainHookAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	CleaveAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	ColdSnap	unmodelled-gem | {}		F1	
 gem-other-nofull	CracklingLanceAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	DestructiveLink	unmodelled-gem | {}		F1	
@@ -11009,7 +11006,7 @@ tree	node 40619	unmapped-stat | banner_area_of_effect_+%	W2 row	F4
 tree	node 40645	unmapped-stat | mace_ailment_damage_+%	W2 row	F4	
 tree	node 40645	unmapped-stat | physical_mace_damage_+%	W2 row	F4	
 tree	node 40698	unmapped-stat | maximum_total_life_recovery_per_second_from_leech_+%_while_at_max_rage	W3 row+state	F5	
-tree	node 40698	unmapped-stat | movement_speed_+%_per_5_rage	W3 row+state	F5	
+tree	node 40698	unmapped-stat | movement_speed_+%_per_5_rage	W2 row	F4	
 tree	node 40698	unmapped-stat | stun_threshold_+%_per_rage	W3 row+state	F5	
 tree	node 40698	unmapped-stat | warcry_grant_X_rage_per_5_power	W2 row	F4	
 tree	node 40751	unmapped-stat | mine_area_of_effect_+%	W2 row	F4	
@@ -11388,7 +11385,7 @@ tree	node 52018	unmapped-stat | spell_block_while_dual_wielding_%	W2 row	F4
 tree	node 5203	unmapped-stat | retaliation_skill_stun_duration_+%	W1 no-slice	F2	
 tree	node 52030	unmapped-stat | recover_%_maximum_mana_on_activating_tincture	W6 pob-none	GC:recover_%_maximum_mana_on_activating_tincture	
 tree	node 52061	unmapped-stat | maximum_total_life_recovery_per_second_from_leech_+%_while_at_max_rage	W3 row+state	F5	
-tree	node 52061	unmapped-stat | movement_speed_+%_per_5_rage	W3 row+state	F5	
+tree	node 52061	unmapped-stat | movement_speed_+%_per_5_rage	W2 row	F4	
 tree	node 52061	unmapped-stat | stun_threshold_+%_per_rage	W3 row+state	F5	
 tree	node 52061	unmapped-stat | warcry_grant_X_rage_per_5_power	W2 row	F4	
 tree	node 52074	unmapped-stat | consume_all_impales_remaining_hits_on_hit_%_chance	W7 pob-partial	GC:consume_all_impales_remaining_hits_on_hit_%_chance	
@@ -11910,7 +11907,7 @@ tree	node 7285	unmapped-stat | base_attack_skill_cost_efficiency_+%	W2 row	F4
 tree	node 7488	unmapped-stat | damage_recouped_as_life_%_if_leech_removed_by_filling_recently	W7 pob-partial	GC:damage_recouped_as_life_%_if_leech_removed_by_filling_recently	
 tree	node 7488	unmapped-stat | leech_mastery_hit_damage_+%_final_vs_leech_immune	W7 pob-partial	GC:leech_mastery_hit_damage_+%_final_vs_leech_immune	
 tree	node 7528	unmapped-stat | maximum_total_life_recovery_per_second_from_leech_+%_while_at_max_rage	W3 row+state	F5	
-tree	node 7528	unmapped-stat | movement_speed_+%_per_5_rage	W3 row+state	F5	
+tree	node 7528	unmapped-stat | movement_speed_+%_per_5_rage	W2 row	F4	
 tree	node 7528	unmapped-stat | stun_threshold_+%_per_rage	W3 row+state	F5	
 tree	node 7528	unmapped-stat | warcry_grant_X_rage_per_5_power	W2 row	F4	
 tree	node 7618	unmapped-stat | display_can_take_character_start_point	W9 pob-empty	F2	
@@ -11997,7 +11994,7 @@ tree	node 9458	unmapped-stat | recover_%_maximum_life_on_flask_use	W6 pob-none	G
 tree	node 9458	unmapped-stat | remove_random_elemental_ailment_on_mana_flask_use	W6 pob-none	GC:remove_random_elemental_ailment_on_mana_flask_use	
 tree	node 9458	unmapped-stat | remove_random_non_elemental_ailment_on_life_flask_use	W6 pob-none	GC:remove_random_non_elemental_ailment_on_life_flask_use	
 tree	node 9471	unmapped-stat | maximum_total_life_recovery_per_second_from_leech_+%_while_at_max_rage	W3 row+state	F5	
-tree	node 9471	unmapped-stat | movement_speed_+%_per_5_rage	W3 row+state	F5	
+tree	node 9471	unmapped-stat | movement_speed_+%_per_5_rage	W2 row	F4	
 tree	node 9471	unmapped-stat | stun_threshold_+%_per_rage	W3 row+state	F5	
 tree	node 9471	unmapped-stat | warcry_grant_X_rage_per_5_power	W2 row	F4	
 tree	node 9586	unmapped-stat | non_damaging_ailment_effect_+%_with_critical_strikes	W3 row+state	F5	
@@ -14442,7 +14439,7 @@ unique	The Burden of Truth	unmapped-stat | base_chaos_damage_damages_energy_shie
 unique	The Burden of Truth	unmapped-stat | base_non_chaos_damage_bypass_energy_shield_%	W2 row	F4	
 unique	The Burden of Truth	unmapped-stat | keystone_emperors_heart	W4 system	F9	
 unique	The Caged Mammoth	unmapped-stat | additional_rage_loss_per_minute	W2 row	F4	
-unique	The Caged Mammoth	unmapped-stat | damage_taken_+%_final_per_5_rage_from_painshed_capped_at_50%_less	W3 row+state	F5	
+unique	The Caged Mammoth	unmapped-stat | damage_taken_+%_final_per_5_rage_from_painshed_capped_at_50%_less	W2 row	F4	
 unique	The Caged Mammoth	unmapped-stat | maximum_rage_is_halved	W2 row	F4	
 unique	The Cauteriser (Current)	unmodelled-item | granted-skill-group		F11	
 unique	The Celestial Brace	unmapped-stat | attack_speed_+%_per_fortification	W3 row+state	F5	

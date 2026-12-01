@@ -75,14 +75,14 @@ Burning Arrow	BurningArrow	active	Bow	none	complete	complete
 Burning Arrow of Vigour	BurningArrowAltX	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		added_fire_damage_to_attacks_equal_to_%_maximum_life
 Caustic Arrow	CausticArrow	active	Bow	G3 skill data	partial	partial	unsupported	
 Caustic Arrow of Poison	CausticArrowAltX	active	Bow	none	complete	complete		
-Chain Hook	ChainHook	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		chain_strike_cone_radius_+_per_x_rage
+Chain Hook	ChainHook	active	One Hand Sword	G3 skill data ; G4 own stats (1)	partial	partial		chain_strike_cone_radius_+_per_x_rage
 Chain Hook of Angling	ChainHookAltX	active		G5 full-dps-skill	unsupported	unsupported		
-Chain Hook of Trarthus	ChainHookAltY	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		chain_hook_attachment_rage_to_gain_per_hit,chain_hook_attachment_range,chain_strike_cone_radius_+_per_x_rage
+Chain Hook of Trarthus	ChainHookAltY	active	One Hand Sword	G3 skill data ; G4 own stats (3)	partial	partial		chain_hook_attachment_rage_to_gain_per_hit,chain_hook_attachment_range,chain_strike_cone_radius_+_per_x_rage
 Charged Dash	ChargedDash	active	Two Hand Axe	G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_dash_channelling_damage_at_full_stacks_+%_final,charged_dash_damage_+%_final,charged_dash_damage_+%_final_per_stack,charged_dash_skill_inherent_movement_speed_+%_final
 Charged Dash of Projection	ChargedDashAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_dash_channelling_damage_at_full_stacks_+%_final,charged_dash_damage_+%_final,charged_dash_damage_+%_final_per_stack,charged_dash_skill_inherent_movement_speed_+%_final
 Clarity	Clarity	active		none	unsupported	unsupported		
 Cleave	Cleave	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		active_skill_merged_damage_+%_final_while_dual_wielding
-Cleave of Rage	CleaveAltX	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		active_skill_merged_damage_+%_final_while_dual_wielding,chain_strike_cone_radius_+_per_x_rage
+Cleave of Rage	CleaveAltX	active	One Hand Sword	G3 skill data ; G4 own stats (2)	partial	partial		active_skill_merged_damage_+%_final_while_dual_wielding,chain_strike_cone_radius_+_per_x_rage
 Cobra Lash	CobraLash	active	Dagger	G3 skill data ; G4 own stats (3)	partial	partial		cobra_lash_hit_and_ailment_damage_+%_final_for_each_remaining_chain,projectile_angle_variance,projectile_speed_variation_+%
 Cold Snap	ColdSnap	active		G1 non-main kind ; G4 own stats (3)	partial	partial	partial	active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode,base_skill_show_average_damage_instead_of_dps
 Cold Snap of Power	ColdSnapAltX	active		G4 own stats (2)	partial	partial		active_skill_tertiary_area_of_effect_description_mode,base_skill_show_average_damage_instead_of_dps
