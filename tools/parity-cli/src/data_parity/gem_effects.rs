@@ -291,6 +291,39 @@ const ALLOWED_TYPES: &[(&str, &str)] = &[
     ("SummonSkitterbots", "CreatesMinion"),
     ("SummonSkitterbots", "Minion"),
     ("SupportBluntWeaponShockwave", "Triggered"),
+    // Full coverage F1 (2026-12-01): skills beside the main skill that PoB's
+    // export gives no `GlobalEffect` mod, so their type gives the character
+    // nothing. Brands, as Armageddon and Penance Brand above (the brands
+    // attached are the config's); Wintertide Brand, which chills, is not
+    // here.
+    ("ArmageddonBrandAltX", "Brand"),
+    ("ArmageddonBrandAltY", "Brand"),
+    ("PenanceBrandAltX", "Brand"),
+    ("PenanceBrandAltY", "Brand"),
+    ("StormBrand", "Brand"),
+    ("StormBrandAltX", "Brand"),
+    // Hex-typed spells with no `Curse` mod: Bane's curses are its linked
+    // hexes' (each its own gem's entry), Hexblast consumes hexes.
+    ("Bane", "Hex"),
+    ("BaneAltX", "Hex"),
+    ("Hexblast", "Hex"),
+    ("HexblastAltX", "Hex"),
+    ("HexblastAltY", "Hex"),
+    // Buff-typed skills whose buff PoB does not model as a global mod.
+    ("CorruptingFever", "Buff"),
+    ("IntuitiveLink", "Buff"),
+    ("PactOfBeidat", "Buff"),
+    ("PactOfGhorr", "Buff"),
+    ("PactOfKtash", "Buff"),
+    ("PactOfLycia", "Buff"),
+    ("RejuvenationTotem", "Aura"),
+    ("RejuvenationTotem", "Buff"),
+    ("StaticStrikeAltX", "Buff"),
+    ("VigilantStrike", "Buff"),
+    // Triggered parts of other skills, as the triggered skills above.
+    ("KineticRainKineticInstability", "Triggered"),
+    ("ThunderstormMiniTornados", "Triggered"),
+    ("TriggeredHeavensScourge", "Triggered"),
 ];
 
 /// Active skills whose minions the engine knows (their skills give the
@@ -333,6 +366,17 @@ const ALLOWED_MINIONS: &[&str] = &[
     "SummonStoneGolemAltY",
     "SummonVoidSpawn",
     "VaalSummonSkeletons",
+    // Full coverage F1 (2026-12-01): checked with
+    // `tools/oracle/data/minion_skill_globals.py` on PoB v2.69.0's export,
+    // no minion skill of theirs has a `GlobalEffect` mod.
+    "AnimateWeaponAltX",
+    "BlinkArrow",
+    "BlinkArrowAltX",
+    "BlinkArrowAltY",
+    "MirrorArrow",
+    "MirrorArrowAltX",
+    "MirrorArrowAltY",
+    "VaalAnimateWeapon",
 ];
 
 /// A skill's buff identities besides its kind's, with why: Flesh and
@@ -1552,15 +1596,25 @@ enum Role {
     OnEnemy,
 }
 
+/// What a table entry's kind allows: the PoB types it may not have, and
+/// whether its own `SkillData` is local to it (an inert entry, full coverage
+/// F1: it is used only when the skill is not the main skill).
+#[derive(Clone, Copy)]
+struct KindRules {
+    forbidden: &'static [&'static str],
+    inert: bool,
+}
+
 fn check_one(
     out: &mut Comparison,
     id: &str,
     skill: &Skill,
     stats: &[(&str, BuffStat)],
     buff: Option<(&str, &str)>,
-    forbidden: &[&str],
+    rules: KindRules,
     role: Role,
 ) {
+    let KindRules { forbidden, inert } = rules;
     let support = role == Role::Support;
     let enemy = role == Role::OnEnemy;
     let own_effect: Vec<&str> = gems::OWN_EFFECT_STATS.iter().map(|(s, _)| *s).collect();
@@ -1735,9 +1789,15 @@ fn check_one(
             {
                 continue;
             }
+            // Full coverage F1 (2026-12-01): an inert skill's `SkillData`
+            // sets its own skill data, which only its own calculation reads,
+            // and an inert entry is used only when the skill is not the main
+            // skill (its main-skill path is vetted on its own: `hit::READ_*`).
             let bad = BLOCKED_NAMES.contains(&m.name.as_str())
                 || ailment_max(&m.name)
-                || (m.name == "SkillData" && !key.is_some_and(|k| DISPLAY_KEYS.contains(&k)));
+                || (m.name == "SkillData"
+                    && !inert
+                    && !key.is_some_and(|k| DISPLAY_KEYS.contains(&k)));
             if bad {
                 blocked.push(format!(
                     "{}:{} {}{}",
@@ -1839,7 +1899,11 @@ pub fn compare_gem_effects(out: &mut Comparison, export: &Export, effects: &BTre
         } else {
             Role::OnCharacter
         };
-        check_one(out, id, skill, kind.stats(), buff, forbidden, role);
+        let rules = KindRules {
+            forbidden,
+            inert: matches!(kind, Kind::Inert),
+        };
+        check_one(out, id, skill, kind.stats(), buff, rules, role);
     }
     for (id, stats) in gems::SUPPORTS {
         if !effects.contains(id) {
@@ -1861,7 +1925,10 @@ pub fn compare_gem_effects(out: &mut Comparison, export: &Export, effects: &BTre
             skill,
             stats,
             None,
-            SUPPORT_FORBIDDEN,
+            KindRules {
+                forbidden: SUPPORT_FORBIDDEN,
+                inert: false,
+            },
             Role::Support,
         );
     }

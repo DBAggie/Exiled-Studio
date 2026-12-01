@@ -8,141 +8,141 @@ Anger	Anger	active		none	unsupported	unsupported
 Animate Guardian	AnimateGuardian	active		none	unsupported	unsupported		
 Animate Guardian of Smiting	AnimateGuardianAltX	active		none	unsupported	unsupported		
 Animate Weapon	AnimateWeapon	active		none	unsupported	unsupported		
-Animate Weapon of Self Reflection	AnimateWeaponAltX	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Animate Weapon of Self Reflection	AnimateWeaponAltX	active		none	unsupported	unsupported		
 Animate Weapon of Ranged Arms	AnimateWeaponAltY	active		none	unsupported	unsupported		
 Arc	Arc	active		none	complete	complete		
-Arc of Surging	ArcAltX	active		G1 non-main kind ; G4 own stats (2)	partial	partial		active_skill_beam_splits_instead_of_chaining,projectile_number_to_split
-Arc of Oscillating	ArcAltY	active		G1 non-main kind	complete	complete		
+Arc of Surging	ArcAltX	active		G4 own stats (2)	partial	partial		active_skill_beam_splits_instead_of_chaining,projectile_number_to_split
+Arc of Oscillating	ArcAltY	active		none	complete	complete		
 Arcane Cloak	ArcaneCloak	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Arcane Link	ArcaneLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
 Arctic Armour	ArcticArmour	active		none	unsupported	unsupported		
 Armageddon Brand	ArmageddonBrand	active		G5 full-dps-skill	unsupported	unsupported		
-Armageddon Brand of Volatility	ArmageddonBrandAltX	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Armageddon Brand of Recall	ArmageddonBrandAltY	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Artillery Ballista	ArtilleryBallista	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		totem_ignores_cooldown
-Artillery Ballista of Cross Strafe	ArtilleryBallistaAltX	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		artillery_ballista_cross_strafe_pattern,totem_ignores_cooldown
-Artillery Ballista of Focus Fire	ArtilleryBallistaAltY	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		artillery_ballista_number_of_arrows_is_equal_to_number_of_nearby_targets,totem_ignores_cooldown
+Armageddon Brand of Volatility	ArmageddonBrandAltX	active		G5 full-dps-skill	unsupported	unsupported		
+Armageddon Brand of Recall	ArmageddonBrandAltY	active		G5 full-dps-skill	unsupported	unsupported		
+Artillery Ballista	ArtilleryBallista	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		totem_ignores_cooldown
+Artillery Ballista of Cross Strafe	ArtilleryBallistaAltX	active	Bow	G3 skill data ; G4 own stats (2)	partial	partial		artillery_ballista_cross_strafe_pattern,totem_ignores_cooldown
+Artillery Ballista of Focus Fire	ArtilleryBallistaAltY	active	Bow	G3 skill data ; G4 own stats (2)	partial	partial		artillery_ballista_number_of_arrows_is_equal_to_number_of_nearby_targets,totem_ignores_cooldown
 Assassin's Mark	AssassinsMark	active		none	unsupported	unsupported		
 Autoexertion	Autoexertion	active		none	unsupported	unsupported		
 Automation	Automation	active		none	unsupported	unsupported		
-Ball Lightning	BallLightning	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		ball_lightning_projectile_speed_and_hit_frequency_+%_final
-Ball Lightning of Orbiting	BallLightningAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		active_skill_projectile_speed_+%_final,ball_lightning_projectile_speed_and_hit_frequency_+%_final,modifiers_to_projectile_count_do_not_apply
-Ball Lightning of Static	BallLightningAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		ball_lightning_projectile_speed_and_hit_frequency_+%_final,number_of_projectiles_override
-Bane	Bane	active		G1 non-main kind ; G3 skill data ; G4 own stats (4)	unsupported	unsupported	partial	dark_ritual_damage_+%_final_per_curse_applied,dark_ritual_skill_effect_duration_+%_per_curse_applied,display_dark_ritual_curse_max_skill_level_requirement,display_linked_curse_effect_+%_final
-Bane of Condemnation	BaneAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	unsupported	unsupported	partial	dark_ritual_damage_+%_final_per_curse_applied,display_dark_ritual_curse_max_skill_level_requirement
-Barrage	Barrage	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		projectiles_barrage
-Barrage of Volley Fire	BarrageAltX	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		barrage_final_volley_fires_x_additional_projectiles_simultaneously,projectiles_barrage
+Ball Lightning	BallLightning	active		G3 skill data ; G4 own stats (1)	partial	partial		ball_lightning_projectile_speed_and_hit_frequency_+%_final
+Ball Lightning of Orbiting	BallLightningAltX	active		G3 skill data ; G4 own stats (3)	partial	partial		active_skill_projectile_speed_+%_final,ball_lightning_projectile_speed_and_hit_frequency_+%_final,modifiers_to_projectile_count_do_not_apply
+Ball Lightning of Static	BallLightningAltY	active		G3 skill data ; G4 own stats (2)	partial	partial		ball_lightning_projectile_speed_and_hit_frequency_+%_final,number_of_projectiles_override
+Bane	Bane	active		G3 skill data ; G4 own stats (4)	unsupported	unsupported	partial	dark_ritual_damage_+%_final_per_curse_applied,dark_ritual_skill_effect_duration_+%_per_curse_applied,display_dark_ritual_curse_max_skill_level_requirement,display_linked_curse_effect_+%_final
+Bane of Condemnation	BaneAltX	active		G3 skill data ; G4 own stats (2)	unsupported	unsupported	partial	dark_ritual_damage_+%_final_per_curse_applied,display_dark_ritual_curse_max_skill_level_requirement
+Barrage	Barrage	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		projectiles_barrage
+Barrage of Volley Fire	BarrageAltX	active	Bow	G3 skill data ; G4 own stats (2)	partial	partial		barrage_final_volley_fires_x_additional_projectiles_simultaneously,projectiles_barrage
 Battlemage's Cry	BattlemagesCry	active		none	unsupported	unsupported		
 Bear Trap	BearTrap	active		none	complete	complete		
-Bear Trap of Skewers	BearTrapAltX	active		G1 non-main kind	complete	complete		
+Bear Trap of Skewers	BearTrapAltX	active		none	complete	complete		
 Berserk	Berserk	active		none	unsupported	unsupported		
-Blade Blast	BladeBlast	active		G1 non-main kind ; G3 skill data	partial	partial		
-Blade Blast of Unloading	BladeBlastAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		blade_burst_area_of_effect_+%_final_per_blade_vortex_blade_detonated,blade_vortex_damage_+%_per_blade_final,damage_per_blade_vortex_blade_description_mode
-Blade Blast of Dagger Detonation	BladeBlastAltY	active		G1 non-main kind ; G4 own stats (1)	partial	partial		gain_%_of_base_dagger_damage_as_added_spell_damage
-Blade Flurry	BladeFlurry	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_attack_damage_per_stack_+%_final,display_max_charged_attack_stats
-Blade Flurry of Incision	BladeFlurryAltX	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,blade_flurry_critical_strike_chance_per_stage_+%_final,display_max_charged_attack_stats
-Blade Trap	BladeTrap	active	One Hand Sword	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Blade Trap of Greatswords	BladeTrapAltX	active	Two Hand Sword	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Blade Trap of Laceration	BladeTrapAltY	active	One Hand Sword	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Blade Vortex	BladeVortex	active		G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,blade_vortex_damage_+%_per_blade_final,blade_vortex_hit_rate_+%_per_blade,maximum_number_of_spinning_blades,skill_cannot_gain_repeat_bonuses
-Blade Vortex of the Scythe	BladeVortexAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,maximum_number_of_spinning_blades,skill_cannot_gain_repeat_bonuses
-Bladefall	Bladefall	active		G1 non-main kind ; G4 own stats (2)	partial	partial		bladefall_number_of_volleys,maximum_number_of_blades_left_in_ground
-Bladefall of Volleys	BladefallAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		bladefall_critical_strike_chance_+%_per_stage,bladefall_damage_per_stage_+%_final,bladefall_number_of_volleys
-Bladefall of Impaling	BladefallAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		bladefall_number_of_volleys,no_critical_strike_multiplier,spell_impale_on_crit_%_chance
-Bladefall of Trarthus	BladefallAltZ	active		G1 non-main kind ; G2 main path ; G5 cost-resource ; G5 full-dps-skill	unsupported	unsupported		
+Blade Blast	BladeBlast	active		G3 skill data	partial	partial		
+Blade Blast of Unloading	BladeBlastAltX	active		G3 skill data ; G4 own stats (3)	partial	partial		blade_burst_area_of_effect_+%_final_per_blade_vortex_blade_detonated,blade_vortex_damage_+%_per_blade_final,damage_per_blade_vortex_blade_description_mode
+Blade Blast of Dagger Detonation	BladeBlastAltY	active		G4 own stats (1)	partial	partial		gain_%_of_base_dagger_damage_as_added_spell_damage
+Blade Flurry	BladeFlurry	active	One Hand Sword	G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_attack_damage_per_stack_+%_final,display_max_charged_attack_stats
+Blade Flurry of Incision	BladeFlurryAltX	active	One Hand Sword	G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,blade_flurry_critical_strike_chance_per_stage_+%_final,display_max_charged_attack_stats
+Blade Trap	BladeTrap	active	One Hand Sword	G5 full-dps-skill	unsupported	unsupported		
+Blade Trap of Greatswords	BladeTrapAltX	active	Two Hand Sword	G5 full-dps-skill	unsupported	unsupported		
+Blade Trap of Laceration	BladeTrapAltY	active	One Hand Sword	G5 full-dps-skill	unsupported	unsupported		
+Blade Vortex	BladeVortex	active		G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,blade_vortex_damage_+%_per_blade_final,blade_vortex_hit_rate_+%_per_blade,maximum_number_of_spinning_blades,skill_cannot_gain_repeat_bonuses
+Blade Vortex of the Scythe	BladeVortexAltX	active		G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,maximum_number_of_spinning_blades,skill_cannot_gain_repeat_bonuses
+Bladefall	Bladefall	active		G4 own stats (2)	partial	partial		bladefall_number_of_volleys,maximum_number_of_blades_left_in_ground
+Bladefall of Volleys	BladefallAltX	active		G3 skill data ; G4 own stats (3)	partial	partial		bladefall_critical_strike_chance_+%_per_stage,bladefall_damage_per_stage_+%_final,bladefall_number_of_volleys
+Bladefall of Impaling	BladefallAltY	active		G3 skill data ; G4 own stats (3)	partial	partial		bladefall_number_of_volleys,no_critical_strike_multiplier,spell_impale_on_crit_%_chance
+Bladefall of Trarthus	BladefallAltZ	active		G5 cost-resource ; G5 full-dps-skill	unsupported	unsupported		
 Bladestorm	Bladestorm	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		bladestorm_attack_speed_+%_final_while_in_bloodstorm,bladestorm_maximum_number_of_storms_allowed,bladestorm_movement_speed_+%_while_in_sandstorm,bladestorm_storm_damage_+%_final
 Bladestorm of Uncertainty	BladestormAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		bladestorm_attack_speed_+%_final_while_in_bloodstorm,bladestorm_maximum_number_of_storms_allowed,bladestorm_movement_speed_+%_while_in_sandstorm,bladestorm_storm_damage_+%_final
 Blast Rain	BlastRain	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		blast_rain_arrow_delay_ms
-Blast Rain of Trarthus	BlastRainAltX	active	Bow	G1 non-main kind ; G4 own stats (2)	partial	partial	partial	blast_rain_arrow_delay_ms,modifiers_to_projectile_count_do_not_apply
-Blazing Salvo	BlazingSalvo	active		G1 non-main kind ; G3 skill data	partial	partial		
+Blast Rain of Trarthus	BlastRainAltX	active	Bow	G4 own stats (2)	partial	partial	partial	blast_rain_arrow_delay_ms,modifiers_to_projectile_count_do_not_apply
+Blazing Salvo	BlazingSalvo	active		G3 skill data	partial	partial		
 Blight	Blight	active		G3 skill data ; G4 own stats (1)	unsupported	unsupported	partial	base_movement_velocity_+%
-Blight of Contagion	BlightAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	unsupported	unsupported	partial	base_movement_velocity_+%
-Blight of Atrophy	BlightAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	unsupported	unsupported	partial	base_movement_velocity_+%,enemies_you_hinder_have_life_regeneration_rate_+%
-Blink Arrow	BlinkArrow	active	Bow	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Blink Arrow of Bombarding Clones	BlinkArrowAltX	active	Bow	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Blink Arrow of Prismatic Clones	BlinkArrowAltY	active	Bow	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Blight of Contagion	BlightAltX	active		G3 skill data ; G4 own stats (1)	unsupported	unsupported	partial	base_movement_velocity_+%
+Blight of Atrophy	BlightAltY	active		G3 skill data ; G4 own stats (2)	unsupported	unsupported	partial	base_movement_velocity_+%,enemies_you_hinder_have_life_regeneration_rate_+%
+Blink Arrow	BlinkArrow	active	Bow	G5 full-dps-skill	unsupported	unsupported		
+Blink Arrow of Bombarding Clones	BlinkArrowAltX	active	Bow	G5 full-dps-skill	unsupported	unsupported		
+Blink Arrow of Prismatic Clones	BlinkArrowAltY	active	Bow	G5 full-dps-skill	unsupported	unsupported		
 Blood and Sand	BloodAndSand	active		none	unsupported	unsupported		
 Blood Rage	BloodRage	active		none	unsupported	unsupported		
-Bodyswap	Bodyswap	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		corpse_explosion_monster_life_permillage_fire,corpse_warp_area_of_effect_+%_final_when_consuming_corpse,spell_base_fire_damage_%_maximum_life
-Bodyswap of Sacrifice	BodyswapAltX	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Bodyswap	Bodyswap	active		G3 skill data ; G4 own stats (3)	partial	partial		corpse_explosion_monster_life_permillage_fire,corpse_warp_area_of_effect_+%_final_when_consuming_corpse,spell_base_fire_damage_%_maximum_life
+Bodyswap of Sacrifice	BodyswapAltX	active		G5 full-dps-skill	unsupported	unsupported		
 Bone Offering	BoneOffering	active		none	unsupported	unsupported		
-Boneshatter	Boneshatter	active	Two Hand Axe	G1 non-main kind	complete	complete		
-Boneshatter of Complex Trauma	BoneshatterAltX	active	Two Hand Axe	G1 non-main kind	complete	complete		
-Boneshatter of Carnage	BoneshatterAltY	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		chance_to_double_stun_duration_%
+Boneshatter	Boneshatter	active	Two Hand Axe	none	complete	complete		
+Boneshatter of Complex Trauma	BoneshatterAltX	active	Two Hand Axe	none	complete	complete		
+Boneshatter of Carnage	BoneshatterAltY	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		chance_to_double_stun_duration_%
 Brand Recall	BrandRecall	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Arcanist Brand	BrandSupport	active		none	unsupported	unsupported		
 Burning Arrow	BurningArrow	active	Bow	none	complete	complete		
-Burning Arrow of Vigour	BurningArrowAltX	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		added_fire_damage_to_attacks_equal_to_%_maximum_life
-Caustic Arrow	CausticArrow	active	Bow	G1 non-main kind ; G3 skill data	partial	partial	unsupported	
-Caustic Arrow of Poison	CausticArrowAltX	active	Bow	G1 non-main kind	complete	complete		
+Burning Arrow of Vigour	BurningArrowAltX	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		added_fire_damage_to_attacks_equal_to_%_maximum_life
+Caustic Arrow	CausticArrow	active	Bow	G3 skill data	partial	partial	unsupported	
+Caustic Arrow of Poison	CausticArrowAltX	active	Bow	none	complete	complete		
 Chain Hook	ChainHook	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		chain_strike_cone_radius_+_per_x_rage
-Chain Hook of Angling	ChainHookAltX	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Chain Hook of Angling	ChainHookAltX	active		G5 full-dps-skill	unsupported	unsupported		
 Chain Hook of Trarthus	ChainHookAltY	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		chain_hook_attachment_rage_to_gain_per_hit,chain_hook_attachment_range,chain_strike_cone_radius_+_per_x_rage
-Charged Dash	ChargedDash	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_dash_channelling_damage_at_full_stacks_+%_final,charged_dash_damage_+%_final,charged_dash_damage_+%_final_per_stack,charged_dash_skill_inherent_movement_speed_+%_final
-Charged Dash of Projection	ChargedDashAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_dash_channelling_damage_at_full_stacks_+%_final,charged_dash_damage_+%_final,charged_dash_damage_+%_final_per_stack,charged_dash_skill_inherent_movement_speed_+%_final
+Charged Dash	ChargedDash	active	Two Hand Axe	G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_dash_channelling_damage_at_full_stacks_+%_final,charged_dash_damage_+%_final,charged_dash_damage_+%_final_per_stack,charged_dash_skill_inherent_movement_speed_+%_final
+Charged Dash of Projection	ChargedDashAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_dash_channelling_damage_at_full_stacks_+%_final,charged_dash_damage_+%_final,charged_dash_damage_+%_final_per_stack,charged_dash_skill_inherent_movement_speed_+%_final
 Clarity	Clarity	active		none	unsupported	unsupported		
-Cleave	Cleave	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		active_skill_merged_damage_+%_final_while_dual_wielding
+Cleave	Cleave	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		active_skill_merged_damage_+%_final_while_dual_wielding
 Cleave of Rage	CleaveAltX	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		active_skill_merged_damage_+%_final_while_dual_wielding,chain_strike_cone_radius_+_per_x_rage
-Cobra Lash	CobraLash	active	Dagger	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		cobra_lash_hit_and_ailment_damage_+%_final_for_each_remaining_chain,projectile_angle_variance,projectile_speed_variation_+%
+Cobra Lash	CobraLash	active	Dagger	G3 skill data ; G4 own stats (3)	partial	partial		cobra_lash_hit_and_ailment_damage_+%_final_for_each_remaining_chain,projectile_angle_variance,projectile_speed_variation_+%
 Cold Snap	ColdSnap	active		G1 non-main kind ; G4 own stats (3)	partial	partial	partial	active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode,base_skill_show_average_damage_instead_of_dps
-Cold Snap of Power	ColdSnapAltX	active		G1 non-main kind ; G4 own stats (2)	partial	partial		active_skill_tertiary_area_of_effect_description_mode,base_skill_show_average_damage_instead_of_dps
+Cold Snap of Power	ColdSnapAltX	active		G4 own stats (2)	partial	partial		active_skill_tertiary_area_of_effect_description_mode,base_skill_show_average_damage_instead_of_dps
 Conductivity	Conductivity	active		none	unsupported	unsupported		
-Conflagration	Conflagration	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (6)	partial	partial	partial	active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode,base_skill_show_average_damage_instead_of_dps,blast_rain_arrow_delay_ms,napalm_arrow_detonation_hit_damage_+%_final,napalm_arrow_maximum_number_of_unprimed_arrows_allowed
-Consecrated Path	ConsecratedPath	active	Two Hand Axe	G1 non-main kind ; G3 skill data	partial	partial		
-Consecrated Path of Endurance	ConsecratedPathAltX	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Conflagration	Conflagration	active	Bow	G3 skill data ; G4 own stats (6)	partial	partial	partial	active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode,base_skill_show_average_damage_instead_of_dps,blast_rain_arrow_delay_ms,napalm_arrow_detonation_hit_damage_+%_final,napalm_arrow_maximum_number_of_unprimed_arrows_allowed
+Consecrated Path	ConsecratedPath	active	Two Hand Axe	G3 skill data	partial	partial		
+Consecrated Path of Endurance	ConsecratedPathAltX	active	Two Hand Axe	G5 full-dps-skill	unsupported	unsupported		
 Contagion	Contagion	active		G4 own stats (1)	unsupported	unsupported	partial	contagion_display_spread_on_death
-Contagion of Subsiding	ContagionAltX	active		G1 non-main kind ; G4 own stats (1)	unsupported	unsupported	partial	contagion_display_spread_on_death
-Contagion of Transference	ContagionAltY	active		G1 non-main kind ; G4 own stats (1)	unsupported	unsupported	partial	contagion_spread_on_hit_affected_enemy_%
-Conversion Trap	ConversionTrap	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Contagion of Subsiding	ContagionAltX	active		G4 own stats (1)	unsupported	unsupported	partial	contagion_display_spread_on_death
+Contagion of Transference	ContagionAltY	active		G4 own stats (1)	unsupported	unsupported	partial	contagion_spread_on_hit_affected_enemy_%
+Conversion Trap	ConversionTrap	active		none	unsupported	unsupported		
 Convocation	Convocation	active		none	unsupported	unsupported		
-Corrupting Fever	CorruptingFever	active		G1 non-main kind ; G4 own stats (1)	unsupported	unsupported	unsupported	blood_surge_refresh_on_total_life_spent
-Crackling Lance	CracklingLance	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		disintegrate_base_radius_+_per_intensify,disintegrate_damage_+%_final_per_intensity
-Crackling Lance of Branching	CracklingLanceAltX	active		G1 non-main kind ; G4 own stats (1)	partial	partial		disintegrate_secondary_beam_angle_+%
+Corrupting Fever	CorruptingFever	active		G4 own stats (1)	unsupported	unsupported	unsupported	blood_surge_refresh_on_total_life_spent
+Crackling Lance	CracklingLance	active		G3 skill data ; G4 own stats (2)	partial	partial		disintegrate_base_radius_+_per_intensify,disintegrate_damage_+%_final_per_intensity
+Crackling Lance of Branching	CracklingLanceAltX	active		G4 own stats (1)	partial	partial		disintegrate_secondary_beam_angle_+%
 Crackling Lance of Disintegration	CracklingLanceAltY	active		G1 non-main kind ; G4 own stats (1)	partial	partial		shock_maximum_magnitude_+
-Creeping Frost	CreepingFrost	active		G1 non-main kind	complete	complete	complete	
-Creeping Frost of Floes	CreepingFrostAltX	active		G1 non-main kind ; G4 own stats (1)	partial	partial	partial	modifiers_to_projectile_count_do_not_apply
+Creeping Frost	CreepingFrost	active		none	complete	complete	complete	
+Creeping Frost of Floes	CreepingFrostAltX	active		G4 own stats (1)	partial	partial	partial	modifiers_to_projectile_count_do_not_apply
 Cremation	Cremation	active		G3 skill data ; G4 own stats (4)	partial	partial		base_skill_show_average_damage_instead_of_dps,corpse_erruption_base_maximum_number_of_geyers,corpse_explosion_monster_life_permillage_fire,cremation_base_fires_projectile_every_x_ms
-Cremation of Exhuming	CremationAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		base_skill_show_average_damage_instead_of_dps,corpse_erruption_base_maximum_number_of_geyers,corpse_explosion_monster_life_permillage_fire,cremation_base_fires_projectile_every_x_ms
-Cremation of the Volcano	CremationAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,corpse_erruption_base_maximum_number_of_geyers,cremation_base_fires_projectile_every_x_ms
-Crushing Fist	CrushingFist	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Cremation of Exhuming	CremationAltX	active		G3 skill data ; G4 own stats (4)	partial	partial		base_skill_show_average_damage_instead_of_dps,corpse_erruption_base_maximum_number_of_geyers,corpse_explosion_monster_life_permillage_fire,cremation_base_fires_projectile_every_x_ms
+Cremation of the Volcano	CremationAltY	active		G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,corpse_erruption_base_maximum_number_of_geyers,cremation_base_fires_projectile_every_x_ms
+Crushing Fist	CrushingFist	active	Two Hand Axe	G5 full-dps-skill	unsupported	unsupported		
 Cyclone	Cyclone	active	Two Hand Axe	none	complete	complete		
-Cyclone of Tumult	CycloneAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (6)	partial	partial		cyclone_attack_speed_+%_final_per_stage,cyclone_gain_stage_every_x_ms_while_channelling,cyclone_max_number_of_stages,cyclone_melee_weapon_range_+_per_stage,cyclone_movement_speed_+%_final_per_stage,cyclone_stage_decay_time_ms
+Cyclone of Tumult	CycloneAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (6)	partial	partial		cyclone_attack_speed_+%_final_per_stage,cyclone_gain_stage_every_x_ms_while_channelling,cyclone_max_number_of_stages,cyclone_melee_weapon_range_+_per_stage,cyclone_movement_speed_+%_final_per_stage,cyclone_stage_decay_time_ms
 Dark Bargain	DarkPact	active		G5 full-dps-skill	unsupported	unsupported		
-Dark Bargain of Trarthus	DarkPactAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		dark_pact_chaos_damage_added_from_sacrifice_+%,dark_pact_sacrifice_%_life_from_max_ruin
+Dark Bargain of Trarthus	DarkPactAltX	active		G3 skill data ; G4 own stats (2)	partial	partial		dark_pact_chaos_damage_added_from_sacrifice_+%,dark_pact_sacrifice_%_life_from_max_ruin
 Dash	Dash	active		none	unsupported	unsupported		
-Decoy Totem	DecoyTotem	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Decoy Totem	DecoyTotem	active		none	unsupported	unsupported		
 Defiance Banner	DefianceBanner	active		none	unsupported	unsupported		
 Desecrate	Desecrate	active		G4 own stats (3)	unsupported	unsupported	partial	desecrate_corpse_level,desecrate_number_of_corpses_to_create,pact_of_ghorr_can_modify_damage_over_time_of_skill
 Despair	Despair	active		none	unsupported	unsupported		
 Destructive Link	DestructiveLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
 Determination	Determination	active		none	unsupported	unsupported		
 Detonate Dead	DetonateDead	active		G3 skill data ; G4 own stats (1)	partial	partial		corpse_explosion_monster_life_permillage_fire
-Detonate Dead of Scavenging	DetonateDeadAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		corpse_explosion_monster_life_permillage_fire
-Detonate Dead of Chain Reaction	DetonateDeadAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		corpse_explosion_monster_life_permillage_fire
-Devouring Totem	DevouringTotem	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Discharge	Discharge	active		G1 non-main kind ; G3 skill data ; G4 own stats (8)	partial	partial		area_of_effect_+%_final_per_removable_power_frenzy_or_endurance_charge,base_skill_show_average_damage_instead_of_dps,spell_maximum_base_cold_damage_per_removable_frenzy_charge,spell_maximum_base_fire_damage_per_removable_endurance_charge,spell_maximum_base_lightning_damage_per_removable_power_charge
-Discharge of Misery	DischargeAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (7)	partial	partial		area_of_effect_+%_final_per_removable_power_frenzy_or_endurance_charge,spell_maximum_base_cold_damage_per_removable_frenzy_charge,spell_maximum_base_fire_damage_per_removable_endurance_charge,spell_maximum_base_lightning_damage_per_removable_power_charge,spell_minimum_base_cold_damage_per_removable_
+Detonate Dead of Scavenging	DetonateDeadAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		corpse_explosion_monster_life_permillage_fire
+Detonate Dead of Chain Reaction	DetonateDeadAltY	active		G3 skill data ; G4 own stats (1)	partial	partial		corpse_explosion_monster_life_permillage_fire
+Devouring Totem	DevouringTotem	active		none	unsupported	unsupported		
+Discharge	Discharge	active		G3 skill data ; G4 own stats (8)	partial	partial		area_of_effect_+%_final_per_removable_power_frenzy_or_endurance_charge,base_skill_show_average_damage_instead_of_dps,spell_maximum_base_cold_damage_per_removable_frenzy_charge,spell_maximum_base_fire_damage_per_removable_endurance_charge,spell_maximum_base_lightning_damage_per_removable_power_charge
+Discharge of Misery	DischargeAltX	active		G3 skill data ; G4 own stats (7)	partial	partial		area_of_effect_+%_final_per_removable_power_frenzy_or_endurance_charge,spell_maximum_base_cold_damage_per_removable_frenzy_charge,spell_maximum_base_fire_damage_per_removable_endurance_charge,spell_maximum_base_lightning_damage_per_removable_power_charge,spell_minimum_base_cold_damage_per_removable_
 Discipline	Discipline	active		none	unsupported	unsupported		
-Divine Blast	DivineBlast	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Divine Blast of Radiance	DivineBlastAltX	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Divine Blast	DivineBlast	active		G5 full-dps-skill	unsupported	unsupported		
+Divine Blast of Radiance	DivineBlastAltX	active		G5 full-dps-skill	unsupported	unsupported		
 Divine Ire	DivineIre	active		G3 skill data ; G4 own stats (4)	partial	partial		divine_tempest_ailment_damage_+%_final_per_stage,divine_tempest_base_number_of_nearby_enemies_to_zap,divine_tempest_beam_width_+,divine_tempest_hit_damage_+%_final_per_stage
-Divine Ire of Holy Lightning	DivineIreAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		divine_tempest_ailment_damage_+%_final_per_stage,divine_tempest_base_number_of_nearby_enemies_to_zap,divine_tempest_hit_damage_+%_final_per_stage,divine_tempest_no_beam
-Divine Ire of Disintegration	DivineIreAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		divine_tempest_ailment_damage_+%_final_per_stage,divine_tempest_beam_width_+,divine_tempest_beam_width_+%,divine_tempest_hit_damage_+%_final_per_stage
-Divine Retribution	DivineRetribution	active		G1 non-main kind ; G4 own stats (4)	partial	partial		base_skill_show_average_damage_instead_of_dps,divine_retribution_blasts_per_wave,divine_retribution_num_waves,retaliation_base_use_window_duration_ms
+Divine Ire of Holy Lightning	DivineIreAltX	active		G3 skill data ; G4 own stats (4)	partial	partial		divine_tempest_ailment_damage_+%_final_per_stage,divine_tempest_base_number_of_nearby_enemies_to_zap,divine_tempest_hit_damage_+%_final_per_stage,divine_tempest_no_beam
+Divine Ire of Disintegration	DivineIreAltY	active		G3 skill data ; G4 own stats (4)	partial	partial		divine_tempest_ailment_damage_+%_final_per_stage,divine_tempest_beam_width_+,divine_tempest_beam_width_+%,divine_tempest_hit_damage_+%_final_per_stage
+Divine Retribution	DivineRetribution	active		G4 own stats (4)	partial	partial		base_skill_show_average_damage_instead_of_dps,divine_retribution_blasts_per_wave,divine_retribution_num_waves,retaliation_base_use_window_duration_ms
 Dominating Blow	DominatingBlow	active	Two Hand Axe	G5 full-dps-skill	unsupported	unsupported		
 Dominating Blow of Inspiring	DominatingBlowAltX	active	Two Hand Axe	G5 full-dps-skill	unsupported	unsupported		
 Double Strike	DoubleStrike	active	Two Hand Axe	G3 skill data	partial	partial		
-Double Strike of Impaling	DoubleStrikeAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data	partial	partial		
-Double Strike of Momentum	DoubleStrikeAltY	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		double_strike_attack_speed_+%_final_per_stage,double_strike_max_stages
+Double Strike of Impaling	DoubleStrikeAltX	active	Two Hand Axe	G3 skill data	partial	partial		
+Double Strike of Momentum	DoubleStrikeAltY	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		double_strike_attack_speed_+%_final_per_stage,double_strike_max_stages
 Dread Banner	DreadBanner	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Dual Strike	DualStrike	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		dual_strike_critical_strike_chance_+%_final_against_enemies_on_full_life,dual_strike_damage_+%_final_against_enemies_on_full_life
-Dual Strike of Ambidexterity	DualStrikeAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		active_skill_main_hand_weapon_damage_+%_final,dual_strike_off_hand_weapon_determines_attack_time
+Dual Strike	DualStrike	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		dual_strike_critical_strike_chance_+%_final_against_enemies_on_full_life,dual_strike_damage_+%_final_against_enemies_on_full_life
+Dual Strike of Ambidexterity	DualStrikeAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		active_skill_main_hand_weapon_damage_+%_final,dual_strike_off_hand_weapon_determines_attack_time
 Earthquake	Earthquake	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		quake_slam_fully_charged_explosion_damage_+%_final
-Earthquake of Amplification	EarthquakeAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		earthquake_skill_aftershock_ailment_damage_+%_final_per_100ms_duration,earthquake_skill_aftershock_area_of_effect_+%_final_per_100ms_duration,earthquake_skill_aftershock_hit_damage_+%_final_per_100ms_duration
+Earthquake of Amplification	EarthquakeAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (3)	partial	partial		earthquake_skill_aftershock_ailment_damage_+%_final_per_100ms_duration,earthquake_skill_aftershock_area_of_effect_+%_final_per_100ms_duration,earthquake_skill_aftershock_hit_damage_+%_final_per_100ms_duration
 Earthshatter	Earthshatter	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		spike_slam_explosion_damage_+%_final,spike_slam_num_spikes
-Earthshatter of Fragility	EarthshatterAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		spike_slam_explosion_damage_+%_final,spike_slam_num_spikes
-Earthshatter of Prominence	EarthshatterAltY	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		earthshatter_spike_area_of_effect_+%_final,spike_slam_explosion_damage_+%_final,spike_slam_num_spikes
-Elemental Hit	ElementalHit	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		elemental_hit_area_of_effect_+100%_final_vs_enemy_with_associated_ailment,elemental_hit_no_damage_of_unchosen_elemental_type
+Earthshatter of Fragility	EarthshatterAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		spike_slam_explosion_damage_+%_final,spike_slam_num_spikes
+Earthshatter of Prominence	EarthshatterAltY	active	Two Hand Axe	G3 skill data ; G4 own stats (3)	partial	partial		earthshatter_spike_area_of_effect_+%_final,spike_slam_explosion_damage_+%_final,spike_slam_num_spikes
+Elemental Hit	ElementalHit	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		elemental_hit_area_of_effect_+100%_final_vs_enemy_with_associated_ailment,elemental_hit_no_damage_of_unchosen_elemental_type
 Elemental Hit of the Spectrum	ElementalHitAltX	active	Bow	none	complete	complete		
 Elemental Weakness	ElementalWeakness	active		none	unsupported	unsupported		
 Enduring Cry	EnduringCry	active		none	unsupported	unsupported		
@@ -150,41 +150,41 @@ Energy Blade	EnergyBlade	active		G1 non-main kind ; G2 main path	unsupported	uns
 Enfeeble	Enfeeble	active		none	unsupported	unsupported		
 Ensnaring Arrow	EnsnaringArrow	active	Bow	G4 own stats (5)	partial	partial		tethered_enemies_take_attack_projectile_damage_taken_+%,tethered_movement_speed_+%_final_per_rope,tethered_movement_speed_+%_final_per_rope_vs_rare,tethered_movement_speed_+%_final_per_rope_vs_unique,tethering_arrow_display_rope_limit
 Essence Drain	EssenceDrain	active		none	complete	complete	complete	
-Essence Drain of Desperation	EssenceDrainAltX	active		G1 non-main kind	complete	complete	complete	
-Essence Drain of Wickedness	EssenceDrainAltY	active		G1 non-main kind	complete	complete	complete	
-Ethereal Knives	EtherealKnives	active		G1 non-main kind	complete	complete		
-Ethereal Knives of Lingering Blades	EtherealKnivesAltX	active		G1 non-main kind ; G4 own stats (2)	partial	partial		ethereal_knives_blade_left_in_ground_for_every_X_projectiles,maximum_number_of_blades_left_in_ground
-Ethereal Knives of the Massacre	EtherealKnivesAltY	active		G1 non-main kind	complete	complete		
-Eviscerate	Eviscerate	active	One Hand Sword	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Explosive Arrow	ExplosiveArrow	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (8)	partial	partial		explosive_arrow_ailment_damage_+%_final_per_stack,explosive_arrow_explosion_base_damage_+permyriad,explosive_arrow_explosion_maximum_added_fire_damage,explosive_arrow_explosion_minimum_added_fire_damage,explosive_arrow_hit_damage_+%_final_per_stack,explosive_arrow_maximum_bonus_explosion_radius,expl
-Explosive Concoction	ExplosiveConcoction	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Explosive Concoction of Destruction	ExplosiveConcoctionAltX	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Explosive Trap	ExplosiveTrap	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode,shrapnel_trap_number_of_secondary_explosions
-Explosive Trap of Shrapnel	ExplosiveTrapAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode,shrapnel_trap_number_of_secondary_explosions
-Explosive Trap of Magnitude	ExplosiveTrapAltY	active		G1 non-main kind ; G4 own stats (1)	partial	partial		active_skill_trap_throwing_speed_+%_final
-Exsanguinate	Exsanguinate	active		G1 non-main kind ; G3 skill data	partial	partial	partial	
-Exsanguinate of Transmission	ExsanguinateAltX	active		G1 non-main kind ; G3 skill data	partial	partial	partial	
-Eye of Winter	EyeOfWinter	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		freezing_pulse_damage_+%_final_at_long_range
-Eye of Winter of Finality	EyeOfWinterAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		freezing_pulse_damage_+%_final_at_long_range
-Eye of Winter of Transience	EyeOfWinterAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		active_skill_projectile_speed_+%_final
+Essence Drain of Desperation	EssenceDrainAltX	active		none	complete	complete	complete	
+Essence Drain of Wickedness	EssenceDrainAltY	active		none	complete	complete	complete	
+Ethereal Knives	EtherealKnives	active		none	complete	complete		
+Ethereal Knives of Lingering Blades	EtherealKnivesAltX	active		G4 own stats (2)	partial	partial		ethereal_knives_blade_left_in_ground_for_every_X_projectiles,maximum_number_of_blades_left_in_ground
+Ethereal Knives of the Massacre	EtherealKnivesAltY	active		none	complete	complete		
+Eviscerate	Eviscerate	active	One Hand Sword	G5 full-dps-skill	unsupported	unsupported		
+Explosive Arrow	ExplosiveArrow	active	Bow	G3 skill data ; G4 own stats (8)	partial	partial		explosive_arrow_ailment_damage_+%_final_per_stack,explosive_arrow_explosion_base_damage_+permyriad,explosive_arrow_explosion_maximum_added_fire_damage,explosive_arrow_explosion_minimum_added_fire_damage,explosive_arrow_hit_damage_+%_final_per_stack,explosive_arrow_maximum_bonus_explosion_radius,expl
+Explosive Concoction	ExplosiveConcoction	active		G5 full-dps-skill	unsupported	unsupported		
+Explosive Concoction of Destruction	ExplosiveConcoctionAltX	active		G5 full-dps-skill	unsupported	unsupported		
+Explosive Trap	ExplosiveTrap	active		G3 skill data ; G4 own stats (3)	partial	partial		active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode,shrapnel_trap_number_of_secondary_explosions
+Explosive Trap of Shrapnel	ExplosiveTrapAltX	active		G3 skill data ; G4 own stats (3)	partial	partial		active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode,shrapnel_trap_number_of_secondary_explosions
+Explosive Trap of Magnitude	ExplosiveTrapAltY	active		G4 own stats (1)	partial	partial		active_skill_trap_throwing_speed_+%_final
+Exsanguinate	Exsanguinate	active		G3 skill data	partial	partial	partial	
+Exsanguinate of Transmission	ExsanguinateAltX	active		G3 skill data	partial	partial	partial	
+Eye of Winter	EyeOfWinter	active		G3 skill data ; G4 own stats (1)	partial	partial		freezing_pulse_damage_+%_final_at_long_range
+Eye of Winter of Finality	EyeOfWinterAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		freezing_pulse_damage_+%_final_at_long_range
+Eye of Winter of Transience	EyeOfWinterAltY	active		G3 skill data ; G4 own stats (1)	partial	partial		active_skill_projectile_speed_+%_final
 Fire Trap	FireTrap	active		G3 skill data	partial	partial	unsupported	
-Fire Trap of Blasting	FireTrapAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		trap_%_chance_to_trigger_twice
+Fire Trap of Blasting	FireTrapAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		trap_%_chance_to_trigger_twice
 Fireball	Fireball	active		none	complete	complete		
-Fireball of Radiation	FireballAltX	active		G1 non-main kind ; G4 own stats (1)	partial	partial	partial	active_skill_projectile_speed_+%_final
-Firestorm	Firestorm	active		G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		base_skill_show_average_damage_instead_of_dps,fire_storm_fireball_delay_ms,firestorm_initial_impact_area_of_effect_+%_final,firestorm_initial_impact_damage_+%_final
-Firestorm of Meteors	FirestormAltX	active		G1 non-main kind	complete	complete		
-Firestorm of Pelting	FirestormAltY	active		G1 non-main kind ; G4 own stats (2)	partial	partial		base_skill_show_average_damage_instead_of_dps,fire_storm_fireball_delay_ms
+Fireball of Radiation	FireballAltX	active		G4 own stats (1)	partial	partial	partial	active_skill_projectile_speed_+%_final
+Firestorm	Firestorm	active		G3 skill data ; G4 own stats (4)	partial	partial		base_skill_show_average_damage_instead_of_dps,fire_storm_fireball_delay_ms,firestorm_initial_impact_area_of_effect_+%_final,firestorm_initial_impact_damage_+%_final
+Firestorm of Meteors	FirestormAltX	active		none	complete	complete		
+Firestorm of Pelting	FirestormAltY	active		G4 own stats (2)	partial	partial		base_skill_show_average_damage_instead_of_dps,fire_storm_fireball_delay_ms
 Flame Dash	FlameDash	active		G3 skill data	partial	partial	unsupported	
-Flame Dash of Return	FlameDashAltY	active		G1 non-main kind ; G3 skill data	partial	partial	unsupported	
+Flame Dash of Return	FlameDashAltY	active		G3 skill data	partial	partial	unsupported	
 Flame Link	FlameLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
 Flame Surge	FlameSurge	active		G3 skill data ; G4 own stats (4)	partial	partial		active_skill_base_area_length_+,flame_surge_ignite_damage_as_burning_ground_damage_%,flame_whip_damage_+%_final_vs_burning_enemies,never_ignite
-Flame Surge of Combusting	FlameSurgeAltX	active		G1 non-main kind ; G4 own stats (2)	partial	partial		active_skill_base_area_length_+,flame_surge_burning_ground_on_ignite_damage_%
+Flame Surge of Combusting	FlameSurgeAltX	active		G4 own stats (2)	partial	partial		active_skill_base_area_length_+,flame_surge_burning_ground_on_ignite_damage_%
 Flame Wall	FlameWall	active		G3 skill data ; G4 own stats (6)	unsupported	unsupported	partial	firewall_attached_projectile_effect_mtx,flame_wall_maximum_added_fire_damage,flame_wall_minimum_added_fire_damage,number_of_allowed_firewalls,secondary_base_fire_damage_to_deal_per_minute,wall_maximum_length
-Flameblast	Flameblast	active		G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_blast_spell_damage_+%_final_per_stack,flameblast_ailment_damage_+%_final_per_stack,flameblast_maximum_stages,vaal_flameblast_radius_+_per_stage
-Flameblast of Celerity	FlameblastAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_blast_spell_damage_+%_final_per_stack,flameblast_base_radius_override,flameblast_maximum_stages,vaal_flameblast_radius_+_per_stage
-Flameblast of Contraction	FlameblastAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (6)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_blast_spell_damage_+%_final_per_stack,flameblast_ailment_damage_+%_final_per_stack,flameblast_base_radius_override,flameblast_maximum_stages,vaal_flameblast_radius_+_per_stage
-Flamethrower Trap	FlamethrowerTrap	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		flamethrower_tower_trap_number_of_flamethrowers,flamethrower_trap_damage_+%_final_vs_burning_enemies
-Flamethrower Trap of Stability	FlamethrowerTrapAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		flamethrower_tower_trap_number_of_flamethrowers
+Flameblast	Flameblast	active		G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_blast_spell_damage_+%_final_per_stack,flameblast_ailment_damage_+%_final_per_stack,flameblast_maximum_stages,vaal_flameblast_radius_+_per_stage
+Flameblast of Celerity	FlameblastAltX	active		G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_blast_spell_damage_+%_final_per_stack,flameblast_base_radius_override,flameblast_maximum_stages,vaal_flameblast_radius_+_per_stage
+Flameblast of Contraction	FlameblastAltY	active		G3 skill data ; G4 own stats (6)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_blast_spell_damage_+%_final_per_stack,flameblast_ailment_damage_+%_final_per_stack,flameblast_base_radius_override,flameblast_maximum_stages,vaal_flameblast_radius_+_per_stage
+Flamethrower Trap	FlamethrowerTrap	active		G3 skill data ; G4 own stats (2)	partial	partial		flamethrower_tower_trap_number_of_flamethrowers,flamethrower_trap_damage_+%_final_vs_burning_enemies
+Flamethrower Trap of Stability	FlamethrowerTrapAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		flamethrower_tower_trap_number_of_flamethrowers
 Flammability	Flammability	active		none	unsupported	unsupported		
 Flesh and Stone	FleshAndStone	active		none	unsupported	unsupported		
 Flesh Offering	FleshOffering	active		none	unsupported	unsupported		
@@ -194,145 +194,145 @@ Forbidden Rite	ForbiddenRite	active		G3 skill data ; G4 own stats (4)	partial	pa
 Forbidden Rite of Soul Sacrifice	ForbiddenRiteAltX	active		G3 skill data ; G4 own stats (2)	partial	partial		skill_base_chaos_damage_%_maximum_energy_shield,soulfeast_take_%_maximum_energy_shield_as_chaos_damage
 Freezing Pulse	FreezingPulse	active		G3 skill data ; G4 own stats (1)	partial	partial		display_what_freezing_pulse_does
 Frenzy	Frenzy	active	Bow	G3 skill data ; G4 own stats (2)	partial	partial		frenzy_skill_attack_damage_+%_final_per_frenzy_charge,frenzy_skill_attack_speed_+%_final_per_frenzy_charge
-Frenzy of Onslaught	FrenzyAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		frenzy_skill_attack_damage_+%_final_per_frenzy_charge,frenzy_skill_attack_speed_+%_final_per_frenzy_charge
-Frost Blades	FrostBlades	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final,melee_weapon_range_+
-Frost Blades of Katabasis	FrostBladesAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial	partial	melee_weapon_range_+
-Frostbolt	FrostBolt	active		G1 non-main kind ; G3 skill data	partial	partial		
+Frenzy of Onslaught	FrenzyAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		frenzy_skill_attack_damage_+%_final_per_frenzy_charge,frenzy_skill_attack_speed_+%_final_per_frenzy_charge
+Frost Blades	FrostBlades	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final,melee_weapon_range_+
+Frost Blades of Katabasis	FrostBladesAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial	partial	melee_weapon_range_+
+Frostbolt	FrostBolt	active		G3 skill data	partial	partial		
 Frost Bomb	FrostBomb	active		G3 skill data ; G4 own stats (3)	partial	partial		base_cold_damage_resistance_%,base_skill_show_average_damage_instead_of_dps,life_regeneration_rate_+%
-Frost Bomb of Instability	FrostBombAltX	active		G1 non-main kind	complete	complete		
-Frost Bomb of Forthcoming	FrostBombAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		active_skill_ailment_damage_+%_final_per_100ms_duration,active_skill_hit_damage_+%_final_per_100ms_duration,base_skill_show_average_damage_instead_of_dps
+Frost Bomb of Instability	FrostBombAltX	active		none	complete	complete		
+Frost Bomb of Forthcoming	FrostBombAltY	active		G3 skill data ; G4 own stats (3)	partial	partial		active_skill_ailment_damage_+%_final_per_100ms_duration,active_skill_hit_damage_+%_final_per_100ms_duration,base_skill_show_average_damage_instead_of_dps
 Frost Shield	FrostShield	active		none	unsupported	unsupported		
-Frost Wall	FrostWall	active		G1 non-main kind ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,wall_expand_delay_ms,wall_maximum_length
+Frost Wall	FrostWall	active		G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,wall_expand_delay_ms,wall_maximum_length
 Frostbite	Frostbite	active		none	unsupported	unsupported		
 Frostblink	Frostblink	active		G5 full-dps-skill	unsupported	unsupported		
 Frostblink of Wintry Blast	FrostblinkAltX	active		G3 skill data ; G4 own stats (3)	partial	partial		frostblink_damage_+%_final_per_5%_chill_effect_on_target,never_chill,spell_cast_time_added_to_cooldown_if_triggered
-Frozen Legion	FrozenLegion	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Frozen Legion of Rallying	FrozenLegionAltX	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Galvanic Arrow	GalvanicArrow	active	Bow	G1 non-main kind ; G4 own stats (1)	partial	partial		additive_arrow_speed_modifiers_apply_to_area_of_effect
-Galvanic Arrow of Energy	GalvanicArrowAltX	active	Bow	G1 non-main kind	complete	complete		
-Galvanic Arrow of Surging	GalvanicArrowAltY	active	Bow	G1 non-main kind	complete	complete		
+Frozen Legion	FrozenLegion	active		G5 full-dps-skill	unsupported	unsupported		
+Frozen Legion of Rallying	FrozenLegionAltX	active		G5 full-dps-skill	unsupported	unsupported		
+Galvanic Arrow	GalvanicArrow	active	Bow	G4 own stats (1)	partial	partial		additive_arrow_speed_modifiers_apply_to_area_of_effect
+Galvanic Arrow of Energy	GalvanicArrowAltX	active	Bow	none	complete	complete		
+Galvanic Arrow of Surging	GalvanicArrowAltY	active	Bow	none	complete	complete		
 Galvanic Field	GalvanicField	active		G1 non-main kind ; G3 skill data ; G4 own stats (6)	partial	partial		base_galvanic_field_beam_delay_ms,base_skill_show_average_damage_instead_of_dps,galvanic_field_damage_+%_final_per_5%_increased_damage_taken_from_shock,galvanic_field_radius_+_per_10%_increased_damage_taken_from_shock,galvanic_field_retargeting_delay_ms,never_shock
 Galvanic Field of Intensity	GalvanicFieldAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		base_galvanic_field_beam_delay_ms,base_skill_show_average_damage_instead_of_dps,galvanic_field_retargeting_delay_ms,never_shock
 Detonate Mines	GemDetonateMines	active		none	unsupported	unsupported		
 General's Cry	GeneralsCry	active		none	unsupported	unsupported		
-Glacial Cascade	GlacialCascade	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		glacial_cascade_final_spike_damage_+%_final,global_knockback
-Glacial Cascade of the Fissure	GlacialCascadeAltX	active		G1 non-main kind	complete	complete		
+Glacial Cascade	GlacialCascade	active		G3 skill data ; G4 own stats (2)	partial	partial		glacial_cascade_final_spike_damage_+%_final,global_knockback
+Glacial Cascade of the Fissure	GlacialCascadeAltX	active		none	complete	complete		
 Glacial Hammer	GlacialHammer	active	One Hand Mace	G1 non-main kind ; G4 own stats (4)	partial	partial		additional_main_hand_hits_per_combo_average,cold_ailment_effect_+%,glacial_hammer_shatter_frozen_enemies_at_33%_life,glacial_hammer_third_hit_freeze_as_though_dealt_damage_+%
-Glacial Hammer of Shattering	GlacialHammerAltX	active	One Hand Mace	G1 non-main kind ; G4 own stats (2)	partial	partial		additional_main_hand_hits_per_combo_average,glacial_hammer_third_hit_always_crits
-Glacial Shield Swipe	GlacialShieldSwipe	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Glacial Hammer of Shattering	GlacialHammerAltX	active	One Hand Mace	G4 own stats (2)	partial	partial		additional_main_hand_hits_per_combo_average,glacial_hammer_third_hit_always_crits
+Glacial Shield Swipe	GlacialShieldSwipe	active		G5 full-dps-skill	unsupported	unsupported		
 Grace	Grace	active		none	unsupported	unsupported		
 Ground Slam	GroundSlam	active	Two Hand Axe	none	complete	complete		
-Ground Slam of Earthshaking	GroundSlamAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		ground_slam_angle_+%
+Ground Slam of Earthshaking	GroundSlamAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		ground_slam_angle_+%
 Haste	Haste	active		none	unsupported	unsupported		
 Hatred	Hatred	active		none	unsupported	unsupported		
-Heavy Strike	HeavyStrike	active	Two Hand Axe	G1 non-main kind	complete	complete		
-Heavy Strike of Trarthus	HeavyStrikeAltY	active	Staff	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		chance_to_deal_double_damage_%_per_10_intelligence
+Heavy Strike	HeavyStrike	active	Two Hand Axe	none	complete	complete		
+Heavy Strike of Trarthus	HeavyStrikeAltY	active	Staff	G3 skill data ; G4 own stats (1)	partial	partial		chance_to_deal_double_damage_%_per_10_intelligence
 Herald of Agony	HeraldOfAgony	active		G1 non-main kind ; G2 main path ; G4 own stats (4)	unsupported	unsupported		scorpion_minion_attack_speed_+%,scorpion_minion_maximum_added_physical_damage,scorpion_minion_minimum_added_physical_damage,scorpion_minion_physical_damage_+%
 Herald of Ash	HeraldOfAsh	active		none	unsupported	unsupported		
 Herald of Ice	HeraldOfIce	active		G5 full-dps-skill	unsupported	unsupported		
 Herald of Purity	HeraldOfPurity	active		none	unsupported	unsupported		
 Herald of Thunder	HeraldOfThunder	active		G5 full-dps-skill	unsupported	unsupported		
-Hexblast	Hexblast	active		G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		all_damage_can_ignite_freeze_shock,chaos_damage_resisted_by_lowest_resistance,hexblast_ailment_damage_+%_final_if_hexed,hexblast_display_innate_remove_hex_100%_chance,hexblast_hit_damage_+%_final_if_hexed
-Hexblast of Contradiction	HexblastAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		all_damage_can_ignite_freeze_shock,chaos_damage_resisted_by_highest_resistance,hexblast_ailment_damage_+%_final_if_hexed,hexblast_display_innate_remove_hex_100%_chance,hexblast_hit_damage_+%_final_if_hexed
-Hexblast of Havoc	HexblastAltY	active		G1 non-main kind ; G4 own stats (2)	partial	partial		hexblast_%_chance_to_not_consume_hex,hexblast_display_innate_remove_hex_100%_chance
+Hexblast	Hexblast	active		G3 skill data ; G4 own stats (5)	partial	partial		all_damage_can_ignite_freeze_shock,chaos_damage_resisted_by_lowest_resistance,hexblast_ailment_damage_+%_final_if_hexed,hexblast_display_innate_remove_hex_100%_chance,hexblast_hit_damage_+%_final_if_hexed
+Hexblast of Contradiction	HexblastAltX	active		G3 skill data ; G4 own stats (5)	partial	partial		all_damage_can_ignite_freeze_shock,chaos_damage_resisted_by_highest_resistance,hexblast_ailment_damage_+%_final_if_hexed,hexblast_display_innate_remove_hex_100%_chance,hexblast_hit_damage_+%_final_if_hexed
+Hexblast of Havoc	HexblastAltY	active		G4 own stats (2)	partial	partial		hexblast_%_chance_to_not_consume_hex,hexblast_display_innate_remove_hex_100%_chance
 Holy Flame Totem	HolyFlameTotem	active		none	complete	complete		
-Holy Flame Totem of Ire	HolyFlameTotemAltX	active		G1 non-main kind ; G4 own stats (2)	partial	partial		active_skill_projectile_speed_+%_final,modifiers_to_projectile_count_do_not_apply
-Holy Hammers	HolyHammers	active	One Hand Mace	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		holy_hammers_damage_+%_final_for_initial_hammer_in_cascade,holy_hammers_maximum_number_of_hammerslam_cascades,holy_hammers_num_additional_hammerslams_if_consuming_power_charge
-Holy Hammers of Spirals	HolyHammersAltX	active	One Hand Mace	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		holy_hammers_damage_+%_final_per_power_charge_consumed,holy_hammers_maximum_number_of_hammerslam_cascades,holy_hammers_num_additional_hammerslams_per_consumed_power_charge
+Holy Flame Totem of Ire	HolyFlameTotemAltX	active		G4 own stats (2)	partial	partial		active_skill_projectile_speed_+%_final,modifiers_to_projectile_count_do_not_apply
+Holy Hammers	HolyHammers	active	One Hand Mace	G3 skill data ; G4 own stats (3)	partial	partial		holy_hammers_damage_+%_final_for_initial_hammer_in_cascade,holy_hammers_maximum_number_of_hammerslam_cascades,holy_hammers_num_additional_hammerslams_if_consuming_power_charge
+Holy Hammers of Spirals	HolyHammersAltX	active	One Hand Mace	G3 skill data ; G4 own stats (3)	partial	partial		holy_hammers_damage_+%_final_per_power_charge_consumed,holy_hammers_maximum_number_of_hammerslam_cascades,holy_hammers_num_additional_hammerslams_per_consumed_power_charge
 Holy Strike	HolyStrike	active	One Hand Mace	G5 full-dps-skill	unsupported	unsupported		
 Hydrosphere	Hydrosphere	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		hydro_sphere_base_pulse_frequency_ms,water_sphere_cold_lightning_exposure_%,water_sphere_does_weird_conversion_stuff
-Ice Crash	IceCrash	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		active_skill_base_tertiary_area_of_effect_radius,ice_crash_second_hit_damage_+%_final,ice_crash_third_hit_damage_+%_final
-Ice Crash of Cadence	IceCrashAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		active_skill_main_hand_weapon_damage_+%_final
+Ice Crash	IceCrash	active	Two Hand Axe	G3 skill data ; G4 own stats (3)	partial	partial		active_skill_base_tertiary_area_of_effect_radius,ice_crash_second_hit_damage_+%_final,ice_crash_third_hit_damage_+%_final
+Ice Crash of Cadence	IceCrashAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		active_skill_main_hand_weapon_damage_+%_final
 Ice Nova	IceNova	active		none	complete	complete		
-Ice Nova of Frostbolts	IceNovaAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		ice_nova_damage_when_cast_on_frostbolt_+%_final
-Ice Nova of Deep Freeze	IceNovaAltY	active		G1 non-main kind ; G4 own stats (1)	partial	partial		ice_nova_freeze_as_though_damage_+%_final
-Ice Shot	IceShot	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		active_skill_chill_as_though_damage_+%_final
-Ice Shot of Penetration	IceShotAltX	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		active_skill_chill_as_though_damage_+%_final,modifiers_to_projectile_count_do_not_apply
+Ice Nova of Frostbolts	IceNovaAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		ice_nova_damage_when_cast_on_frostbolt_+%_final
+Ice Nova of Deep Freeze	IceNovaAltY	active		G4 own stats (1)	partial	partial		ice_nova_freeze_as_though_damage_+%_final
+Ice Shot	IceShot	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		active_skill_chill_as_though_damage_+%_final
+Ice Shot of Penetration	IceShotAltX	active	Bow	G3 skill data ; G4 own stats (2)	partial	partial		active_skill_chill_as_though_damage_+%_final,modifiers_to_projectile_count_do_not_apply
 Ice Spear	IceSpear	active		none	complete	complete		
-Ice Spear of Splitting	IceSpearAltX	active		G1 non-main kind ; G4 own stats (2)	partial	partial		modifiers_to_number_of_projectiles_instead_apply_to_splitting,projectile_number_to_split
-Ice Trap	IceTrap	active		G1 non-main kind ; G4 own stats (1)	partial	partial		active_skill_base_tertiary_area_of_effect_radius
-Ice Trap of Hollowness	IceTrapAltX	active		G1 non-main kind	complete	complete		
+Ice Spear of Splitting	IceSpearAltX	active		G4 own stats (2)	partial	partial		modifiers_to_number_of_projectiles_instead_apply_to_splitting,projectile_number_to_split
+Ice Trap	IceTrap	active		G4 own stats (1)	partial	partial		active_skill_base_tertiary_area_of_effect_radius
+Ice Trap of Hollowness	IceTrapAltX	active		none	complete	complete		
 Icicle Mine	IcicleMine	active		G1 non-main kind ; G4 own stats (6)	partial	partial		base_mine_detonation_time_ms,base_mine_duration,cold_projectile_mine_enemy_critical_strike_chance_+%_against_self,display_additional_projectile_per_2_mines_in_detonation_sequence,projectile_speed_variation_+%,skill_visual_scale_+%
 Icicle Mine of Fanning	IcicleMineAltX	active		G1 non-main kind ; G4 own stats (6)	partial	partial		base_mine_detonation_time_ms,base_mine_duration,cold_projectile_mine_enemy_critical_strike_chance_+%_against_self,display_additional_projectile_per_2_mines_in_detonation_sequence,projectile_speed_variation_+%,skill_visual_scale_+%
 Icicle Mine of Sabotage	IcicleMineAltY	active		G1 non-main kind ; G4 own stats (6)	partial	partial		base_mine_detonation_time_ms,base_mine_duration,cold_projectile_mine_enemy_critical_strike_chance_+%_against_self,display_additional_projectile_per_2_mines_in_detonation_sequence,projectile_speed_variation_+%,skill_visual_scale_+%
 Immortal Call	ImmortalCall	active		none	unsupported	unsupported		
-Incinerate	Incinerate	active		G1 non-main kind ; G3 skill data ; G4 own stats (8)	partial	partial		expanding_fire_cone_angle_+%_per_stage,expanding_fire_cone_final_wave_always_ignite,expanding_fire_cone_maximum_number_of_stages,expanding_fire_cone_radius_+_per_stage,expanding_fire_cone_radius_limit,expanding_fire_cone_release_hit_damage_+%_final,flamethrower_damage_+%_per_stage_final,grant_expand
-Incinerate of Expanse	IncinerateAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (8)	partial	partial		expanding_fire_cone_angle_+%_per_stage,expanding_fire_cone_final_wave_always_ignite,expanding_fire_cone_maximum_number_of_stages,expanding_fire_cone_radius_+_per_stage,expanding_fire_cone_radius_limit,expanding_fire_cone_release_hit_damage_+%_final,flamethrower_damage_+%_per_stage_final,grant_expand
-Incinerate of Venting	IncinerateAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		expanding_fire_cone_angle_+%_per_stage,expanding_fire_cone_maximum_number_of_stages,expanding_fire_cone_radius_+_per_stage,expanding_fire_cone_radius_limit,flamethrower_damage_+%_per_stage_final
-Infernal Blow	InfernalBlow	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		corpse_explosion_monster_life_%,infernal_blow_explosion_damage_%_of_total_per_stack
-Infernal Blow of Immolation	InfernalBlowAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		infernal_blow_explosion_damage_%_of_total_per_stack
+Incinerate	Incinerate	active		G3 skill data ; G4 own stats (8)	partial	partial		expanding_fire_cone_angle_+%_per_stage,expanding_fire_cone_final_wave_always_ignite,expanding_fire_cone_maximum_number_of_stages,expanding_fire_cone_radius_+_per_stage,expanding_fire_cone_radius_limit,expanding_fire_cone_release_hit_damage_+%_final,flamethrower_damage_+%_per_stage_final,grant_expand
+Incinerate of Expanse	IncinerateAltX	active		G3 skill data ; G4 own stats (8)	partial	partial		expanding_fire_cone_angle_+%_per_stage,expanding_fire_cone_final_wave_always_ignite,expanding_fire_cone_maximum_number_of_stages,expanding_fire_cone_radius_+_per_stage,expanding_fire_cone_radius_limit,expanding_fire_cone_release_hit_damage_+%_final,flamethrower_damage_+%_per_stage_final,grant_expand
+Incinerate of Venting	IncinerateAltY	active		G3 skill data ; G4 own stats (5)	partial	partial		expanding_fire_cone_angle_+%_per_stage,expanding_fire_cone_maximum_number_of_stages,expanding_fire_cone_radius_+_per_stage,expanding_fire_cone_radius_limit,flamethrower_damage_+%_per_stage_final
+Infernal Blow	InfernalBlow	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		corpse_explosion_monster_life_%,infernal_blow_explosion_damage_%_of_total_per_stack
+Infernal Blow of Immolation	InfernalBlowAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		infernal_blow_explosion_damage_%_of_total_per_stack
 Infernal Cry	InfernalCry	active		G5 full-dps-skill	unsupported	unsupported		
 Intimidating Cry	IntimidatingCry	active		none	unsupported	unsupported		
-Intuitive Link	IntuitiveLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
+Intuitive Link	IntuitiveLink	active		G5 cost-resource	unsupported	unsupported		
 Kinetic Blast	KineticBlast	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Blast of Clustering	KineticBlastAltX	active	Wand	G1 non-main kind ; G2 main path ; G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Bolt	KineticBolt	active	Wand	G1 non-main kind ; G2 main path ; G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Bolt of Fragmentation	KineticBoltAltX	active	Wand	G1 non-main kind ; G2 main path ; G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Fusillade	KineticFusillade	active	Wand	G1 non-main kind ; G2 main path ; G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Fusillade of Detonation	KineticFusilladeAltX	active	Wand	G1 non-main kind ; G2 main path ; G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Rain	KineticRain	active	Wand	G1 non-main kind ; G2 main path ; G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Rain of Impact	KineticRainAltX	active	Wand	G1 non-main kind ; G2 main path ; G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Lacerate	Lacerate	active	Two Hand Axe	G1 non-main kind	complete	complete		
-Lacerate of Butchering	LacerateAltX	active	Two Hand Axe	G1 non-main kind ; G4 own stats (1)	partial	partial		display_active_skill_forced_stance
-Lacerate of Haemorrhage	LacerateAltY	active	One Hand Sword	G1 non-main kind	complete	complete		
-Lancing Steel	LancingSteel	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		lancing_steel_damage_+%_final_after_first_hit_on_target,number_of_projectiles_to_fire_+%_final_per_steel_ammo_consumed,steel_ammo_consumed_per_use
-Lancing Steel of Spraying	LancingSteelAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		lancing_steel_damage_+%_final_after_first_hit_on_target
+Kinetic Blast of Clustering	KineticBlastAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Kinetic Bolt	KineticBolt	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Kinetic Bolt of Fragmentation	KineticBoltAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Kinetic Fusillade	KineticFusillade	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Kinetic Fusillade of Detonation	KineticFusilladeAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Kinetic Rain	KineticRain	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Kinetic Rain of Impact	KineticRainAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Lacerate	Lacerate	active	Two Hand Axe	none	complete	complete		
+Lacerate of Butchering	LacerateAltX	active	Two Hand Axe	G4 own stats (1)	partial	partial		display_active_skill_forced_stance
+Lacerate of Haemorrhage	LacerateAltY	active	One Hand Sword	none	complete	complete		
+Lancing Steel	LancingSteel	active	Two Hand Axe	G3 skill data ; G4 own stats (3)	partial	partial		lancing_steel_damage_+%_final_after_first_hit_on_target,number_of_projectiles_to_fire_+%_final_per_steel_ammo_consumed,steel_ammo_consumed_per_use
+Lancing Steel of Spraying	LancingSteelAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		lancing_steel_damage_+%_final_after_first_hit_on_target
 Leap Slam	LeapSlam	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		additional_weapon_base_attack_time_ms,stun_duration_+%_vs_enemies_that_are_on_full_life
-Leap Slam of Groundbreaking	LeapSlamAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		stun_duration_+%_vs_enemies_that_are_on_full_life
-Lightning Arrow	LightningArrow	active	Bow	G1 non-main kind ; G4 own stats (1)	partial	partial		active_skill_shock_as_though_damage_+%_final
-Lightning Arrow of Electrocution	LightningArrowAltX	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		lightning_arrow_alt_additional_strikes,lightning_arrow_alt_strike_frequency_ms,lightning_arrow_stack_limit
-Lightning Conduit	LightningConduit	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		energy_release_damage_+%_final_per_5%_increased_damage_taken_from_shock_on_target,never_shock,spell_cast_time_added_to_cooldown_if_triggered
-Lightning Conduit of the Heavens	LightningConduitAltX	active		G1 non-main kind ; G4 own stats (1)	partial	partial		active_skill_shock_as_though_damage_+%_final
-Lightning Spire Trap	LightningSpireTrap	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		lightning_tower_trap_base_interval_duration_ms,lightning_tower_trap_number_of_beams,modifiers_to_trap_throw_speed_apply_to_lightning_spire_trap_frequency
-Lightning Spire Trap of Zapping	LightningSpireTrapAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		lightning_tower_trap_base_interval_duration_ms,lightning_tower_trap_number_of_beams
-Lightning Spire Trap of Overloading	LightningSpireTrapAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		lightning_tower_trap_base_interval_duration_ms,lightning_tower_trap_number_of_beams
-Lightning Strike	LightningStrike	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1) ; G5 several-stat-sets	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
-Lightning Strike of Arcing	LightningStrikeAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2) ; G5 several-stat-sets	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final,skill_damage_+%_final_per_chain_from_skill_specific_stat
-Lightning Tendrils	LightningTendrils	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		lightning_tendrils_channelled_larger_pulse_always_crit,lightning_tendrils_channelled_larger_pulse_interval
-Lightning Tendrils of Eccentricity	LightningTendrilsAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		lightning_tendrils_channelled_larger_pulse_always_crit,lightning_tendrils_channelled_larger_pulse_area_of_effect_+%_final,lightning_tendrils_channelled_larger_pulse_damage_+%_final,lightning_tendrils_channelled_larger_pulse_interval
+Leap Slam of Groundbreaking	LeapSlamAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		stun_duration_+%_vs_enemies_that_are_on_full_life
+Lightning Arrow	LightningArrow	active	Bow	G4 own stats (1)	partial	partial		active_skill_shock_as_though_damage_+%_final
+Lightning Arrow of Electrocution	LightningArrowAltX	active	Bow	G3 skill data ; G4 own stats (3)	partial	partial		lightning_arrow_alt_additional_strikes,lightning_arrow_alt_strike_frequency_ms,lightning_arrow_stack_limit
+Lightning Conduit	LightningConduit	active		G3 skill data ; G4 own stats (3)	partial	partial		energy_release_damage_+%_final_per_5%_increased_damage_taken_from_shock_on_target,never_shock,spell_cast_time_added_to_cooldown_if_triggered
+Lightning Conduit of the Heavens	LightningConduitAltX	active		G4 own stats (1)	partial	partial		active_skill_shock_as_though_damage_+%_final
+Lightning Spire Trap	LightningSpireTrap	active		G3 skill data ; G4 own stats (3)	partial	partial		lightning_tower_trap_base_interval_duration_ms,lightning_tower_trap_number_of_beams,modifiers_to_trap_throw_speed_apply_to_lightning_spire_trap_frequency
+Lightning Spire Trap of Zapping	LightningSpireTrapAltX	active		G3 skill data ; G4 own stats (2)	partial	partial		lightning_tower_trap_base_interval_duration_ms,lightning_tower_trap_number_of_beams
+Lightning Spire Trap of Overloading	LightningSpireTrapAltY	active		G3 skill data ; G4 own stats (2)	partial	partial		lightning_tower_trap_base_interval_duration_ms,lightning_tower_trap_number_of_beams
+Lightning Strike	LightningStrike	active	Two Hand Axe	G3 skill data ; G4 own stats (1) ; G5 several-stat-sets	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
+Lightning Strike of Arcing	LightningStrikeAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (2) ; G5 several-stat-sets	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final,skill_damage_+%_final_per_chain_from_skill_specific_stat
+Lightning Tendrils	LightningTendrils	active		G3 skill data ; G4 own stats (2)	partial	partial		lightning_tendrils_channelled_larger_pulse_always_crit,lightning_tendrils_channelled_larger_pulse_interval
+Lightning Tendrils of Eccentricity	LightningTendrilsAltX	active		G3 skill data ; G4 own stats (4)	partial	partial		lightning_tendrils_channelled_larger_pulse_always_crit,lightning_tendrils_channelled_larger_pulse_area_of_effect_+%_final,lightning_tendrils_channelled_larger_pulse_damage_+%_final,lightning_tendrils_channelled_larger_pulse_interval
 Lightning Tendrils of Escalation	LightningTendrilsAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		lightning_tendrils_channelled_base_radius_+_per_second_while_channelling
-Lightning Trap	LightningTrap	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		shock_effect_+%
-Lightning Trap of Sparking	LightningTrapAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		shock_effect_+%
+Lightning Trap	LightningTrap	active		G3 skill data ; G4 own stats (1)	partial	partial		shock_effect_+%
+Lightning Trap of Sparking	LightningTrapAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		shock_effect_+%
 Lightning Warp	LightningWarp	active		G4 own stats (1)	complete	partial		base_skill_show_average_damage_instead_of_dps
 Malevolence	Malevolence	active		none	unsupported	unsupported		
 Mana-Infused Staff	ManaInfusedStaff	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Manabond	Manabond	active		G1 non-main kind ; G3 skill data ; G4 own stats (1) ; G5 cost-resource	partial	partial		mana_void_gain_%_missing_unreserved_mana_as_base_lightning_damage
-Mirror Arrow	MirrorArrow	active	Bow	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Mirror Arrow of Bombarding Clones	MirrorArrowAltX	active	Bow	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Mirror Arrow of Prismatic Clones	MirrorArrowAltY	active	Bow	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Manabond	Manabond	active		G3 skill data ; G4 own stats (1) ; G5 cost-resource	partial	partial		mana_void_gain_%_missing_unreserved_mana_as_base_lightning_damage
+Mirror Arrow	MirrorArrow	active	Bow	G5 full-dps-skill	unsupported	unsupported		
+Mirror Arrow of Bombarding Clones	MirrorArrowAltX	active	Bow	G5 full-dps-skill	unsupported	unsupported		
+Mirror Arrow of Prismatic Clones	MirrorArrowAltY	active	Bow	G5 full-dps-skill	unsupported	unsupported		
 Molten Shell	MoltenShell	active		none	unsupported	unsupported		
-Molten Strike	MoltenStrike	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
-Molten Strike of the Zenith	MoltenStrikeAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final,molten_strike_every_5th_attack_fire_X_additional_projectiles,molten_strike_every_5th_attack_projectiles_damage_+%_final
+Molten Strike	MoltenStrike	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
+Molten Strike of the Zenith	MoltenStrikeAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (3)	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final,molten_strike_every_5th_attack_fire_X_additional_projectiles,molten_strike_every_5th_attack_projectiles_damage_+%_final
 Orb of Storms	OrbOfStorms	active		G3 skill data ; G4 own stats (4)	partial	partial		orb_of_storms_base_bolt_frequency_ms,orb_of_storms_base_channelling_bolt_frequency_ms,orb_of_storms_maximum_number_of_hits,projectile_number_to_split
-Orb of Storms of Squalls	OrbOfStormsAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		orb_of_storms_base_channelling_bolt_frequency_ms,orb_of_storms_maximum_number_of_hits,projectile_number_to_split
-Pact of Beidat	PactOfBeidat	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Pact of Ghorr	PactOfGhorr	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Pact of K'Tash	PactOfKtash	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Pact of Lycia	PactOfLycia	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Orb of Storms of Squalls	OrbOfStormsAltX	active		G3 skill data ; G4 own stats (3)	partial	partial		orb_of_storms_base_channelling_bolt_frequency_ms,orb_of_storms_maximum_number_of_hits,projectile_number_to_split
+Pact of Beidat	PactOfBeidat	active		none	unsupported	unsupported		
+Pact of Ghorr	PactOfGhorr	active		G5 full-dps-skill	unsupported	unsupported		
+Pact of K'Tash	PactOfKtash	active		none	unsupported	unsupported		
+Pact of Lycia	PactOfLycia	active		G5 full-dps-skill	unsupported	unsupported		
 Penance Brand	PenanceBrand	active		G5 full-dps-skill	unsupported	unsupported		
-Penance Brand of Dissipation	PenanceBrandAltX	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Penance Brand of Conduction	PenanceBrandAltY	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Perforate	Perforate	active	Two Hand Axe	G1 non-main kind	complete	complete		
-Perforate of Duality	PerforateAltX	active	Two Hand Axe	G1 non-main kind	complete	complete		
-Perforate of Bloodshed	PerforateAltY	active	Two Hand Axe	G1 non-main kind	complete	complete		
-Pestilent Strike	PestilentStrike	active	Dagger	G1 non-main kind ; G4 own stats (2)	partial	partial		active_skill_poison_duration_+%_final,mamba_strike_deal_%_of_all_poison_total_damage_per_minute
+Penance Brand of Dissipation	PenanceBrandAltX	active		G5 full-dps-skill	unsupported	unsupported		
+Penance Brand of Conduction	PenanceBrandAltY	active		G5 full-dps-skill	unsupported	unsupported		
+Perforate	Perforate	active	Two Hand Axe	none	complete	complete		
+Perforate of Duality	PerforateAltX	active	Two Hand Axe	none	complete	complete		
+Perforate of Bloodshed	PerforateAltY	active	Two Hand Axe	none	complete	complete		
+Pestilent Strike	PestilentStrike	active	Dagger	G4 own stats (2)	partial	partial		active_skill_poison_duration_+%_final,mamba_strike_deal_%_of_all_poison_total_damage_per_minute
 Petrified Blood	PetrifiedBlood	active		none	unsupported	unsupported		
 Phase Run	PhaseRun	active		none	unsupported	unsupported		
 Plague Bearer	PlagueBearer	active		none	unsupported	unsupported		
 Poacher's Mark	PoachersMark	active		none	unsupported	unsupported		
-Poisonous Concoction	PoisonousConcoction	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Poisonous Concoction	PoisonousConcoction	active		G5 full-dps-skill	unsupported	unsupported		
 Poisonous Concoction of Bouncing	PoisonousConcoctionAltX	active		G5 full-dps-skill	unsupported	unsupported		
 Portal	Portal	active		none	unsupported	unsupported		
 Power Siphon	PowerSiphon	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Power Siphon of the Archmage	PowerSiphonAltX	active	Wand	G1 non-main kind ; G2 main path ; G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Power Siphon of the Archmage	PowerSiphonAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
 Precision	Precision	active		none	unsupported	unsupported		
 Pride	Pride	active		none	unsupported	unsupported		
 Protective Link	ProtectiveLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
-Puncture	Puncture	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (1) ; G5 ailment-skill-data	partial	partial		bleed_duration_is_skill_duration
-Puncture of Shanking	PunctureAltX	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (1) ; G5 ailment-skill-data	partial	partial		bleed_duration_is_skill_duration
+Puncture	Puncture	active	Bow	G3 skill data ; G4 own stats (1) ; G5 ailment-skill-data	partial	partial		bleed_duration_is_skill_duration
+Puncture of Shanking	PunctureAltX	active	One Hand Sword	G3 skill data ; G4 own stats (1) ; G5 ailment-skill-data	partial	partial		bleed_duration_is_skill_duration
 Punishment	Punishment	active		none	unsupported	unsupported		
-Purifying Flame	PurifyingFlame	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		sanctify_wave_damage_+%_final
-Purifying Flame of Revelations	PurifyingFlameAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		sanctify_wave_damage_+%_final
+Purifying Flame	PurifyingFlame	active		G3 skill data ; G4 own stats (1)	partial	partial		sanctify_wave_damage_+%_final
+Purifying Flame of Revelations	PurifyingFlameAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		sanctify_wave_damage_+%_final
 Purity of Elements	PurityOfElements	active		none	unsupported	unsupported		
 Purity of Fire	PurityOfFire	active		none	unsupported	unsupported		
 Purity of Ice	PurityOfIce	active		none	unsupported	unsupported		
@@ -340,93 +340,93 @@ Purity of Lightning	PurityOfLightning	active		none	unsupported	unsupported
 Pyroclast Mine	PyroclastMine	active		G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		base_mine_detonation_time_ms,base_mine_duration,display_additional_projectile_per_3_mines_in_detonation_sequence,exposure_uses_aura_effect_+%_instead_of_effect_+%,pyroclast_mine_aura_fire_exposure_%_to_apply
 Pyroclast Mine of Sabotage	PyroclastMineAltX	active		G3 skill data ; G4 own stats (5)	partial	partial		base_mine_detonation_time_ms,base_mine_duration,display_additional_projectile_per_3_mines_in_detonation_sequence,exposure_uses_aura_effect_+%_instead_of_effect_+%,pyroclast_mine_aura_fire_exposure_%_to_apply
 Steelskin	QuickGuard	active		none	unsupported	unsupported		
-Quickstep	QuickstepHardMode	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Rage Vortex	RageVortex	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (6)	partial	partial		rage_slash_damage_+%_final_per_amount_of_rage_sacrificed,rage_slash_radius_+_per_amount_of_rage_sacrificed,rage_slash_rage_sacrifice_per_damage_bonus,rage_slash_rage_sacrifice_per_radius_bonus,rage_slash_sacrifice_rage_%,rage_slash_vortex_attack_speed_+%_final
-Rage Vortex of Berserking	RageVortexAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		rage_slash_vortex_attack_speed_+%_final
+Quickstep	QuickstepHardMode	active		none	unsupported	unsupported		
+Rage Vortex	RageVortex	active	Two Hand Axe	G3 skill data ; G4 own stats (6)	partial	partial		rage_slash_damage_+%_final_per_amount_of_rage_sacrificed,rage_slash_radius_+_per_amount_of_rage_sacrificed,rage_slash_rage_sacrifice_per_damage_bonus,rage_slash_rage_sacrifice_per_radius_bonus,rage_slash_sacrifice_rage_%,rage_slash_vortex_attack_speed_+%_final
+Rage Vortex of Berserking	RageVortexAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		rage_slash_vortex_attack_speed_+%_final
 Rain of Arrows	RainOfArrows	active	Bow	none	complete	complete		
-Rain of Arrows of Artillery	RainOfArrowsAltX	active	Bow	G1 non-main kind	complete	complete		
-Rain of Arrows of Saturation	RainOfArrowsAltY	active	Bow	G1 non-main kind	complete	complete		
-Raise Spectre	RaiseSpectre	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Raise Spectre of Transience	RaiseSpectreAltX	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Rain of Arrows of Artillery	RainOfArrowsAltX	active	Bow	none	complete	complete		
+Rain of Arrows of Saturation	RainOfArrowsAltY	active	Bow	none	complete	complete		
+Raise Spectre	RaiseSpectre	active		none	unsupported	unsupported		
+Raise Spectre of Transience	RaiseSpectreAltX	active		none	unsupported	unsupported		
 Raise Zombie	RaiseZombie	active		none	unsupported	unsupported		
 Raise Zombie of Slamming	RaiseZombieAltX	active		G4 own stats (2)	unsupported	unsupported		zombie_slam_area_of_effect_+%,zombie_slam_cooldown_speed_+%
 Raise Zombie of Falling	RaiseZombieAltY	active		none	unsupported	unsupported		
 Rallying Cry	RallyingCry	active		none	unsupported	unsupported		
-Reap	Reap	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial	partial	blood_scythe_cost_+%_final_per_charge,blood_scythe_damage_+%_final_per_charge
-Reap of Butchery	ReapAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial	partial	blood_scythe_cost_+%_final_per_charge,blood_scythe_damage_+%_final_per_charge
-Reave	Reave	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		display_reave_base_maximum_stacks,reave_area_of_effect_+%_final_per_stage
-Reave of Refraction	ReaveAltX	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		display_reave_base_maximum_stacks,reave_area_of_effect_+%_final_per_stage,skill_convert_%_physical_damage_to_random_element
-Rejuvenation Totem	RejuvenationTotem	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Reap	Reap	active		G3 skill data ; G4 own stats (2)	partial	partial	partial	blood_scythe_cost_+%_final_per_charge,blood_scythe_damage_+%_final_per_charge
+Reap of Butchery	ReapAltX	active		G3 skill data ; G4 own stats (2)	partial	partial	partial	blood_scythe_cost_+%_final_per_charge,blood_scythe_damage_+%_final_per_charge
+Reave	Reave	active	One Hand Sword	G3 skill data ; G4 own stats (2)	partial	partial		display_reave_base_maximum_stacks,reave_area_of_effect_+%_final_per_stage
+Reave of Refraction	ReaveAltX	active	One Hand Sword	G3 skill data ; G4 own stats (3)	partial	partial		display_reave_base_maximum_stacks,reave_area_of_effect_+%_final_per_stage,skill_convert_%_physical_damage_to_random_element
+Rejuvenation Totem	RejuvenationTotem	active		none	unsupported	unsupported		
 Righteous Fire	RighteousFire	active		none	unsupported	unsupported	complete	
 Righteous Fire of Arcane Devotion	RighteousFireAltX	active		none	unsupported	unsupported		
 Rolling Magma	RollingMagma	active		none	complete	complete		
 Scorching Ray	ScorchingRay	active		G3 skill data ; G4 own stats (3)	unsupported	unsupported	partial	base_fire_damage_resistance_%,display_max_fire_beam_stacks,fire_beam_additional_stack_damage_+%_final
-Scorching Ray of Immolation	ScorchingRayAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	unsupported	unsupported	partial	display_max_fire_beam_stacks,fire_beam_additional_stack_damage_+%_final
-Scourge Arrow	ScourgeArrow	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (6)	partial	partial		base_arrows_always_pierce,override_turn_duration_ms,virulent_arrow_damage_+%_final_per_stage,virulent_arrow_maximum_number_of_stacks,virulent_arrow_number_of_pod_projectiles,virulent_arrow_pod_projectile_damage_+%_final
-Scourge Arrow of Menace	ScourgeArrowAltX	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		base_arrows_always_pierce,override_turn_duration_ms,scourge_arrow_X_pods_per_projectile,virulent_arrow_number_of_pod_projectiles,virulent_arrow_pod_projectile_damage_+%_final
+Scorching Ray of Immolation	ScorchingRayAltX	active		G3 skill data ; G4 own stats (2)	unsupported	unsupported	partial	display_max_fire_beam_stacks,fire_beam_additional_stack_damage_+%_final
+Scourge Arrow	ScourgeArrow	active	Bow	G3 skill data ; G4 own stats (6)	partial	partial		base_arrows_always_pierce,override_turn_duration_ms,virulent_arrow_damage_+%_final_per_stage,virulent_arrow_maximum_number_of_stacks,virulent_arrow_number_of_pod_projectiles,virulent_arrow_pod_projectile_damage_+%_final
+Scourge Arrow of Menace	ScourgeArrowAltX	active	Bow	G3 skill data ; G4 own stats (5)	partial	partial		base_arrows_always_pierce,override_turn_duration_ms,scourge_arrow_X_pods_per_projectile,virulent_arrow_number_of_pod_projectiles,virulent_arrow_pod_projectile_damage_+%_final
 Searing Bond	SearingBond	active		G5 totem-data	unsupported	unsupported	partial	
-Searing Bond of Detonation	SearingBondAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (3) ; G5 totem-data	unsupported	unsupported	partial	number_of_additional_totems_allowed_per_maximum_power_charge,searing_bond_totems_detonate_at_max_totem_count,searing_bond_totems_detonation_damage_over_time_+%_final_per_active_totem
+Searing Bond of Detonation	SearingBondAltX	active		G3 skill data ; G4 own stats (3) ; G5 totem-data	unsupported	unsupported	partial	number_of_additional_totems_allowed_per_maximum_power_charge,searing_bond_totems_detonate_at_max_totem_count,searing_bond_totems_detonation_damage_over_time_+%_final_per_active_totem
 Seismic Cry	SeismicCry	active		none	unsupported	unsupported		
-Seismic Trap	SeismicTrap	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		modifiers_to_trap_throw_speed_apply_to_seismic_trap_frequency,phys_cascade_trap_base_interval_duration_ms,phys_cascade_trap_number_of_cascades
-Seismic Trap of Swells	SeismicTrapAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		phys_cascade_trap_number_of_cascades
-Shattering Steel	ShatteringSteel	active	Two Hand Axe	G1 non-main kind	complete	complete		
+Seismic Trap	SeismicTrap	active		G3 skill data ; G4 own stats (3)	partial	partial		modifiers_to_trap_throw_speed_apply_to_seismic_trap_frequency,phys_cascade_trap_base_interval_duration_ms,phys_cascade_trap_number_of_cascades
+Seismic Trap of Swells	SeismicTrapAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		phys_cascade_trap_number_of_cascades
+Shattering Steel	ShatteringSteel	active	Two Hand Axe	none	complete	complete		
 Shattering Steel of Ammunition	ShatteringSteelAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		additional_block_chance_against_projectiles_%_per_steel_charge,fires_1_projectile_if_no_steel_ammo,shattering_steel_hit_damage_+%_final_scaled_by_projectile_distance_per_ammo_consumed,steel_ammo_consumed_per_use
 Shield Charge	ShieldCharge	active		G5 full-dps-skill	unsupported	unsupported		
 Shield Crush	ShieldCrush	active		G5 full-dps-skill	unsupported	unsupported		
-Shield Crush of the Chieftain	ShieldCrushAltX	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Shield of Light	ShieldOfLight	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Shield Crush of the Chieftain	ShieldCrushAltX	active		G5 full-dps-skill	unsupported	unsupported		
+Shield of Light	ShieldOfLight	active		G5 full-dps-skill	unsupported	unsupported		
 Shock Nova	ShockNova	active		G1 non-main kind ; G4 own stats (1)	partial	partial		shock_maximum_magnitude_+
-Shock Nova of Procession	ShockNovaAltX	active		G1 non-main kind	complete	complete		
-Shockwave Totem	ShockwaveTotem	active		G1 non-main kind	complete	complete		
-Shockwave Totem of Authority	ShockwaveTotemAltX	active		G1 non-main kind ; G4 own stats (2)	partial	partial		nova_spells_cast_at_target_location,nova_spells_cast_at_target_location_description_mode
-Shrapnel Ballista	ShrapnelBallista	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		projectiles_can_shotgun
-Shrapnel Ballista of Steel	ShrapnelBallistaAltX	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		fires_1_projectile_if_no_steel_ammo,projectiles_can_shotgun,skill_is_steel_skill,steel_ammo_consumed_per_use_by_totem
-Siege Ballista	SiegeBallista	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		arrow_base_number_of_targets_to_pierce
-Siege Ballista of Splintering	SiegeBallistaAltX	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		number_of_additional_forks_base
-Siege Ballista of Trarthus	SiegeBallistaAltY	active	Bow	G1 non-main kind ; G4 own stats (4) ; G5 totem-data	partial	partial		active_skill_summon_X_totems_in_ring_override,arrow_base_number_of_targets_to_pierce,totem_fire_in_formation,totem_formation_radius_override
+Shock Nova of Procession	ShockNovaAltX	active		none	complete	complete		
+Shockwave Totem	ShockwaveTotem	active		none	complete	complete		
+Shockwave Totem of Authority	ShockwaveTotemAltX	active		G4 own stats (2)	partial	partial		nova_spells_cast_at_target_location,nova_spells_cast_at_target_location_description_mode
+Shrapnel Ballista	ShrapnelBallista	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		projectiles_can_shotgun
+Shrapnel Ballista of Steel	ShrapnelBallistaAltX	active	Bow	G3 skill data ; G4 own stats (4)	partial	partial		fires_1_projectile_if_no_steel_ammo,projectiles_can_shotgun,skill_is_steel_skill,steel_ammo_consumed_per_use_by_totem
+Siege Ballista	SiegeBallista	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		arrow_base_number_of_targets_to_pierce
+Siege Ballista of Splintering	SiegeBallistaAltX	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		number_of_additional_forks_base
+Siege Ballista of Trarthus	SiegeBallistaAltY	active	Bow	G4 own stats (4) ; G5 totem-data	partial	partial		active_skill_summon_X_totems_in_ring_override,arrow_base_number_of_targets_to_pierce,totem_fire_in_formation,totem_formation_radius_override
 Sigil of Power	SigilOfPower	active		none	unsupported	unsupported		
 Siphoning Trap	SiphoningTrap	active		G1 non-main kind ; G4 own stats (5) ; G5 guaranteed-chill	unsupported	unsupported	unsupported	ice_siphon_trap_max_beam_targets,skill_life_regeneration_per_minute_per_affected_enemy,skill_life_regeneration_per_minute_with_at_least_1_affected_enemy,skill_mana_regeneration_per_minute_per_affected_enemy,skill_mana_regeneration_per_minute_with_at_least_1_affected_enemy
 Siphoning Trap of Pain	SiphoningTrapAltX	active		G1 non-main kind ; G4 own stats (1) ; G5 guaranteed-chill	unsupported	unsupported	unsupported	ice_siphon_trap_max_beam_targets
 Smite	Smite	active	Two Hand Axe	none	complete	complete		
-Smite of Divine Judgement	SmiteAltX	active	Two Hand Axe	G1 non-main kind	complete	complete		
+Smite of Divine Judgement	SmiteAltX	active	Two Hand Axe	none	complete	complete		
 Smoke Mine	SmokeMine	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Snipe	Snipe	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (6)	partial	partial		is_snipe_default_projectile,is_snipe_default_projectile_2,override_turn_duration_ms,snipe_max_stacks,snipe_triggered_skill_ailment_damage_+%_final_per_stage,snipe_triggered_skill_hit_damage_+%_final_per_stage
 Sniper's Mark	SnipersMark	active		none	unsupported	unsupported		
-Somatic Shell	SomaticShell	active	Wand	G1 non-main kind ; G2 main path ; G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Somatic Shell	SomaticShell	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
 Soul Link	SoulLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
-Soulrend	Soulrend	active		G1 non-main kind	complete	complete	complete	
-Soulrend of Reaping	SoulrendAltX	active		G1 non-main kind	complete	complete		
-Soulrend of the Spiral	SoulrendAltY	active		G1 non-main kind ; G4 own stats (1)	partial	partial	partial	base_number_of_projectiles_in_spiral_nova
+Soulrend	Soulrend	active		none	complete	complete	complete	
+Soulrend of Reaping	SoulrendAltX	active		none	complete	complete		
+Soulrend of the Spiral	SoulrendAltY	active		G4 own stats (1)	partial	partial	partial	base_number_of_projectiles_in_spiral_nova
 Spark	Spark	active		none	complete	complete		
-Spark of the Nova	SparkAltX	active		G1 non-main kind ; G3 skill data	partial	partial		
-Spark of Unpredictability	SparkAltY	active		G1 non-main kind ; G3 skill data	partial	partial		
-Spectral Helix	SpectralHelix	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		spectral_helix_rotations_%,spectral_spiral_weapon_base_number_of_bounces
-Spectral Helix of Trarthus	SpectralHelixAltY	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Spark of the Nova	SparkAltX	active		G3 skill data	partial	partial		
+Spark of Unpredictability	SparkAltY	active		G3 skill data	partial	partial		
+Spectral Helix	SpectralHelix	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		spectral_helix_rotations_%,spectral_spiral_weapon_base_number_of_bounces
+Spectral Helix of Trarthus	SpectralHelixAltY	active	Two Hand Axe	G5 full-dps-skill	unsupported	unsupported		
 Spectral Shield Throw	SpectralShieldThrow	active		G5 full-dps-skill	unsupported	unsupported		
-Spectral Shield Throw of Shattering	SpectralShieldThrowAltX	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Spectral Shield Throw of Trarthus	SpectralShieldThrowAltY	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Spectral Throw	SpectralThrow	active	Two Hand Axe	G1 non-main kind ; G3 skill data	partial	partial		
-Spectral Throw of Materialising	SpectralThrowAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		spectral_throw_projectile_deceleration_+%
-Spectral Throw of Trarthus	SpectralThrowAltY	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Spectral Shield Throw of Shattering	SpectralShieldThrowAltX	active		G5 full-dps-skill	unsupported	unsupported		
+Spectral Shield Throw of Trarthus	SpectralShieldThrowAltY	active		G5 full-dps-skill	unsupported	unsupported		
+Spectral Throw	SpectralThrow	active	Two Hand Axe	G3 skill data	partial	partial		
+Spectral Throw of Materialising	SpectralThrowAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		spectral_throw_projectile_deceleration_+%
+Spectral Throw of Trarthus	SpectralThrowAltY	active	Two Hand Axe	G5 full-dps-skill	unsupported	unsupported		
 Spellslinger	Spellslinger	active		none	unsupported	unsupported		
 Spirit Offering	SpiritOffering	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Split Arrow	SplitArrow	active	Bow	G1 non-main kind	complete	complete		
-Split Arrow of Splitting	SplitArrowAltX	active	Bow	G1 non-main kind ; G4 own stats (2)	partial	partial		modifiers_to_number_of_projectiles_instead_apply_to_splitting,projectile_number_to_split
-Splitting Steel	SplittingSteel	active	Two Hand Axe	G1 non-main kind ; G4 own stats (2)	partial	partial		modifiers_to_number_of_projectiles_instead_apply_to_splitting,projectile_number_to_split
-Splitting Steel of Ammunition	SplittingSteelAltX	active	Two Hand Axe	G1 non-main kind ; G4 own stats (3)	partial	partial		modifiers_to_number_of_projectiles_instead_apply_to_splitting,projectile_number_to_split,steel_ammo_consumed_per_use
+Split Arrow	SplitArrow	active	Bow	none	complete	complete		
+Split Arrow of Splitting	SplitArrowAltX	active	Bow	G4 own stats (2)	partial	partial		modifiers_to_number_of_projectiles_instead_apply_to_splitting,projectile_number_to_split
+Splitting Steel	SplittingSteel	active	Two Hand Axe	G4 own stats (2)	partial	partial		modifiers_to_number_of_projectiles_instead_apply_to_splitting,projectile_number_to_split
+Splitting Steel of Ammunition	SplittingSteelAltX	active	Two Hand Axe	G4 own stats (3)	partial	partial		modifiers_to_number_of_projectiles_instead_apply_to_splitting,projectile_number_to_split,steel_ammo_consumed_per_use
 Static Strike	StaticStrike	active	Two Hand Axe	none	complete	complete		
-Static Strike of Gathering Lightning	StaticStrikeAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		hit_and_ailment_damage_+%_final_per_gathering_lightning,static_strike_maximum_gathering_lightning_stacks
-Storm Brand	StormBrand	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Storm Brand of Indecision	StormBrandAltX	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Storm Burst	StormBurst	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		display_storm_burst_jump_time_ms,storm_burst_new_damage_+%_final_per_remaining_teleport_zap
-Storm Burst of Repulsion	StormBurstAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		display_storm_burst_jump_time_ms,storm_burst_new_damage_+%_final_per_remaining_teleport_zap
-Storm Call	StormCall	active		G1 non-main kind ; G4 own stats (1)	complete	partial		base_skill_show_average_damage_instead_of_dps
-Storm Call of Trarthus	StormCallAltX	active		G1 non-main kind ; G4 own stats (1)	complete	partial	complete	base_skill_show_average_damage_instead_of_dps
+Static Strike of Gathering Lightning	StaticStrikeAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		hit_and_ailment_damage_+%_final_per_gathering_lightning,static_strike_maximum_gathering_lightning_stacks
+Storm Brand	StormBrand	active		G5 full-dps-skill	unsupported	unsupported		
+Storm Brand of Indecision	StormBrandAltX	active		G5 full-dps-skill	unsupported	unsupported		
+Storm Burst	StormBurst	active		G3 skill data ; G4 own stats (2)	partial	partial		display_storm_burst_jump_time_ms,storm_burst_new_damage_+%_final_per_remaining_teleport_zap
+Storm Burst of Repulsion	StormBurstAltX	active		G3 skill data ; G4 own stats (2)	partial	partial		display_storm_burst_jump_time_ms,storm_burst_new_damage_+%_final_per_remaining_teleport_zap
+Storm Call	StormCall	active		G4 own stats (1)	complete	partial		base_skill_show_average_damage_instead_of_dps
+Storm Call of Trarthus	StormCallAltX	active		G4 own stats (1)	complete	partial	complete	base_skill_show_average_damage_instead_of_dps
 Storm Rain	StormRain	active	Bow	G3 skill data ; G4 own stats (3)	partial	partial		number_of_allowed_storm_arrows,prismatic_rain_beam_base_frequency_ms,storm_rain_pulse_count
-Storm Rain of the Conduit	StormRainAltX	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		number_of_allowed_storm_arrows,prismatic_rain_beam_base_frequency_ms,storm_rain_pulse_count
-Storm Rain of the Fence	StormRainAltY	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		modifiers_to_projectile_count_do_not_apply,number_of_allowed_storm_arrows,prismatic_rain_beam_base_frequency_ms,storm_rain_pulse_count
-Stormbind	Stormbind	active		G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (6)	partial	partial		base_movement_velocity_+%,base_skill_show_average_damage_instead_of_dps,rune_paint_area_of_effect_+%_final_per_rune_level,rune_paint_damage_+%_final_per_rune_level,rune_paint_mana_spend_per_rune_upgrade,rune_paint_max_rune_level
-Stormbind of Teleportation	StormbindAltX	active		G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (6)	partial	partial		base_movement_velocity_+%,base_skill_show_average_damage_instead_of_dps,rune_paint_area_of_effect_+%_final_per_rune_level,rune_paint_damage_+%_final_per_rune_level,rune_paint_mana_spend_per_rune_upgrade,rune_paint_max_rune_level
+Storm Rain of the Conduit	StormRainAltX	active	Bow	G3 skill data ; G4 own stats (3)	partial	partial		number_of_allowed_storm_arrows,prismatic_rain_beam_base_frequency_ms,storm_rain_pulse_count
+Storm Rain of the Fence	StormRainAltY	active	Bow	G3 skill data ; G4 own stats (4)	partial	partial		modifiers_to_projectile_count_do_not_apply,number_of_allowed_storm_arrows,prismatic_rain_beam_base_frequency_ms,storm_rain_pulse_count
+Stormbind	Stormbind	active		G3 skill data ; G4 own stats (6)	partial	partial		base_movement_velocity_+%,base_skill_show_average_damage_instead_of_dps,rune_paint_area_of_effect_+%_final_per_rune_level,rune_paint_damage_+%_final_per_rune_level,rune_paint_mana_spend_per_rune_upgrade,rune_paint_max_rune_level
+Stormbind of Teleportation	StormbindAltX	active		G3 skill data ; G4 own stats (6)	partial	partial		base_movement_velocity_+%,base_skill_show_average_damage_instead_of_dps,rune_paint_area_of_effect_+%_final_per_rune_level,rune_paint_damage_+%_final_per_rune_level,rune_paint_mana_spend_per_rune_upgrade,rune_paint_max_rune_level
 Stormblast Mine	StormblastMine	active		G1 non-main kind ; G4 own stats (3)	partial	partial		base_mine_detonation_time_ms,base_mine_duration,lightning_explosion_mine_aura_damage_taken_+%
 Summon Carrion Golem	SummonCarrionGolem	active		G4 own stats (4)	unsupported	unsupported		bone_golem_damage_+%_final_per_non_golem_minion_nearby,bone_golem_damage_per_non_golem_minion_nearby_maximum_%,bone_golem_grants_minion_maximum_added_physical_damage,bone_golem_grants_minion_minimum_added_physical_damage
 Summon Carrion Golem of Hordes	SummonCarrionGolemAltX	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
@@ -457,8 +457,8 @@ Summon Stone Golem	SummonStoneGolem	active		none	unsupported	unsupported
 Summon Stone Golem of Hordes	SummonStoneGolemAltX	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Summon Stone Golem of Safeguarding	SummonStoneGolemAltY	active		none	unsupported	unsupported		
 Sunder	Sunder	active	Two Hand Axe	G3 skill data ; G4 own stats (4)	partial	partial		shockwave_slam_explosion_damage_+%_final,sunder_wave_delay_+%,sunder_wave_max_steps,sunder_wave_radius_+_per_step
-Sunder of Earthbreaking	SunderAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		shockwave_slam_explosion_damage_+%_final,sunder_wave_delay_+%,sunder_wave_max_steps
-Sunder of Trarthus	SunderAltY	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		shockwave_slam_explosion_damage_+%_final,sunder_number_of_fake_chains,sunder_wave_delay_+%,sunder_wave_max_steps,sunder_wave_radius_+_per_step
+Sunder of Earthbreaking	SunderAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (3)	partial	partial		shockwave_slam_explosion_damage_+%_final,sunder_wave_delay_+%,sunder_wave_max_steps
+Sunder of Trarthus	SunderAltY	active	Two Hand Axe	G3 skill data ; G4 own stats (5)	partial	partial		shockwave_slam_explosion_damage_+%_final,sunder_number_of_fake_chains,sunder_wave_delay_+%,sunder_wave_max_steps,sunder_wave_radius_+_per_step
 Added Chaos Damage	SupportAddedChaosDamage	support	Fireball	none				
 Added Cold Damage	SupportAddedColdDamage	support	Fireball	none				
 Added Fire Damage	SupportAddedFireDamage	support	Fireball	none				
@@ -702,7 +702,7 @@ Sacrifice	SupportSacrifice	support	Fireball	S2 own stats (2)				support_sacrific
 Sadism	SupportSadism	support	Fireball	S2 own stats (1)				support_faster_ailments_ailment_duration_+%_final
 Scornful Herald	SupportScornfulHerald	support	HeraldOfAsh	S1 not modelled				
 Second Wind	SupportSecondWind	support	Flameblast	S2 own stats (1)				support_added_cooldown_count_if_not_instant
-Shockwave	SupportShockwave	support	Cleave	S1 not modelled ; S3 full-dps-skill				
+Shockwave	SupportShockwave	support	Cleave	S3 full-dps-skill				
 Slower Projectiles	SupportSlowerProjectiles	support	Fireball	S2 own stats (2)				support_slower_projectiles_damage_+%_final,support_slower_projectiles_projectile_speed_+%_final
 Spell Cascade	SupportSpellCascade	support	Firestorm	S2 own stats (3)				support_spell_cascade_area_of_effect_+%_final,support_spell_cascade_damage_+%_final,support_spell_cascade_number_of_cascades_per_side
 Spell Echo	SupportSpellEcho	support	Fireball	none				
@@ -734,102 +734,102 @@ Volatility	SupportVolatility	support	Cleave	none
 Volley	SupportVolley	support	Fireball	none				
 Windburst	SupportWindburst	support	Cleave	S1 not modelled ; S2 own stats (1) ; S3 full-dps-skill				support_trigger_tornados_on_attack_hit_after_moving_X_metres
 Withering Touch	SupportWitheringTouch	support	Cleave	S2 own stats (2)				support_withered_base_duration_ms,withered_on_hit_chance_%
-Holy Sweep	Sweep	active	Two Hand Mace	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		holy_sweep_hammerfall_damage_+%_final,holy_sweep_number_of_holy_bolts_to_create
-Holy Sweep of Hammerfalls	SweepAltX	active	Two Hand Mace	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Swordstorm	Swordstorm	active	One Hand Sword	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Tectonic Slam	TectonicSlam	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		active_skill_area_of_effect_+%_final_per_endurance_charge,tectonic_slam_side_crack_additional_chance_%
-Tectonic Slam of Cataclysm	TectonicSlamAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		endurance_charge_slam_damage_+%_final_per_endurance_charge_consumed,tectonic_slam_area_of_effect_+%_final_per_endurance_charge_consumed
+Holy Sweep	Sweep	active	Two Hand Mace	G3 skill data ; G4 own stats (2)	partial	partial		holy_sweep_hammerfall_damage_+%_final,holy_sweep_number_of_holy_bolts_to_create
+Holy Sweep of Hammerfalls	SweepAltX	active	Two Hand Mace	G5 full-dps-skill	unsupported	unsupported		
+Swordstorm	Swordstorm	active	One Hand Sword	G5 full-dps-skill	unsupported	unsupported		
+Tectonic Slam	TectonicSlam	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		active_skill_area_of_effect_+%_final_per_endurance_charge,tectonic_slam_side_crack_additional_chance_%
+Tectonic Slam of Cataclysm	TectonicSlamAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		endurance_charge_slam_damage_+%_final_per_endurance_charge_consumed,tectonic_slam_area_of_effect_+%_final_per_endurance_charge_consumed
 Tempest Shield	TempestShield	active		G5 full-dps-skill	unsupported	unsupported		
 Temporal Chains	TemporalChains	active		none	unsupported	unsupported		
 Temporal Rift	TemporalRift	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Thunderstorm	Thunderstorm	active	Bow	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (8) ; G5 full-dps-skill	partial	partial		base_skill_show_average_damage_instead_of_dps,base_windstorm_storm_stage_gained_per_X_ms,modifiers_to_projectile_count_do_not_apply,windstorm_storm_area_of_effect_+%_final_per_stage,windstorm_storm_hit_damage_+%_final_on_detonation,windstorm_storm_limit,windstorm_storm_maximum_stages,windstorm_storm
+Thunderstorm	Thunderstorm	active	Bow	G3 skill data ; G4 own stats (8) ; G5 full-dps-skill	partial	partial		base_skill_show_average_damage_instead_of_dps,base_windstorm_storm_stage_gained_per_X_ms,modifiers_to_projectile_count_do_not_apply,windstorm_storm_area_of_effect_+%_final_per_stage,windstorm_storm_hit_damage_+%_final_on_detonation,windstorm_storm_limit,windstorm_storm_maximum_stages,windstorm_storm
 Tornado	Tornado	active		none	complete	complete		
-Tornado of Elemental Turbulence	TornadoAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		elemental_strike_physical_damage_%_to_convert
-Tornado Shot	TornadoShot	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		tornado_shot_num_of_secondary_projectiles
-Tornado Shot of Cloudburst	TornadoShotAltX	active	Bow	G1 non-main kind ; G4 own stats (1)	partial	partial		projectiles_rain
+Tornado of Elemental Turbulence	TornadoAltY	active		G3 skill data ; G4 own stats (1)	partial	partial		elemental_strike_physical_damage_%_to_convert
+Tornado Shot	TornadoShot	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		tornado_shot_num_of_secondary_projectiles
+Tornado Shot of Cloudburst	TornadoShotAltX	active	Bow	G4 own stats (1)	partial	partial		projectiles_rain
 Toxic Rain	ToxicRain	active	Bow	G5 stacking-dot	complete	complete	unsupported	
-Toxic Rain of Sporeburst	ToxicRainAltX	active	Bow	G1 non-main kind	complete	complete		
-Toxic Rain of Withering	ToxicRainAltY	active	Bow	G1 non-main kind ; G4 own stats (1) ; G5 stacking-dot	partial	partial	unsupported	toxic_rain_spores_apply_withered
-Unearth	Unearth	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		unearth_base_corpse_level
-Vaal Absolution	VaalAbsolution	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill ; G5 minion-modifier	unsupported	unsupported		
-Vaal Animate Weapon	VaalAnimateWeapon	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Toxic Rain of Sporeburst	ToxicRainAltX	active	Bow	none	complete	complete		
+Toxic Rain of Withering	ToxicRainAltY	active	Bow	G4 own stats (1) ; G5 stacking-dot	partial	partial	unsupported	toxic_rain_spores_apply_withered
+Unearth	Unearth	active		G3 skill data ; G4 own stats (1)	partial	partial		unearth_base_corpse_level
+Vaal Absolution	VaalAbsolution	active		G5 full-dps-skill ; G5 minion-modifier	unsupported	unsupported		
+Vaal Animate Weapon	VaalAnimateWeapon	active		none	unsupported	unsupported		
 Vaal Arc	VaalArc	active		G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (1)	partial	partial		lightning_ailment_effect_+%
 Vaal Arctic Armour	VaalArcticArmour	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Vaal Blade Flurry	VaalBladeFlurry	active	One Hand Sword	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (3) ; G5 full-dps-skill	unsupported	unsupported		base_skill_show_average_damage_instead_of_dps,charged_attack_damage_per_stack_+%_final,display_max_charged_attack_stats
-Vaal Blade Vortex	VaalBladeVortex	active		G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (7)	partial	partial		base_blade_vortex_hit_rate_ms,base_skill_show_average_damage_instead_of_dps,blade_vortex_damage_+%_per_blade_final,blade_vortex_hit_rate_+%_per_blade,maximum_number_of_spinning_blades,skill_cannot_gain_repeat_bonuses,vaal_blade_vortex_has_10_spinning_blades
+Vaal Blade Vortex	VaalBladeVortex	active		G3 skill data ; G4 own stats (7)	partial	partial		base_blade_vortex_hit_rate_ms,base_skill_show_average_damage_instead_of_dps,blade_vortex_damage_+%_per_blade_final,blade_vortex_hit_rate_+%_per_blade,maximum_number_of_spinning_blades,skill_cannot_gain_repeat_bonuses,vaal_blade_vortex_has_10_spinning_blades
 Vaal Blight	VaalBlight	active		G3 skill data ; G4 own stats (2)	unsupported	unsupported	partial	base_movement_velocity_+%,hinder_enemy_chaos_damage_taken_+%
-Vaal Breach	VaalBreach	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Vaal Burning Arrow	VaalBurningArrow	active	Bow	G1 non-main kind ; G2 main path ; G4 own stats (1)	partial	partial		vaal_burning_arrow_explode_on_hit
-Vaal Caustic Arrow	VaalCausticArrow	active	Bow	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (1)	partial	partial	unsupported	vaal_caustic_arrow_ground_art_variation
+Vaal Breach	VaalBreach	active		none	unsupported	unsupported		
+Vaal Burning Arrow	VaalBurningArrow	active	Bow	G4 own stats (1)	partial	partial		vaal_burning_arrow_explode_on_hit
+Vaal Caustic Arrow	VaalCausticArrow	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial	unsupported	vaal_caustic_arrow_ground_art_variation
 Vaal Clarity	VaalClarity	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Vaal Cleave	VaalCleave	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (4)	partial	partial		active_skill_merged_damage_+%_final_while_dual_wielding,additional_weapon_base_attack_time_ms,vaal_cleave_executioner_area_of_effect_+%,vaal_cleave_executioner_damage_against_enemies_on_low_life_+%
 Vaal Cold Snap	VaalColdSnap	active		G1 non-main kind ; G2 main path ; G4 own stats (3)	partial	partial	partial	active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode,base_skill_show_average_damage_instead_of_dps
-Vaal Cyclone	VaalCyclone	active	Two Hand Axe	G1 non-main kind ; G2 main path	complete	complete		
+Vaal Cyclone	VaalCyclone	active	Two Hand Axe	none	complete	complete		
 Vaal Detonate Dead	VaalDetonateDead	active		G3 skill data ; G4 own stats (1)	partial	partial		corpse_explosion_monster_life_permillage_fire
 Vaal Discipline	VaalDiscipline	active		none	unsupported	unsupported		
-Vaal Domination	VaalDomination	active		G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Vaal Double Strike	VaalDoubleStrike	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (1)	partial	partial		number_of_monsters_to_summon
+Vaal Domination	VaalDomination	active		G5 full-dps-skill	unsupported	unsupported		
+Vaal Double Strike	VaalDoubleStrike	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		number_of_monsters_to_summon
 Vaal Earthquake	VaalEarthquake	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		quake_slam_fully_charged_explosion_damage_+%_final
-Vaal Fireball	VaalFireball	active		G1 non-main kind ; G2 main path ; G4 own stats (1)	partial	partial		base_number_of_projectiles_in_spiral_nova
-Vaal Firestorm	VaalFirestorm	active		G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (5)	partial	partial	unsupported	base_skill_show_average_damage_instead_of_dps,fire_storm_fireball_delay_ms,firestorm_initial_impact_area_of_effect_+%_final,firestorm_initial_impact_damage_+%_final,vaal_firestorm_gem_explosion_area_of_effect_+%_final
-Vaal Flameblast	VaalFlameblast	active		G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_blast_spell_damage_+%_final_per_stack,flameblast_ailment_damage_+%_final_per_stack,flameblast_maximum_stages,vaal_flameblast_radius_+_per_stage
+Vaal Fireball	VaalFireball	active		G4 own stats (1)	partial	partial		base_number_of_projectiles_in_spiral_nova
+Vaal Firestorm	VaalFirestorm	active		G3 skill data ; G4 own stats (5)	partial	partial	unsupported	base_skill_show_average_damage_instead_of_dps,fire_storm_fireball_delay_ms,firestorm_initial_impact_area_of_effect_+%_final,firestorm_initial_impact_damage_+%_final,vaal_firestorm_gem_explosion_area_of_effect_+%_final
+Vaal Flameblast	VaalFlameblast	active		G3 skill data ; G4 own stats (5)	partial	partial		base_skill_show_average_damage_instead_of_dps,charged_blast_spell_damage_+%_final_per_stack,flameblast_ailment_damage_+%_final_per_stack,flameblast_maximum_stages,vaal_flameblast_radius_+_per_stage
 Vaal Flicker Strike	VaalFlickerStrike	active	Two Hand Axe	G3 skill data ; G4 own stats (2) ; G5 full-dps-skill ; G5 several-stat-sets	partial	partial		add_frenzy_charge_on_skill_hit_%,base_skill_show_average_damage_instead_of_dps
 Vaal Glacial Hammer	VaalGlacialHammer	active	One Hand Mace	G1 non-main kind ; G2 main path ; G4 own stats (5)	partial	partial		additional_main_hand_hits_per_combo_average,cold_ailment_effect_+%,freeze_as_though_dealt_damage_+%,glacial_hammer_shatter_frozen_enemies_at_33%_life,glacial_hammer_third_hit_freeze_as_though_dealt_damage_+%
 Vaal Grace	VaalGrace	active		G4 own stats (1)	unsupported	unsupported		damage_taken_from_suppressed_hits_is_unlucky
-Vaal Ground Slam	VaalGroundSlam	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (1)	partial	partial		vaal_skill_exertable
+Vaal Ground Slam	VaalGroundSlam	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		vaal_skill_exertable
 Vaal Haste	VaalHaste	active		none	unsupported	unsupported		
 Vaal Ice Nova	VaalIceNova	active		none	complete	complete		
-Vaal Ice Shot	VaalIceShot	active	Bow	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (3)	partial	partial		active_skill_chill_as_though_damage_+%_final,maximum_number_of_vaal_ice_shot_mirages,vaal_ice_shot_modifiers_to_projectile_count_do_not_apply_to_mirages
+Vaal Ice Shot	VaalIceShot	active	Bow	G3 skill data ; G4 own stats (3)	partial	partial		active_skill_chill_as_though_damage_+%_final,maximum_number_of_vaal_ice_shot_mirages,vaal_ice_shot_modifiers_to_projectile_count_do_not_apply_to_mirages
 Vaal Immortal Call	VaalImmortalCall	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Vaal Impurity of Fire	VaalImpurityOfFire	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Vaal Impurity of Ice	VaalImpurityOfIce	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Vaal Impurity of Lightning	VaalImpurityOfLightning	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Vaal Lightning Arrow	VaalLightningArrow	active	Bow	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (5)	partial	partial		active_skill_shock_as_though_damage_+%_final,base_skill_show_average_damage_instead_of_dps,projectiles_barrage,vaal_lightning_arrow_fork_and_chain_modifiers_apply_to_number_of_redirects,vaal_lightning_arrow_number_of_redirects
-Vaal Lightning Strike	VaalLightningStrike	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (1) ; G5 several-stat-sets	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
-Vaal Lightning Trap	VaalLightningTrap	active		G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (3)	partial	partial		lightning_trap_projectiles_leave_shocking_ground,shock_effect_+%,shocked_ground_base_magnitude_override
-Vaal Lightning Warp	VaalLightningWarpInstant	active		G1 non-main kind ; G2 main path ; G4 own stats (1)	complete	partial		base_skill_show_average_damage_instead_of_dps
+Vaal Lightning Arrow	VaalLightningArrow	active	Bow	G3 skill data ; G4 own stats (5)	partial	partial		active_skill_shock_as_though_damage_+%_final,base_skill_show_average_damage_instead_of_dps,projectiles_barrage,vaal_lightning_arrow_fork_and_chain_modifiers_apply_to_number_of_redirects,vaal_lightning_arrow_number_of_redirects
+Vaal Lightning Strike	VaalLightningStrike	active	Two Hand Axe	G3 skill data ; G4 own stats (1) ; G5 several-stat-sets	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
+Vaal Lightning Trap	VaalLightningTrap	active		G3 skill data ; G4 own stats (3)	partial	partial		lightning_trap_projectiles_leave_shocking_ground,shock_effect_+%,shocked_ground_base_magnitude_override
+Vaal Lightning Warp	VaalLightningWarpInstant	active		G4 own stats (1)	complete	partial		base_skill_show_average_damage_instead_of_dps
 Vaal Molten Shell	VaalMoltenShell	active		none	unsupported	unsupported		
-Vaal Molten Strike	VaalMoltenStrike	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (1)	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
-Vaal Power Siphon	VaalPowerSiphon	active	Wand	G1 non-main kind ; G2 main path ; G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Vaal Rain of Arrows	VaalRainOfArrows	active	Bow	G1 non-main kind ; G2 main path ; G4 own stats (2)	partial	partial		global_maim_on_hit,rain_of_arrows_additional_sequences
+Vaal Molten Strike	VaalMoltenStrike	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
+Vaal Power Siphon	VaalPowerSiphon	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Vaal Rain of Arrows	VaalRainOfArrows	active	Bow	G4 own stats (2)	partial	partial		global_maim_on_hit,rain_of_arrows_additional_sequences
 Vaal Reap	VaalReap	active		G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (3)	partial	partial	partial	blood_scythe_cost_+%_final_per_charge,blood_scythe_damage_+%_final_per_charge,vaal_reap_additional_maximum_blood_charges
-Vaal Reave	VaalReave	active	One Hand Sword	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (6)	partial	partial		base_attack_repeat_count,display_reave_base_maximum_stacks,reave_additional_max_stacks,reave_additional_starting_stacks,reave_area_of_effect_+%_final_per_stage,reave_rotation_on_repeat
+Vaal Reave	VaalReave	active	One Hand Sword	G3 skill data ; G4 own stats (6)	partial	partial		base_attack_repeat_count,display_reave_base_maximum_stacks,reave_additional_max_stacks,reave_additional_starting_stacks,reave_area_of_effect_+%_final_per_stage,reave_rotation_on_repeat
 Vaal Rejuvenation Totem	VaalRejuvenationTotem	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Vaal Righteous Fire	VaalRighteousFire	active		none	unsupported	unsupported	complete	
 Vaal Smite	VaalSmite	active	Two Hand Axe	G5 vaal-smite-over-smite	complete	complete		
-Vaal Spark	VaalSpark	active		G1 non-main kind ; G2 main path ; G4 own stats (1)	partial	partial		base_number_of_projectiles_in_spiral_nova
-Vaal Spectral Throw	VaalSpectralThrow	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (1)	partial	partial		base_number_of_projectiles_in_spiral_nova
-Vaal Storm Call	VaalStormCall	active		G1 non-main kind ; G2 main path ; G4 own stats (1)	partial	partial		base_skill_show_average_damage_instead_of_dps
+Vaal Spark	VaalSpark	active		G4 own stats (1)	partial	partial		base_number_of_projectiles_in_spiral_nova
+Vaal Spectral Throw	VaalSpectralThrow	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		base_number_of_projectiles_in_spiral_nova
+Vaal Storm Call	VaalStormCall	active		G4 own stats (1)	complete	partial		base_skill_show_average_damage_instead_of_dps
 Vaal Summon Skeletons	VaalSummonSkeletons	active		none	unsupported	unsupported		
-Vaal Venom Gyre	VaalVenomGyre	active	Dagger	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (8)	partial	partial		active_skill_returning_projectile_damage_+%_final,maximum_number_of_snapping_adder_projectiles,projectile_speed_variation_+%,projectiles_are_not_fired,snapping_adder_%_chance_to_retain_projectile_on_release,snapping_adder_maximum_projectiles_released,vaal_venom_gyre_capture_x_projectiles_per_second,
-Vaal Volcanic Fissure	VaalVolcanicFissure	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (1) ; G5 several-stat-sets	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
+Vaal Venom Gyre	VaalVenomGyre	active	Dagger	G3 skill data ; G4 own stats (8)	partial	partial		active_skill_returning_projectile_damage_+%_final,maximum_number_of_snapping_adder_projectiles,projectile_speed_variation_+%,projectiles_are_not_fired,snapping_adder_%_chance_to_retain_projectile_on_release,snapping_adder_maximum_projectiles_released,vaal_venom_gyre_capture_x_projectiles_per_second,
+Vaal Volcanic Fissure	VaalVolcanicFissure	active	Two Hand Axe	G3 skill data ; G4 own stats (1) ; G5 several-stat-sets	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
 Vampiric Link	VampiricLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
 Vengeful Cry	VengefulCry	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Venom Gyre	VenomGyre	active	Dagger	G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		active_skill_returning_projectile_damage_+%_final,maximum_number_of_snapping_adder_projectiles,projectile_speed_variation_+%,snapping_adder_%_chance_to_retain_projectile_on_release,snapping_adder_maximum_projectiles_released
-Vigilant Strike	VigilantStrike	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
-Viper Strike	ViperStrike	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (3) ; G5 ailment-skill-data	partial	partial		poison_duration_is_skill_duration,viper_strike_dual_wield_attack_speed_+%_final,viper_strike_dual_wield_damage_+%_final
-Viper Strike of the Mamba	ViperStrikeAltX	active	One Hand Sword	G1 non-main kind ; G3 skill data ; G4 own stats (6) ; G5 ailment-skill-data	partial	partial		active_skill_poison_damage_+%_final,cannot_inflict_additional_poisons,cannot_poison_poisoned_enemies,poison_duration_is_skill_duration,viper_strike_dual_wield_attack_speed_+%_final,viper_strike_dual_wield_damage_+%_final
+Venom Gyre	VenomGyre	active	Dagger	G3 skill data ; G4 own stats (5)	partial	partial		active_skill_returning_projectile_damage_+%_final,maximum_number_of_snapping_adder_projectiles,projectile_speed_variation_+%,snapping_adder_%_chance_to_retain_projectile_on_release,snapping_adder_maximum_projectiles_released
+Vigilant Strike	VigilantStrike	active	Two Hand Axe	G5 full-dps-skill	unsupported	unsupported		
+Viper Strike	ViperStrike	active	One Hand Sword	G3 skill data ; G4 own stats (3) ; G5 ailment-skill-data	partial	partial		poison_duration_is_skill_duration,viper_strike_dual_wield_attack_speed_+%_final,viper_strike_dual_wield_damage_+%_final
+Viper Strike of the Mamba	ViperStrikeAltX	active	One Hand Sword	G3 skill data ; G4 own stats (6) ; G5 ailment-skill-data	partial	partial		active_skill_poison_damage_+%_final,cannot_inflict_additional_poisons,cannot_poison_poisoned_enemies,poison_duration_is_skill_duration,viper_strike_dual_wield_attack_speed_+%_final,viper_strike_dual_wield_damage_+%_final
 Vitality	Vitality	active		none	unsupported	unsupported		
-Void Sphere	VoidSphere	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		base_blackhole_tick_rate_ms
-Void Sphere of Rending	VoidSphereAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (1)	partial	partial		base_blackhole_tick_rate_ms
+Void Sphere	VoidSphere	active		G3 skill data ; G4 own stats (1)	partial	partial		base_blackhole_tick_rate_ms
+Void Sphere of Rending	VoidSphereAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		base_blackhole_tick_rate_ms
 Volatile Dead	VolatileDead	active		G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,corpse_explosion_monster_life_permillage_fire,volatile_dead_base_number_of_corpses_to_consume
-Volatile Dead of Confinement	VolatileDeadAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,corpse_explosion_monster_life_permillage_fire,volatile_dead_base_number_of_corpses_to_consume
-Volatile Dead of Seething	VolatileDeadAltY	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,corpse_explosion_monster_life_permillage_fire,volatile_dead_base_number_of_corpses_to_consume
-Volcanic Fissure	VolcanicFissure	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (1) ; G5 several-stat-sets	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
-Volcanic Fissure of Snaking	VolcanicFissureAltX	active	Two Hand Axe	G1 non-main kind	complete	complete		
-Voltaxic Burst	VoltaxicBurst	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		skill_lightning_damage_%_to_convert_to_chaos,voltaxic_burst_hit_and_ailment_damage_+%_final_per_stack
-Vortex	Vortex	active		G1 non-main kind	complete	complete	complete	
-Vortex of Projection	VortexAltX	active		G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial	partial	active_skill_area_of_effect_+%_final_when_cast_on_frostbolt,active_skill_if_used_through_frostbolt_damage_+%_final
+Volatile Dead of Confinement	VolatileDeadAltX	active		G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,corpse_explosion_monster_life_permillage_fire,volatile_dead_base_number_of_corpses_to_consume
+Volatile Dead of Seething	VolatileDeadAltY	active		G3 skill data ; G4 own stats (3)	partial	partial		base_skill_show_average_damage_instead_of_dps,corpse_explosion_monster_life_permillage_fire,volatile_dead_base_number_of_corpses_to_consume
+Volcanic Fissure	VolcanicFissure	active	Two Hand Axe	G3 skill data ; G4 own stats (1) ; G5 several-stat-sets	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
+Volcanic Fissure of Snaking	VolcanicFissureAltX	active	Two Hand Axe	none	complete	complete		
+Voltaxic Burst	VoltaxicBurst	active		G3 skill data ; G4 own stats (2)	partial	partial		skill_lightning_damage_%_to_convert_to_chaos,voltaxic_burst_hit_and_ailment_damage_+%_final_per_stack
+Vortex	Vortex	active		none	complete	complete	complete	
+Vortex of Projection	VortexAltX	active		G3 skill data ; G4 own stats (2)	partial	partial	partial	active_skill_area_of_effect_+%_final_when_cast_on_frostbolt,active_skill_if_used_through_frostbolt_damage_+%_final
 Vulnerability	Vulnerability	active		none	unsupported	unsupported		
-Wall of Force	WallOfForce	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Wall of Force	WallOfForce	active		none	unsupported	unsupported		
 War Banner	WarBanner	active		none	unsupported	unsupported		
 Warlord's Mark	WarlordsMark	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Wave of Conviction	WaveOfConviction	active		G3 skill data ; G4 own stats (1)	partial	partial		purge_expose_resist_%_matching_highest_element_damage
-Wave of Conviction of Trarthus	WaveOfConvictionAltY	active		G1 non-main kind ; G3 skill data	partial	partial		
+Wave of Conviction of Trarthus	WaveOfConvictionAltY	active		G3 skill data	partial	partial		
 Whirling Blades	WhirlingBlades	active	One Hand Sword	G3 skill data ; G4 own stats (4)	partial	partial		active_skill_merged_damage_+%_final_while_dual_wielding,additional_weapon_base_attack_time_ms,animation_effect_variation,base_skill_show_average_damage_instead_of_dps
-Wild Strike	WildStrike	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		additional_beam_only_chains,elemental_strike_physical_damage_%_to_convert
-Wild Strike of Extremes	WildStrikeAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (2)	partial	partial		additional_beam_only_chains,elemental_strike_physical_damage_%_to_convert
-Winter Orb	WinterOrb	active		G1 non-main kind	complete	complete		
+Wild Strike	WildStrike	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		additional_beam_only_chains,elemental_strike_physical_damage_%_to_convert
+Wild Strike of Extremes	WildStrikeAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		additional_beam_only_chains,elemental_strike_physical_damage_%_to_convert
+Winter Orb	WinterOrb	active		none	complete	complete		
 Wintertide Brand	WintertideBrand	active		G1 non-main kind ; G4 own stats (4) ; G5 guaranteed-chill	unsupported	unsupported	unsupported	active_skill_brands_allowed_on_enemy_+,base_tertiary_skill_effect_duration,immolation_brand_burn_damage_+%_final_per_stage,winter_brand_max_number_of_stages
 Wither	Wither	active		none	unsupported	unsupported		
 Withering Step	WitheringStep	active		none	unsupported	unsupported		

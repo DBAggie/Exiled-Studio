@@ -530,3 +530,19 @@ S0 listed Skitterbots as a data run; the bundle `b-ct` has their monster varieti
   - The build's maximum hit per point of pool was already 24% above PoB's (its other reasons: modifiers to damage taken the engine does not read), and its old values were near PoB's only because the share below half was missing too. The build stays partial.
 - **Corpus:** 0 unexpected; no document changed.
 - **Tests:** `ehp::the_life_hit_pool_should_count_the_loss_below_half_prevented`, the workspace tests, the real-bundle tests, clippy, rustfmt, and wasm32.
+
+
+## Full coverage F1, batch 1 (2026-12-01): inert skills beside the main skill
+Plan: `dev/active/full-coverage/`, step F1. Before this batch, a gem that was not the main skill and was missing from `gems::SKILLS` raised `unmodelled-gem`. The coverage probes (`tools/coverage/`) found 391 such active gems.
+
+- **What PoB says.** For each granted effect the table lacked, PoB v2.69.0's export lists its mods. 341 effects have no `GlobalEffect` mod, so PoB gives the character nothing from them when they are not the main skill.
+- **Added:** 328 of them, as `Kind::Inert`.
+- **Held back:** 13 that chill or shock with limits of their own, or that trigger other skills. The engine's guaranteed chill and trigger rules read them, so each gets its own look later.
+- **The `gem_effects` check** (`tools/parity-cli/src/data_parity/gem_effects.rs`) compares every entry with PoB. Three of its guards needed changes:
+  - An inert skill's `SkillData` is local to it: only its own calculation reads that data, and an inert entry is used only when the skill is not the main skill. Its main-skill path is vetted separately (`hit::READ_*`).
+  - Types allowed per skill, with the reason in the code: 6 brands, as Armageddon and Penance Brand already were; 5 hex-typed spells with no `Curse` mod; 10 buff-typed skills whose buff PoB does not model as a global mod; 3 triggered parts of other skills.
+  - Minions: the Blink and Mirror Arrow clones and Animated Weapon, each checked with `tools/oracle/data/minion_skill_globals.py`. No minion skill of theirs has a `GlobalEffect` mod.
+- **Data-parity:** 0 uncategorized.
+- **Public calc-parity:** 0 unexpected on the 3.30 evidence bundle; `Complete` unchanged at 63,393, two `unmodelled-gem` reasons gone.
+- **Corpus:** 0 unexpected.
+- **Probes:** G1 391 to 70. G2 (gems that cannot be the main skill) 138 to 47: many Vaal gems failed only because their second effect had no kind. Active gems with nothing left went from 108 to 157. The allowlist went from 15,734 to 15,321 entries.

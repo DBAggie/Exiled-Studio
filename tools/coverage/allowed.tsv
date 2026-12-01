@@ -384,16 +384,13 @@ gem	AbsolutionAltX	unmodelled-skill | full-dps-skill		F7
 gem	AbsolutionAltX	unmodelled-skill | minion-modifier		F7	
 gem	AlchemistsMark	unmodelled-gem | {}		F8	
 gem	Ambush	unmodelled-gem | {}		F8	
-gem	AnimateWeaponAltX	unmodelled-gem | {}		F8	
 gem	ArcAltX	unmapped-stat | active_skill_beam_splits_instead_of_chaining	W5 skill-data	F7	
 gem	ArcAltX	unmapped-stat | projectile_number_to_split	W5 skill-data	F7	
 gem	ArcaneCloak	unmodelled-gem | {}		F8	
 gem	ArcaneLink	unmodelled-gem | {}		F8	
 gem	ArcaneLink	unmodelled-skill | cost-resource		F7	
 gem	ArmageddonBrand	unmodelled-skill | full-dps-skill		F7	
-gem	ArmageddonBrandAltX	unmodelled-gem | {}		F8	
 gem	ArmageddonBrandAltX	unmodelled-skill | full-dps-skill		F7	
-gem	ArmageddonBrandAltY	unmodelled-gem | {}		F8	
 gem	ArmageddonBrandAltY	unmodelled-skill | full-dps-skill		F7	
 gem	ArtilleryBallista	unmapped-stat | totem_ignores_cooldown	W5 skill-data	F7	
 gem	ArtilleryBallista	unmodelled-skill | pob-skill-data		F7	
@@ -439,11 +436,8 @@ gem	BladeFlurryAltX	unmapped-stat | base_skill_show_average_damage_instead_of_dp
 gem	BladeFlurryAltX	unmapped-stat | blade_flurry_critical_strike_chance_per_stage_+%_final	W5 skill-data	F7	
 gem	BladeFlurryAltX	unmapped-stat | display_max_charged_attack_stats	W5 skill-data	F7	
 gem	BladeFlurryAltX	unmodelled-skill | pob-skill-data		F7	
-gem	BladeTrap	unmodelled-gem | {}		F8	
 gem	BladeTrap	unmodelled-skill | full-dps-skill		F7	
-gem	BladeTrapAltX	unmodelled-gem | {}		F8	
 gem	BladeTrapAltX	unmodelled-skill | full-dps-skill		F7	
-gem	BladeTrapAltY	unmodelled-gem | {}		F8	
 gem	BladeTrapAltY	unmodelled-skill | full-dps-skill		F7	
 gem	BladeVortex	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
 gem	BladeVortex	unmapped-stat | blade_vortex_damage_+%_per_blade_final	W5 skill-data	F7	
@@ -465,7 +459,6 @@ gem	BladefallAltY	unmapped-stat | bladefall_number_of_volleys	W5 skill-data	F7
 gem	BladefallAltY	unmapped-stat | no_critical_strike_multiplier	W2 row	F4	
 gem	BladefallAltY	unmapped-stat | spell_impale_on_crit_%_chance	W5 skill-data	F7	
 gem	BladefallAltY	unmodelled-skill | pob-skill-data		F7	
-gem	BladefallAltZ	unmodelled-gem | {}		F8	
 gem	BladefallAltZ	unmodelled-skill | cost-resource		F7	
 gem	BladefallAltZ	unmodelled-skill | full-dps-skill		F7	
 gem	Bladestorm	unmapped-stat | bladestorm_attack_speed_+%_final_while_in_bloodstorm	W5 skill-data	F7	
@@ -490,17 +483,13 @@ gem	BlightAltX	unmodelled-skill | pob-skill-data		F7
 gem	BlightAltY	unmapped-stat | base_movement_velocity_+%	W5 skill-data	F7	
 gem	BlightAltY	unmapped-stat | enemies_you_hinder_have_life_regeneration_rate_+%	W5 skill-data	F7	
 gem	BlightAltY	unmodelled-skill | pob-skill-data		F7	
-gem	BlinkArrow	unmodelled-gem | {}		F8	
 gem	BlinkArrow	unmodelled-skill | full-dps-skill		F7	
-gem	BlinkArrowAltX	unmodelled-gem | {}		F8	
 gem	BlinkArrowAltX	unmodelled-skill | full-dps-skill		F7	
-gem	BlinkArrowAltY	unmodelled-gem | {}		F8	
 gem	BlinkArrowAltY	unmodelled-skill | full-dps-skill		F7	
 gem	Bodyswap	unmapped-stat | corpse_explosion_monster_life_permillage_fire	W5 skill-data	F7	
 gem	Bodyswap	unmapped-stat | corpse_warp_area_of_effect_+%_final_when_consuming_corpse	W5 skill-data	F7	
 gem	Bodyswap	unmapped-stat | spell_base_fire_damage_%_maximum_life	W5 skill-data	F7	
 gem	Bodyswap	unmodelled-skill | pob-skill-data		F7	
-gem	BodyswapAltX	unmodelled-gem | {}		F8	
 gem	BodyswapAltX	unmodelled-skill | full-dps-skill		F7	
 gem	BoneshatterAltY	unmapped-stat | chance_to_double_stun_duration_%	W1 no-slice	F2	
 gem	BoneshatterAltY	unmodelled-skill | pob-skill-data		F7	
@@ -510,7 +499,6 @@ gem	BurningArrowAltX	unmodelled-skill | pob-skill-data		F7
 gem	CausticArrow	unmodelled-skill | pob-skill-data		F7	
 gem	ChainHook	unmapped-stat | chain_strike_cone_radius_+_per_x_rage	W5 skill-data	F7	
 gem	ChainHook	unmodelled-skill | pob-skill-data		F7	
-gem	ChainHookAltX	unmodelled-gem | {}		F8	
 gem	ChainHookAltX	unmodelled-skill | full-dps-skill		F7	
 gem	ChainHookAltY	unmapped-stat | chain_hook_attachment_rage_to_gain_per_hit	W5 skill-data	F7	
 gem	ChainHookAltY	unmapped-stat | chain_hook_attachment_range	W5 skill-data	F7	
@@ -550,12 +538,10 @@ gem	Conflagration	unmapped-stat | napalm_arrow_detonation_hit_damage_+%_final	W5
 gem	Conflagration	unmapped-stat | napalm_arrow_maximum_number_of_unprimed_arrows_allowed	W5 skill-data	F7	
 gem	Conflagration	unmodelled-skill | pob-skill-data		F7	
 gem	ConsecratedPath	unmodelled-skill | pob-skill-data		F7	
-gem	ConsecratedPathAltX	unmodelled-gem | {}		F8	
 gem	ConsecratedPathAltX	unmodelled-skill | full-dps-skill		F7	
 gem	Contagion	unmapped-stat | contagion_display_spread_on_death	W5 skill-data	F7	
 gem	ContagionAltX	unmapped-stat | contagion_display_spread_on_death	W5 skill-data	F7	
 gem	ContagionAltY	unmapped-stat | contagion_spread_on_hit_affected_enemy_%	W5 skill-data	F7	
-gem	ConversionTrap	unmodelled-gem | {}		F8	
 gem	CorruptingFever	unmapped-stat | blood_surge_refresh_on_total_life_spent	W5 skill-data	F7	
 gem	CracklingLance	unmapped-stat | disintegrate_base_radius_+_per_intensify	W5 skill-data	F7	
 gem	CracklingLance	unmapped-stat | disintegrate_damage_+%_final_per_intensity	W5 skill-data	F7	
@@ -577,7 +563,6 @@ gem	CremationAltY	unmapped-stat | base_skill_show_average_damage_instead_of_dps	
 gem	CremationAltY	unmapped-stat | corpse_erruption_base_maximum_number_of_geyers	W5 skill-data	F7	
 gem	CremationAltY	unmapped-stat | cremation_base_fires_projectile_every_x_ms	W5 skill-data	F7	
 gem	CremationAltY	unmodelled-skill | pob-skill-data		F7	
-gem	CrushingFist	unmodelled-gem | {}		F8	
 gem	CrushingFist	unmodelled-skill | full-dps-skill		F7	
 gem	CycloneAltX	unmapped-stat | cyclone_attack_speed_+%_final_per_stage	W5 skill-data	F7	
 gem	CycloneAltX	unmapped-stat | cyclone_gain_stage_every_x_ms_while_channelling	W5 skill-data	F7	
@@ -590,7 +575,6 @@ gem	DarkPact	unmodelled-skill | full-dps-skill		F7
 gem	DarkPactAltX	unmapped-stat | dark_pact_chaos_damage_added_from_sacrifice_+%	W5 skill-data	F7	
 gem	DarkPactAltX	unmapped-stat | dark_pact_sacrifice_%_life_from_max_ruin	W5 skill-data	F7	
 gem	DarkPactAltX	unmodelled-skill | pob-skill-data		F7	
-gem	DecoyTotem	unmodelled-gem | {}		F8	
 gem	Desecrate	unmapped-stat | desecrate_corpse_level	W5 skill-data	F7	
 gem	Desecrate	unmapped-stat | desecrate_number_of_corpses_to_create	W5 skill-data	F7	
 gem	Desecrate	unmapped-stat | pact_of_ghorr_can_modify_damage_over_time_of_skill	W5 skill-data	F7	
@@ -602,7 +586,6 @@ gem	DetonateDeadAltX	unmapped-stat | corpse_explosion_monster_life_permillage_fi
 gem	DetonateDeadAltX	unmodelled-skill | pob-skill-data		F7	
 gem	DetonateDeadAltY	unmapped-stat | corpse_explosion_monster_life_permillage_fire	W5 skill-data	F7	
 gem	DetonateDeadAltY	unmodelled-skill | pob-skill-data		F7	
-gem	DevouringTotem	unmodelled-gem | {}		F8	
 gem	Discharge	unmapped-stat | area_of_effect_+%_final_per_removable_power_frenzy_or_endurance_charge	W5 skill-data	F7	
 gem	Discharge	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
 gem	Discharge	unmapped-stat | spell_maximum_base_cold_damage_per_removable_frenzy_charge	W5 skill-data	F7	
@@ -620,9 +603,7 @@ gem	DischargeAltX	unmapped-stat | spell_minimum_base_cold_damage_per_removable_f
 gem	DischargeAltX	unmapped-stat | spell_minimum_base_fire_damage_per_removable_endurance_charge	W5 skill-data	F7	
 gem	DischargeAltX	unmapped-stat | spell_minimum_base_lightning_damage_per_removable_power_charge	W5 skill-data	F7	
 gem	DischargeAltX	unmodelled-skill | pob-skill-data		F7	
-gem	DivineBlast	unmodelled-gem | {}		F8	
 gem	DivineBlast	unmodelled-skill | full-dps-skill		F7	
-gem	DivineBlastAltX	unmodelled-gem | {}		F8	
 gem	DivineBlastAltX	unmodelled-skill | full-dps-skill		F7	
 gem	DivineIre	unmapped-stat | divine_tempest_ailment_damage_+%_final_per_stage	W5 skill-data	F7	
 gem	DivineIre	unmapped-stat | divine_tempest_base_number_of_nearby_enemies_to_zap	W5 skill-data	F7	
@@ -684,7 +665,6 @@ gem	EnsnaringArrow	unmapped-stat | tethered_movement_speed_+%_final_per_rope_vs_
 gem	EnsnaringArrow	unmapped-stat | tethering_arrow_display_rope_limit	W5 skill-data	F7	
 gem	EtherealKnivesAltX	unmapped-stat | ethereal_knives_blade_left_in_ground_for_every_X_projectiles	W5 skill-data	F7	
 gem	EtherealKnivesAltX	unmapped-stat | maximum_number_of_blades_left_in_ground	W5 skill-data	F7	
-gem	Eviscerate	unmodelled-gem | {}		F8	
 gem	Eviscerate	unmodelled-skill | full-dps-skill		F7	
 gem	ExplosiveArrow	unmapped-stat | explosive_arrow_ailment_damage_+%_final_per_stack	W5 skill-data	F7	
 gem	ExplosiveArrow	unmapped-stat | explosive_arrow_explosion_base_damage_+permyriad	W5 skill-data	F7	
@@ -695,9 +675,7 @@ gem	ExplosiveArrow	unmapped-stat | explosive_arrow_maximum_bonus_explosion_radiu
 gem	ExplosiveArrow	unmapped-stat | explosive_arrow_stack_limit	W5 skill-data	F7	
 gem	ExplosiveArrow	unmapped-stat | fuse_arrow_explosion_radius_+_per_fuse_arrow_orb	W5 skill-data	F7	
 gem	ExplosiveArrow	unmodelled-skill | pob-skill-data		F7	
-gem	ExplosiveConcoction	unmodelled-gem | {}		F8	
 gem	ExplosiveConcoction	unmodelled-skill | full-dps-skill		F7	
-gem	ExplosiveConcoctionAltX	unmodelled-gem | {}		F8	
 gem	ExplosiveConcoctionAltX	unmodelled-skill | full-dps-skill		F7	
 gem	ExplosiveTrap	unmapped-stat | active_skill_base_tertiary_area_of_effect_radius	W5 skill-data	F7	
 gem	ExplosiveTrap	unmapped-stat | active_skill_tertiary_area_of_effect_description_mode	W5 skill-data	F7	
@@ -810,9 +788,7 @@ gem	FrostblinkAltX	unmapped-stat | frostblink_damage_+%_final_per_5%_chill_effec
 gem	FrostblinkAltX	unmapped-stat | never_chill	W5 skill-data	F7	
 gem	FrostblinkAltX	unmapped-stat | spell_cast_time_added_to_cooldown_if_triggered	W5 skill-data	F7	
 gem	FrostblinkAltX	unmodelled-skill | pob-skill-data		F7	
-gem	FrozenLegion	unmodelled-gem | {}		F8	
 gem	FrozenLegion	unmodelled-skill | full-dps-skill		F7	
-gem	FrozenLegionAltX	unmodelled-gem | {}		F8	
 gem	FrozenLegionAltX	unmodelled-skill | full-dps-skill		F7	
 gem	GalvanicArrow	unmapped-stat | additive_arrow_speed_modifiers_apply_to_area_of_effect	W5 skill-data	F7	
 gem	GalvanicField	unmapped-stat | base_galvanic_field_beam_delay_ms	W5 skill-data	F7	
@@ -836,7 +812,6 @@ gem	GlacialHammer	unmapped-stat | glacial_hammer_shatter_frozen_enemies_at_33%_l
 gem	GlacialHammer	unmapped-stat | glacial_hammer_third_hit_freeze_as_though_dealt_damage_+%	W5 skill-data	F7	
 gem	GlacialHammerAltX	unmapped-stat | additional_main_hand_hits_per_combo_average	W5 skill-data	F7	
 gem	GlacialHammerAltX	unmapped-stat | glacial_hammer_third_hit_always_crits	W5 skill-data	F7	
-gem	GlacialShieldSwipe	unmodelled-gem | {}		F8	
 gem	GlacialShieldSwipe	unmodelled-skill | full-dps-skill		F7	
 gem	GroundSlamAltX	unmapped-stat | ground_slam_angle_+%	W5 skill-data	F7	
 gem	GroundSlamAltX	unmodelled-skill | pob-skill-data		F7	
@@ -943,37 +918,29 @@ gem	InfernalBlow	unmodelled-skill | pob-skill-data		F7
 gem	InfernalBlowAltX	unmapped-stat | infernal_blow_explosion_damage_%_of_total_per_stack	W5 skill-data	F7	
 gem	InfernalBlowAltX	unmodelled-skill | pob-skill-data		F7	
 gem	InfernalCry	unmodelled-skill | full-dps-skill		F7	
-gem	IntuitiveLink	unmodelled-gem | {}		F8	
 gem	IntuitiveLink	unmodelled-skill | cost-resource		F7	
 gem	KineticBlast	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
 gem	KineticBlast	unmodelled-item | ambiguous-base		F11	
 gem	KineticBlast	unmodelled-skill | full-dps-skill		F7	
 gem	KineticBlastAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticBlastAltX	unmodelled-gem | {}		F8	
 gem	KineticBlastAltX	unmodelled-item | ambiguous-base		F11	
 gem	KineticBlastAltX	unmodelled-skill | full-dps-skill		F7	
 gem	KineticBolt	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticBolt	unmodelled-gem | {}		F8	
 gem	KineticBolt	unmodelled-item | ambiguous-base		F11	
 gem	KineticBolt	unmodelled-skill | full-dps-skill		F7	
 gem	KineticBoltAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticBoltAltX	unmodelled-gem | {}		F8	
 gem	KineticBoltAltX	unmodelled-item | ambiguous-base		F11	
 gem	KineticBoltAltX	unmodelled-skill | full-dps-skill		F7	
 gem	KineticFusillade	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticFusillade	unmodelled-gem | {}		F8	
 gem	KineticFusillade	unmodelled-item | ambiguous-base		F11	
 gem	KineticFusillade	unmodelled-skill | full-dps-skill		F7	
 gem	KineticFusilladeAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticFusilladeAltX	unmodelled-gem | {}		F8	
 gem	KineticFusilladeAltX	unmodelled-item | ambiguous-base		F11	
 gem	KineticFusilladeAltX	unmodelled-skill | full-dps-skill		F7	
 gem	KineticRain	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticRain	unmodelled-gem | {}		F8	
 gem	KineticRain	unmodelled-item | ambiguous-base		F11	
 gem	KineticRain	unmodelled-skill | full-dps-skill		F7	
 gem	KineticRainAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticRainAltX	unmodelled-gem | {}		F8	
 gem	KineticRainAltX	unmodelled-item | ambiguous-base		F11	
 gem	KineticRainAltX	unmodelled-skill | full-dps-skill		F7	
 gem	LacerateAltX	unmapped-stat | display_active_skill_forced_stance	W5 skill-data	F7	
@@ -1035,11 +1002,8 @@ gem	ManaInfusedStaff	unmodelled-skill | full-dps-skill		F7
 gem	Manabond	unmapped-stat | mana_void_gain_%_missing_unreserved_mana_as_base_lightning_damage	W5 skill-data	F7	
 gem	Manabond	unmodelled-skill | cost-resource		F7	
 gem	Manabond	unmodelled-skill | pob-skill-data		F7	
-gem	MirrorArrow	unmodelled-gem | {}		F8	
 gem	MirrorArrow	unmodelled-skill | full-dps-skill		F7	
-gem	MirrorArrowAltX	unmodelled-gem | {}		F8	
 gem	MirrorArrowAltX	unmodelled-skill | full-dps-skill		F7	
-gem	MirrorArrowAltY	unmodelled-gem | {}		F8	
 gem	MirrorArrowAltY	unmodelled-skill | full-dps-skill		F7	
 gem	MoltenStrike	unmapped-stat | active_skill_hit_ailment_damage_with_projectile_+%_final	W5 skill-data	F7	
 gem	MoltenStrike	unmodelled-skill | pob-skill-data		F7	
@@ -1056,27 +1020,19 @@ gem	OrbOfStormsAltX	unmapped-stat | orb_of_storms_base_channelling_bolt_frequenc
 gem	OrbOfStormsAltX	unmapped-stat | orb_of_storms_maximum_number_of_hits	W5 skill-data	F7	
 gem	OrbOfStormsAltX	unmapped-stat | projectile_number_to_split	W5 skill-data	F7	
 gem	OrbOfStormsAltX	unmodelled-skill | pob-skill-data		F7	
-gem	PactOfBeidat	unmodelled-gem | {}		F8	
-gem	PactOfGhorr	unmodelled-gem | {}		F8	
 gem	PactOfGhorr	unmodelled-skill | full-dps-skill		F7	
-gem	PactOfKtash	unmodelled-gem | {}		F8	
-gem	PactOfLycia	unmodelled-gem | {}		F8	
 gem	PactOfLycia	unmodelled-skill | full-dps-skill		F7	
 gem	PenanceBrand	unmodelled-skill | full-dps-skill		F7	
-gem	PenanceBrandAltX	unmodelled-gem | {}		F8	
 gem	PenanceBrandAltX	unmodelled-skill | full-dps-skill		F7	
-gem	PenanceBrandAltY	unmodelled-gem | {}		F8	
 gem	PenanceBrandAltY	unmodelled-skill | full-dps-skill		F7	
 gem	PestilentStrike	unmapped-stat | active_skill_poison_duration_+%_final	W5 skill-data	F7	
 gem	PestilentStrike	unmapped-stat | mamba_strike_deal_%_of_all_poison_total_damage_per_minute	W5 skill-data	F7	
-gem	PoisonousConcoction	unmodelled-gem | {}		F8	
 gem	PoisonousConcoction	unmodelled-skill | full-dps-skill		F7	
 gem	PoisonousConcoctionAltX	unmodelled-skill | full-dps-skill		F7	
 gem	PowerSiphon	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
 gem	PowerSiphon	unmodelled-item | ambiguous-base		F11	
 gem	PowerSiphon	unmodelled-skill | full-dps-skill		F7	
 gem	PowerSiphonAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	PowerSiphonAltX	unmodelled-gem | {}		F8	
 gem	PowerSiphonAltX	unmodelled-item | ambiguous-base		F11	
 gem	PowerSiphonAltX	unmodelled-skill | full-dps-skill		F7	
 gem	ProtectiveLink	unmodelled-gem | {}		F8	
@@ -1103,7 +1059,6 @@ gem	PyroclastMineAltX	unmapped-stat | display_additional_projectile_per_3_mines_
 gem	PyroclastMineAltX	unmapped-stat | exposure_uses_aura_effect_+%_instead_of_effect_+%	W5 skill-data	F7	
 gem	PyroclastMineAltX	unmapped-stat | pyroclast_mine_aura_fire_exposure_%_to_apply	W5 skill-data	F7	
 gem	PyroclastMineAltX	unmodelled-skill | pob-skill-data		F7	
-gem	QuickstepHardMode	unmodelled-gem | {}		F8	
 gem	RageVortex	unmapped-stat | rage_slash_damage_+%_final_per_amount_of_rage_sacrificed	W5 skill-data	F7	
 gem	RageVortex	unmapped-stat | rage_slash_radius_+_per_amount_of_rage_sacrificed	W5 skill-data	F7	
 gem	RageVortex	unmapped-stat | rage_slash_rage_sacrifice_per_damage_bonus	W5 skill-data	F7	
@@ -1113,8 +1068,6 @@ gem	RageVortex	unmapped-stat | rage_slash_vortex_attack_speed_+%_final	W5 skill-
 gem	RageVortex	unmodelled-skill | pob-skill-data		F7	
 gem	RageVortexAltX	unmapped-stat | rage_slash_vortex_attack_speed_+%_final	W5 skill-data	F7	
 gem	RageVortexAltX	unmodelled-skill | pob-skill-data		F7	
-gem	RaiseSpectre	unmodelled-gem | {}		F8	
-gem	RaiseSpectreAltX	unmodelled-gem | {}		F8	
 gem	RaiseZombieAltX	unmapped-stat | zombie_slam_area_of_effect_+%	W5 skill-data	F7	
 gem	RaiseZombieAltX	unmapped-stat | zombie_slam_cooldown_speed_+%	W5 skill-data	F7	
 gem	Reap	unmapped-stat | blood_scythe_cost_+%_final_per_charge	W5 skill-data	F7	
@@ -1130,7 +1083,6 @@ gem	ReaveAltX	unmapped-stat | display_reave_base_maximum_stacks	W5 skill-data	F7
 gem	ReaveAltX	unmapped-stat | reave_area_of_effect_+%_final_per_stage	W5 skill-data	F7	
 gem	ReaveAltX	unmapped-stat | skill_convert_%_physical_damage_to_random_element	W5 skill-data	F7	
 gem	ReaveAltX	unmodelled-skill | pob-skill-data		F7	
-gem	RejuvenationTotem	unmodelled-gem | {}		F8	
 gem	ScorchingRay	unmapped-stat | base_fire_damage_resistance_%	W5 skill-data	F7	
 gem	ScorchingRay	unmapped-stat | display_max_fire_beam_stacks	W5 skill-data	F7	
 gem	ScorchingRay	unmapped-stat | fire_beam_additional_stack_damage_+%_final	W5 skill-data	F7	
@@ -1170,9 +1122,7 @@ gem	ShatteringSteelAltX	unmapped-stat | steel_ammo_consumed_per_use	W5 skill-dat
 gem	ShatteringSteelAltX	unmodelled-skill | pob-skill-data		F7	
 gem	ShieldCharge	unmodelled-skill | full-dps-skill		F7	
 gem	ShieldCrush	unmodelled-skill | full-dps-skill		F7	
-gem	ShieldCrushAltX	unmodelled-gem | {}		F8	
 gem	ShieldCrushAltX	unmodelled-skill | full-dps-skill		F7	
-gem	ShieldOfLight	unmodelled-gem | {}		F8	
 gem	ShieldOfLight	unmodelled-skill | full-dps-skill		F7	
 gem	ShockNova	unmapped-stat | shock_maximum_magnitude_+	W5 skill-data	F7	
 gem	ShockwaveTotemAltX	unmapped-stat | nova_spells_cast_at_target_location	W5 skill-data	F7	
@@ -1210,7 +1160,6 @@ gem	Snipe	unmapped-stat | snipe_triggered_skill_ailment_damage_+%_final_per_stag
 gem	Snipe	unmapped-stat | snipe_triggered_skill_hit_damage_+%_final_per_stage	W5 skill-data	F7	
 gem	Snipe	unmodelled-skill | pob-skill-data		F7	
 gem	SomaticShell	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	SomaticShell	unmodelled-gem | {}		F8	
 gem	SomaticShell	unmodelled-item | ambiguous-base		F11	
 gem	SomaticShell	unmodelled-skill | full-dps-skill		F7	
 gem	SoulLink	unmodelled-gem | {}		F8	
@@ -1221,17 +1170,13 @@ gem	SparkAltY	unmodelled-skill | pob-skill-data		F7
 gem	SpectralHelix	unmapped-stat | spectral_helix_rotations_%	W5 skill-data	F7	
 gem	SpectralHelix	unmapped-stat | spectral_spiral_weapon_base_number_of_bounces	W5 skill-data	F7	
 gem	SpectralHelix	unmodelled-skill | pob-skill-data		F7	
-gem	SpectralHelixAltY	unmodelled-gem | {}		F8	
 gem	SpectralHelixAltY	unmodelled-skill | full-dps-skill		F7	
 gem	SpectralShieldThrow	unmodelled-skill | full-dps-skill		F7	
-gem	SpectralShieldThrowAltX	unmodelled-gem | {}		F8	
 gem	SpectralShieldThrowAltX	unmodelled-skill | full-dps-skill		F7	
-gem	SpectralShieldThrowAltY	unmodelled-gem | {}		F8	
 gem	SpectralShieldThrowAltY	unmodelled-skill | full-dps-skill		F7	
 gem	SpectralThrow	unmodelled-skill | pob-skill-data		F7	
 gem	SpectralThrowAltX	unmapped-stat | spectral_throw_projectile_deceleration_+%	W5 skill-data	F7	
 gem	SpectralThrowAltX	unmodelled-skill | pob-skill-data		F7	
-gem	SpectralThrowAltY	unmodelled-gem | {}		F8	
 gem	SpectralThrowAltY	unmodelled-skill | full-dps-skill		F7	
 gem	SpiritOffering	unmodelled-gem | {}		F8	
 gem	SplitArrowAltX	unmapped-stat | modifiers_to_number_of_projectiles_instead_apply_to_splitting	W5 skill-data	F7	
@@ -1244,9 +1189,7 @@ gem	SplittingSteelAltX	unmapped-stat | steel_ammo_consumed_per_use	W5 skill-data
 gem	StaticStrikeAltX	unmapped-stat | hit_and_ailment_damage_+%_final_per_gathering_lightning	W5 skill-data	F7	
 gem	StaticStrikeAltX	unmapped-stat | static_strike_maximum_gathering_lightning_stacks	W5 skill-data	F7	
 gem	StaticStrikeAltX	unmodelled-skill | pob-skill-data		F7	
-gem	StormBrand	unmodelled-gem | {}		F8	
 gem	StormBrand	unmodelled-skill | full-dps-skill		F7	
-gem	StormBrandAltX	unmodelled-gem | {}		F8	
 gem	StormBrandAltX	unmodelled-skill | full-dps-skill		F7	
 gem	StormBurst	unmapped-stat | display_storm_burst_jump_time_ms	W5 skill-data	F7	
 gem	StormBurst	unmapped-stat | storm_burst_new_damage_+%_final_per_remaining_teleport_zap	W5 skill-data	F7	
@@ -1275,7 +1218,6 @@ gem	Stormbind	unmapped-stat | rune_paint_area_of_effect_+%_final_per_rune_level	
 gem	Stormbind	unmapped-stat | rune_paint_damage_+%_final_per_rune_level	W5 skill-data	F7	
 gem	Stormbind	unmapped-stat | rune_paint_mana_spend_per_rune_upgrade	W5 skill-data	F7	
 gem	Stormbind	unmapped-stat | rune_paint_max_rune_level	W5 skill-data	F7	
-gem	Stormbind	unmodelled-gem | {}		F8	
 gem	Stormbind	unmodelled-skill | pob-skill-data		F7	
 gem	StormbindAltX	unmapped-stat | base_movement_velocity_+%	W5 skill-data	F7	
 gem	StormbindAltX	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
@@ -1283,7 +1225,6 @@ gem	StormbindAltX	unmapped-stat | rune_paint_area_of_effect_+%_final_per_rune_le
 gem	StormbindAltX	unmapped-stat | rune_paint_damage_+%_final_per_rune_level	W5 skill-data	F7	
 gem	StormbindAltX	unmapped-stat | rune_paint_mana_spend_per_rune_upgrade	W5 skill-data	F7	
 gem	StormbindAltX	unmapped-stat | rune_paint_max_rune_level	W5 skill-data	F7	
-gem	StormbindAltX	unmodelled-gem | {}		F8	
 gem	StormbindAltX	unmodelled-skill | pob-skill-data		F7	
 gem	StormblastMine	unmapped-stat | base_mine_detonation_time_ms	W5 skill-data	F7	
 gem	StormblastMine	unmapped-stat | base_mine_duration	W5 skill-data	F7	
@@ -1338,9 +1279,7 @@ gem	SunderAltY	unmodelled-skill | pob-skill-data		F7
 gem	Sweep	unmapped-stat | holy_sweep_hammerfall_damage_+%_final	W5 skill-data	F7	
 gem	Sweep	unmapped-stat | holy_sweep_number_of_holy_bolts_to_create	W5 skill-data	F7	
 gem	Sweep	unmodelled-skill | pob-skill-data		F7	
-gem	SweepAltX	unmodelled-gem | {}		F8	
 gem	SweepAltX	unmodelled-skill | full-dps-skill		F7	
-gem	Swordstorm	unmodelled-gem | {}		F8	
 gem	Swordstorm	unmodelled-skill | full-dps-skill		F7	
 gem	TectonicSlam	unmapped-stat | active_skill_area_of_effect_+%_final_per_endurance_charge	W5 skill-data	F7	
 gem	TectonicSlam	unmapped-stat | tectonic_slam_side_crack_additional_chance_%	W5 skill-data	F7	
@@ -1358,7 +1297,6 @@ gem	Thunderstorm	unmapped-stat | windstorm_storm_hit_damage_+%_final_on_detonati
 gem	Thunderstorm	unmapped-stat | windstorm_storm_limit	W5 skill-data	F7	
 gem	Thunderstorm	unmapped-stat | windstorm_storm_maximum_stages	W5 skill-data	F7	
 gem	Thunderstorm	unmapped-stat | windstorm_storm_perfect_timing_window_escape_time_ms	W5 skill-data	F7	
-gem	Thunderstorm	unmodelled-gem | {}		F8	
 gem	Thunderstorm	unmodelled-skill | full-dps-skill		F7	
 gem	Thunderstorm	unmodelled-skill | pob-skill-data		F7	
 gem	TornadoAltY	unmapped-stat | elemental_strike_physical_damage_%_to_convert	W5 skill-data	F7	
@@ -1371,10 +1309,8 @@ gem	ToxicRainAltY	unmapped-stat | toxic_rain_spores_apply_withered	W5 skill-data
 gem	ToxicRainAltY	unmodelled-skill | stacking-dot		F7	
 gem	Unearth	unmapped-stat | unearth_base_corpse_level	W5 skill-data	F7	
 gem	Unearth	unmodelled-skill | pob-skill-data		F7	
-gem	VaalAbsolution	unmodelled-gem | {}		F8	
 gem	VaalAbsolution	unmodelled-skill | full-dps-skill		F7	
 gem	VaalAbsolution	unmodelled-skill | minion-modifier		F7	
-gem	VaalAnimateWeapon	unmodelled-gem | {}		F8	
 gem	VaalArc	unmapped-stat | lightning_ailment_effect_+%	W5 skill-data	F7	
 gem	VaalArc	unmodelled-gem | {}		F8	
 gem	VaalArc	unmodelled-skill | pob-skill-data		F7	
@@ -1392,16 +1328,12 @@ gem	VaalBladeVortex	unmapped-stat | blade_vortex_hit_rate_+%_per_blade	W5 skill-
 gem	VaalBladeVortex	unmapped-stat | maximum_number_of_spinning_blades	W5 skill-data	F7	
 gem	VaalBladeVortex	unmapped-stat | skill_cannot_gain_repeat_bonuses	W5 skill-data	F7	
 gem	VaalBladeVortex	unmapped-stat | vaal_blade_vortex_has_10_spinning_blades	W5 skill-data	F7	
-gem	VaalBladeVortex	unmodelled-gem | {}		F8	
 gem	VaalBladeVortex	unmodelled-skill | pob-skill-data		F7	
 gem	VaalBlight	unmapped-stat | base_movement_velocity_+%	W5 skill-data	F7	
 gem	VaalBlight	unmapped-stat | hinder_enemy_chaos_damage_taken_+%	W5 skill-data	F7	
 gem	VaalBlight	unmodelled-skill | pob-skill-data		F7	
-gem	VaalBreach	unmodelled-gem | {}		F8	
 gem	VaalBurningArrow	unmapped-stat | vaal_burning_arrow_explode_on_hit	W5 skill-data	F7	
-gem	VaalBurningArrow	unmodelled-gem | {}		F8	
 gem	VaalCausticArrow	unmapped-stat | vaal_caustic_arrow_ground_art_variation	W5 skill-data	F7	
-gem	VaalCausticArrow	unmodelled-gem | {}		F8	
 gem	VaalCausticArrow	unmodelled-skill | pob-skill-data		F7	
 gem	VaalClarity	unmodelled-gem | {}		F8	
 gem	VaalCleave	unmapped-stat | active_skill_merged_damage_+%_final_while_dual_wielding	W5 skill-data	F7	
@@ -1414,31 +1346,25 @@ gem	VaalColdSnap	unmapped-stat | active_skill_base_tertiary_area_of_effect_radiu
 gem	VaalColdSnap	unmapped-stat | active_skill_tertiary_area_of_effect_description_mode	W5 skill-data	F7	
 gem	VaalColdSnap	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
 gem	VaalColdSnap	unmodelled-gem | {}		F8	
-gem	VaalCyclone	unmodelled-gem | {}		F8	
 gem	VaalDetonateDead	unmapped-stat | corpse_explosion_monster_life_permillage_fire	W5 skill-data	F7	
 gem	VaalDetonateDead	unmodelled-skill | pob-skill-data		F7	
-gem	VaalDomination	unmodelled-gem | {}		F8	
 gem	VaalDomination	unmodelled-skill | full-dps-skill		F7	
 gem	VaalDoubleStrike	unmapped-stat | number_of_monsters_to_summon	W5 skill-data	F7	
-gem	VaalDoubleStrike	unmodelled-gem | {}		F8	
 gem	VaalDoubleStrike	unmodelled-skill | pob-skill-data		F7	
 gem	VaalEarthquake	unmapped-stat | quake_slam_fully_charged_explosion_damage_+%_final	W5 skill-data	F7	
 gem	VaalEarthquake	unmodelled-skill | pob-skill-data		F7	
 gem	VaalFireball	unmapped-stat | base_number_of_projectiles_in_spiral_nova	W5 skill-data	F7	
-gem	VaalFireball	unmodelled-gem | {}		F8	
 gem	VaalFirestorm	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
 gem	VaalFirestorm	unmapped-stat | fire_storm_fireball_delay_ms	W5 skill-data	F7	
 gem	VaalFirestorm	unmapped-stat | firestorm_initial_impact_area_of_effect_+%_final	W5 skill-data	F7	
 gem	VaalFirestorm	unmapped-stat | firestorm_initial_impact_damage_+%_final	W5 skill-data	F7	
 gem	VaalFirestorm	unmapped-stat | vaal_firestorm_gem_explosion_area_of_effect_+%_final	W5 skill-data	F7	
-gem	VaalFirestorm	unmodelled-gem | {}		F8	
 gem	VaalFirestorm	unmodelled-skill | pob-skill-data		F7	
 gem	VaalFlameblast	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
 gem	VaalFlameblast	unmapped-stat | charged_blast_spell_damage_+%_final_per_stack	W5 skill-data	F7	
 gem	VaalFlameblast	unmapped-stat | flameblast_ailment_damage_+%_final_per_stack	W5 skill-data	F7	
 gem	VaalFlameblast	unmapped-stat | flameblast_maximum_stages	W5 skill-data	F7	
 gem	VaalFlameblast	unmapped-stat | vaal_flameblast_radius_+_per_stage	W5 skill-data	F7	
-gem	VaalFlameblast	unmodelled-gem | {}		F8	
 gem	VaalFlameblast	unmodelled-skill | pob-skill-data		F7	
 gem	VaalFlickerStrike	unmapped-stat | add_frenzy_charge_on_skill_hit_%	W6 pob-none	GC:add_frenzy_charge_on_skill_hit_%	
 gem	VaalFlickerStrike	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
@@ -1453,12 +1379,10 @@ gem	VaalGlacialHammer	unmapped-stat | glacial_hammer_third_hit_freeze_as_though_
 gem	VaalGlacialHammer	unmodelled-gem | {}		F8	
 gem	VaalGrace	unmapped-stat | damage_taken_from_suppressed_hits_is_unlucky	W5 skill-data	F7	
 gem	VaalGroundSlam	unmapped-stat | vaal_skill_exertable	W5 skill-data	F7	
-gem	VaalGroundSlam	unmodelled-gem | {}		F8	
 gem	VaalGroundSlam	unmodelled-skill | pob-skill-data		F7	
 gem	VaalIceShot	unmapped-stat | active_skill_chill_as_though_damage_+%_final	W5 skill-data	F7	
 gem	VaalIceShot	unmapped-stat | maximum_number_of_vaal_ice_shot_mirages	W5 skill-data	F7	
 gem	VaalIceShot	unmapped-stat | vaal_ice_shot_modifiers_to_projectile_count_do_not_apply_to_mirages	W5 skill-data	F7	
-gem	VaalIceShot	unmodelled-gem | {}		F8	
 gem	VaalIceShot	unmodelled-skill | pob-skill-data		F7	
 gem	VaalImmortalCall	unmodelled-gem | {}		F8	
 gem	VaalImpurityOfFire	unmodelled-gem | {}		F8	
@@ -1469,29 +1393,22 @@ gem	VaalLightningArrow	unmapped-stat | base_skill_show_average_damage_instead_of
 gem	VaalLightningArrow	unmapped-stat | projectiles_barrage	W5 skill-data	F7	
 gem	VaalLightningArrow	unmapped-stat | vaal_lightning_arrow_fork_and_chain_modifiers_apply_to_number_of_redirects	W5 skill-data	F7	
 gem	VaalLightningArrow	unmapped-stat | vaal_lightning_arrow_number_of_redirects	W5 skill-data	F7	
-gem	VaalLightningArrow	unmodelled-gem | {}		F8	
 gem	VaalLightningArrow	unmodelled-skill | pob-skill-data		F7	
 gem	VaalLightningStrike	unmapped-stat | active_skill_hit_ailment_damage_with_projectile_+%_final	W5 skill-data	F7	
-gem	VaalLightningStrike	unmodelled-gem | {}		F8	
 gem	VaalLightningStrike	unmodelled-skill | pob-skill-data		F7	
 gem	VaalLightningStrike	unmodelled-skill | several-stat-sets		F7	
 gem	VaalLightningTrap	unmapped-stat | lightning_trap_projectiles_leave_shocking_ground	W5 skill-data	F7	
 gem	VaalLightningTrap	unmapped-stat | shock_effect_+%	W5 skill-data	F7	
 gem	VaalLightningTrap	unmapped-stat | shocked_ground_base_magnitude_override	W5 skill-data	F7	
-gem	VaalLightningTrap	unmodelled-gem | {}		F8	
 gem	VaalLightningTrap	unmodelled-skill | pob-skill-data		F7	
 gem	VaalLightningWarpInstant	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
-gem	VaalLightningWarpInstant	unmodelled-gem | {}		F8	
 gem	VaalMoltenStrike	unmapped-stat | active_skill_hit_ailment_damage_with_projectile_+%_final	W5 skill-data	F7	
-gem	VaalMoltenStrike	unmodelled-gem | {}		F8	
 gem	VaalMoltenStrike	unmodelled-skill | pob-skill-data		F7	
 gem	VaalPowerSiphon	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	VaalPowerSiphon	unmodelled-gem | {}		F8	
 gem	VaalPowerSiphon	unmodelled-item | ambiguous-base		F11	
 gem	VaalPowerSiphon	unmodelled-skill | full-dps-skill		F7	
 gem	VaalRainOfArrows	unmapped-stat | global_maim_on_hit	W5 skill-data	F7	
 gem	VaalRainOfArrows	unmapped-stat | rain_of_arrows_additional_sequences	W5 skill-data	F7	
-gem	VaalRainOfArrows	unmodelled-gem | {}		F8	
 gem	VaalReap	unmapped-stat | blood_scythe_cost_+%_final_per_charge	W5 skill-data	F7	
 gem	VaalReap	unmapped-stat | blood_scythe_damage_+%_final_per_charge	W5 skill-data	F7	
 gem	VaalReap	unmapped-stat | vaal_reap_additional_maximum_blood_charges	W5 skill-data	F7	
@@ -1503,17 +1420,13 @@ gem	VaalReave	unmapped-stat | reave_additional_max_stacks	W5 skill-data	F7
 gem	VaalReave	unmapped-stat | reave_additional_starting_stacks	W5 skill-data	F7	
 gem	VaalReave	unmapped-stat | reave_area_of_effect_+%_final_per_stage	W5 skill-data	F7	
 gem	VaalReave	unmapped-stat | reave_rotation_on_repeat	W5 skill-data	F7	
-gem	VaalReave	unmodelled-gem | {}		F8	
 gem	VaalReave	unmodelled-skill | pob-skill-data		F7	
 gem	VaalRejuvenationTotem	unmodelled-gem | {}		F8	
 gem	VaalSmite	unmodelled-skill | vaal-smite-over-smite		F7	
 gem	VaalSpark	unmapped-stat | base_number_of_projectiles_in_spiral_nova	W5 skill-data	F7	
-gem	VaalSpark	unmodelled-gem | {}		F8	
 gem	VaalSpectralThrow	unmapped-stat | base_number_of_projectiles_in_spiral_nova	W5 skill-data	F7	
-gem	VaalSpectralThrow	unmodelled-gem | {}		F8	
 gem	VaalSpectralThrow	unmodelled-skill | pob-skill-data		F7	
 gem	VaalStormCall	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
-gem	VaalStormCall	unmodelled-gem | {}		F8	
 gem	VaalVenomGyre	unmapped-stat | active_skill_returning_projectile_damage_+%_final	W5 skill-data	F7	
 gem	VaalVenomGyre	unmapped-stat | maximum_number_of_snapping_adder_projectiles	W5 skill-data	F7	
 gem	VaalVenomGyre	unmapped-stat | projectile_speed_variation_+%	W5 skill-data	F7	
@@ -1522,10 +1435,8 @@ gem	VaalVenomGyre	unmapped-stat | snapping_adder_%_chance_to_retain_projectile_o
 gem	VaalVenomGyre	unmapped-stat | snapping_adder_maximum_projectiles_released	W5 skill-data	F7	
 gem	VaalVenomGyre	unmapped-stat | vaal_venom_gyre_capture_x_projectiles_per_second	W5 skill-data	F7	
 gem	VaalVenomGyre	unmapped-stat | vaal_venom_gyre_instantly_capture_maximum_projectiles	W5 skill-data	F7	
-gem	VaalVenomGyre	unmodelled-gem | {}		F8	
 gem	VaalVenomGyre	unmodelled-skill | pob-skill-data		F7	
 gem	VaalVolcanicFissure	unmapped-stat | active_skill_hit_ailment_damage_with_projectile_+%_final	W5 skill-data	F7	
-gem	VaalVolcanicFissure	unmodelled-gem | {}		F8	
 gem	VaalVolcanicFissure	unmodelled-skill | pob-skill-data		F7	
 gem	VaalVolcanicFissure	unmodelled-skill | several-stat-sets		F7	
 gem	VampiricLink	unmodelled-gem | {}		F8	
@@ -1537,7 +1448,6 @@ gem	VenomGyre	unmapped-stat | projectile_speed_variation_+%	W5 skill-data	F7
 gem	VenomGyre	unmapped-stat | snapping_adder_%_chance_to_retain_projectile_on_release	W5 skill-data	F7	
 gem	VenomGyre	unmapped-stat | snapping_adder_maximum_projectiles_released	W5 skill-data	F7	
 gem	VenomGyre	unmodelled-skill | pob-skill-data		F7	
-gem	VigilantStrike	unmodelled-gem | {}		F8	
 gem	VigilantStrike	unmodelled-skill | full-dps-skill		F7	
 gem	ViperStrike	unmapped-stat | poison_duration_is_skill_duration	W5 skill-data	F7	
 gem	ViperStrike	unmapped-stat | viper_strike_dual_wield_attack_speed_+%_final	W5 skill-data	F7	
@@ -1577,7 +1487,6 @@ gem	VoltaxicBurst	unmodelled-skill | pob-skill-data		F7
 gem	VortexAltX	unmapped-stat | active_skill_area_of_effect_+%_final_when_cast_on_frostbolt	W5 skill-data	F7	
 gem	VortexAltX	unmapped-stat | active_skill_if_used_through_frostbolt_damage_+%_final	W5 skill-data	F7	
 gem	VortexAltX	unmodelled-skill | pob-skill-data		F7	
-gem	WallOfForce	unmodelled-gem | {}		F8	
 gem	WarlordsMark	unmodelled-gem | {}		F8	
 gem	WaveOfConviction	unmapped-stat | purge_expose_resist_%_matching_highest_element_damage	W5 skill-data	F7	
 gem	WaveOfConviction	unmodelled-skill | pob-skill-data		F7	
@@ -1600,303 +1509,41 @@ gem	WintertideBrand	unmapped-stat | winter_brand_max_number_of_stages	W5 skill-d
 gem	WintertideBrand	unmodelled-skill | guaranteed-chill		F7	
 gem-other-nofull	AlchemistsMark	unmodelled-gem | {}		F1	
 gem-other-nofull	Ambush	unmodelled-gem | {}		F1	
-gem-other-nofull	AnimateWeaponAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ArcAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ArcAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	ArcaneCloak	unmodelled-gem | {}		F1	
 gem-other-nofull	ArcaneLink	unmodelled-gem | {}		F1	
-gem-other-nofull	ArmageddonBrandAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ArmageddonBrandAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	ArtilleryBallista	unmodelled-gem | {}		F1	
-gem-other-nofull	ArtilleryBallistaAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ArtilleryBallistaAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	BallLightning	unmodelled-gem | {}		F1	
-gem-other-nofull	BallLightningAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BallLightningAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	Bane	unmodelled-gem | {}		F1	
-gem-other-nofull	BaneAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Barrage	unmodelled-gem | {}		F1	
-gem-other-nofull	BarrageAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BearTrapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BladeBlast	unmodelled-gem | {}		F1	
-gem-other-nofull	BladeBlastAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BladeBlastAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	BladeFlurry	unmodelled-gem | {}		F1	
-gem-other-nofull	BladeFlurryAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BladeTrap	unmodelled-gem | {}		F1	
-gem-other-nofull	BladeTrapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BladeTrapAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	BladeVortex	unmodelled-gem | {}		F1	
-gem-other-nofull	BladeVortexAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Bladefall	unmodelled-gem | {}		F1	
-gem-other-nofull	BladefallAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BladefallAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	BladefallAltZ	unmodelled-gem | {}		F1	
 gem-other-nofull	Bladestorm	unmodelled-gem | {}		F1	
 gem-other-nofull	BladestormAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BlastRainAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BlazingSalvo	unmodelled-gem | {}		F1	
-gem-other-nofull	BlightAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BlightAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	BlinkArrow	unmodelled-gem | {}		F1	
-gem-other-nofull	BlinkArrowAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BlinkArrowAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	Bodyswap	unmodelled-gem | {}		F1	
-gem-other-nofull	BodyswapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Boneshatter	unmodelled-gem | {}		F1	
-gem-other-nofull	BoneshatterAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BoneshatterAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	BrandRecall	unmodelled-gem | {}		F1	
-gem-other-nofull	BurningArrowAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	CausticArrow	unmodelled-gem | {}		F1	
-gem-other-nofull	CausticArrowAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	ChainHook	unmodelled-gem | {}		F1	
-gem-other-nofull	ChainHookAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	ChainHookAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	ChargedDash	unmodelled-gem | {}		F1	
-gem-other-nofull	ChargedDashAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Cleave	unmodelled-gem | {}		F1	
 gem-other-nofull	CleaveAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	CobraLash	unmodelled-gem | {}		F1	
 gem-other-nofull	ColdSnap	unmodelled-gem | {}		F1	
-gem-other-nofull	ColdSnapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Conflagration	unmodelled-gem | {}		F1	
-gem-other-nofull	ConsecratedPath	unmodelled-gem | {}		F1	
-gem-other-nofull	ConsecratedPathAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ContagionAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ContagionAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	ConversionTrap	unmodelled-gem | {}		F1	
-gem-other-nofull	CorruptingFever	unmodelled-gem | {}		F1	
-gem-other-nofull	CracklingLance	unmodelled-gem | {}		F1	
-gem-other-nofull	CracklingLanceAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	CracklingLanceAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	CreepingFrost	unmodelled-gem | {}		F1	
-gem-other-nofull	CreepingFrostAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	CremationAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	CremationAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	CrushingFist	unmodelled-gem | {}		F1	
-gem-other-nofull	CycloneAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	DarkPactAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	DecoyTotem	unmodelled-gem | {}		F1	
 gem-other-nofull	DestructiveLink	unmodelled-gem | {}		F1	
-gem-other-nofull	DetonateDeadAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	DetonateDeadAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	DevouringTotem	unmodelled-gem | {}		F1	
-gem-other-nofull	Discharge	unmodelled-gem | {}		F1	
-gem-other-nofull	DischargeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	DivineBlast	unmodelled-gem | {}		F1	
-gem-other-nofull	DivineBlastAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	DivineIreAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	DivineIreAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	DivineRetribution	unmodelled-gem | {}		F1	
-gem-other-nofull	DoubleStrikeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	DoubleStrikeAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	DreadBanner	unmodelled-gem | {}		F1	
-gem-other-nofull	DualStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	DualStrikeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	EarthquakeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	EarthshatterAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	EarthshatterAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	ElementalHit	unmodelled-gem | {}		F1	
 gem-other-nofull	EnergyBlade	unmodelled-gem | {}		F1	
-gem-other-nofull	EssenceDrainAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	EssenceDrainAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	EtherealKnives	unmodelled-gem | {}		F1	
-gem-other-nofull	EtherealKnivesAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	EtherealKnivesAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	Eviscerate	unmodelled-gem | {}		F1	
-gem-other-nofull	ExplosiveArrow	unmodelled-gem | {}		F1	
-gem-other-nofull	ExplosiveConcoction	unmodelled-gem | {}		F1	
-gem-other-nofull	ExplosiveConcoctionAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ExplosiveTrap	unmodelled-gem | {}		F1	
-gem-other-nofull	ExplosiveTrapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ExplosiveTrapAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	Exsanguinate	unmodelled-gem | {}		F1	
-gem-other-nofull	ExsanguinateAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	EyeOfWinter	unmodelled-gem | {}		F1	
-gem-other-nofull	EyeOfWinterAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	EyeOfWinterAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	FireTrapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	FireballAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Firestorm	unmodelled-gem | {}		F1	
-gem-other-nofull	FirestormAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	FirestormAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	FlameDashAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	FlameLink	unmodelled-gem | {}		F1	
-gem-other-nofull	FlameSurgeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Flameblast	unmodelled-gem | {}		F1	
-gem-other-nofull	FlameblastAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	FlameblastAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	FlamethrowerTrap	unmodelled-gem | {}		F1	
-gem-other-nofull	FlamethrowerTrapAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	FlickerStrikeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	FrenzyAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	FrostBlades	unmodelled-gem | {}		F1	
-gem-other-nofull	FrostBladesAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	FrostBolt	unmodelled-gem | {}		F1	
-gem-other-nofull	FrostBombAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	FrostBombAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	FrostWall	unmodelled-gem | {}		F1	
-gem-other-nofull	FrozenLegion	unmodelled-gem | {}		F1	
-gem-other-nofull	FrozenLegionAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	GalvanicArrow	unmodelled-gem | {}		F1	
-gem-other-nofull	GalvanicArrowAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	GalvanicArrowAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	GalvanicField	unmodelled-gem | {}		F1	
 gem-other-nofull	GalvanicFieldAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	GlacialCascade	unmodelled-gem | {}		F1	
-gem-other-nofull	GlacialCascadeAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	GlacialHammer	unmodelled-gem | {}		F1	
-gem-other-nofull	GlacialHammerAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	GlacialShieldSwipe	unmodelled-gem | {}		F1	
-gem-other-nofull	GroundSlamAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	HeavyStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	HeavyStrikeAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	HeraldOfAgony	unmodelled-gem | {}		F1	
-gem-other-nofull	Hexblast	unmodelled-gem | {}		F1	
-gem-other-nofull	HexblastAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	HexblastAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	HolyFlameTotemAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	HolyHammers	unmodelled-gem | {}		F1	
-gem-other-nofull	HolyHammersAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	Hydrosphere	unmodelled-gem | {}		F1	
-gem-other-nofull	IceCrash	unmodelled-gem | {}		F1	
-gem-other-nofull	IceCrashAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	IceNovaAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	IceNovaAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	IceShot	unmodelled-gem | {}		F1	
-gem-other-nofull	IceShotAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	IceSpearAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	IceTrap	unmodelled-gem | {}		F1	
-gem-other-nofull	IceTrapAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	IcicleMine	unmodelled-gem | {}		F1	
 gem-other-nofull	IcicleMineAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	IcicleMineAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	Incinerate	unmodelled-gem | {}		F1	
-gem-other-nofull	IncinerateAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	IncinerateAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	InfernalBlow	unmodelled-gem | {}		F1	
-gem-other-nofull	InfernalBlowAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	IntuitiveLink	unmodelled-gem | {}		F1	
-gem-other-nofull	KineticBlastAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	KineticBolt	unmodelled-gem | {}		F1	
-gem-other-nofull	KineticBoltAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	KineticFusillade	unmodelled-gem | {}		F1	
-gem-other-nofull	KineticFusilladeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	KineticRain	unmodelled-gem | {}		F1	
-gem-other-nofull	KineticRainAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Lacerate	unmodelled-gem | {}		F1	
-gem-other-nofull	LacerateAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	LacerateAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	LancingSteel	unmodelled-gem | {}		F1	
-gem-other-nofull	LancingSteelAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	LeapSlamAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningArrow	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningArrowAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningConduit	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningConduitAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningSpireTrap	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningSpireTrapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningSpireTrapAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningStrikeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningTendrils	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningTendrilsAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	LightningTendrilsAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningTrap	unmodelled-gem | {}		F1	
-gem-other-nofull	LightningTrapAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	ManaInfusedStaff	unmodelled-gem | {}		F1	
-gem-other-nofull	Manabond	unmodelled-gem | {}		F1	
-gem-other-nofull	MirrorArrow	unmodelled-gem | {}		F1	
-gem-other-nofull	MirrorArrowAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	MirrorArrowAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	MoltenStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	MoltenStrikeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	OrbOfStormsAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	PactOfBeidat	unmodelled-gem | {}		F1	
-gem-other-nofull	PactOfGhorr	unmodelled-gem | {}		F1	
-gem-other-nofull	PactOfKtash	unmodelled-gem | {}		F1	
-gem-other-nofull	PactOfLycia	unmodelled-gem | {}		F1	
-gem-other-nofull	PenanceBrandAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	PenanceBrandAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	Perforate	unmodelled-gem | {}		F1	
-gem-other-nofull	PerforateAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	PerforateAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	PestilentStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	PoisonousConcoction	unmodelled-gem | {}		F1	
-gem-other-nofull	PowerSiphonAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	ProtectiveLink	unmodelled-gem | {}		F1	
-gem-other-nofull	Puncture	unmodelled-gem | {}		F1	
-gem-other-nofull	PunctureAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	PurifyingFlame	unmodelled-gem | {}		F1	
-gem-other-nofull	PurifyingFlameAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	PyroclastMine	unmodelled-gem | {}		F1	
-gem-other-nofull	QuickstepHardMode	unmodelled-gem | {}		F1	
-gem-other-nofull	RageVortex	unmodelled-gem | {}		F1	
-gem-other-nofull	RageVortexAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	RainOfArrowsAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	RainOfArrowsAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	RaiseSpectre	unmodelled-gem | {}		F1	
-gem-other-nofull	RaiseSpectreAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Reap	unmodelled-gem | {}		F1	
-gem-other-nofull	ReapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Reave	unmodelled-gem | {}		F1	
-gem-other-nofull	ReaveAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	RejuvenationTotem	unmodelled-gem | {}		F1	
-gem-other-nofull	ScorchingRayAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ScourgeArrow	unmodelled-gem | {}		F1	
-gem-other-nofull	ScourgeArrowAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SearingBondAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SeismicTrap	unmodelled-gem | {}		F1	
-gem-other-nofull	SeismicTrapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ShatteringSteel	unmodelled-gem | {}		F1	
 gem-other-nofull	ShatteringSteelAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ShieldCrushAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ShieldOfLight	unmodelled-gem | {}		F1	
 gem-other-nofull	ShockNova	unmodelled-gem | {}		F1	
-gem-other-nofull	ShockNovaAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ShockwaveTotem	unmodelled-gem | {}		F1	
-gem-other-nofull	ShockwaveTotemAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ShrapnelBallista	unmodelled-gem | {}		F1	
-gem-other-nofull	ShrapnelBallistaAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SiegeBallista	unmodelled-gem | {}		F1	
-gem-other-nofull	SiegeBallistaAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SiegeBallistaAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	SiphoningTrap	unmodelled-gem | {}		F1	
 gem-other-nofull	SiphoningTrapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SmiteAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	SmokeMine	unmodelled-gem | {}		F1	
 gem-other-nofull	Snipe	unmodelled-gem | {}		F1	
-gem-other-nofull	SomaticShell	unmodelled-gem | {}		F1	
 gem-other-nofull	SoulLink	unmodelled-gem | {}		F1	
-gem-other-nofull	Soulrend	unmodelled-gem | {}		F1	
-gem-other-nofull	SoulrendAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SoulrendAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	SparkAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SparkAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	SpectralHelix	unmodelled-gem | {}		F1	
-gem-other-nofull	SpectralHelixAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	SpectralShieldThrowAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SpectralShieldThrowAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	SpectralThrow	unmodelled-gem | {}		F1	
-gem-other-nofull	SpectralThrowAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SpectralThrowAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	SpiritOffering	unmodelled-gem | {}		F1	
-gem-other-nofull	SplitArrow	unmodelled-gem | {}		F1	
-gem-other-nofull	SplitArrowAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SplittingSteel	unmodelled-gem | {}		F1	
-gem-other-nofull	SplittingSteelAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	StaticStrikeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	StormBrand	unmodelled-gem | {}		F1	
-gem-other-nofull	StormBrandAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	StormBurst	unmodelled-gem | {}		F1	
-gem-other-nofull	StormBurstAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	StormCall	unmodelled-gem | {}		F1	
-gem-other-nofull	StormCallAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	StormRainAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	StormRainAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	Stormbind	unmodelled-gem | {}		F1	
-gem-other-nofull	StormbindAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	StormblastMine	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonCarrionGolemAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonCarrionGolemAltY	unmodelled-gem | {}		F1	
@@ -1912,83 +1559,24 @@ gem-other-nofull	SummonReaper	unmodelled-gem | {}		F1
 gem-other-nofull	SummonReaperAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonReaperAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonStoneGolemAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SunderAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SunderAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	Sweep	unmodelled-gem | {}		F1	
-gem-other-nofull	SweepAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	Swordstorm	unmodelled-gem | {}		F1	
-gem-other-nofull	TectonicSlam	unmodelled-gem | {}		F1	
-gem-other-nofull	TectonicSlamAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	TemporalRift	unmodelled-gem | {}		F1	
-gem-other-nofull	Thunderstorm	unmodelled-gem | {}		F1	
-gem-other-nofull	TornadoAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	TornadoShot	unmodelled-gem | {}		F1	
-gem-other-nofull	TornadoShotAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ToxicRainAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	ToxicRainAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	Unearth	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalAbsolution	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalAnimateWeapon	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalArc	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalArcticArmour	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalBladeFlurry	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalBladeVortex	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalBreach	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalBurningArrow	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalCausticArrow	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalClarity	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalCleave	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalColdSnap	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalCyclone	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalDomination	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalDoubleStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalFireball	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalFirestorm	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalFlameblast	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalGlacialHammer	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalGrace	unmapped-stat | damage_taken_from_suppressed_hits_is_unlucky	W5 skill-data	F7	
-gem-other-nofull	VaalGroundSlam	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalIceShot	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalImmortalCall	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalImpurityOfFire	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalImpurityOfIce	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalImpurityOfLightning	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalLightningArrow	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalLightningStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalLightningTrap	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalLightningWarpInstant	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalMoltenStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalPowerSiphon	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalRainOfArrows	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalReap	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalReave	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalRejuvenationTotem	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalSpark	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalSpectralThrow	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalStormCall	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalVenomGyre	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalVolcanicFissure	unmodelled-gem | {}		F1	
 gem-other-nofull	VampiricLink	unmodelled-gem | {}		F1	
 gem-other-nofull	VengefulCry	unmodelled-gem | {}		F1	
-gem-other-nofull	VenomGyre	unmodelled-gem | {}		F1	
-gem-other-nofull	VigilantStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	ViperStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	ViperStrikeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	VoidSphere	unmodelled-gem | {}		F1	
-gem-other-nofull	VoidSphereAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	VolatileDeadAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	VolatileDeadAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	VolcanicFissure	unmodelled-gem | {}		F1	
-gem-other-nofull	VolcanicFissureAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	VoltaxicBurst	unmodelled-gem | {}		F1	
-gem-other-nofull	Vortex	unmodelled-gem | {}		F1	
-gem-other-nofull	VortexAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	WallOfForce	unmodelled-gem | {}		F1	
 gem-other-nofull	WarlordsMark	unmodelled-gem | {}		F1	
-gem-other-nofull	WaveOfConvictionAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	WildStrike	unmodelled-gem | {}		F1	
-gem-other-nofull	WildStrikeAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	WinterOrb	unmodelled-gem | {}		F1	
 gem-other-nofull	WintertideBrand	unmodelled-gem | {}		F1	
 mod	Crude Bow	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
 mod	Crude Bow	unmodelled-item | ambiguous-base		F11	
@@ -10446,7 +10034,6 @@ support	SupportSacrifice	unmapped-stat | support_sacrifice_sacrifice_%_of_curren
 support	SupportSadism	unmapped-stat | support_faster_ailments_ailment_duration_+%_final	W5 skill-data	F6	
 support	SupportScornfulHerald	unmodelled-gem | {}		F6	
 support	SupportSecondWind	unmapped-stat | support_added_cooldown_count_if_not_instant	W5 skill-data	F6	
-support	SupportShockwave	unmodelled-gem | {}		F6	
 support	SupportShockwave	unmodelled-skill | full-dps-skill		F6	
 support	SupportSlowerProjectiles	unmapped-stat | support_slower_projectiles_damage_+%_final	W5 skill-data	F6	
 support	SupportSlowerProjectiles	unmapped-stat | support_slower_projectiles_projectile_speed_+%_final	W5 skill-data	F6	

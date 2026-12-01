@@ -576,9 +576,12 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("AnimateGuardian", Kind::Inert),
     ("AnimateGuardianAltX", Kind::Inert),
     ("AnimateWeapon", Kind::Inert),
+    ("AnimateWeaponAltX", Kind::Inert),
     ("AnimateWeaponAltY", Kind::Inert),
     // P6-8a: Cast On Critical Strike's second spell
     ("Arc", Kind::Inert),
+    ("ArcAltX", Kind::Inert),
+    ("ArcAltY", Kind::Inert),
     (
         "ArcticArmour",
         Kind::Buff {
@@ -631,6 +634,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // `SelfCritMultiplier` BASE on the enemy, which a hit adds to its crit
     // chance's base and its extra damage (`CalcOffence.lua` 3015, 3125): the
     // character's sums, as Despair's added damage.
+    ("ArmageddonBrandAltX", Kind::Inert),
+    ("ArmageddonBrandAltY", Kind::Inert),
+    ("ArtilleryBallista", Kind::Inert),
+    ("ArtilleryBallistaAltX", Kind::Inert),
+    ("ArtilleryBallistaAltY", Kind::Inert),
     (
         "AssassinsMark",
         Kind::Curse {
@@ -658,6 +666,13 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // per 5 warcry power up to 25 (`CritChance` BASE, `div = 100`, a
     // `Warcry` effect). Its exerted attacks (the skill's own stat, not
     // global) trigger the spells it supports, which no slice field reads.
+    ("BallLightning", Kind::Inert),
+    ("BallLightningAltX", Kind::Inert),
+    ("BallLightningAltY", Kind::Inert),
+    ("Bane", Kind::Inert),
+    ("BaneAltX", Kind::Inert),
+    ("Barrage", Kind::Inert),
+    ("BarrageAltX", Kind::Inert),
     (
         "BattlemagesCry",
         Kind::Warcry {
@@ -700,6 +715,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // P6-11dt: Berserk's buff (`act_str.lua` 934): `RageEffect` INC, a
     // `GlobalEffect` buff marked unscalable, read by the rage
     // (`poe1::stacks`). Its minimum rage and rage loss PoB does not map.
+    ("BearTrapAltX", Kind::Inert),
     (
         "Berserk",
         Kind::Buff {
@@ -720,14 +736,35 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("BladeBlast", Kind::Inert),
+    ("BladeBlastAltX", Kind::Inert),
+    ("BladeBlastAltY", Kind::Inert),
+    ("BladeFlurry", Kind::Inert),
+    ("BladeFlurryAltX", Kind::Inert),
+    ("BladeTrap", Kind::Inert),
+    ("BladeTrapAltX", Kind::Inert),
+    ("BladeTrapAltY", Kind::Inert),
+    ("BladeVortex", Kind::Inert),
+    ("BladeVortexAltX", Kind::Inert),
+    ("Bladefall", Kind::Inert),
+    ("BladefallAltX", Kind::Inert),
+    ("BladefallAltY", Kind::Inert),
+    ("BladefallAltZ", Kind::Inert),
     ("BlastRain", Kind::Inert),
     // P6-11fr: the base skills a Vaal gem also grants, with no global
     // effect in PoB (Blight, Earthquake); Flicker Strike's buff below.
+    ("BlastRainAltX", Kind::Inert),
+    ("BlazingSalvo", Kind::Inert),
     ("Blight", Kind::Inert),
     // P6-11dw: Blood and Sand (`act_str.lua` 1227): melee skills' more area
     // damage in each stance (`Damage` MORE with `ModFlag.Area` and the
     // `Melee` skill type, the stance PoB's `effectCond`); their area of
     // effect reaches no slice field. Its reservation is the skill's.
+    ("BlightAltX", Kind::Inert),
+    ("BlightAltY", Kind::Inert),
+    ("BlinkArrow", Kind::Inert),
+    ("BlinkArrowAltX", Kind::Inert),
+    ("BlinkArrowAltY", Kind::Inert),
     (
         "BloodAndSand",
         Kind::Buff {
@@ -821,6 +858,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // Open items S3, part 7: a skill an item grants and triggers (PoB's
     // export: no global effect).
+    ("Bodyswap", Kind::Inert),
+    ("BodyswapAltX", Kind::Inert),
     ("BoneNova", Kind::Inert),
     // Bone Offering (P6-9e): its buff goes to minions alone (`buffNotPlayer`).
     (
@@ -849,8 +888,17 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // Open items S3: Arcanist Brand: no global effect in PoB's data
     // (`act_int.lua` 545, its base mod the skill's own `debuff`); the spells
     // it triggers read its activation in its own context (`poe1::triggers`).
+    ("Boneshatter", Kind::Inert),
+    ("BoneshatterAltX", Kind::Inert),
+    ("BoneshatterAltY", Kind::Inert),
     ("BrandSupport", Kind::Inert),
     ("BurningArrow", Kind::Inert),
+    ("BurningArrowAltX", Kind::Inert),
+    ("CausticArrow", Kind::Inert),
+    ("CausticArrowAltX", Kind::Inert),
+    ("ChainHookAltX", Kind::Inert),
+    ("ChargedDash", Kind::Inert),
+    ("ChargedDashAltX", Kind::Inert),
     (
         "Clarity",
         Kind::Buff {
@@ -868,6 +916,9 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("Cleave", Kind::Inert),
+    ("CobraLash", Kind::Inert),
+    ("ColdSnapAltX", Kind::Inert),
     ("Combust", Kind::Inert),
     (
         "Conductivity",
@@ -895,9 +946,15 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("Conflagration", Kind::Inert),
+    ("ConsecratedPath", Kind::Inert),
+    ("ConsecratedPathAltX", Kind::Inert),
     ("Contagion", Kind::Inert),
     // Convocation's buff goes to minions only (`buffNotPlayer`,
     // `Data/Skills/other.lua` 907): nothing reaches the character.
+    ("ContagionAltX", Kind::Inert),
+    ("ContagionAltY", Kind::Inert),
+    ("ConversionTrap", Kind::Inert),
     (
         "Convocation",
         Kind::Buff {
@@ -909,11 +966,19 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("CorruptingFever", Kind::Inert),
+    ("CracklingLance", Kind::Inert),
+    ("CracklingLanceAltX", Kind::Inert),
+    ("CreepingFrost", Kind::Inert),
+    ("CreepingFrostAltX", Kind::Inert),
     ("Cremation", Kind::Inert),
     // Cyclone (P6-8a, Cast while Channelling's source): its movement speed
     // buff, `MovementSpeed` MORE with `Condition:ChannellingCyclone` (the
     // config's check) as an `unscalable` buff (`Data/Skills/act_dex.lua`
     // 4719 to 4721; [`UNSCALABLE`]).
+    ("CremationAltX", Kind::Inert),
+    ("CremationAltY", Kind::Inert),
+    ("CrushingFist", Kind::Inert),
     (
         "Cyclone",
         Kind::Buff {
@@ -935,7 +1000,9 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("CycloneAltX", Kind::Inert),
     ("DarkPact", Kind::Inert),
+    ("DarkPactAltX", Kind::Inert),
     ("Dash", Kind::Inert),
     // P6-11fw: the banners (`act_str.lua`): an aura at `AuraEffect` MORE
     // -100 unless planted (the config's `bannerPlanted`), so nothing
@@ -943,6 +1010,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // (`banner_buff_effect_+%_final_per_resource`, the config's
     // `bannerValour` up to `MaximumValour`, `CalcPerform.lua` 1299 to 1302),
     // which the engine does not model: a reason (`""`: its base mods).
+    ("DecoyTotem", Kind::Inert),
     (
         "DefianceBanner",
         Kind::Buff {
@@ -1027,6 +1095,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     ("DetonateDead", Kind::Inert),
+    ("DetonateDeadAltX", Kind::Inert),
+    ("DetonateDeadAltY", Kind::Inert),
+    ("DevouringTotem", Kind::Inert),
+    ("Discharge", Kind::Inert),
+    ("DischargeAltX", Kind::Inert),
     (
         "Discipline",
         Kind::Buff {
@@ -1051,13 +1124,26 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("DivineBlast", Kind::Inert),
+    ("DivineBlastAltX", Kind::Inert),
     ("DivineIre", Kind::Inert),
+    ("DivineIreAltX", Kind::Inert),
+    ("DivineIreAltY", Kind::Inert),
+    ("DivineRetribution", Kind::Inert),
     ("DominatingBlow", Kind::Inert),
     ("DominatingBlowAltX", Kind::Inert),
     ("DoubleStrike", Kind::Inert),
+    ("DoubleStrikeAltX", Kind::Inert),
+    ("DoubleStrikeAltY", Kind::Inert),
+    ("DualStrike", Kind::Inert),
+    ("DualStrikeAltX", Kind::Inert),
     ("Earthquake", Kind::Inert),
+    ("EarthquakeAltX", Kind::Inert),
     ("Earthshatter", Kind::Inert),
     // P6-11au: no global effect in PoB's skill data (`gem_effects`).
+    ("EarthshatterAltX", Kind::Inert),
+    ("EarthshatterAltY", Kind::Inert),
+    ("ElementalHit", Kind::Inert),
     ("ElementalHitAltX", Kind::Inert),
     (
         "ElementalWeakness",
@@ -1173,15 +1259,38 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     ("EssenceDrain", Kind::Inert),
+    ("EssenceDrainAltX", Kind::Inert),
+    ("EssenceDrainAltY", Kind::Inert),
+    ("EtherealKnives", Kind::Inert),
+    ("EtherealKnivesAltX", Kind::Inert),
+    ("EtherealKnivesAltY", Kind::Inert),
+    ("Eviscerate", Kind::Inert),
+    ("ExplosiveArrow", Kind::Inert),
+    ("ExplosiveConcoction", Kind::Inert),
+    ("ExplosiveConcoctionAltX", Kind::Inert),
+    ("ExplosiveTrap", Kind::Inert),
+    ("ExplosiveTrapAltX", Kind::Inert),
+    ("ExplosiveTrapAltY", Kind::Inert),
+    ("Exsanguinate", Kind::Inert),
+    ("ExsanguinateAltX", Kind::Inert),
+    ("EyeOfWinter", Kind::Inert),
+    ("EyeOfWinterAltX", Kind::Inert),
+    ("EyeOfWinterAltY", Kind::Inert),
     ("FireTrap", Kind::Inert),
     // Open items S3: no global effect in PoB's data (`act_int.lua` 5795).
+    ("FireTrapAltX", Kind::Inert),
     ("Fireball", Kind::Inert),
+    ("FireballAltX", Kind::Inert),
+    ("Firestorm", Kind::Inert),
+    ("FirestormAltX", Kind::Inert),
+    ("FirestormAltY", Kind::Inert),
     ("FlameDash", Kind::Inert),
     // P6-11ga: Flame Surge's buff (`act_int.lua` 6620): the share of the
     // ignite's damage per second dealt as burning ground
     // (`IgniteDpsAsBurningGround` MAX, an unscalable `GlobalEffect` buff),
     // read by the main skill's ignite. Its more damage against burning
     // enemies is its own hit.
+    ("FlameDashAltY", Kind::Inert),
     (
         "FlameSurge",
         Kind::Buff {
@@ -1199,6 +1308,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("FlameSurgeAltX", Kind::Inert),
     (
         "FlameWall",
         Kind::Buff {
@@ -1236,6 +1346,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("Flameblast", Kind::Inert),
+    ("FlameblastAltX", Kind::Inert),
+    ("FlameblastAltY", Kind::Inert),
+    ("FlamethrowerTrap", Kind::Inert),
+    ("FlamethrowerTrapAltX", Kind::Inert),
     (
         "Flammability",
         Kind::Curse {
@@ -1372,6 +1487,10 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("ForbiddenRiteAltX", Kind::Inert),
     ("FreezingPulse", Kind::Inert),
     ("Frenzy", Kind::Inert),
+    ("FrenzyAltX", Kind::Inert),
+    ("FrostBlades", Kind::Inert),
+    ("FrostBladesAltX", Kind::Inert),
+    ("FrostBolt", Kind::Inert),
     (
         "FrostBomb",
         Kind::Debuff {
@@ -1404,6 +1523,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // else 60%. The energy shield drain (`EnergyShieldDegen` from one
     // stage) changes only the net regeneration (`CalcDefence.lua` 1288 to
     // 1292, 3397): a reason on those fields (open items S7, part 8).
+    ("FrostBombAltX", Kind::Inert),
+    ("FrostBombAltY", Kind::Inert),
     (
         "FrostShield",
         Kind::Buff {
@@ -1485,6 +1606,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("FrostWall", Kind::Inert),
     (
         "Frostbite",
         Kind::Curse {
@@ -1504,6 +1626,13 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     ("Frostblink", Kind::Inert),
     ("FrostblinkAltX", Kind::Inert),
+    ("FrozenLegion", Kind::Inert),
+    ("FrozenLegionAltX", Kind::Inert),
+    ("FrozenSweep", Kind::Inert),
+    ("FrozenSweepAltX", Kind::Inert),
+    ("GalvanicArrow", Kind::Inert),
+    ("GalvanicArrowAltX", Kind::Inert),
+    ("GalvanicArrowAltY", Kind::Inert),
     ("GemDetonateMines", Kind::Inert),
     // General's Cry (P6-9e): its mirage warriors act only for a skill it
     // triggers (P6-8b); as another skill only its warcry power flag.
@@ -1517,6 +1646,10 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("GlacialCascade", Kind::Inert),
+    ("GlacialCascadeAltX", Kind::Inert),
+    ("GlacialHammerAltX", Kind::Inert),
+    ("GlacialShieldSwipe", Kind::Inert),
     ("GoreShockwave", Kind::Inert),
     (
         "Grace",
@@ -1536,6 +1669,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     ("GroundSlam", Kind::Inert),
+    ("GroundSlamAltX", Kind::Inert),
     (
         "Haste",
         Kind::Buff {
@@ -1581,6 +1715,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("HeavyStrike", Kind::Inert),
+    ("HeavyStrikeAltY", Kind::Inert),
     (
         "HeraldOfAsh",
         Kind::Buff {
@@ -1734,10 +1870,25 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("Hexblast", Kind::Inert),
+    ("HexblastAltX", Kind::Inert),
+    ("HexblastAltY", Kind::Inert),
     ("HolyFlameTotem", Kind::Inert),
+    ("HolyFlameTotemAltX", Kind::Inert),
+    ("HolyHammers", Kind::Inert),
+    ("HolyHammersAltX", Kind::Inert),
     ("HolyStrike", Kind::Inert),
+    ("IceCrash", Kind::Inert),
+    ("IceCrashAltX", Kind::Inert),
     ("IceNova", Kind::Inert),
+    ("IceNovaAltX", Kind::Inert),
+    ("IceNovaAltY", Kind::Inert),
+    ("IceShot", Kind::Inert),
+    ("IceShotAltX", Kind::Inert),
     ("IceSpear", Kind::Inert),
+    ("IceSpearAltX", Kind::Inert),
+    ("IceTrap", Kind::Inert),
+    ("IceTrapAltX", Kind::Inert),
     ("IcicleBurst", Kind::Inert),
     // P6-11dv: Immortal Call (`act_str.lua` 6700 to 6716), a guard: less
     // elemental and physical damage taken (`ElementalDamageTaken`,
@@ -1790,6 +1941,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // fire per 5 warcry power up to 25 (`PhysicalDamageGainAsFire` BASE, a
     // `Warcry` effect). Its exerted attacks' Combust and its explosion on
     // death reach no slice field.
+    ("Incinerate", Kind::Inert),
+    ("IncinerateAltX", Kind::Inert),
+    ("IncinerateAltY", Kind::Inert),
+    ("InfernalBlow", Kind::Inert),
+    ("InfernalBlowAltX", Kind::Inert),
     (
         "InfernalCry",
         Kind::Warcry {
@@ -1849,8 +2005,36 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // Open items S3: a wand attack with no global effect in PoB's data
     // (`act_int.lua`, `KineticBlast`).
+    ("IntuitiveLink", Kind::Inert),
     ("KineticBlast", Kind::Inert),
+    ("KineticBlastAltX", Kind::Inert),
+    ("KineticBolt", Kind::Inert),
+    ("KineticBoltAltX", Kind::Inert),
+    ("KineticFusillade", Kind::Inert),
+    ("KineticFusilladeAltX", Kind::Inert),
+    ("KineticRain", Kind::Inert),
+    ("KineticRainAltX", Kind::Inert),
+    ("KineticRainKineticInstability", Kind::Inert),
+    ("Lacerate", Kind::Inert),
+    ("LacerateAltX", Kind::Inert),
+    ("LacerateAltY", Kind::Inert),
+    ("LancingSteel", Kind::Inert),
+    ("LancingSteelAltX", Kind::Inert),
     ("LeapSlam", Kind::Inert),
+    ("LeapSlamAltX", Kind::Inert),
+    ("LightningArrow", Kind::Inert),
+    ("LightningArrowAltX", Kind::Inert),
+    ("LightningConduit", Kind::Inert),
+    ("LightningConduitAltX", Kind::Inert),
+    ("LightningSpireTrap", Kind::Inert),
+    ("LightningSpireTrapAltX", Kind::Inert),
+    ("LightningSpireTrapAltY", Kind::Inert),
+    ("LightningStrike", Kind::Inert),
+    ("LightningStrikeAltX", Kind::Inert),
+    ("LightningTendrils", Kind::Inert),
+    ("LightningTendrilsAltX", Kind::Inert),
+    ("LightningTrap", Kind::Inert),
+    ("LightningTrapAltX", Kind::Inert),
     ("LightningWarp", Kind::Inert),
     (
         "Malevolence",
@@ -1871,6 +2055,10 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     // Molten Shell (P6-9e): a guard (module docs).
+    ("Manabond", Kind::Inert),
+    ("MirrorArrow", Kind::Inert),
+    ("MirrorArrowAltX", Kind::Inert),
+    ("MirrorArrowAltY", Kind::Inert),
     (
         "MoltenShell",
         Kind::Buff {
@@ -1915,7 +2103,14 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("MoltenStrike", Kind::Inert),
+    ("MoltenStrikeAltX", Kind::Inert),
     ("OrbOfStorms", Kind::Inert),
+    ("OrbOfStormsAltX", Kind::Inert),
+    ("PactOfBeidat", Kind::Inert),
+    ("PactOfGhorr", Kind::Inert),
+    ("PactOfKtash", Kind::Inert),
+    ("PactOfLycia", Kind::Inert),
     ("PenanceBrand", Kind::Inert),
     // Open items S2: Petrified Blood (`act_str.lua` 8519 to 8580), a buff that
     // reserves 35% of mana ([`reservation`]): its skills' mana cost also as
@@ -1925,6 +2120,12 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // `CalcDefence.lua` 177 to 181 and 2235 to 2245; `enemy_hit` and `ehp`
     // read it). The share lost over time (`LifeLossBelowHalfLost`) no PoB
     // module reads.
+    ("PenanceBrandAltX", Kind::Inert),
+    ("PenanceBrandAltY", Kind::Inert),
+    ("Perforate", Kind::Inert),
+    ("PerforateAltX", Kind::Inert),
+    ("PerforateAltY", Kind::Inert),
+    ("PestilentStrike", Kind::Inert),
     (
         "PetrifiedBlood",
         Kind::Buff {
@@ -2068,11 +2269,13 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("PoisonousConcoction", Kind::Inert),
     ("PoisonousConcoctionAltX", Kind::Inert),
     ("Portal", Kind::Inert),
     // Open items S3: Power Siphon's stats are its own (crit per power
     // charge); no global effect in PoB's data (`act_int.lua` 14102).
     ("PowerSiphon", Kind::Inert),
+    ("PowerSiphonAltX", Kind::Inert),
     (
         "Precision",
         Kind::Buff {
@@ -2143,6 +2346,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("PrimalAegis", Kind::Inert),
     // Punishment (P6-9e): the enemy's damage taken while it is on low life
     // (PoB's `Condition` `LowLife` on the enemy, from the config).
+    ("Puncture", Kind::Inert),
+    ("PunctureAltX", Kind::Inert),
     (
         "Punishment",
         Kind::Curse {
@@ -2163,6 +2368,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("PurifyingFlame", Kind::Inert),
+    ("PurifyingFlameAltX", Kind::Inert),
     (
         "PurityOfElements",
         Kind::Buff {
@@ -2345,7 +2552,14 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("QuickstepHardMode", Kind::Inert),
+    ("RageVortex", Kind::Inert),
+    ("RageVortexAltX", Kind::Inert),
     ("RainOfArrows", Kind::Inert),
+    ("RainOfArrowsAltX", Kind::Inert),
+    ("RainOfArrowsAltY", Kind::Inert),
+    ("RaiseSpectre", Kind::Inert),
+    ("RaiseSpectreAltX", Kind::Inert),
     ("RaiseZombie", Kind::Inert),
     ("RaiseZombieAltX", Kind::Inert),
     ("RaiseZombieAltY", Kind::Inert),
@@ -2370,6 +2584,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // degeneration, `FireDegen` BASE per point of energy shield and of
     // life, the stat over 6000 (open items S7, part 8; `act_int.lua` 15439
     // to 15446), read by `poe1::degen`.
+    ("Reap", Kind::Inert),
+    ("ReapAltX", Kind::Inert),
+    ("Reave", Kind::Inert),
+    ("ReaveAltX", Kind::Inert),
+    ("RejuvenationTotem", Kind::Inert),
     (
         "RighteousFire",
         Kind::Buff {
@@ -2446,6 +2665,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // `MultiplierThreshold` 7 on `StageAfterFirst`), the default stage
     // count, or in its part 2 ("Maximum Stages"). Its burning is its own
     // damage over time.
+    ("RuneBlast", Kind::Inert),
+    ("RuneBlastAltX", Kind::Inert),
     (
         "ScorchingRay",
         Kind::Debuff {
@@ -2467,10 +2688,14 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("ScorchingRayAltX", Kind::Inert),
+    ("ScourgeArrow", Kind::Inert),
+    ("ScourgeArrowAltX", Kind::Inert),
     ("SearingBond", Kind::Inert),
     // P6-11fd: Seismic Cry (`act_str.lua` 9667): more armour per 5 warcry
     // power up to 25 (`Armour` MORE, a `Warcry` effect). Its stun threshold
     // and its exerted slams' area reach no slice field.
+    ("SearingBondAltX", Kind::Inert),
     (
         "SeismicCry",
         Kind::Warcry {
@@ -2495,6 +2720,9 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("SeismicTrap", Kind::Inert),
+    ("SeismicTrapAltX", Kind::Inert),
+    ("ShatteringSteel", Kind::Inert),
     ("ShieldCharge", Kind::Inert),
     ("ShieldCrush", Kind::Inert),
     // P6-11fx: Sigil of Power (`act_int.lua`): added lightning damage per
@@ -2505,6 +2733,16 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // `circle_of_power_max_stages` (4; PoB's `limitVar`). The less damage
     // reads, on the enemy, the character's stage multiplier
     // (`actor = "enemy"`): it applies at the maximum, unscaled.
+    ("ShieldCrushAltX", Kind::Inert),
+    ("ShieldOfLight", Kind::Inert),
+    ("ShockNovaAltX", Kind::Inert),
+    ("ShockwaveTotem", Kind::Inert),
+    ("ShockwaveTotemAltX", Kind::Inert),
+    ("ShrapnelBallista", Kind::Inert),
+    ("ShrapnelBallistaAltX", Kind::Inert),
+    ("SiegeBallista", Kind::Inert),
+    ("SiegeBallistaAltX", Kind::Inert),
+    ("SiegeBallistaAltY", Kind::Inert),
     (
         "SigilOfPower",
         Kind::Buff {
@@ -2607,6 +2845,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     // Sniper's Mark (P6-9e): projectile hits only ([`super::hit`]).
+    ("SmiteAltX", Kind::Inert),
     (
         "SnipersMark",
         Kind::Curse {
@@ -2631,14 +2870,42 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // Open items S3, part 5: the lightning spell of Mjolner's fixture
     // (PoB's export: no global effect).
+    ("SomaticShell", Kind::Inert),
+    ("Soulrend", Kind::Inert),
+    ("SoulrendAltX", Kind::Inert),
+    ("SoulrendAltY", Kind::Inert),
     ("Spark", Kind::Inert),
+    ("SparkAltX", Kind::Inert),
+    ("SparkAltY", Kind::Inert),
+    ("SpectralHelix", Kind::Inert),
+    ("SpectralHelixAltY", Kind::Inert),
     ("SpectralShieldThrow", Kind::Inert),
+    ("SpectralShieldThrowAltX", Kind::Inert),
+    ("SpectralShieldThrowAltY", Kind::Inert),
+    ("SpectralThrow", Kind::Inert),
+    ("SpectralThrowAltX", Kind::Inert),
+    ("SpectralThrowAltY", Kind::Inert),
     ("Spellslinger", Kind::Inert),
+    ("SplitArrow", Kind::Inert),
+    ("SplitArrowAltX", Kind::Inert),
+    ("SplittingSteel", Kind::Inert),
+    ("SplittingSteelAltX", Kind::Inert),
     ("StaticStrike", Kind::Inert),
+    ("StaticStrikeAltX", Kind::Inert),
+    ("StormBrand", Kind::Inert),
+    ("StormBrandAltX", Kind::Inert),
+    ("StormBurst", Kind::Inert),
+    ("StormBurstAltX", Kind::Inert),
+    ("StormCall", Kind::Inert),
+    ("StormCallAltX", Kind::Inert),
     ("StormRain", Kind::Inert),
     // Summon Carrion Golem (P6-9e): its buff's added damage goes to your
     // other minions (`MinionModifier`); no minion hit is computed yet
     // (P6-7c).
+    ("StormRainAltX", Kind::Inert),
+    ("StormRainAltY", Kind::Inert),
+    ("Stormbind", Kind::Inert),
+    ("StormbindAltX", Kind::Inert),
     (
         "SummonCarrionGolem",
         Kind::Buff {
@@ -2837,8 +3104,15 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("Sunder", Kind::Inert),
     // Shockwave Support's own attack (`SupportBluntWeaponShockwave`): it
     // hits on its own when triggered; nothing reaches the character.
+    ("SunderAltX", Kind::Inert),
+    ("SunderAltY", Kind::Inert),
     ("SupportBluntWeaponShockwave", Kind::Inert),
     // Tempest Shield (P6-9e): disabled without a shield ([`one_skill`]).
+    ("Sweep", Kind::Inert),
+    ("SweepAltX", Kind::Inert),
+    ("Swordstorm", Kind::Inert),
+    ("TectonicSlam", Kind::Inert),
+    ("TectonicSlamAltX", Kind::Inert),
     (
         "TempestShield",
         Kind::Buff {
@@ -2893,13 +3167,20 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     ("TentacleSmash", Kind::Inert),
+    ("Thunderstorm", Kind::Inert),
+    ("ThunderstormMiniTornados", Kind::Inert),
     ("Tornado", Kind::Inert),
+    ("TornadoAltY", Kind::Inert),
+    ("TornadoShot", Kind::Inert),
+    ("TornadoShotAltX", Kind::Inert),
     ("ToxicRain", Kind::Inert),
     // The 1.0 data run: Bloodrend's Fleshrend debuff (PoB v2.69.0,
     // `other.lua` 3386 to 3388): the enemy's `DamageTakenOverTime` INC per
     // Fleshrend stack, at most 3 (`effectStackVar = "FleshrendCount"`, the
     // stacks the config's `fleshrendStacks`), read by damage over time
     // ([`super::hit`]'s `dot_enemy_effect`). v2.67.2 had no stat map.
+    ("ToxicRainAltX", Kind::Inert),
+    ("ToxicRainAltY", Kind::Inert),
     (
         "TriggeredBloodrend",
         Kind::Debuff {
@@ -2921,10 +3202,12 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("TriggeredHeavensScourge", Kind::Inert),
     ("TriggeredMoltenStrike", Kind::Inert),
     ("TriggeredStarfall", Kind::Inert),
     // P6-9f: no global effect and no reservation in PoB's skill data (the
     // skill is inert when it is not the main skill).
+    ("Unearth", Kind::Inert),
     ("UniqueMirageWarriors", Kind::Inert),
     // Open items S3, part 8: The Hidden Blade's skill (PoB's export: no global
     // effect).
@@ -2932,6 +3215,9 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // P6-11fr: Vaal Blight's Hinder (`act_int.lua`, `VaalBlight`): the
     // enemy's `ChaosDamageTaken` INC, a `Debuff` named "Hinder". Its damage
     // over time acts on Vaal Blight alone.
+    ("VaalAbsolution", Kind::Inert),
+    ("VaalAnimateWeapon", Kind::Inert),
+    ("VaalBladeVortex", Kind::Inert),
     (
         "VaalBlight",
         Kind::Debuff {
@@ -2948,6 +3234,10 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("VaalBreach", Kind::Inert),
+    ("VaalBurningArrow", Kind::Inert),
+    ("VaalCausticArrow", Kind::Inert),
+    ("VaalCyclone", Kind::Inert),
     ("VaalDetonateDead", Kind::Inert),
     // P6-11du: Vaal Discipline's buff (`act_int.lua`): energy shield
     // recharge not delayed by damage, a `DUMMY` mod PoB's calculation never
@@ -2964,7 +3254,12 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     // P6-11fr: Vaal attacks with no global effect in PoB.
+    ("VaalDomination", Kind::Inert),
+    ("VaalDoubleStrike", Kind::Inert),
     ("VaalEarthquake", Kind::Inert),
+    ("VaalFireball", Kind::Inert),
+    ("VaalFirestorm", Kind::Inert),
+    ("VaalFlameblast", Kind::Inert),
     ("VaalFlickerStrike", Kind::Inert),
     // Open items S2: Vaal Grace's aura (`act_dex.lua` 8998 to 9040): its one
     // global stat, "+15% chance to Evade Attack Hits" (`EvadeChance` BASE,
@@ -2997,6 +3292,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // P6-11du: Vaal Haste's aura (`act_dex.lua` 9171), Haste's stats; PoB
     // merges buffs by name, so it stacks with Haste.
+    ("VaalGroundSlam", Kind::Inert),
     (
         "VaalHaste",
         Kind::Buff {
@@ -3026,6 +3322,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     ("VaalIceNova", Kind::Inert),
     // Vaal Molten Shell (P6-9e): a guard that takes every guard slot.
+    ("VaalIceShot", Kind::Inert),
+    ("VaalLightningArrow", Kind::Inert),
+    ("VaalLightningStrike", Kind::Inert),
+    ("VaalLightningTrap", Kind::Inert),
+    ("VaalLightningWarpInstant", Kind::Inert),
     (
         "VaalMoltenShell",
         Kind::Buff {
@@ -3072,6 +3373,10 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // P6-11fs: Vaal Righteous Fire's buff (`act_str.lua`): spell damage MORE.
     // Its burning and the life it takes act on the skill alone.
+    ("VaalMoltenStrike", Kind::Inert),
+    ("VaalPowerSiphon", Kind::Inert),
+    ("VaalRainOfArrows", Kind::Inert),
+    ("VaalReave", Kind::Inert),
     (
         "VaalRighteousFire",
         Kind::Buff {
@@ -3119,7 +3424,16 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("VaalSpark", Kind::Inert),
+    ("VaalSpectralThrow", Kind::Inert),
+    ("VaalStormCall", Kind::Inert),
     ("VaalSummonSkeletons", Kind::Inert),
+    ("VaalVenomGyre", Kind::Inert),
+    ("VaalVolcanicFissure", Kind::Inert),
+    ("VenomGyre", Kind::Inert),
+    ("VigilantStrike", Kind::Inert),
+    ("ViperStrike", Kind::Inert),
+    ("ViperStrikeAltX", Kind::Inert),
     (
         "Vitality",
         Kind::Buff {
@@ -3137,7 +3451,16 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("VoidSphere", Kind::Inert),
+    ("VoidSphereAltX", Kind::Inert),
     ("VolatileDead", Kind::Inert),
+    ("VolatileDeadAltX", Kind::Inert),
+    ("VolatileDeadAltY", Kind::Inert),
+    ("VolcanicFissure", Kind::Inert),
+    ("VolcanicFissureAltX", Kind::Inert),
+    ("VoltaxicBurst", Kind::Inert),
+    ("Vortex", Kind::Inert),
+    ("VortexAltX", Kind::Inert),
     (
         "Vulnerability",
         Kind::Curse {
@@ -3179,6 +3502,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     // P6-11fw: as Defiance Banner.
+    ("WallOfForce", Kind::Inert),
     (
         "WarBanner",
         Kind::Buff {
@@ -3228,9 +3552,13 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // P6-9f: no global effect and no reservation in PoB's skill data (the
     // skill is inert when it is not the main skill).
+    ("WaveOfConvictionAltY", Kind::Inert),
     ("WhirlingBlades", Kind::Inert),
     // P6-11fs: Wither's debuff slows the enemy ("Withered", reaching no
     // slice field); its withered stacks are the config's (P6-11aq).
+    ("WildStrike", Kind::Inert),
+    ("WildStrikeAltX", Kind::Inert),
+    ("WinterOrb", Kind::Inert),
     (
         "Wither",
         Kind::Debuff {

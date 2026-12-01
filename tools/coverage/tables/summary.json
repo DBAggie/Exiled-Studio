@@ -14,14 +14,14 @@
   "C3 mode": 28
  },
  "gems": {
-  "active:G1": 391,
-  "active:G2": 138,
+  "active:G1": 70,
+  "active:G2": 47,
   "active:G3": 222,
   "active:G4": 276,
   "active:G5": 134,
-  "active:needs": 453,
-  "active:none": 108,
-  "support:S1": 33,
+  "active:needs": 404,
+  "active:none": 157,
+  "support:S1": 32,
   "support:S2": 118,
   "support:S3": 20,
   "support:needs": 137,
@@ -33,7 +33,7 @@
    "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
    "steam_build": 26856720
   },
-  "commit": "5aadce0f2264f1df8fb888e0c47ed56607ff1022",
+  "commit": "9e1871af18c59299db6d4222162164dcd547e344",
   "pob": "v2.69.0",
   "tree": "3_30"
  },
