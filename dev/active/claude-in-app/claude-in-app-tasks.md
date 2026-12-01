@@ -23,7 +23,7 @@ Last Updated: 2026-11-30
 - [x] Consent dialog (artboard 2).
 - [x] Settings: engine, key (Linux note), model, thinking, spending (artboard 3).
 - [x] Strict-offline state (artboard 4).
-- [ ] Maintainer approves.
+- [x] Maintainer approved 2026-11-30, with the consent wording as drawn.
 
 ## C3. API client (`loom_integrations::claude::api`)
 - [ ] `Connect` permission value from the shell; no connection without it (test).
