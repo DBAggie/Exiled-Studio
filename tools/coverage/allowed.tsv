@@ -382,7 +382,6 @@ gem	Absolution	unmodelled-skill | minion-modifier		F7
 gem	AbsolutionAltX	unmodelled-skill | full-dps-skill		F7	
 gem	AbsolutionAltX	unmodelled-skill | minion-modifier		F7	
 gem	AlchemistsMark	unmodelled-gem | {}		F8	
-gem	Ambush	unmodelled-gem | {}		F8	
 gem	ArcAltX	unmapped-stat | active_skill_beam_splits_instead_of_chaining	W5 skill-data	F7	
 gem	ArcAltX	unmapped-stat | projectile_number_to_split	W5 skill-data	F7	
 gem	ArcaneCloak	unmodelled-gem | {}		F8	
@@ -1174,7 +1173,6 @@ gem	SpectralThrow	unmodelled-skill | pob-skill-data		F7
 gem	SpectralThrowAltX	unmapped-stat | spectral_throw_projectile_deceleration_+%	W5 skill-data	F7	
 gem	SpectralThrowAltX	unmodelled-skill | pob-skill-data		F7	
 gem	SpectralThrowAltY	unmodelled-skill | full-dps-skill		F7	
-gem	SpiritOffering	unmodelled-gem | {}		F8	
 gem	SplitArrowAltX	unmapped-stat | modifiers_to_number_of_projectiles_instead_apply_to_splitting	W5 skill-data	F7	
 gem	SplitArrowAltX	unmapped-stat | projectile_number_to_split	W5 skill-data	F7	
 gem	SplittingSteel	unmapped-stat | modifiers_to_number_of_projectiles_instead_apply_to_splitting	W5 skill-data	F7	
@@ -1492,7 +1490,6 @@ gem	WintertideBrand	unmapped-stat | immolation_brand_burn_damage_+%_final_per_st
 gem	WintertideBrand	unmapped-stat | winter_brand_max_number_of_stages	W5 skill-data	F7	
 gem	WintertideBrand	unmodelled-skill | guaranteed-chill		F7	
 gem-other-nofull	AlchemistsMark	unmodelled-gem | {}		F1	
-gem-other-nofull	Ambush	unmodelled-gem | {}		F1	
 gem-other-nofull	ArcaneCloak	unmodelled-gem | {}		F1	
 gem-other-nofull	ArcaneLink	unmodelled-gem | {}		F1	
 gem-other-nofull	ColdSnap	unmodelled-gem | {}		F1	
@@ -1517,7 +1514,6 @@ gem-other-nofull	ShockNova	unmodelled-gem | {}		F1
 gem-other-nofull	SiphoningTrap	unmodelled-gem | {}		F1	
 gem-other-nofull	SiphoningTrapAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	SoulLink	unmodelled-gem | {}		F1	
-gem-other-nofull	SpiritOffering	unmodelled-gem | {}		F1	
 gem-other-nofull	StormblastMine	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonHolyRelic	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonReaper	unmodelled-gem | {}		F1	

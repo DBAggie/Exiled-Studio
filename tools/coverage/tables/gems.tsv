@@ -2,7 +2,7 @@ gem	effect	kind	weapon or host	needs	average-damage	hit-dps	dot-dps	unmapped own
 Absolution	Absolution	active		G5 full-dps-skill ; G5 minion-modifier	unsupported	unsupported		
 Absolution of Inspiring	AbsolutionAltX	active		G5 full-dps-skill ; G5 minion-modifier	unsupported	unsupported		
 Alchemist's Mark	AlchemistsMark	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Ambush	Ambush	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Ambush	Ambush	active		none	unsupported	unsupported		
 Ancestral Cry	AncestralCry	active		none	unsupported	unsupported		
 Anger	Anger	active		none	unsupported	unsupported		
 Animate Guardian	AnimateGuardian	active		none	unsupported	unsupported		
@@ -409,7 +409,7 @@ Spectral Throw	SpectralThrow	active	Two Hand Axe	G3 skill data	partial	partial
 Spectral Throw of Materialising	SpectralThrowAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		spectral_throw_projectile_deceleration_+%
 Spectral Throw of Trarthus	SpectralThrowAltY	active	Two Hand Axe	G5 full-dps-skill	unsupported	unsupported		
 Spellslinger	Spellslinger	active		none	unsupported	unsupported		
-Spirit Offering	SpiritOffering	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Spirit Offering	SpiritOffering	active		none	unsupported	unsupported		
 Split Arrow	SplitArrow	active	Bow	none	complete	complete		
 Split Arrow of Splitting	SplitArrowAltX	active	Bow	G4 own stats (2)	partial	partial		modifiers_to_number_of_projectiles_instead_apply_to_splitting,projectile_number_to_split
 Splitting Steel	SplittingSteel	active	Two Hand Axe	G4 own stats (2)	partial	partial		modifiers_to_number_of_projectiles_instead_apply_to_splitting,projectile_number_to_split

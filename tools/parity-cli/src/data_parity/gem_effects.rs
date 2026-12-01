@@ -268,6 +268,8 @@ const ALLOWED_TYPES: &[(&str, &str)] = &[
     ("BoneOffering", "Minion"),
     ("Convocation", "Minion"),
     ("FleshOffering", "Minion"),
+    // Full coverage F1, batch 5: as the offerings above.
+    ("SpiritOffering", "Minion"),
     ("HeraldOfPurity", "CreatesMinion"),
     ("HeraldOfPurity", "Minion"),
     // P6-9e: their minions' skills have no `GlobalEffect` mod

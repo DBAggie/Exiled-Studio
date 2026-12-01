@@ -448,6 +448,31 @@ const GOLEM_CONDITION: BuffStat = BuffStat::NoSlice("golem-condition");
 pub const SKILLS: &[(&str, Kind)] = &[
     ("Absolution", Kind::Inert),
     ("AbsolutionAltX", Kind::Inert),
+    // Full coverage F1, batch 5: Ambush's buff (PoB v2.69.0): additional
+    // crit chance (permyriad) and crit multiplier with melee hits.
+    (
+        "Ambush",
+        Kind::Buff {
+            name: "Ambush",
+            effect: EffectType::Buff,
+            stats: &[
+                (
+                    "ambush_additional_critical_strike_chance_permyriad",
+                    BuffStat::Rows(&[(Quantity::CritChance, Op::Base, 100.0, Flags::MELEE, NONE)]),
+                ),
+                (
+                    "vanishing_ambush_critical_strike_multiplier_+",
+                    BuffStat::Rows(&[(
+                        Quantity::CritMultiplier,
+                        Op::Base,
+                        1.0,
+                        Flags::MELEE,
+                        NONE,
+                    )]),
+                ),
+            ],
+        },
+    ),
     // P6-11fd: Ancestral Cry (`act_str.lua` 281): elemental resistances per
     // 5 warcry power up to 30 (`ElementalResist` BASE) and their maxima per
     // 10 power up to 30 (`ElementalResistMax` BASE), `Warcry` effects. Its
@@ -3069,6 +3094,25 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("SpectralThrowAltX", Kind::Inert),
     ("SpectralThrowAltY", Kind::Inert),
     ("Spellslinger", Kind::Inert),
+    // Full coverage F1, batch 5: as Flesh Offering, its buff goes to
+    // minions alone (PoB v2.69.0: crit chance INC, crit multiplier BASE).
+    (
+        "SpiritOffering",
+        Kind::Buff {
+            name: "Spirit Offering",
+            effect: EffectType::Buff,
+            stats: &[
+                (
+                    "spirit_offering_critical_strike_chance_+%",
+                    BuffStat::MinionOnly(&[(Quantity::CritChance, Op::Increased, 1.0, NONE, NONE)]),
+                ),
+                (
+                    "spirit_offering_critical_strike_multiplier_+",
+                    BuffStat::MinionOnly(&[(Quantity::CritMultiplier, Op::Base, 1.0, NONE, NONE)]),
+                ),
+            ],
+        },
+    ),
     ("SplitArrow", Kind::Inert),
     ("SplitArrowAltX", Kind::Inert),
     ("SplittingSteel", Kind::Inert),

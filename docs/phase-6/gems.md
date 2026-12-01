@@ -564,3 +564,9 @@ Plan: `dev/active/full-coverage/`, step F1. Before this batch, a gem that was no
 - **Allowed:** Smoke Mine's mine duration on its own buff.
 - **Fixture:** `movement-speed-from-smoke-mine-smite-templar.xml`. Its movement speed equals PoB's (1.29); its Q11 entries are DIV-1271 to DIV-1276.
 - **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 57 to 48.
+
+**Batch 5 (2026-12-01): crit buffs.**
+- **Ambush:** its buff gives melee hits additional crit chance (permyriad) and crit multiplier, `CritChance` and `CritMultiplier` BASE with PoB's melee flag.
+- **Spirit Offering:** its buff goes to minions alone, as Flesh Offering's does.
+- **Fixture:** `crit-from-ambush-smite-templar.xml`. Its crit chance (6.6%), crit multiplier (2.88), and average damage equal PoB's; its Q11 entries are DIV-1277 to DIV-1282.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 48 to 46.
