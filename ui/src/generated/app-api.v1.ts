@@ -242,6 +242,96 @@ export type TreeChange =
  * sent.
  */
 export interface ApplicationAPIV1 {
+  assistant: AssistantStatus
+  /**
+   * What the assistant panel hears.
+   */
+  'assistant-event':
+    | {
+        text: {
+          /**
+           * The text.
+           */
+          text: string
+        }
+      }
+    | 'thinking'
+    | {
+        'tool-started': {
+          /**
+           * Its name.
+           */
+          name: string
+        }
+      }
+    | {
+        'tool-finished': {
+          /**
+           * How much of its answer was sent, when it was cut.
+           */
+          cut?: AssistantCut | null
+          /**
+           * Whether it answered with an error.
+           */
+          error: boolean
+          /**
+           * Its name.
+           */
+          name: string
+        }
+      }
+    | {
+        fallback: {
+          /**
+           * The model that declined.
+           */
+          from: string
+          /**
+           * The model that continued.
+           */
+          to: string
+        }
+      }
+    | {
+        cost: {
+          /**
+           * The chat's.
+           */
+          chat: number
+          /**
+           * This message's.
+           */
+          message: number
+          /**
+           * Whether some answer had no price.
+           */
+          partial: boolean
+        }
+      }
+    | {
+        done: {
+          /**
+           * How.
+           */
+          outcome:
+            | 'answered'
+            | 'refused'
+            | 'cut-off'
+            | 'round-limit'
+            | 'context-full'
+            | 'cancelled'
+          /**
+           * How many tools ran.
+           */
+          tools: number
+        }
+      }
+    | {
+        failed: {
+          error: ApiError
+        }
+      }
+  'assistant-settings': AssistantSettings
   'build-fields': BuildFields
   /**
    * A command.
@@ -709,7 +799,7 @@ export interface ApplicationAPIV1 {
    * The diagnostic package's preview (Phase 5, P-f).
    */
   diagnostics: DiagnosticFile[]
-  error: ApiError1
+  error: ApiError2
   event: Event
   /**
    * The gems the game data offers.
@@ -764,6 +854,134 @@ export interface ApplicationAPIV1 {
   updates: UpdateStatus
   'what-if': WhatIfRequest
   'what-if-series': WhatIfSeries
+}
+/**
+ * The assistant's state (additive, 2026-11-30).
+ */
+export interface AssistantStatus {
+  /**
+   * Whether an answer is being written.
+   */
+  answering: boolean
+  /**
+   * Whether the chat has messages.
+   */
+  chatting: boolean
+  /**
+   * Whether the user agreed to what the assistant sends.
+   */
+  consented: boolean
+  /**
+   * When, in seconds since 1970 (UTC).
+   */
+  'consented-at'?: number | null
+  /**
+   * The chat's estimated cost, in dollars.
+   */
+  cost: number
+  /**
+   * Whether some answer had no price, so the estimate is low.
+   */
+  'cost-partial': boolean
+  /**
+   * How much the model thinks.
+   */
+  effort: 'quick' | 'balanced' | 'thorough'
+  /**
+   * How the application reaches Claude.
+   */
+  engine: 'api-key' | 'claude-code'
+  /**
+   * The saved key's hint (`sk-ant-…4f2a`).
+   */
+  'key-hint'?: string | null
+  /**
+   * Whether an API key is saved.
+   */
+  'key-saved': boolean
+  /**
+   * Whether the OS keeps the key only until a restart (Linux's
+   * kernel keyring).
+   */
+  'key-until-restart': boolean
+  /**
+   * The model's ID.
+   */
+  model: string
+  /**
+   * The models the settings offer.
+   */
+  models: AssistantModel[]
+  /**
+   * Whether the strict-offline mode keeps the assistant off.
+   */
+  offline: boolean
+  /**
+   * The cost of one chat, in dollars, past which the panel warns;
+   * `null` for no warning.
+   */
+  'spend-warning'?: number | null
+}
+/**
+ * A model the settings offer.
+ */
+export interface AssistantModel {
+  /**
+   * The API's model ID.
+   */
+  id: string
+  /**
+   * Its name.
+   */
+  name: string
+}
+/**
+ * How much of a tool's answer was sent.
+ */
+export interface AssistantCut {
+  /**
+   * The characters sent.
+   */
+  sent: number
+  /**
+   * Its characters.
+   */
+  total: number
+}
+/**
+ * Why.
+ */
+export interface ApiError {
+  /**
+   * The code of the layer that failed (`IMPORT_*`, `PERSIST_*`,
+   * `APP_*`, ...).
+   */
+  code: string
+  /**
+   * Detail in English, for diagnostics.
+   */
+  message: string
+}
+/**
+ * The assistant's settings, as the user sets them.
+ */
+export interface AssistantSettings {
+  /**
+   * How much the model thinks.
+   */
+  effort: 'quick' | 'balanced' | 'thorough'
+  /**
+   * How the application reaches Claude.
+   */
+  engine: 'api-key' | 'claude-code'
+  /**
+   * The model's ID (one of the offered models).
+   */
+  model: string
+  /**
+   * The warning's amount in dollars, or `null` for none.
+   */
+  'spend-warning'?: number | null
 }
 /**
  * The numbers of another build file (the `compare_file` query).
@@ -953,7 +1171,7 @@ export interface DataAutoStatus {
   /**
    * Why the last run failed, in `failed`.
    */
-  error?: ApiError | null
+  error?: ApiError1 | null
   /**
    * The pack downloading, in `downloading`.
    */
@@ -967,7 +1185,7 @@ export interface DataAutoStatus {
  * An error: a stable code (ADR-014) and a message for logs. The UI
  * shows text for the code, not the message.
  */
-export interface ApiError {
+export interface ApiError1 {
   /**
    * The code of the layer that failed (`IMPORT_*`, `PERSIST_*`,
    * `APP_*`, ...).
@@ -1030,7 +1248,7 @@ export interface DiagnosticFile {
  * An error: a stable code (ADR-014) and a message for logs. The UI
  * shows text for the code, not the message.
  */
-export interface ApiError1 {
+export interface ApiError2 {
   /**
    * The code of the layer that failed (`IMPORT_*`, `PERSIST_*`,
    * `APP_*`, ...).
@@ -1073,13 +1291,13 @@ export interface Event {
       }
     | {
         'calc-failed': {
-          error: ApiError2
+          error: ApiError3
         }
       }
     | 'mcp-changed'
     | {
         failed: {
-          error: ApiError3
+          error: ApiError4
         }
       }
   /**
@@ -1091,7 +1309,7 @@ export interface Event {
  * An error: a stable code (ADR-014) and a message for logs. The UI
  * shows text for the code, not the message.
  */
-export interface ApiError2 {
+export interface ApiError3 {
   /**
    * The code of the layer that failed (`IMPORT_*`, `PERSIST_*`,
    * `APP_*`, ...).
@@ -1106,7 +1324,7 @@ export interface ApiError2 {
  * An error: a stable code (ADR-014) and a message for logs. The UI
  * shows text for the code, not the message.
  */
-export interface ApiError3 {
+export interface ApiError4 {
   /**
    * The code of the layer that failed (`IMPORT_*`, `PERSIST_*`,
    * `APP_*`, ...).
@@ -1580,7 +1798,7 @@ export interface ChangeRequest {
   /**
    * Why it failed, if it did.
    */
-  error?: ApiError | null
+  error?: ApiError1 | null
   /**
    * Its ID, unique in the session.
    */
@@ -1856,7 +2074,7 @@ export interface Snapshot {
    * from this bundle's, so they stand and rolled values stay
    * unsettled).
    */
-  notices: ApiError[]
+  notices: ApiError1[]
   /**
    * The file the build was imported from, if any; never written.
    */
@@ -2577,7 +2795,7 @@ export interface CalcStatus {
   /**
    * Why the latest calculation failed, if it did.
    */
-  error?: ApiError | null
+  error?: ApiError1 | null
   /**
    * The result's overall state (`complete`, `partial`,
    * `unsupported`, `indeterminate`), when there is one.
@@ -2614,7 +2832,7 @@ export interface DataStatus {
   /**
    * Why the bundle did not load, if it did not (a stable code).
    */
-  error?: ApiError | null
+  error?: ApiError1 | null
   /**
    * The bundles installed in the application's `bundles/` folder,
    * newest first (B-1). The UI switches between them by ID with
@@ -2632,7 +2850,7 @@ export interface DataStatus {
    * an error: `APP_BUNDLE_FALLBACK` when the remembered bundle did
    * not load and the newest installed one was taken instead.
    */
-  notice?: ApiError | null
+  notice?: ApiError1 | null
   /**
    * The installed bundle the open build was made with, when it is not
    * the loaded one (ADR-010: never switched silently; the UI offers
@@ -3100,7 +3318,7 @@ export interface UpdateStatus {
   /**
    * Why the last check or install failed, if it did.
    */
-  error?: ApiError | null
+  error?: ApiError1 | null
   /**
    * Whether this package installs an update itself (`nsis`, `msi`,
    * `app-image`); the others only link to the release.

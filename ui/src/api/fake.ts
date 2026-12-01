@@ -45,6 +45,9 @@ import {
   type StageView,
   type WhatIfRequest,
   type WhatIfSeries,
+  type AssistantEvent,
+  type AssistantSettings,
+  type AssistantStatus,
 } from './types'
 import { type DemoInput, demoDocument, demoValues } from './fakeDemo'
 import * as fakeTree from './fakeTree'
@@ -2151,6 +2154,131 @@ export class FakeApi implements LoomApi {
     this.dataListeners.push(listener)
     return Promise.resolve(() => {
       this.dataListeners = this.dataListeners.filter((l) => l !== listener)
+    })
+  }
+
+  /** The assistant's state (tests set it; ADR-017 Amendment 2). */
+  assistant: AssistantStatus = {
+    consented: false,
+    engine: 'api-key',
+    model: 'claude-opus-5-5',
+    effort: 'balanced',
+    'spend-warning': 2,
+    'key-saved': false,
+    'key-until-restart': false,
+    models: [
+      { id: 'claude-opus-5-5', name: 'Claude Opus 5.5' },
+      { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5' },
+      { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5' },
+    ],
+    offline: false,
+    answering: false,
+    chatting: false,
+    cost: 0,
+    'cost-partial': false,
+  }
+  /** The scripted answer to every message: its events (tests set it). */
+  assistantScript: AssistantEvent[] = [
+    { 'tool-started': { name: 'get_build' } },
+    { 'tool-finished': { name: 'get_build', error: false } },
+    { text: { text: 'Your life is 4,512.' } },
+    { cost: { message: 0.04, chat: 0.04, partial: false } },
+    { done: { outcome: 'answered', tools: 1 } },
+  ]
+  /** The messages sent, with their screens. */
+  assistantSent: { screen: string; text: string }[] = []
+  private assistantListeners: ((e: AssistantEvent) => void)[] = []
+
+  private assistantFail(code: string): Promise<never> {
+    return Promise.reject(new ApiFailure({ code, message: code }))
+  }
+
+  assistantStatus(): Promise<AssistantStatus> {
+    return Promise.resolve(structuredClone(this.assistant))
+  }
+
+  assistantConsent(agree: boolean): Promise<AssistantStatus> {
+    this.assistant.consented = agree
+    if (!agree) this.assistant.chatting = false
+    return this.assistantStatus()
+  }
+
+  assistantSettings(settings: AssistantSettings): Promise<AssistantStatus> {
+    if (!this.assistant.models.some((m) => m.id === settings.model)) {
+      return this.assistantFail('ASSISTANT_SETTINGS')
+    }
+    this.assistant.engine = settings.engine
+    this.assistant.model = settings.model
+    this.assistant.effort = settings.effort
+    this.assistant['spend-warning'] = settings['spend-warning'] ?? null
+    return this.assistantStatus()
+  }
+
+  assistantSetKey(key: string): Promise<AssistantStatus> {
+    const k = key.trim()
+    if (k.length < 19 || /\s/.test(k))
+      return this.assistantFail('ASSISTANT_KEY')
+    this.assistant['key-saved'] = true
+    this.assistant['key-hint'] =
+      `${k.startsWith('sk-ant-') ? 'sk-ant-' : ''}…${k.slice(-4)}`
+    return this.assistantStatus()
+  }
+
+  assistantClearKey(): Promise<AssistantStatus> {
+    this.assistant['key-saved'] = false
+    delete this.assistant['key-hint']
+    return this.assistantStatus()
+  }
+
+  assistantNewChat(): Promise<AssistantStatus> {
+    if (this.assistant.answering) return this.assistantFail('ASSISTANT_BUSY')
+    this.assistant.chatting = false
+    this.assistant.cost = 0
+    return this.assistantStatus()
+  }
+
+  /** As the shell: the same refusals, then the script's events. */
+  assistantSend(screen: string, text: string): Promise<void> {
+    if (this.updates.mode === 'strict-offline') {
+      return this.assistantFail('ASSISTANT_OFFLINE')
+    }
+    if (!this.assistant.consented)
+      return this.assistantFail('ASSISTANT_CONSENT')
+    if (this.assistant.engine === 'claude-code') {
+      return this.assistantFail('ASSISTANT_ENGINE')
+    }
+    if (text.trim() === '' || text.length > 20000) {
+      return this.assistantFail('ASSISTANT_MESSAGE')
+    }
+    if (!this.assistant['key-saved'])
+      return this.assistantFail('ASSISTANT_NO_KEY')
+    if (this.assistant.answering) return this.assistantFail('ASSISTANT_BUSY')
+    this.assistantSent.push({ screen, text })
+    this.assistant.answering = true
+    queueMicrotask(() => {
+      for (const e of this.assistantScript) {
+        if (typeof e === 'object' && 'cost' in e)
+          this.assistant.cost = e.cost.chat
+        if (typeof e === 'object' && ('done' in e || 'failed' in e)) {
+          this.assistant.answering = false
+          this.assistant.chatting = true
+        }
+        for (const l of this.assistantListeners) l(structuredClone(e))
+      }
+    })
+    return Promise.resolve()
+  }
+
+  assistantCancel(): Promise<void> {
+    return Promise.resolve()
+  }
+
+  onAssistant(listener: (e: AssistantEvent) => void): Promise<() => void> {
+    this.assistantListeners.push(listener)
+    return Promise.resolve(() => {
+      this.assistantListeners = this.assistantListeners.filter(
+        (l) => l !== listener,
+      )
     })
   }
 

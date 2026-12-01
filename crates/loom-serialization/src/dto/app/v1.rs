@@ -76,6 +76,12 @@ dto! {
         /// Passives' lines with their stats (the `passive_lines` query;
         /// additive, 2026-11-25).
         pub passive_lines: Vec<PassiveLines>,
+        /// The assistant's state (additive, 2026-11-30).
+        pub assistant: AssistantStatus,
+        /// The assistant's settings, as the user sets them.
+        pub assistant_settings: AssistantSettings,
+        /// What the assistant panel hears.
+        pub assistant_event: AssistantEvent,
     }
 
     /// A passive node's lines as the game prints them, each with the
@@ -230,6 +236,171 @@ dto! {
         Done,
         /// The last run failed.
         Failed,
+    }
+
+    /// The assistant's settings and state (ADR-017 Amendment 2; additive,
+    /// 2026-11-30). The key itself never crosses the API: only whether one
+    /// is saved and its hint.
+    #[derive(Default)]
+    pub struct AssistantStatus {
+        /// Whether the user agreed to what the assistant sends.
+        pub consented: bool,
+        /// When, in seconds since 1970 (UTC).
+        #[serde(default)]
+        pub consented_at: Option<u64>,
+        /// How the application reaches Claude.
+        pub engine: AssistantEngine,
+        /// The model's ID.
+        pub model: String,
+        /// How much the model thinks.
+        pub effort: AssistantEffort,
+        /// The cost of one chat, in dollars, past which the panel warns;
+        /// `null` for no warning.
+        #[serde(default)]
+        pub spend_warning: Option<f64>,
+        /// Whether an API key is saved.
+        pub key_saved: bool,
+        /// The saved key's hint (`sk-ant-…4f2a`).
+        #[serde(default)]
+        pub key_hint: Option<String>,
+        /// Whether the OS keeps the key only until a restart (Linux's
+        /// kernel keyring).
+        pub key_until_restart: bool,
+        /// The models the settings offer.
+        pub models: Vec<AssistantModel>,
+        /// Whether the strict-offline mode keeps the assistant off.
+        pub offline: bool,
+        /// Whether an answer is being written.
+        pub answering: bool,
+        /// Whether the chat has messages.
+        pub chatting: bool,
+        /// The chat's estimated cost, in dollars.
+        pub cost: f64,
+        /// Whether some answer had no price, so the estimate is low.
+        pub cost_partial: bool,
+    }
+
+    /// A model the settings offer.
+    pub struct AssistantModel {
+        /// The API's model ID.
+        pub id: String,
+        /// Its name.
+        pub name: String,
+    }
+
+    /// How the application reaches Claude.
+    #[derive(Copy, Eq, Default)]
+    pub enum AssistantEngine {
+        #[default]
+        /// The user's Anthropic API key.
+        ApiKey,
+        /// The user's installed Claude Code (plan step C5; not yet
+        /// available).
+        ClaudeCode,
+    }
+
+    /// How much the model thinks.
+    #[derive(Copy, Eq, Default)]
+    pub enum AssistantEffort {
+        /// Low effort.
+        Quick,
+        #[default]
+        /// Medium effort, the default.
+        Balanced,
+        /// High effort.
+        Thorough,
+    }
+
+    /// The settings the user changes.
+    pub struct AssistantSettings {
+        /// How the application reaches Claude.
+        pub engine: AssistantEngine,
+        /// The model's ID (one of the offered models).
+        pub model: String,
+        /// How much the model thinks.
+        pub effort: AssistantEffort,
+        /// The warning's amount in dollars, or `null` for none.
+        #[serde(default)]
+        pub spend_warning: Option<f64>,
+    }
+
+    /// What the assistant panel hears while an answer is written.
+    pub enum AssistantEvent {
+        /// Answer text, as it streams.
+        Text {
+            /// The text.
+            text: String,
+        },
+        /// The model is thinking.
+        Thinking,
+        /// A tool started.
+        ToolStarted {
+            /// Its name.
+            name: String,
+        },
+        /// A tool finished.
+        ToolFinished {
+            /// Its name.
+            name: String,
+            /// Whether it answered with an error.
+            error: bool,
+            /// How much of its answer was sent, when it was cut.
+            #[serde(default)]
+            cut: Option<AssistantCut>,
+        },
+        /// A model declined and another continued.
+        Fallback {
+            /// The model that declined.
+            from: String,
+            /// The model that continued.
+            to: String,
+        },
+        /// The estimated cost, in dollars.
+        Cost {
+            /// This message's.
+            message: f64,
+            /// The chat's.
+            chat: f64,
+            /// Whether some answer had no price.
+            partial: bool,
+        },
+        /// The answer ended.
+        Done {
+            /// How.
+            outcome: AssistantOutcome,
+            /// How many tools ran.
+            tools: u32,
+        },
+        /// The answer failed.
+        Failed {
+            /// Why.
+            error: ApiError,
+        },
+    }
+
+    /// How much of a tool's answer was sent.
+    pub struct AssistantCut {
+        /// Its characters.
+        pub total: u64,
+        /// The characters sent.
+        pub sent: u64,
+    }
+
+    /// How an answer ended.
+    #[derive(Copy, Eq)]
+    pub enum AssistantOutcome {
+        /// Claude answered.
+        Answered,
+        /// Claude declined; the message was taken back.
+        Refused,
+        /// The answer reached its length limit.
+        CutOff,
+        /// The tool rounds ran out.
+        RoundLimit,
+        /// The chat is longer than the model reads: start a new one.
+        ContextFull,
+        /// The user stopped it.
+        Cancelled,
     }
 
     /// How the application looks for its own updates (Phase 5, P-d). Every

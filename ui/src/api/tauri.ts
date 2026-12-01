@@ -9,6 +9,7 @@ import {
   ApiFailure,
   type ApiError,
   type ApiEvent,
+  type AssistantEvent,
   type CalcResultDocumentV1,
   type DropNotice,
   type LoomApi,
@@ -24,6 +25,8 @@ export const DROP_EVENT = 'loom://drop'
 export const UPDATE_EVENT = 'loom://updates'
 /** The automatic game data's channel (Rust `data_updates::DATA_EVENT`). */
 export const DATA_EVENT = 'loom://data-auto'
+/** The assistant's channel (Rust `assistant::ASSISTANT_EVENT`). */
+export const ASSISTANT_EVENT = 'loom://assistant'
 
 type Name = (typeof commands)[number]
 
@@ -97,6 +100,18 @@ export const tauriApi: LoomApi = {
   fetchData: () => call('fetch_data'),
   onDataAuto: (listener) =>
     listen<DataAutoStatus>(DATA_EVENT, (e) => {
+      listener(e.payload)
+    }),
+  assistantStatus: () => call('assistant_status'),
+  assistantConsent: (agree) => call('assistant_consent', { agree }),
+  assistantSettings: (settings) => call('assistant_settings', { settings }),
+  assistantSetKey: (key) => call('assistant_set_key', { key }),
+  assistantClearKey: () => call('assistant_clear_key'),
+  assistantNewChat: () => call('assistant_new_chat'),
+  assistantSend: (screen, text) => call('assistant_send', { screen, text }),
+  assistantCancel: () => call('assistant_cancel'),
+  onAssistant: (listener) =>
+    listen<AssistantEvent>(ASSISTANT_EVENT, (e) => {
       listener(e.payload)
     }),
   previewTree: (spec, node, fields = true) =>

@@ -250,6 +250,13 @@ impl Conversation {
         self.cost
     }
 
+    /// Whether some answer came from a model without a price, so the
+    /// estimate is low.
+    #[must_use]
+    pub const fn cost_partial(&self) -> bool {
+        self.partial
+    }
+
     /// The tools, fixed at the first message: each source's, a name
     /// already taken skipped, the last one marked as a cache breakpoint.
     fn tools(&mut self, sources: &[&dyn ToolSource]) -> Vec<Value> {

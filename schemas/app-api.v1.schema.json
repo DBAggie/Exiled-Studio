@@ -4,6 +4,18 @@
   "description": "Every top-level type of the API, so one schema names them all. Never\nsent.",
   "type": "object",
   "properties": {
+    "assistant": {
+      "description": "The assistant's state (additive, 2026-11-30).",
+      "$ref": "#/$defs/AssistantStatus"
+    },
+    "assistant-event": {
+      "description": "What the assistant panel hears.",
+      "$ref": "#/$defs/AssistantEvent"
+    },
+    "assistant-settings": {
+      "description": "The assistant's settings, as the user sets them.",
+      "$ref": "#/$defs/AssistantSettings"
+    },
     "build-fields": {
       "description": "The numbers of another build file (the `compare_file` query).",
       "$ref": "#/$defs/BuildFields"
@@ -144,7 +156,10 @@
     "what-if-series",
     "build-fields",
     "stage-view",
-    "passive-lines"
+    "passive-lines",
+    "assistant",
+    "assistant-settings",
+    "assistant-event"
   ],
   "$defs": {
     "AffixKind": {
@@ -242,6 +257,463 @@
       "required": [
         "code",
         "message"
+      ]
+    },
+    "AssistantCut": {
+      "description": "How much of a tool's answer was sent.",
+      "type": "object",
+      "properties": {
+        "sent": {
+          "description": "The characters sent.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "total": {
+          "description": "Its characters.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "sent"
+      ]
+    },
+    "AssistantEffort": {
+      "description": "How much the model thinks.",
+      "oneOf": [
+        {
+          "description": "Low effort.",
+          "type": "string",
+          "const": "quick"
+        },
+        {
+          "description": "Medium effort, the default.",
+          "type": "string",
+          "const": "balanced"
+        },
+        {
+          "description": "High effort.",
+          "type": "string",
+          "const": "thorough"
+        }
+      ]
+    },
+    "AssistantEngine": {
+      "description": "How the application reaches Claude.",
+      "oneOf": [
+        {
+          "description": "The user's Anthropic API key.",
+          "type": "string",
+          "const": "api-key"
+        },
+        {
+          "description": "The user's installed Claude Code (plan step C5; not yet\navailable).",
+          "type": "string",
+          "const": "claude-code"
+        }
+      ]
+    },
+    "AssistantEvent": {
+      "description": "What the assistant panel hears while an answer is written.",
+      "oneOf": [
+        {
+          "description": "Answer text, as it streams.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "The text.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "text"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "description": "The model is thinking.",
+          "type": "string",
+          "const": "thinking"
+        },
+        {
+          "description": "A tool started.",
+          "type": "object",
+          "properties": {
+            "tool-started": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "Its name.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "tool-started"
+          ]
+        },
+        {
+          "description": "A tool finished.",
+          "type": "object",
+          "properties": {
+            "tool-finished": {
+              "type": "object",
+              "properties": {
+                "cut": {
+                  "description": "How much of its answer was sent, when it was cut.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/AssistantCut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "error": {
+                  "description": "Whether it answered with an error.",
+                  "type": "boolean"
+                },
+                "name": {
+                  "description": "Its name.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "error"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "tool-finished"
+          ]
+        },
+        {
+          "description": "A model declined and another continued.",
+          "type": "object",
+          "properties": {
+            "fallback": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "description": "The model that declined.",
+                  "type": "string"
+                },
+                "to": {
+                  "description": "The model that continued.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "fallback"
+          ]
+        },
+        {
+          "description": "The estimated cost, in dollars.",
+          "type": "object",
+          "properties": {
+            "cost": {
+              "type": "object",
+              "properties": {
+                "chat": {
+                  "description": "The chat's.",
+                  "type": "number",
+                  "format": "double"
+                },
+                "message": {
+                  "description": "This message's.",
+                  "type": "number",
+                  "format": "double"
+                },
+                "partial": {
+                  "description": "Whether some answer had no price.",
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "message",
+                "chat",
+                "partial"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "cost"
+          ]
+        },
+        {
+          "description": "The answer ended.",
+          "type": "object",
+          "properties": {
+            "done": {
+              "type": "object",
+              "properties": {
+                "outcome": {
+                  "description": "How.",
+                  "$ref": "#/$defs/AssistantOutcome"
+                },
+                "tools": {
+                  "description": "How many tools ran.",
+                  "type": "integer",
+                  "format": "uint32",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "outcome",
+                "tools"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "done"
+          ]
+        },
+        {
+          "description": "The answer failed.",
+          "type": "object",
+          "properties": {
+            "failed": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "description": "Why.",
+                  "$ref": "#/$defs/ApiError"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "failed"
+          ]
+        }
+      ]
+    },
+    "AssistantModel": {
+      "description": "A model the settings offer.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The API's model ID.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "AssistantOutcome": {
+      "description": "How an answer ended.",
+      "oneOf": [
+        {
+          "description": "Claude answered.",
+          "type": "string",
+          "const": "answered"
+        },
+        {
+          "description": "Claude declined; the message was taken back.",
+          "type": "string",
+          "const": "refused"
+        },
+        {
+          "description": "The answer reached its length limit.",
+          "type": "string",
+          "const": "cut-off"
+        },
+        {
+          "description": "The tool rounds ran out.",
+          "type": "string",
+          "const": "round-limit"
+        },
+        {
+          "description": "The chat is longer than the model reads: start a new one.",
+          "type": "string",
+          "const": "context-full"
+        },
+        {
+          "description": "The user stopped it.",
+          "type": "string",
+          "const": "cancelled"
+        }
+      ]
+    },
+    "AssistantSettings": {
+      "description": "The settings the user changes.",
+      "type": "object",
+      "properties": {
+        "effort": {
+          "description": "How much the model thinks.",
+          "$ref": "#/$defs/AssistantEffort"
+        },
+        "engine": {
+          "description": "How the application reaches Claude.",
+          "$ref": "#/$defs/AssistantEngine"
+        },
+        "model": {
+          "description": "The model's ID (one of the offered models).",
+          "type": "string"
+        },
+        "spend-warning": {
+          "description": "The warning's amount in dollars, or `null` for none.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double",
+          "default": null
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "engine",
+        "model",
+        "effort"
+      ]
+    },
+    "AssistantStatus": {
+      "description": "The assistant's settings and state (ADR-017 Amendment 2; additive,\n2026-11-30). The key itself never crosses the API: only whether one\nis saved and its hint.",
+      "type": "object",
+      "properties": {
+        "answering": {
+          "description": "Whether an answer is being written.",
+          "type": "boolean"
+        },
+        "chatting": {
+          "description": "Whether the chat has messages.",
+          "type": "boolean"
+        },
+        "consented": {
+          "description": "Whether the user agreed to what the assistant sends.",
+          "type": "boolean"
+        },
+        "consented-at": {
+          "description": "When, in seconds since 1970 (UTC).",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "default": null,
+          "minimum": 0
+        },
+        "cost": {
+          "description": "The chat's estimated cost, in dollars.",
+          "type": "number",
+          "format": "double"
+        },
+        "cost-partial": {
+          "description": "Whether some answer had no price, so the estimate is low.",
+          "type": "boolean"
+        },
+        "effort": {
+          "description": "How much the model thinks.",
+          "$ref": "#/$defs/AssistantEffort"
+        },
+        "engine": {
+          "description": "How the application reaches Claude.",
+          "$ref": "#/$defs/AssistantEngine"
+        },
+        "key-hint": {
+          "description": "The saved key's hint (`sk-ant-…4f2a`).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "key-saved": {
+          "description": "Whether an API key is saved.",
+          "type": "boolean"
+        },
+        "key-until-restart": {
+          "description": "Whether the OS keeps the key only until a restart (Linux's\nkernel keyring).",
+          "type": "boolean"
+        },
+        "model": {
+          "description": "The model's ID.",
+          "type": "string"
+        },
+        "models": {
+          "description": "The models the settings offer.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssistantModel"
+          }
+        },
+        "offline": {
+          "description": "Whether the strict-offline mode keeps the assistant off.",
+          "type": "boolean"
+        },
+        "spend-warning": {
+          "description": "The cost of one chat, in dollars, past which the panel warns;\n`null` for no warning.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double",
+          "default": null
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "consented",
+        "engine",
+        "model",
+        "effort",
+        "key-saved",
+        "key-until-restart",
+        "models",
+        "offline",
+        "answering",
+        "chatting",
+        "cost",
+        "cost-partial"
       ]
     },
     "BuildChange": {

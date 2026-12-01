@@ -51,11 +51,12 @@ Last Updated: 2026-11-30
 - [ ] Events to `AssistantEvent`; stop and cancel.
 
 ## C6. Shell and app API
-- [ ] Tauri commands and events; TS bindings. The `claude::api::Client` is reqwest's blocking client: make, use, and drop it on a blocking thread (`spawn_blocking` or the session's own thread), never inside the async runtime, where reqwest panics.
-- [ ] From the C3/C4 review (2026-11-30), for the shell: `loom-tauri`'s `e2e` feature forwards `loom-integrations/e2e`; `ApiError::InvalidRequest`'s message (it can quote the request) goes to the panel only, and logs, crash records, and the diagnostic package get the code; `Outcome::ContextFull` and a 400 about the context length show "start a new chat"; `Outcome::Refused { tools_run }` with a pending request says so; the screen passed as a fixed name (`session::screen_name` filters it anyway).
-- [ ] Consent flag in `settings.json`.
-- [ ] Strict offline: no connection, and a running stream cancelled (tests).
-- [ ] Leak test: key and conversation text absent from logs, crash records, the diagnostic package, settings.
+- [x] Tauri commands `assistant_status`, `assistant_consent`, `assistant_settings`, `assistant_set_key`, `assistant_clear_key`, `assistant_new_chat`, `assistant_send`, `assistant_cancel` (`loom_tauri::assistant`), events on `loom://assistant`; app API v1 `AssistantStatus`, `AssistantSettings`, `AssistantEvent`, `AssistantModel`, `AssistantCut`, `AssistantEngine`, `AssistantEffort`, `AssistantOutcome` (additive); TS bindings and the UI client and fake (`ui/src/api`). The answer runs on its own thread (reqwest's blocking client).
+- [x] From the C3/C4 review: `loom-tauri`'s `e2e` forwards `loom-integrations/e2e`; a failure logs only its code (the API's message goes to the panel); `context-full` and `refused` (with the tools that ran) reach the panel as outcomes; the screen name is filtered by the session.
+- [x] Consent (its time only) and the settings in `settings.json` (`loom_app::bundles::AssistantSaved`: engine, model, effort, the warning in cents, .00 by default); consent admits the assistant's requests at start and when given.
+- [x] Strict offline: `assistant_send` refuses before any connection (`ASSISTANT_OFFLINE`), and `set_update_mode` to strict offline cancels a running answer (test: done `cancelled` within 2 s).
+- [x] Leak test (`tests/ipc_workflow.rs`, `assistant::an_answer_should_need_consent_and_a_key_and_leave_nothing_behind`): a key, a question, and an answer seeded with markers; none is in any file under the data folder (`settings.json`, logs, crash records) or the diagnostic package. Tests use `Paths::assistant_engine` (a scripted model) and an in-memory key store: no test connects or touches the user's credentials.
+- [ ] Claude Code engine (`ASSISTANT_ENGINE` until C5).
 
 ## C7. Side panel
 - [ ] Panel per the approved mockups; request card filtered to `assistant`; cost; cancel.

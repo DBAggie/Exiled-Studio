@@ -72,6 +72,33 @@ pub struct Settings {
     /// lower one is a replayed old feed, refused.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub data_feed_sequence: Option<u64>,
+    /// The assistant's consent and settings (ADR-017 Amendment 2): never
+    /// the key, never a message.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub assistant: Option<AssistantSaved>,
+}
+
+/// The assistant's part of `settings.json`.
+#[derive(Debug, Default, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub struct AssistantSaved {
+    /// When the user agreed to what the assistant sends (seconds since
+    /// 1970, UTC); absent until they do, and after they withdraw it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub consented_at: Option<u64>,
+    /// How the application reaches Claude.
+    #[serde(default)]
+    pub engine: crate::api::AssistantEngine,
+    /// The model's ID; absent for the default.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
+    /// How much the model thinks.
+    #[serde(default)]
+    pub effort: crate::api::AssistantEffort,
+    /// The spending warning in cents: absent for the default ($2.00, as
+    /// the approved mockup shows), 0 for none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub spend_warning_cents: Option<u32>,
 }
 
 impl Settings {

@@ -18,6 +18,7 @@
 //! The command names are the committed list `ui/src/api/commands.json`,
 //! which the UI's client reads and a test compares with these handlers.
 
+pub mod assistant;
 pub mod data_updates;
 pub mod release;
 pub mod updates;
@@ -483,9 +484,14 @@ fn update_status(updates: State<'_, updates::Updates>) -> api::UpdateStatus {
 #[tauri::command]
 fn set_update_mode(
     updates: State<'_, updates::Updates>,
+    assistant: State<'_, assistant::Assistant>,
     mode: api::UpdateMode,
 ) -> api::UpdateStatus {
     updates.set_mode(mode);
+    // Strict offline stops a running answer (ADR-017 Amendment 2).
+    if mode == api::UpdateMode::StrictOffline {
+        assistant.cancel();
+    }
     updates.status()
 }
 
@@ -525,6 +531,9 @@ async fn install_update<R: Runtime>(
 /// for recovery) and the MCP server; before the process exits, also when
 /// an update's installer replaces it.
 pub(crate) fn shutdown<R: Runtime>(handle: &tauri::AppHandle<R>) {
+    if let Some(assistant) = handle.try_state::<assistant::Assistant>() {
+        assistant.cancel();
+    }
     if let Some(ctx) = handle.try_state::<Ctx>() {
         drop(lock(&ctx).take());
         ctx.app.stop();
@@ -607,7 +616,7 @@ fn set_ui_prefs(ctx: State<'_, Ctx>, text: String) -> Answer<()> {
 }
 
 /// Every command name, as `ui/src/api/commands.json` lists them.
-pub const COMMANDS: [&str; 42] = [
+pub const COMMANDS: [&str; 50] = [
     "snapshot",
     "calc_document",
     "item",
@@ -650,6 +659,14 @@ pub const COMMANDS: [&str; 42] = [
     "download_data",
     "data_auto_status",
     "fetch_data",
+    "assistant_status",
+    "assistant_consent",
+    "assistant_settings",
+    "assistant_set_key",
+    "assistant_clear_key",
+    "assistant_new_chat",
+    "assistant_send",
+    "assistant_cancel",
 ];
 
 /// Where the application keeps its data and which bundle it loads.
@@ -672,6 +689,10 @@ pub struct Paths {
     /// `loom_app::Config::load_in_background`): the application's run;
     /// tests that read the data right after the start pass `false`.
     pub load_in_background: bool,
+    /// The model the assistant sends to: `None` for Anthropic's API; tests
+    /// pass a scripted one ([`assistant::EngineHook`]), so no test
+    /// connects.
+    pub assistant_engine: Option<assistant::EngineHook>,
 }
 
 /// Whether this build trusts the public test data key: debug and `e2e`
@@ -729,6 +750,14 @@ pub fn build<R: Runtime>(
             data_updates::download_data,
             data_updates::data_auto_status,
             data_updates::fetch_data,
+            assistant::assistant_status,
+            assistant::assistant_consent,
+            assistant::assistant_settings,
+            assistant::assistant_set_key,
+            assistant::assistant_clear_key,
+            assistant::assistant_new_chat,
+            assistant::assistant_send,
+            assistant::assistant_cancel,
         ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::DragDrop(drag) = event {
@@ -759,6 +788,16 @@ pub fn build<R: Runtime>(
             loom_app::crash::install(paths.data.clone(), loom_app::logs::Redactor::from_env());
             let settings = paths.data.join(SETTINGS_FILE);
             let settings_for_updates = settings.clone();
+            let assistant = assistant::Assistant::new(
+                if paths.keep_token {
+                    Box::new(loom_integrations::claude::key::OsKeyStore::new())
+                } else {
+                    Box::new(loom_integrations::claude::key::MemoryKeyStore::default())
+                },
+                paths.assistant_engine.clone(),
+                &paths.data,
+                settings.clone(),
+            );
             let emitter = handle.clone();
             let sink: loom_app::Sink = Arc::new(move |event: api::Event| {
                 let _ = emitter.emit(EVENT, event);
@@ -771,6 +810,10 @@ pub fn build<R: Runtime>(
                 sink,
             )
             .map_err(|e| Box::new(e) as Box<dyn std::error::Error>)?;
+            // The assistant's change requests are admitted by its own
+            // consent (ADR-017 Amendment 2).
+            application.set_assistant_requests(assistant.consented());
+            app.manage(assistant);
             app.manage(Ctx {
                 app: Arc::new(application),
                 picker: picker(&handle),
@@ -889,6 +932,7 @@ pub fn run() -> tauri::Result<()> {
             // The installer's resources (`bundles/`), when it ships data.
             shipped: handle.path().resource_dir().ok().map(|d| d.join("bundles")),
             load_in_background: true,
+            assistant_engine: None,
         },
         |handle| {
             #[cfg(feature = "e2e")]
