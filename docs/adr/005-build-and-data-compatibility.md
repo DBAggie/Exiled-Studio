@@ -1,6 +1,6 @@
 # ADR-005: Build, Schema, and Game-Data Compatibility
 
-- Status: Accepted (revised 2026-11-08; Amendment 1, 2026-11-08; Amendment 2, accepted 2026-11-14 with PR #107)
+- Status: Accepted (revised 2026-11-08; Amendment 1, 2026-11-08; Amendment 2, accepted 2026-11-14 with PR #107; Amendment 3 proposed 2026-12-01)
 - Date: 2026-02-01
 
 ## Decision
@@ -59,3 +59,29 @@ The passive tree editor (ADR-008 Amendment 1) needs three things the game files 
 - The data schema gains provenance blocks and tree pack files; `bundle-check` validates them.
 - If GGG withdraws the export or states terms that do not permit this use, the sprite sheets leave the bundles and the renderer's own shapes (always present as the fallback) take over; the data inputs are re-examined.
 - The maintainer accepted the remaining risk that the export states no licence (session 2026-11-14).
+
+## Amendment 3 (2026-12-01, proposed): PoB's unique list as an input for uniques only
+Proposed in the full-coverage plan's step F0b (`dev/active/full-coverage/`, decision Q1: "use it unless the data can be mined from game data"). It waits for the maintainer's acceptance; no code reads PoB's unique list before then.
+
+### Context
+1.0 includes making every current unique in the application (the full-coverage plan, F15). The game files give the parts of a unique but not the unique:
+- **What is there.** The extraction of build 26856720 (3.30.0.1) has `Mods` with 16,745 unique-generation mods (for example `StrengthUniqueRing2`), `Words` with the unique names, and `UniqueStashLayout`, which links a name to its art and stash tab.
+- **What is missing.** No table links a unique to its base item or to its mods. Of the 168 extracted files, only `Mods` names a unique mod, and a mod's ID numbers it within its mod type, not by item. The unique definitions are not in the client data that the community dat schema describes, and RePOE, our documented fallback, has no unique list either.
+
+PoB keeps a hand-maintained list (`Data/Uniques/*.lua`, MIT, like the rest of PoB). It gives each unique's name, base, variants, and lines, and it is what PoB's own calculations use.
+
+### Decision
+- **An input for the unique list only.** PoB's `Data/Uniques` at the pinned oracle version (`docs/parity/oracle-pins.md`) is an allowed input for each unique's name, base, variants, and lines. It is read by a maintainer-run tool, never by application code.
+- **Lines become stat IDs.** Each line goes through our own resolver against the bundle's stat descriptions (ADR-015), so the shipped unique holds stat IDs and ranges, not PoB's text. A line that does not resolve is quarantined and shown, as for any item (ADR-015).
+- **Checked against the game.**
+  - Each unique's base must exist in the bundle's base items.
+  - Each resolved stat must be in the bundle's stats.
+  - A `data-parity` table compares each unique's resolved lines with the game's unique-generation mods of the same stats, and lists any line with no matching game mod.
+- **Legacy variants out.** Variants PoB marks "Pre 3.x" are not shipped (plan Q7).
+- **Provenance.** The bundle records the PoB tag and the SHA-256 of every file read.
+- **Unchanged.** Everything else still comes from the game files. PoB stays a cross-check for all other data.
+
+### Consequences
+- The data schema gains a unique list with provenance. `bundle-check` validates it.
+- The unique list follows PoB's release cadence. A unique the game adds before PoB has it is missing until the next re-pin; the plan's final data run (F18) re-pins.
+- If the game data ever ships unique definitions, they replace this input, and the data-parity table shows the change.

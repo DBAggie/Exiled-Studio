@@ -29,7 +29,7 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
   - corpus data reduced to counts.
 
   The allowlist frozen.
-- [ ] F0b: Q1's game-data check for unique mods; the ADR-005 amendment if needed.
+- [x] F0b (2026-12-01): the game files do not give a unique's mods. The 3.30.0.1 extraction has `Mods` (16,745 unique-generation mods), `Words`, and `UniqueStashLayout` (name to art and stash tab), but no table links a unique to its base or mods; of 168 extracted files only `Mods` names a unique mod. ADR-005 Amendment 3 is drafted (proposed): PoB's `Data/Uniques` as an input for the unique list only, lines resolved to stat IDs, checked by a `data-parity` table. It waits for the maintainer (maintainer-steps H2).
 - [ ] F13: Q2's triage; the check list in `maintainer-follow-ups.md`.
 - [ ] F14a: Q3's output set; W1 rows tagged with the output each would feed.
 

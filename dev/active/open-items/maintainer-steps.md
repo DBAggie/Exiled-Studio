@@ -102,7 +102,7 @@ Each check lets an agent map the line with a `game-truth` register entry. Backgr
   - Q9: freeze on 3.30.0.1 and PoB v2.69.0, then one final data run and re-pin at the end (F18).
   - Q10: an interim bundle now (A1, A5).
   - Q11: legacy variants and PvP out; the hand splits and loot in.
-- [ ] H2. **F0b:** accept or decline the ADR-005 amendment, if the game files cannot give the unique mods.
+- [ ] H2. **F0b:** accept or decline ADR-005 Amendment 3, drafted 2026-12-01 (`docs/adr/005-build-and-data-compatibility.md`). The game files do not link a unique to its mods, so the amendment makes PoB's unique list an input for uniques only, its lines resolved to stat IDs and checked against the game's unique mods. Without it, F15's unique list waits.
 - [ ] H3. **F12:** run the tree-pack fetch for the older versions (`tools/tree/`, pins in `tools/tree/manifest.json`; approved 2026-11-28, Q4).
 - [ ] H4. **F11 and section E:** the missing bases and flask bases, and E1 and E2's tables, in the one data run that A1 waits for.
 - [ ] H5. **Gate 3, per milestone:** the probe builds through the oracle, at 0 unexpected.
