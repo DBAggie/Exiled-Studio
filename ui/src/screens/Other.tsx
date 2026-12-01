@@ -40,6 +40,7 @@ import {
 } from '../util'
 import { useTreeLayout } from './treeLayout'
 import { UpdateSettings } from './Updates'
+import { AssistantSettings } from './Assistant'
 
 export function Warnings() {
   const build = useAppSelector((s) => s.session.snapshot?.build)
@@ -299,7 +300,13 @@ const STATUS_TONE: Record<ChangeRequest['status'], Tone> = {
   failed: 'danger',
 }
 
-function Request({ r, items }: { r: ChangeRequest; items: ItemSummary[] }) {
+export function Request({
+  r,
+  items,
+}: {
+  r: ChangeRequest
+  items: ItemSummary[]
+}) {
   const dispatch = useAppDispatch()
   const layout = useTreeLayout()
   const groups = useAppSelector(
@@ -442,6 +449,8 @@ export function AiConnection() {
         <ScreenHeading>{t('ai.title')}</ScreenHeading>
         <Hint>{t('ai.help')}</Hint>
       </div>
+      {/* The in-app assistant's settings (ADR-017 Amendment 2). */}
+      <AssistantSettings />
       <div className="ai-grid">
         <section className="panel client" aria-labelledby="ai-server">
           <div className="panel-head">

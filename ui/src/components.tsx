@@ -205,6 +205,7 @@ type IconName =
   | 'nav-ai'
   | 'nav-about'
   | 'nav-close'
+  | 'chat'
 
 const PATHS: Record<IconName, ReactNode> = {
   sliders: (
@@ -335,6 +336,7 @@ const PATHS: Record<IconName, ReactNode> = {
     </>
   ),
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  chat: <path d="M4 5h16v11H9l-5 4z" />,
   plus: <path d="M12 5v14M5 12h14" />,
   copy: (
     <>

@@ -59,9 +59,9 @@ Last Updated: 2026-11-30
 - [ ] Claude Code engine (`ASSISTANT_ENGINE` until C5).
 
 ## C7. Side panel
-- [ ] Panel per the approved mockups; request card filtered to `assistant`; cost; cancel.
-- [ ] Restricted rendering; hostile-payload test.
-- [ ] Keyboard and screen reader; `a11y.test.tsx`.
+- [x] Panel per the approved mockups (`ui/src/screens/Assistant.tsx`, state `ui/src/store/assistant.ts`): "Ask Claude" in the header opens it as a third column (over the page in a narrow window); the empty state with three examples; messages, tool lines ("Read the build", cut-short and failed marked), the answer streamed, a fallback noted, the estimated cost per answer and chat; the request card (the AI connection page's `Request`) filtered to the assistant's pending requests; Stop while answering; New chat; the error with Try again and the key link, the refusal (the message taken back), the other endings, strict offline, the spending warning (Keep going, New chat, Change the amount). The consent dialog before the first message (and from the settings' "Agree and turn Claude on"); the settings on the AI connection page (engine, Claude Code disabled until C5; key saved, hint, Replace, Remove, the Linux note; model and thinking; the warning; turn off). One wording change from the mockup: the settings are on the AI connection page (there is no Settings page), so the consent's last line says so.
+- [x] Restricted rendering (`RichText`: paragraphs, lists, bold; everything else literal text, no links); hostile-payload test (HTML, a script, an image, a `javascript:` link, an anchor rendered inert).
+- [x] Keyboard and screen reader: the panel is a labelled `complementary` region with a `log`, the composer labelled with the screen Claude sees, Enter sends and Shift+Enter breaks a line, errors are alerts and endings status; `a11y.test.tsx` covers the panel; the notices' colour pairs in `theme/pairs.ts`.
 
 ## C8. e2e and docs
 - [ ] CI `e2e` with the fake transport: a question, an edit approved, then undone.
