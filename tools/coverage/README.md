@@ -56,6 +56,7 @@ Each reason goes to its subject: the gem, unique, mod, node, or option.
 | `gems.tsv` | what each gem needs (G1 to G5, S1 to S3) |
 | `config.tsv` | each option the engine does not read, by what PoB's `apply` does (C1 to C3) |
 | `other.tsv` | every other reason kind, per probe and in real builds |
+| `outputs.tsv` | F14a's output list: PoB's sidebar (player and minion) and Calcs sections in the plan's order (Q3), each output with its kind, the modifiers PoB's row names, its slice field, and whether it is in the slice, to add, or out (PvP). A stat whose PoB modifier feeds an output is a row, not W1 |
 | `game-checks.tsv` | F13's check list: each line PoB does not calculate (W6, W7), by stat and the subject to look at in the game, with the lines real builds use first. The follow-up ID is `GC:<stat>` |
 | `summary.json` | the counts, and the manifest: bundle hash, game build, PoB pin, tree, and commit |
 

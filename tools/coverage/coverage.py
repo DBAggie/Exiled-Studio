@@ -797,7 +797,10 @@ def parse_status(entries):
     return best
 
 
-def classify(stat, e, parse, literals):
+def classify(stat, e, parse, literals, feeds=None):
+    """The stat's work class. `feeds` (F14a) maps a PoB modifier to the outputs PoB shows it in: a
+    modifier outside the slice that feeds an output 1.0 adds is a row, not a NoEffect row."""
+    feeds = feeds or {}
     origin = e['origins'].most_common(1)[0][0] if e['origins'] else 'other'
     names, vars_, tagtypes, statuses = set(), set(), set(), []
     for text, cands in sorted(e['texts'].items()):
@@ -831,7 +834,7 @@ def classify(stat, e, parse, literals):
             w = 'W9 pob-empty'
         elif status == 'partial':
             w = 'W7 pob-partial'
-        elif names and names <= NO_SLICE:
+        elif names and names <= NO_SLICE and not any(n in feeds for n in names):
             w = 'W1 no-slice'
         elif names & SYSTEM:
             w = 'W4 system'
@@ -840,7 +843,8 @@ def classify(stat, e, parse, literals):
         else:
             w = 'W2 row'
     return {'class': w, 'origin': origin, 'status': status, 'mods': sorted(names),
-            'tags': sorted(t for t in tagtypes if t), 'unknown': unknown}
+            'tags': sorted(t for t in tagtypes if t), 'unknown': unknown,
+            'feeds': sorted({o for n in names for o in feeds.get(n, ())})}
 
 
 # ---------------------------------------------------------------- owners and the allowlist
@@ -891,6 +895,74 @@ def entries(probes, classes, config_classes):
     return out
 
 
+# ---------------------------------------------------------------- PoB's outputs (F14a)
+
+# Q3's order (maintainer 2026-11-28, with Q11 of 2026-12-01: loot and the hand splits in, PvP out):
+# the sidebar, then these Calcs sections in this order, then every other section in PoB's order.
+SECTION_ORDER = ['MiscDefences', 'DamageAvoidance', 'EleAilments', 'Ignite', 'Poison', 'Bleed', 'Impale', 'Decay',
+                 'DamageTaken', 'SkillTypeStats', 'Warcries', 'Pacts']
+SIDE_STAT = re.compile(r'\{ stat = "([^"]+)", label = "([^"]*)"(.*)')
+
+
+def pob_outputs(pob, slice_path):
+    """PoB's outputs in Q3's order: the sidebar's player and minion stats (`BuildDisplayStats.lua`), then
+    the Calcs sections (`CalcSections.lua`), each output with the modifiers PoB's rows name for it and
+    the slice field it maps to. Returns (rows, feeds): feeds maps a PoB modifier name to the outputs
+    whose rows name it."""
+    fields = load(slice_path)['fields']
+    by_key = {f['pob_key']: f['id'] for f in fields}
+    rows, seen = [], set()
+
+    def add(group, section, out, label, kind, mods):
+        k = (group, section, out, kind)
+        if k in seen:
+            return
+        seen.add(k)
+        pvp = 'Pvp' in out or 'PvP' in label
+        key_ = out if kind in ('output', 'minion') else f'{kind}.{out}'
+        field = by_key.get(key_) or (by_key.get(f'Minion.{out}') if kind == 'minion' else None) or ''
+        state = 'out: PvP' if pvp else 'in the slice' if field else 'to add'
+        rows.append([group, section, out, kind, label, field, state, ','.join(sorted(mods))])
+
+    src = open(os.path.join(pob, 'Modules/BuildDisplayStats.lua'), encoding='utf-8').read()
+    for name, group in (('displayStats', 'sidebar'), ('minionDisplayStats', 'sidebar minion')):
+        body = re.search(r'\nlocal ' + name + r' = \{(.*?)\n\}', src, re.S).group(1)
+        for line in body.split('\n'):
+            m = SIDE_STAT.search(line)
+            if m:
+                add(group, '', m.group(1), m.group(2), 'minion' if 'minion' in group else 'output', ())
+    src = open(os.path.join(pob, 'Modules/CalcSections.lua'), encoding='utf-8').read()
+    sections, current, label = collections.OrderedDict(), None, ''
+    for line in src.split('\n'):
+        h = re.match(r'\{ \d, "(\w+)", \d', line)
+        if h:
+            current = h.group(1)
+            sections.setdefault(current, [])
+        if current is None:
+            continue
+        lab = re.search(r'label = "([^"]*)"', line)
+        label = lab.group(1) if lab else label
+        mods = set()
+        for mm in re.finditer(r'modName = (\{[^}]*\}|"[^"]*")', line):
+            mods.update(re.findall(r'"([^"]+)"', mm.group(1)))
+        for kind, out in re.findall(r'\b(output|mainhand|offhand|minion):(\w+)', line):
+            sections[current].append((out, kind, label, mods))
+        # A row that prints a modifier's sum ("{0:mod:1}", item quantity and rarity) has no output name:
+        # it is named after its first modifier.
+        if re.search(r'\{\d+:mod:\d', line) and mods:
+            first = re.search(r'modName = (?:\{\s*)?"([^"]+)"', line).group(1)
+            sections[current].append((first, 'mod', label, mods))
+    order = SECTION_ORDER + [s for s in sections if s not in SECTION_ORDER]
+    feeds = collections.defaultdict(set)
+    for s in order:
+        for out, kind, label, mods in sections.get(s, []):
+            add('calcs', s, out, label, kind, mods)
+            if 'Pvp' not in out:
+                for m in mods:
+                    feeds[m].add(f'{s}:{out}')
+    return rows, feeds
+
+
 # ---------------------------------------------------------------- the tables
 
 def real_counts(run, hashed):
@@ -932,7 +1004,10 @@ def cmd_tables(a):
     parse = {e['line']: e for e in load(parse_path)} if os.path.exists(parse_path) else {}
     src = ''.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob('crates/loom-calc/src/**/*.rs', recursive=True)))
     literals = set(re.findall(r'"([A-Za-z][A-Za-z0-9]*)"', src))
-    classes = {st: classify(st, e, parse, literals) for st, e in stats.items()}
+    outputs, feeds = pob_outputs(a.pob, 'docs/phase-3/slice-fields.json')
+    write_tsv(os.path.join(a.tables, 'outputs.tsv'), ['group', 'section', 'output', 'kind', 'label', 'slice field',
+                                                      'state', 'PoB modifiers'], outputs)
+    classes = {st: classify(st, e, parse, literals, feeds) for st, e in stats.items()}
     pub_s, pub_k = real_counts(a.public, False)
     cor_s, cor_k = real_counts(a.corpus, True)
     t = a.tables
@@ -945,11 +1020,12 @@ def cmd_tables(a):
         texts = ' | '.join(sorted(e['texts'])[:2])[:220]
         subj = ','.join(s for s, _ in sorted(e['subjects'].items(), key=lambda x: (-x[1], x[0]))[:4])[:160]
         rows.append([c['class'], c['origin'], st, slots, pub_s.get(st, 0), cor_s.get(st, 0), texts, c['status'],
-                     ','.join(c['mods']), ','.join(c['tags']), ','.join(c['unknown']), subj])
+                     ','.join(c['mods']), ','.join(c['tags']), ','.join(c['unknown']), subj,
+                     ','.join(c['feeds'])[:200]])
     rows.sort()
     write_tsv(os.path.join(t, 'stats.tsv'), ['class', 'origin', 'stat', 'slots', 'public builds', 'corpus builds',
                                              'sample text', 'PoB parse', 'PoB mods', 'PoB tags',
-                                             'vars the engine lacks', 'subjects'], rows)
+                                             'vars the engine lacks', 'subjects', 'feeds PoB outputs'], rows)
 
     # game-checks.tsv (F13): the lines PoB does not calculate, as the maintainer's in-game check list.
     # One row per stat and subject (the unique, mod, or node to look at), lines real builds use first.
@@ -1072,6 +1148,9 @@ def cmd_tables(a):
         'gems': {f'{k}:{n}': v for (k, n), v in sorted(gems.items())},
         'config': dict(sorted(collections.Counter(r[0] for r in rows_of(os.path.join(t, 'config.tsv'))).items())),
         'builds': {lab: len(list(probes.docs(lab))) for lab in labels},
+        'outputs': {f'{g}: {s}': n for (g, s), n in sorted(collections.Counter(
+            (r[0], r[6]) for r in outputs).items())},
+        'outputs_to_add_distinct': len({(r[2], r[3]) for r in outputs if r[6] == 'to add'}),
         'unplaced_mods': len(load(os.path.join(a.out, 'probe', 'mods', 'unplaced.json'))),
     }
     dump(summary, os.path.join(t, 'summary.json'))

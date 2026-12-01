@@ -66,7 +66,8 @@ The tool is `tools/coverage/` (README there), and its tables are `tools/coverage
 |---|---|---|---|
 | Active gems | 561 | 108 | G1 391, G2 138, G3 222, G4 276, G5 134 |
 | Support gems | 275 | 138 | S1 33, S2 118, S3 20 |
-| Unmapped stats | 3,842 | | W1 104, W2 896, W3 801, W4 675, W5 569, W6 553, W7 208, W8 0, W9 36 |
+| Unmapped stats | 3,842 | | W1 27, W2 943, W3 831, W4 675, W5 569, W6 553, W7 208, W8 0, W9 36 (after F14a) |
+| PoB's outputs | 818 rows: sidebar 189, Calcs 674 | 151 in the slice | 606 distinct outputs to add; 8 PvP rows out (`outputs.tsv`) |
 | Config options | 594 | 215 | C1 232, C2 119, C3 28 |
 | Uniques | 1,787 current variants (1,503 legacy ones left out) | | `other.tsv` |
 | Mods | 15,767 lines on 314 items | | 485 grafts with no slot (F11) |
@@ -77,7 +78,7 @@ The tool is `tools/coverage/` (README there), and its tables are `tools/coverage
 
   | Step | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10 | F11 | F12 | F13 |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-  | Entries | 391 | 387 | 266 | 2,714 | 2,264 | 252 | 1,069 | 138 | 1,535 | 147 | 2,433 | 113 | 4,025 |
+  | Entries | 391 | 189 | 266 | 2,858 | 2,318 | 252 | 1,069 | 138 | 1,535 | 147 | 2,433 | 113 | 4,025 |
 
   F13's 4,025 entries are the lines PoB does not calculate; each names its game check (`GC:<stat>`).
 - **F0's corrections, all made:**

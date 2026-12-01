@@ -1,0 +1,864 @@
+group	section	output	kind	label	slice field	state	PoB modifiers
+sidebar		ActiveMinionLimit	output	Active Minion Limit		to add	
+sidebar		AverageHit	output	Average Hit		to add	
+sidebar		PvpAverageHit	output	PvP Average Hit		out: PvP	
+sidebar		AverageDamage	output	Average Damage	Minion.AverageDamage	in the slice	
+sidebar		AverageBurstDamage	output	Average Burst Damage		to add	
+sidebar		PvpAverageDamage	output	PvP Average Damage		out: PvP	
+sidebar		Speed	output	Attack Rate	Minion.Speed	in the slice	
+sidebar		KineticFusilladeMaxEffectiveAPS	output	Max Eff. KF Attack Rate		to add	
+sidebar		WarcryCastTime	output	Cast Time		to add	
+sidebar		HitSpeed	output	Hit Rate	HitSpeed	in the slice	
+sidebar		HitTime	output	Channel Time		to add	
+sidebar		ChannelTimeToTrigger	output	Channel Time		to add	
+sidebar		TrapThrowingTime	output	Trap Throwing Time		to add	
+sidebar		TrapCooldown	output	Trap Cooldown		to add	
+sidebar		MineLayingTime	output	Mine Throwing Time		to add	
+sidebar		TrapThrowCount	output	Avg. Traps per Throw		to add	
+sidebar		MineThrowCount	output	Avg. Mines per Throw		to add	
+sidebar		TotemPlacementTime	output	Totem Placement Time		to add	
+sidebar		PreEffectiveCritChance	output	Crit Chance		to add	
+sidebar		CritChance	output	Effective Crit Chance	Minion.CritChance	in the slice	
+sidebar		CritMultiplier	output	Crit Multiplier	Minion.CritMultiplier	in the slice	
+sidebar		HitChance	output	Hit Chance	Minion.HitChance	in the slice	
+sidebar		TotalDPS	output	Hit DPS	Minion.TotalDPS	in the slice	
+sidebar		PvpTotalDPS	output	PvP Hit DPS		out: PvP	
+sidebar		TotalDot	output	DoT DPS	TotalDot	in the slice	
+sidebar		WithDotDPS	output	Total DPS inc. DoT		to add	
+sidebar		BleedDPS	output	Bleed DPS	Minion.BleedDPS	in the slice	
+sidebar		CorruptingBloodDPS	output	Corrupting Blood DPS		to add	
+sidebar		BleedDamage	output	Total Damage per Bleed		to add	
+sidebar		WithBleedDPS	output	Total DPS inc. Bleed		to add	
+sidebar		IgniteDPS	output	Ignite DPS	Minion.IgniteDPS	in the slice	
+sidebar		IgniteDamage	output	Total Damage per Ignite		to add	
+sidebar		BurningGroundDPS	output	Burning Ground DPS	BurningGroundDPS	in the slice	
+sidebar		MirageBurningGroundDPS	output	Mirage Burning Ground DPS		to add	
+sidebar		WithIgniteDPS	output	Total DPS inc. Ignite		to add	
+sidebar		WithIgniteAverageDamage	output	Average Dmg. inc. Ignite		to add	
+sidebar		PoisonDPS	output	Single Poison DPS		to add	
+sidebar		CausticGroundDPS	output	Caustic Ground DPS		to add	
+sidebar		MirageCausticGroundDPS	output	Mirage Caustic Ground DPS		to add	
+sidebar		PoisonDamage	output	Total Damage per Poison		to add	
+sidebar		WithPoisonDPS	output	Total DPS inc. Poison		to add	
+sidebar		DecayDPS	output	Decay DPS		to add	
+sidebar		TotalDotDPS	output	Total DoT DPS		to add	
+sidebar		ImpaleDPS	output	Impale Damage	Minion.ImpaleDPS	in the slice	
+sidebar		WithImpaleDPS	output	Damage inc. Impale		to add	
+sidebar		MirageDPS	output	Total Mirage DPS		to add	
+sidebar		CullingDPS	output	Culling DPS		to add	
+sidebar		ReservationDPS	output	Reservation DPS		to add	
+sidebar		CombinedDPS	output	Combined DPS	Minion.CombinedDPS	in the slice	
+sidebar		CombinedAvg	output	Combined Total Damage		to add	
+sidebar		ExplodeChance	output	Total Explode Chance		to add	
+sidebar		CombinedAvgToMonsterLife	output	Enemy Life Equivalent		to add	
+sidebar		Cooldown	output	Skill Cooldown		to add	
+sidebar		SealCooldown	output	Seal Gain Frequency		to add	
+sidebar		SealMax	output	Max Number of Seals		to add	
+sidebar		TimeMaxSeals	output	Time to Gain Max Seals		to add	
+sidebar		AreaOfEffectRadiusMetres	output	AoE Radius		to add	
+sidebar		BrandAttachmentRangeMetre	output	Attachment Range		to add	
+sidebar		BrandTicks	output	Activations per Brand		to add	
+sidebar		ManaCost	output	Mana Cost	ManaCost	in the slice	
+sidebar		ManaPercentCost	output	Mana Cost		to add	
+sidebar		ManaPerSecondCost	output	Mana Cost per second	ManaPerSecondCost	in the slice	
+sidebar		ManaPercentPerSecondCost	output	Mana Cost per second		to add	
+sidebar		LifeCost	output	Life Cost	LifeCost	in the slice	
+sidebar		LifePercentCost	output	Life Cost		to add	
+sidebar		LifePerSecondCost	output	Life Cost per second	LifePerSecondCost	in the slice	
+sidebar		LifePercentPerSecondCost	output	Life Cost per second		to add	
+sidebar		ESCost	output	Energy Shield Cost	ESCost	in the slice	
+sidebar		ESPerSecondCost	output	ES Cost per second	ESPerSecondCost	in the slice	
+sidebar		ESPercentPerSecondCost	output	ES Cost per second		to add	
+sidebar		RageCost	output	Rage Cost		to add	
+sidebar		RagePerSecondCost	output	Rage Cost per second		to add	
+sidebar		SoulCost	output	Soul Cost		to add	
+sidebar		Str	output	Strength	Str	in the slice	
+sidebar		ReqStr	output	Strength Required		to add	
+sidebar		Dex	output	Dexterity	Dex	in the slice	
+sidebar		ReqDex	output	Dexterity Required		to add	
+sidebar		Int	output	Intelligence	Int	in the slice	
+sidebar		ReqInt	output	Intelligence Required		to add	
+sidebar		Omni	output	Omniscience		to add	
+sidebar		ReqOmni	output	Omniscience Required		to add	
+sidebar		Devotion	output	Devotion		to add	
+sidebar		TotalEHP	output	Effective Hit Pool	TotalEHP	in the slice	
+sidebar		PvPTotalTakenHit	output	PvP Hit Taken		out: PvP	
+sidebar		PhysicalMaximumHitTaken	output	Phys Max Hit	PhysicalMaximumHitTaken	in the slice	
+sidebar		LightningMaximumHitTaken	output	Elemental Max Hit	LightningMaximumHitTaken	in the slice	
+sidebar		FireMaximumHitTaken	output	Fire Max Hit	FireMaximumHitTaken	in the slice	
+sidebar		ColdMaximumHitTaken	output	Cold Max Hit	ColdMaximumHitTaken	in the slice	
+sidebar		ChaosMaximumHitTaken	output	Chaos Max Hit	ChaosMaximumHitTaken	in the slice	
+sidebar		Life	output	Total Life	Minion.Life	in the slice	
+sidebar		Spec:LifeInc	output	%Inc Life from Tree		to add	
+sidebar		LifeUnreserved	output	Unreserved Life	LifeUnreserved	in the slice	
+sidebar		LifeRecoverable	output	Life Recoverable		to add	
+sidebar		LifeUnreservedPercent	output	Unreserved Life		to add	
+sidebar		LifeRegenRecovery	output	Life Regen		to add	
+sidebar		LifeRecharge	output	Life Recharge		to add	
+sidebar		LifeLeechGainRate	output	Life Leech/On Hit Rate		to add	
+sidebar		LifeLeechGainPerHit	output	Life Leech/Gain per Hit		to add	
+sidebar		Mana	output	Total Mana	Mana	in the slice	
+sidebar		Spec:ManaInc	output	%Inc Mana from Tree		to add	
+sidebar		ManaUnreserved	output	Unreserved Mana	ManaUnreserved	in the slice	
+sidebar		ManaUnreservedPercent	output	Unreserved Mana		to add	
+sidebar		ManaRegenRecovery	output	Mana Regen		to add	
+sidebar		ManaLeechGainRate	output	Mana Leech/On Hit Rate		to add	
+sidebar		ManaLeechGainPerHit	output	Mana Leech/Gain per Hit		to add	
+sidebar		EnergyShield	output	Energy Shield	Minion.EnergyShield	in the slice	
+sidebar		EnergyShieldRecoveryCap	output	Recoverable ES		to add	
+sidebar		Spec:EnergyShieldInc	output	%Inc ES from Tree		to add	
+sidebar		EnergyShieldRegenRecovery	output	ES Regen		to add	
+sidebar		EnergyShieldLeechGainRate	output	ES Leech/On Hit Rate		to add	
+sidebar		EnergyShieldLeechGainPerHit	output	ES Leech/Gain per Hit		to add	
+sidebar		Ward	output	Ward		to add	
+sidebar		Rage	output	Rage		to add	
+sidebar		RageRegenRecovery	output	Rage Regen		to add	
+sidebar		TotalBuildDegen	output	Total Degen	TotalBuildDegen	in the slice	
+sidebar		TotalNetRegen	output	Total Net Recovery	TotalNetRegen	in the slice	
+sidebar		NetLifeRegen	output	Net Life Recovery	NetLifeRegen	in the slice	
+sidebar		NetManaRegen	output	Net Mana Recovery	NetManaRegen	in the slice	
+sidebar		NetEnergyShieldRegen	output	Net ES Recovery	NetEnergyShieldRegen	in the slice	
+sidebar		Evasion	output	Evasion rating	Minion.Evasion	in the slice	
+sidebar		Spec:EvasionInc	output	%Inc Evasion from Tree		to add	
+sidebar		MeleeEvadeChance	output	Evade Chance	MeleeEvadeChance	in the slice	
+sidebar		ProjectileEvadeChance	output	Projectile Evade Chance	ProjectileEvadeChance	in the slice	
+sidebar		Armour	output	Armour	Minion.Armour	in the slice	
+sidebar		Spec:ArmourInc	output	%Inc Armour from Tree		to add	
+sidebar		PhysicalDamageReduction	output	Phys. Damage Reduction	PhysicalDamageReduction	in the slice	
+sidebar		EffectiveBlockChance	output	Block Chance		to add	
+sidebar		EffectiveSpellBlockChance	output	Spell Block Chance		to add	
+sidebar		AttackDodgeChance	output	Attack Dodge Chance		to add	
+sidebar		SpellDodgeChance	output	Spell Dodge Chance		to add	
+sidebar		EffectiveSpellSuppressionChance	output	Spell Suppression Chance		to add	
+sidebar		FireResist	output	Fire Resistance	Minion.FireResist	in the slice	
+sidebar		FireResistOverCap	output	Fire Res. Over Max		to add	
+sidebar		ColdResist	output	Cold Resistance	Minion.ColdResist	in the slice	
+sidebar		ColdResistOverCap	output	Cold Res. Over Max		to add	
+sidebar		LightningResist	output	Lightning Resistance	Minion.LightningResist	in the slice	
+sidebar		LightningResistOverCap	output	Lightning Res. Over Max		to add	
+sidebar		ChaosResist	output	Chaos Resistance	Minion.ChaosResist	in the slice	
+sidebar		ChaosResistOverCap	output	Chaos Res. Over Max		to add	
+sidebar		EffectiveMovementSpeedMod	output	Movement Speed Modifier	EffectiveMovementSpeedMod	in the slice	
+sidebar		QuantityMultiplier	output	Quantity Multiplier		to add	
+sidebar		StoredUses	output	Stored Uses		to add	
+sidebar		Duration	output	Skill Duration		to add	
+sidebar		DurationSecondary	output	Secondary Duration		to add	
+sidebar		AuraDuration	output	Aura Duration		to add	
+sidebar		ReserveDuration	output	Reserve Duration		to add	
+sidebar		SoulGainPreventionDuration	output	Soul Gain Prevent.		to add	
+sidebar		SustainableTrauma	output	Sustainable Trauma		to add	
+sidebar		ProjectileCount	output	Projectile Count		to add	
+sidebar		PierceCountString	output	Pierce Count		to add	
+sidebar		ForkCountString	output	Fork Count		to add	
+sidebar		ChainMaxString	output	Max Chain Count		to add	
+sidebar		SplitCountString	output	Proj, Split Count		to add	
+sidebar		ProjectileSpeedMod	output	Proj. Speed Mod		to add	
+sidebar		BounceCount	output	Bounces Count		to add	
+sidebar		AuraEffectMod	output	Aura Effect Mod		to add	
+sidebar		CurseEffectMod	output	Curse Effect Mod		to add	
+sidebar		LootQuantity	output	Item Quantity		to add	
+sidebar		LootRarity	output	Item Rarity		to add	
+sidebar		FullDPS	output	Full DPS	FullDPS	in the slice	
+sidebar		FullDotDPS	output	Full Dot DPS		to add	
+sidebar		SkillDPS	output	Skill DPS		to add	
+sidebar minion		AverageDamage	minion	Average Damage	Minion.AverageDamage	in the slice	
+sidebar minion		Speed	minion	Attack/Cast Rate	Minion.Speed	in the slice	
+sidebar minion		HitSpeed	minion	Hit Rate	HitSpeed	in the slice	
+sidebar minion		TotalDPS	minion	Hit DPS	Minion.TotalDPS	in the slice	
+sidebar minion		TotalDot	minion	DoT DPS	TotalDot	in the slice	
+sidebar minion		WithDotDPS	minion	Total DPS inc. DoT		to add	
+sidebar minion		BleedDPS	minion	Bleed DPS	Minion.BleedDPS	in the slice	
+sidebar minion		WithBleedDPS	minion	Total DPS inc. Bleed		to add	
+sidebar minion		IgniteDPS	minion	Ignite DPS	Minion.IgniteDPS	in the slice	
+sidebar minion		WithIgniteDPS	minion	Total DPS inc. Ignite		to add	
+sidebar minion		PoisonDPS	minion	Poison DPS		to add	
+sidebar minion		PoisonDamage	minion	Total Damage per Poison		to add	
+sidebar minion		WithPoisonDPS	minion	Total DPS inc. Poison		to add	
+sidebar minion		DecayDPS	minion	Decay DPS		to add	
+sidebar minion		TotalDotDPS	minion	Total DoT DPS		to add	
+sidebar minion		ImpaleDPS	minion	Impale DPS	Minion.ImpaleDPS	in the slice	
+sidebar minion		WithImpaleDPS	minion	Total DPS inc. Impale		to add	
+sidebar minion		CullingDPS	minion	Culling DPS		to add	
+sidebar minion		ReservationDPS	minion	Reservation DPS		to add	
+sidebar minion		CombinedDPS	minion	Combined DPS	Minion.CombinedDPS	in the slice	
+sidebar minion		Cooldown	minion	Skill Cooldown		to add	
+sidebar minion		Life	minion	Total Life	Minion.Life	in the slice	
+sidebar minion		LifeRegenRecovery	minion	Life Recovery		to add	
+sidebar minion		LifeLeechGainRate	minion	Life Leech/On Hit Rate		to add	
+sidebar minion		EnergyShield	minion	Energy Shield	Minion.EnergyShield	in the slice	
+sidebar minion		EnergyShieldRegenRecovery	minion	ES Recovery		to add	
+sidebar minion		EnergyShieldLeechGainRate	minion	ES Leech/On Hit Rate		to add	
+calcs	MiscDefences	EffectiveMovementSpeedMod	output	Movement Speed	EffectiveMovementSpeedMod	in the slice	MovementSpeed,MovementSpeedEqualHighestLinkedPlayers
+calcs	MiscDefences	ElusiveEffectMod	output	Effect of Elusive		to add	BuffEffectOnSelf,ElusiveEffect,NightbladeSupportedElusiveEffect
+calcs	MiscDefences	LightRadiusMod	output	Light Radius Mod		to add	LightRadius
+calcs	MiscDefences	CurseEffectOnSelf	output	Curse Effect on You		to add	CurseEffectOnSelf
+calcs	MiscDefences	ExposureEffectOnSelf	output	Exposure Effect		to add	ExposureEffectOnSelf
+calcs	MiscDefences	WitherEffectOnSelf	output	Wither Effect		to add	WitherEffectOnSelf
+calcs	MiscDefences	DebuffExpirationModifier	output	Debuff Dur. Mult.		to add	SelfDebuffExpirationRate
+calcs	MiscDefences	MaximumFortification	output	Maximum Stacks		to add	MaximumFortification
+calcs	MiscDefences	MinimumFortification	output	Minimum Stacks		to add	MinimumFortification
+calcs	MiscDefences	FortifyDuration	output	Duration		to add	FortifyDuration
+calcs	MiscDefences	FortificationEffect	output	Less Dmg. Taken		to add	Condition:NoFortificationMitigation
+calcs	MiscDefences	StunAvoidChance	output	Stun Avoid Chance		to add	AvoidStun,StunImmune
+calcs	MiscDefences	StunThreshold	output	Stun Threshold		to add	StunThreshold,StunThresholdEnergyShieldPercent,StunThresholdManaPercent
+calcs	MiscDefences	SelfStunChance	output	Stun Chance		to add	
+calcs	MiscDefences	InterruptStunAvoidChance	output	Interrupt Avoid Ch.		to add	AvoidInterruptStun
+calcs	MiscDefences	StunDuration	output	Stun Duration		to add	
+calcs	MiscDefences	BlockDuration	output	Block Stun Duration		to add	
+calcs	MiscDefences	BlindAvoidChance	output	Blind Avoid Ch.		to add	AvoidBlind,BlindImmune
+calcs	MiscDefences	ShockAvoidChance	output	Shock Avoid Ch.		to add	AvoidAilments,AvoidElementalAilments,AvoidShock,ElementalAilmentImmune,ShockImmune
+calcs	MiscDefences	FreezeAvoidChance	output	Freeze Avoid Ch.		to add	AvoidAilments,AvoidElementalAilments,AvoidFreeze,AvoidShockAppliesToElementalAilments,ElementalAilmentImmune,FreezeImmune
+calcs	MiscDefences	ChillAvoidChance	output	Chill Avoid Ch.		to add	AvoidAilments,AvoidChill,AvoidElementalAilments,AvoidShockAppliesToElementalAilments,ChillImmune,ElementalAilmentImmune
+calcs	MiscDefences	IgniteAvoidChance	output	Ignite Avoid Ch.		to add	AvoidAilments,AvoidElementalAilments,AvoidIgnite,AvoidShockAppliesToElementalAilments,ElementalAilmentImmune,IgniteImmune
+calcs	MiscDefences	SapAvoidChance	output	Sap Avoid Ch.		to add	AvoidAilments,AvoidElementalAilments,AvoidSap,AvoidShockAppliesToElementalAilments,ElementalAilmentImmune,SapImmune
+calcs	MiscDefences	BrittleAvoidChance	output	Brittle Avoid Ch.		to add	AvoidAilments,AvoidBrittle,AvoidElementalAilments,AvoidShockAppliesToElementalAilments,BrittleImmune,ElementalAilmentImmune
+calcs	MiscDefences	ScorchAvoidChance	output	Scorch Avoid Ch.		to add	AvoidAilments,AvoidElementalAilments,AvoidScorch,AvoidShockAppliesToElementalAilments,ElementalAilmentImmune,ScorchImmune
+calcs	MiscDefences	BleedAvoidChance	output	Bleed Avoid Ch.		to add	AvoidAilments,AvoidBleed,BleedImmune
+calcs	MiscDefences	PoisonAvoidChance	output	Poison Avoid Ch.		to add	AvoidAilments,AvoidPoison,PoisonImmune
+calcs	MiscDefences	ImpaleAvoidChance	output	Impale Avoid Ch.		to add	AvoidImpale,ImpaleImmune
+calcs	MiscDefences	CurseAvoidChance	output	Curse Avoid Ch.		to add	AvoidCurse,CurseImmune
+calcs	MiscDefences	SilenceAvoidChance	output	Silence Avoid Ch.		to add	AvoidCurse,CurseImmune,SilenceImmune
+calcs	MiscDefences	CritExtraDamageReduction	output	Crit Reduction		to add	ReduceCritExtraDamage
+calcs	MiscDefences	SelfBlindDuration	output	Blind Duration		to add	SelfBlindDuration
+calcs	MiscDefences	SelfFreezeDuration	output	Freeze Duration		to add	SelfAilmentDuration,SelfDebuffExpirationRate,SelfElementalAilmentDuration,SelfFreezeDebuffExpirationRate,SelfFreezeDuration,SelfIgniteDurationToElementalAilments
+calcs	MiscDefences	SelfChillDuration	output	Chill Duration		to add	SelfAilmentDuration,SelfChillDebuffExpirationRate,SelfChillDuration,SelfDebuffExpirationRate,SelfElementalAilmentDuration,SelfIgniteDurationToElementalAilments
+calcs	MiscDefences	SelfShockDuration	output	Shock Duration		to add	SelfAilmentDuration,SelfDebuffExpirationRate,SelfElementalAilmentDuration,SelfIgniteDurationToElementalAilments,SelfShockDebuffExpirationRate,SelfShockDuration
+calcs	MiscDefences	SelfIgniteDuration	output	Ignite Duration		to add	SelfAilmentDuration,SelfDebuffExpirationRate,SelfElementalAilmentDuration,SelfIgniteDebuffExpirationRate,SelfIgniteDuration
+calcs	MiscDefences	SelfSapDuration	output	Sap Duration		to add	SelfAilmentDuration,SelfDebuffExpirationRate,SelfElementalAilmentDuration,SelfIgniteDurationToElementalAilments,SelfSapDebuffExpirationRate,SelfSapDuration
+calcs	MiscDefences	SelfBrittleDuration	output	Brittle Duration		to add	SelfAilmentDuration,SelfBrittleDebuffExpirationRate,SelfBrittleDuration,SelfDebuffExpirationRate,SelfElementalAilmentDuration,SelfIgniteDurationToElementalAilments
+calcs	MiscDefences	SelfScorchDuration	output	Scorch Duration		to add	SelfAilmentDuration,SelfDebuffExpirationRate,SelfElementalAilmentDuration,SelfIgniteDurationToElementalAilments,SelfScorchDebuffExpirationRate,SelfScorchDuration
+calcs	MiscDefences	SelfBleedDuration	output	Bleed Duration		to add	SelfAilmentDuration,SelfBleedDebuffExpirationRate,SelfBleedDuration,SelfDebuffExpirationRate
+calcs	MiscDefences	SelfPoisonDuration	output	Poison Duration		to add	SelfAilmentDuration,SelfDebuffExpirationRate,SelfPoisonDebuffExpirationRate,SelfPoisonDuration
+calcs	MiscDefences	SelfFreezeEffect	output	Freeze Effect		to add	SelfFreezeEffect
+calcs	MiscDefences	SelfChillEffect	output	Chill Effect		to add	SelfChillEffect
+calcs	MiscDefences	SelfShockEffect	output	Shock Effect		to add	SelfShockEffect
+calcs	MiscDefences	SelfIgniteEffect	output	Ignite Effect		to add	SelfIgniteEffect
+calcs	MiscDefences	SelfSapEffect	output	Sap Effect		to add	SelfSapEffect
+calcs	MiscDefences	SelfBrittleEffect	output	Brittle Effect		to add	SelfBrittleEffect
+calcs	MiscDefences	SelfScorchEffect	output	Scorch Effect		to add	SelfScorchEffect
+calcs	MiscDefences	SelfBleedEffect	output	Bleed Effect		to add	SelfBleedEffect
+calcs	MiscDefences	SelfPoisonEffect	output	Poison Effect		to add	SelfPoisonEffect
+calcs	DamageAvoidance	AvoidAllDamageFromHitsChance	output	Avoid All Dmg Ch.		to add	AvoidAllDamageFromHitsChance
+calcs	DamageAvoidance	AvoidPhysicalDamageChance	output	Avoid Physical Ch.		to add	AvoidPhysicalDamageChance
+calcs	DamageAvoidance	AvoidLightningDamageChance	output	Avoid Lightning Ch.		to add	AvoidLightningDamageChance
+calcs	DamageAvoidance	AvoidColdDamageChance	output	Avoid Cold Chance		to add	AvoidColdDamageChance
+calcs	DamageAvoidance	AvoidFireDamageChance	output	Avoid Fire Chance		to add	AvoidFireDamageChance
+calcs	DamageAvoidance	AvoidChaosDamageChance	output	Avoid Chaos Chance		to add	AvoidChaosDamageChance
+calcs	DamageAvoidance	AvoidProjectilesChance	output	Avoid Proj Ch.		to add	AvoidProjectilesChance
+calcs	DamageAvoidance	EffectiveBlockChance	output	Block		to add	
+calcs	DamageAvoidance	EffectiveSpellBlockChance	output	Block		to add	
+calcs	DamageAvoidance	BlockChance	output	Block Chance	BlockChance	in the slice	
+calcs	DamageAvoidance	BlockChanceOverCap	output	Block Chance		to add	
+calcs	DamageAvoidance	SpellBlockChance	output	Spell Block Chance	SpellBlockChance	in the slice	
+calcs	DamageAvoidance	SpellBlockChanceOverCap	output	Spell Block Chance		to add	
+calcs	DamageAvoidance	DamageTakenOnBlock	output	Taken From Block		to add	
+calcs	DamageAvoidance	LifeOnBlock	output	Life on Block		to add	LifeOnBlock
+calcs	DamageAvoidance	ManaOnBlock	output	Mana on Block		to add	ManaOnBlock
+calcs	DamageAvoidance	EnergyShieldOnBlock	output	ES on Block		to add	EnergyShieldOnBlock
+calcs	DamageAvoidance	EnergyShieldOnSpellBlock	output	ES on Spell Block		to add	EnergyShieldOnSpellBlock
+calcs	DamageAvoidance	AttackDodgeChance	output	Dodge		to add	
+calcs	DamageAvoidance	SpellDodgeChance	output	Dodge		to add	
+calcs	DamageAvoidance	AttackDodgeChanceOverCap	output	Dodge Chance		to add	
+calcs	DamageAvoidance	SpellDodgeChanceOverCap	output	Spell Ddg. Chance		to add	
+calcs	DamageAvoidance	EffectiveSpellSuppressionChance	output	Spell Suppression		to add	
+calcs	DamageAvoidance	SpellSuppressionChance	output	Suppression Ch.	SpellSuppressionChance	in the slice	SpellSuppressionChance
+calcs	DamageAvoidance	SpellSuppressionChanceOverCap	output	Suppression Ch.		to add	SpellSuppressionChance
+calcs	DamageAvoidance	SpellSuppressionEffect	output	Suppression Effect		to add	SpellSuppressionEffect
+calcs	DamageAvoidance	LifeOnSuppress	output	Life on Suppression		to add	LifeOnSuppress
+calcs	DamageAvoidance	EnergyShieldOnSuppress	output	ES on Suppression		to add	EnergyShieldOnSuppress
+calcs	EleAilments	ScorchEffectMod	output	Scorch Effect Mod		to add	
+calcs	EleAilments	ScorchChance	output	Chance to Scorch		to add	
+calcs	EleAilments	ScorchDuration	output	Scorch Duration		to add	
+calcs	EleAilments	MaximumScorch	output	Maximum Scorch		to add	
+calcs	EleAilments	CurrentScorch	output	Current Scorch		to add	
+calcs	EleAilments	ChillSourceEffect	output	Effect of Chill		to add	
+calcs	EleAilments	ChillEffectMod	output	Chill Effect Mod		to add	
+calcs	EleAilments	ChillDuration	output	Chill Duration		to add	
+calcs	EleAilments	MaximumChill	output	Maximum Chill		to add	
+calcs	EleAilments	CurrentChill	output	Current Chill		to add	
+calcs	EleAilments	FreezeChance	output	Chance to Freeze		to add	
+calcs	EleAilments	FreezeDurationMod	output	Freeze Duration		to add	
+calcs	EleAilments	BrittleEffectMod	output	Brittle Effect Mod		to add	
+calcs	EleAilments	BrittleChance	output	Chance to Brittle		to add	
+calcs	EleAilments	BrittleDuration	output	Brittle Duration		to add	
+calcs	EleAilments	MaximumBrittle	output	Maximum Brittle		to add	
+calcs	EleAilments	CurrentBrittle	output	Current Brittle		to add	
+calcs	EleAilments	ShockEffectMod	output	Shock Effect Mod		to add	
+calcs	EleAilments	ShockChance	output	Chance to Shock		to add	
+calcs	EleAilments	ShockDuration	output	Shock Duration		to add	
+calcs	EleAilments	MaximumShock	output	Maximum Shock		to add	
+calcs	EleAilments	CurrentShock	output	Current Shock		to add	
+calcs	EleAilments	SapEffectMod	output	Sap Effect Mod		to add	
+calcs	EleAilments	SapChance	output	Chance to Sap		to add	
+calcs	EleAilments	SapDuration	output	Sap Duration		to add	
+calcs	EleAilments	MaximumSap	output	Maximum Sap		to add	
+calcs	EleAilments	CurrentSap	output	Current Sap		to add	
+calcs	Ignite	IgniteChancePerHit	output	Ignite		to add	
+calcs	Ignite	IgniteDPS	output	Ignite	Minion.IgniteDPS	in the slice	
+calcs	Ignite	IgniteDuration	output	Ignite		to add	
+calcs	Ignite	IgniteStacksMax	output	Max Ignite Stacks		to add	IgniteStacks
+calcs	Ignite	IgniteStackPotential	output	Stack Potential		to add	
+calcs	Ignite	IgniteRollAverage	output	Average Ignite Roll		to add	
+calcs	Ignite	Damage	mod	Total Increased		to add	Damage,ElementalDamage,FireDamage
+calcs	Ignite	IgniteDotMulti	output	Eff. DoT Multi		to add	DotMultiplier,FireDotMultiplier
+calcs	Ignite	MainHand	output	MH Eff. DoT Multi		to add	DotMultiplier,FireDotMultiplier
+calcs	Ignite	OffHand	output	OH Eff. DoT Multi		to add	DotMultiplier,FireDotMultiplier
+calcs	Ignite	IgnitePhysicalMin	output	Source Physical		to add	
+calcs	Ignite	IgnitePhysicalMax	output	Source Physical		to add	
+calcs	Ignite	IgniteLightningMin	output	Source Lightning		to add	
+calcs	Ignite	IgniteLightningMax	output	Source Lightning		to add	
+calcs	Ignite	IgniteColdMin	output	Source Cold		to add	
+calcs	Ignite	IgniteColdMax	output	Source Cold		to add	
+calcs	Ignite	IgniteFireMin	output	Source Fire		to add	
+calcs	Ignite	IgniteFireMax	output	Source Fire		to add	
+calcs	Ignite	IgniteChaosMin	output	Source Chaos		to add	
+calcs	Ignite	IgniteChaosMax	output	Source Chaos		to add	
+calcs	Ignite	IgniteEffMult	output	Effective DPS Mod		to add	
+calcs	Ignite	BurningGroundDPS	output	Burning Ground	BurningGroundDPS	in the slice	
+calcs	Ignite	IgniteDamage	output	Dmg. per Ignite		to add	
+calcs	Poison	PoisonChance	output	Poison		to add	
+calcs	Poison	PoisonDPS	output	Poison		to add	
+calcs	Poison	PoisonDuration	output	Poison		to add	
+calcs	Poison	PoisonStacks	output	Poison Stacks		to add	
+calcs	Poison	Damage	mod	Total Increased		to add	ChaosDamage,Damage
+calcs	Poison	PoisonDotMulti	output	Eff. DoT Multi		to add	ChaosDotMultiplier,DotMultiplier
+calcs	Poison	MainHand	output	MH Eff. DoT Multi		to add	ChaosDotMultiplier,DotMultiplier
+calcs	Poison	OffHand	output	OH Eff. DoT Multi		to add	ChaosDotMultiplier,DotMultiplier
+calcs	Poison	PoisonPhysicalMin	output	Source Physical		to add	
+calcs	Poison	PoisonPhysicalMax	output	Source Physical		to add	
+calcs	Poison	PoisonLightningMin	output	Source Lightning		to add	
+calcs	Poison	PoisonLightningMax	output	Source Lightning		to add	
+calcs	Poison	PoisonColdMin	output	Source Cold		to add	
+calcs	Poison	PoisonColdMax	output	Source Cold		to add	
+calcs	Poison	PoisonFireMin	output	Source Fire		to add	
+calcs	Poison	PoisonFireMax	output	Source Fire		to add	
+calcs	Poison	PoisonChaosMin	output	Source Chaos		to add	
+calcs	Poison	PoisonChaosMax	output	Source Chaos		to add	
+calcs	Poison	PoisonEffMult	output	Effective DPS Mod		to add	
+calcs	Poison	CausticGroundDPS	output	Caustic Ground		to add	
+calcs	Poison	PoisonDamage	output	Dmg. per Poison		to add	
+calcs	Poison	TotalPoisonDPS	output	Total Poison DPS	Minion.TotalPoisonDPS	in the slice	
+calcs	Bleed	BleedChance	output	Bleed		to add	
+calcs	Bleed	BleedDPS	output	Bleed	Minion.BleedDPS	in the slice	
+calcs	Bleed	BleedDuration	output	Bleed		to add	
+calcs	Bleed	BleedStacksMax	output	Max Bleed Stacks		to add	BleedStacksMax
+calcs	Bleed	BleedStackPotential	output	Stack Potential		to add	
+calcs	Bleed	BleedRollAverage	output	Average Bleed Roll		to add	
+calcs	Bleed	Damage	mod	Total Increased		to add	Damage,PhysicalDamage
+calcs	Bleed	MainHand	output	MH Eff. DoT Multi		to add	DotMultiplier,PhysicalDotMultiplier
+calcs	Bleed	OffHand	output	OH Eff. DoT Multi		to add	DotMultiplier,PhysicalDotMultiplier
+calcs	Bleed	BleedEffMult	output	Effective DPS Mod		to add	DamageTaken,DamageTakenOverTime,PhysicalDamageReduction,PhysicalDamageTaken,PhysicalDamageTakenOverTime
+calcs	Impale	ImpaleChance	output	Impale		to add	
+calcs	Impale	ImpaleStacksMax	output	Max Impale Stacks		to add	ImpaleAdditionalDurationChance,ImpaleStacksMax
+calcs	Impale	ImpaleStacks	output	Stacks on Enemy		to add	
+calcs	Impale	ImpaleChanceOnCrit	output	Crit Impale Chance		to add	
+calcs	Impale	ImpaleDurationMod	output	Impale Dur. Mod		to add	
+calcs	Impale	ImpaleDuration	output	Impale Duration		to add	
+calcs	Impale	ImpaleStoredDamage	output	Stored Damage		to add	
+calcs	Impale	ImpaleModifier	output	Damage Mod.		to add	
+calcs	Impale	MainHand	output	MH Impale Chance		to add	
+calcs	Impale	OffHand	output	OH Impale Chance		to add	
+calcs	Impale	ImpaleDPS	output	Impale DPS	Minion.ImpaleDPS	in the slice	
+calcs	Decay	DecayDPS	output	Decay		to add	
+calcs	Decay	DecayDuration	output	Decay		to add	
+calcs	Decay	Damage	mod	Total Increased		to add	ChaosDamage,Damage
+calcs	Decay	DecayEffMult	output	Effective DPS Mod		to add	
+calcs	DamageTaken	totalEnemyDamage	output	Enemy Damage		to add	
+calcs	DamageTaken	PhysicalEnemyDamage	output	Enemy Conversion modifiers		to add	
+calcs	DamageTaken	LightningEnemyDamage	output	Enemy Conversion modifiers		to add	
+calcs	DamageTaken	ColdEnemyDamage	output	Enemy Conversion modifiers		to add	
+calcs	DamageTaken	FireEnemyDamage	output	Enemy Conversion modifiers		to add	
+calcs	DamageTaken	ChaosEnemyDamage	output	Enemy Conversion modifiers		to add	
+calcs	DamageTaken	totalTakenDamage	output	Taken As		to add	
+calcs	DamageTaken	PhysicalTakenDamage	output	Taken As		to add	
+calcs	DamageTaken	LightningTakenDamage	output	Taken as Physical		to add	
+calcs	DamageTaken	ColdTakenDamage	output	Taken as Lightning		to add	
+calcs	DamageTaken	FireTakenDamage	output	Taken as Cold		to add	
+calcs	DamageTaken	ChaosTakenDamage	output	Taken as Fire		to add	
+calcs	DamageTaken	PhysicalTakenHitMult	output	Hit taken Mult.	PhysicalTakenHitMult	in the slice	
+calcs	DamageTaken	LightningTakenHitMult	output	Hit taken Mult.	LightningTakenHitMult	in the slice	
+calcs	DamageTaken	ColdTakenHitMult	output	Hit taken Mult.	ColdTakenHitMult	in the slice	
+calcs	DamageTaken	FireTakenHitMult	output	Hit taken Mult.	FireTakenHitMult	in the slice	
+calcs	DamageTaken	ChaosTakenHitMult	output	Hit taken Mult.	ChaosTakenHitMult	in the slice	
+calcs	DamageTaken	PhysicalTakenReflectMult	output	Reflect taken		to add	
+calcs	DamageTaken	LightningTakenReflectMult	output	Reflect taken		to add	
+calcs	DamageTaken	ColdTakenReflectMult	output	Reflect taken		to add	
+calcs	DamageTaken	FireTakenReflectMult	output	Reflect taken		to add	
+calcs	DamageTaken	ChaosTakenReflectMult	output	Reflect taken		to add	
+calcs	DamageTaken	totalTakenHit	output	Hit taken		to add	
+calcs	DamageTaken	PhysicalTakenHit	output	Hit taken		to add	
+calcs	DamageTaken	LightningTakenHit	output	Hit taken		to add	
+calcs	DamageTaken	ColdTakenHit	output	Hit taken		to add	
+calcs	DamageTaken	FireTakenHit	output	Hit taken		to add	
+calcs	DamageTaken	ChaosTakenHit	output	Hit taken		to add	
+calcs	DamageTaken	PvPTotalTakenHit	output	PvP Hit taken		out: PvP	
+calcs	DamageTaken	PhysicalEnergyShieldBypass	output	ES Bypass %		to add	
+calcs	DamageTaken	LightningEnergyShieldBypass	output	ES Bypass %		to add	
+calcs	DamageTaken	ColdEnergyShieldBypass	output	ES Bypass %		to add	
+calcs	DamageTaken	FireEnergyShieldBypass	output	ES Bypass %		to add	
+calcs	DamageTaken	ChaosEnergyShieldBypass	output	ES Bypass %		to add	
+calcs	DamageTaken	preventedLifeLossTotal	output	Prevented Life Loss		to add	
+calcs	DamageTaken	sharedMindOverMatter	output	Mind over Matter %		to add	
+calcs	DamageTaken	PhysicalMindOverMatter	output	Mind over Matter %		to add	
+calcs	DamageTaken	LightningMindOverMatter	output	Mind over Matter %		to add	
+calcs	DamageTaken	ColdMindOverMatter	output	Mind over Matter %		to add	
+calcs	DamageTaken	FireMindOverMatter	output	Mind over Matter %		to add	
+calcs	DamageTaken	ChaosMindOverMatter	output	Mind over Matter %		to add	
+calcs	DamageTaken	sharedGuardAbsorb	output	Guard		to add	
+calcs	DamageTaken	PhysicalGuardAbsorb	output	Guard		to add	
+calcs	DamageTaken	LightningGuardAbsorb	output	Guard		to add	
+calcs	DamageTaken	ColdGuardAbsorb	output	Guard		to add	
+calcs	DamageTaken	FireGuardAbsorb	output	Guard		to add	
+calcs	DamageTaken	ChaosGuardAbsorb	output	Guard		to add	
+calcs	DamageTaken	sharedAegis	output	Aegis		to add	
+calcs	DamageTaken	PhysicalAegis	output	Aegis		to add	
+calcs	DamageTaken	LightningAegisDisplay	output	Aegis		to add	
+calcs	DamageTaken	ColdAegisDisplay	output	Aegis		to add	
+calcs	DamageTaken	FireAegisDisplay	output	Aegis		to add	
+calcs	DamageTaken	ChaosAegis	output	Aegis		to add	
+calcs	DamageTaken	FrostShieldLife	output	Frost Shield		to add	
+calcs	DamageTaken	TotalMinionLife	output	Minion Ally		to add	
+calcs	DamageTaken	TotalSpectreLife	output	Spectre Ally		to add	
+calcs	DamageTaken	TotalTotemLife	output	Totem Ally		to add	
+calcs	DamageTaken	TotalVaalRejuvenationTotemLife	output	Vaal Rejuv. Totem		to add	
+calcs	DamageTaken	TotalRadianceSentinelLife	output	Sentinel of Radiance		to add	
+calcs	DamageTaken	TotalVoidSpawnLife	output	Void Spawn Ally		to add	
+calcs	DamageTaken	TotalStoneGolemLife	output	Stone Golem Ally		to add	
+calcs	DamageTaken	AlliedEnergyShield	output	Soul Link		to add	
+calcs	DamageTaken	NumberOfDamagingHits	output	Hits before death	NumberOfDamagingHits	in the slice	
+calcs	DamageTaken	TotalEHP	output	Effective \	TotalEHP	in the slice	
+calcs	DamageTaken	ConfiguredDamageChance	output	Unmitigated %	ConfiguredDamageChance	in the slice	
+calcs	DamageTaken	NumberOfMitigatedDamagingHits	output	Mitigated hits	NumberOfMitigatedDamagingHits	in the slice	
+calcs	DamageTaken	ConfiguredNotHitChance	output	Enemy miss chance	ConfiguredNotHitChance	in the slice	
+calcs	DamageTaken	TotalNumberOfHits	output	Hits before death	TotalNumberOfHits	in the slice	
+calcs	DamageTaken	EHPSurvivalTime	output	Time before death		to add	
+calcs	DamageTaken	PhysicalMaximumHitTaken	output	Maximum Hit Taken	PhysicalMaximumHitTaken	in the slice	
+calcs	DamageTaken	LightningMaximumHitTaken	output	Maximum Hit Taken	LightningMaximumHitTaken	in the slice	
+calcs	DamageTaken	ColdMaximumHitTaken	output	Maximum Hit Taken	ColdMaximumHitTaken	in the slice	
+calcs	DamageTaken	FireMaximumHitTaken	output	Maximum Hit Taken	FireMaximumHitTaken	in the slice	
+calcs	DamageTaken	ChaosMaximumHitTaken	output	Maximum Hit Taken	ChaosMaximumHitTaken	in the slice	
+calcs	DamageTaken	netLifeRecoupAndLossLostOverTimeAvg	output	Recoup and Hit Taken Over Time		to add	
+calcs	DamageTaken	ManaRecoupRecoveryAvg	output	Recoup and Hit Taken Over Time		to add	
+calcs	DamageTaken	EnergyShieldRecoupRecoveryAvg	output	Recoup and Hit Taken Over Time		to add	
+calcs	DamageTaken	LifeRecoupRecoveryMax	output	Recoup Max.		to add	
+calcs	DamageTaken	ManaRecoupRecoveryMax	output	Faster Recoup		to add	
+calcs	DamageTaken	EnergyShieldRecoupRecoveryMax	output	Faster Recoup		to add	
+calcs	DamageTaken	LifeRecoupRecoveryAvg	output	Recoup Avg.		to add	
+calcs	DamageTaken	LifeLossLostMax	output	Hit Over Time Max.		to add	
+calcs	DamageTaken	LifeLossLostAvg	output	Hit Over Time Avg.		to add	
+calcs	DamageTaken	netLifeRecoupAndLossLostOverTimeMax	output	Net Max.		to add	
+calcs	DamageTaken	PhysicalTakenDotMult	output	DoT taken	PhysicalTakenDotMult	in the slice	
+calcs	DamageTaken	LightningTakenDotMult	output	Taken as Physical	LightningTakenDotMult	in the slice	
+calcs	DamageTaken	ColdTakenDotMult	output	Taken as Lightning	ColdTakenDotMult	in the slice	
+calcs	DamageTaken	FireTakenDotMult	output	Taken as Cold	FireTakenDotMult	in the slice	
+calcs	DamageTaken	ChaosTakenDotMult	output	Taken as Fire	ChaosTakenDotMult	in the slice	
+calcs	DamageTaken	PhysicalTotalPool	output	Total Pool	PhysicalTotalPool	in the slice	
+calcs	DamageTaken	LightningTotalPool	output	Total Pool	LightningTotalPool	in the slice	
+calcs	DamageTaken	ColdTotalPool	output	Total Pool	ColdTotalPool	in the slice	
+calcs	DamageTaken	FireTotalPool	output	Total Pool	FireTotalPool	in the slice	
+calcs	DamageTaken	ChaosTotalPool	output	Total Pool	ChaosTotalPool	in the slice	
+calcs	DamageTaken	PhysicalDotEHP	output	Effective DoT Pool	PhysicalDotEHP	in the slice	
+calcs	DamageTaken	LightningDotEHP	output	Effective DoT Pool	LightningDotEHP	in the slice	
+calcs	DamageTaken	ColdDotEHP	output	Effective DoT Pool	ColdDotEHP	in the slice	
+calcs	DamageTaken	FireDotEHP	output	Effective DoT Pool	FireDotEHP	in the slice	
+calcs	DamageTaken	ChaosDotEHP	output	Effective DoT Pool	ChaosDotEHP	in the slice	
+calcs	DamageTaken	PhysicalBuildDegen	output	Degens		to add	
+calcs	DamageTaken	LightningBuildDegen	output	Degens		to add	
+calcs	DamageTaken	ColdBuildDegen	output	Degens		to add	
+calcs	DamageTaken	FireBuildDegen	output	Degens		to add	
+calcs	DamageTaken	ChaosBuildDegen	output	Degens		to add	
+calcs	DamageTaken	TotalBuildDegen	output	Total Degen	TotalBuildDegen	in the slice	
+calcs	DamageTaken	TotalNetRegen	output	Total Net Recovery	TotalNetRegen	in the slice	
+calcs	DamageTaken	NetLifeRegen	output	Net Life Recovery	NetLifeRegen	in the slice	
+calcs	DamageTaken	NetManaRegen	output	Net Mana Recovery	NetManaRegen	in the slice	
+calcs	DamageTaken	NetEnergyShieldRegen	output	Net ES Recovery	NetEnergyShieldRegen	in the slice	
+calcs	DamageTaken	PhysicalEnemyDegen	output	Degens		to add	
+calcs	DamageTaken	LightningEnemyDegen	output	Degens		to add	
+calcs	DamageTaken	ColdEnemyDegen	output	Degens		to add	
+calcs	DamageTaken	FireEnemyDegen	output	Degens		to add	
+calcs	DamageTaken	ChaosEnemyDegen	output	Degens		to add	
+calcs	DamageTaken	TotalDegen	output	Total Degen		to add	
+calcs	DamageTaken	ComprehensiveTotalNetRegen	output	Total Net Recovery		to add	
+calcs	DamageTaken	ComprehensiveNetLifeRegen	output	Net Life Recovery		to add	
+calcs	DamageTaken	ComprehensiveNetManaRegen	output	Net Mana Recovery		to add	
+calcs	DamageTaken	ComprehensiveNetEnergyShieldRegen	output	Net ES Recovery		to add	
+calcs	SkillTypeStats	GemLevel	output	Gem Level		to add	GemGlobalLevel,GemItemLevel,GemLevel,GemSupportLevel
+calcs	SkillTypeStats	GemQuality	output	Gem Quality		to add	GemGlobalQuality,GemItemQuality,GemQuality,GemSocketQuality,GemSupportQuality
+calcs	SkillTypeStats	ManaCost	output	Mana Cost	ManaCost	in the slice	
+calcs	SkillTypeStats	ManaPercentCost	output	Mana % Cost		to add	
+calcs	SkillTypeStats	ManaPerSecondCost	output	Mana per second	ManaPerSecondCost	in the slice	
+calcs	SkillTypeStats	ManaPercentPerSecondCost	output	Mana % per second		to add	
+calcs	SkillTypeStats	LifeCost	output	Life Cost	LifeCost	in the slice	
+calcs	SkillTypeStats	LifePercentCost	output	Life % Cost		to add	
+calcs	SkillTypeStats	LifePerSecondCost	output	Life per second	LifePerSecondCost	in the slice	
+calcs	SkillTypeStats	LifePercentPerSecondCost	output	Life % per second		to add	
+calcs	SkillTypeStats	ESCost	output	ES Cost	ESCost	in the slice	
+calcs	SkillTypeStats	ESPerSecondCost	output	ES per second	ESPerSecondCost	in the slice	
+calcs	SkillTypeStats	ESPercentPerSecondCost	output	ES % per second		to add	
+calcs	SkillTypeStats	RageCost	output	Rage Cost		to add	
+calcs	SkillTypeStats	RagePerSecondCost	output	Rage per second		to add	
+calcs	SkillTypeStats	SoulCost	output	Soul Cost		to add	SoulCost,SoulCostEfficiency
+calcs	SkillTypeStats	ActiveMinionLimit	output	Active Minion Limit		to add	
+calcs	SkillTypeStats	QuantityMultiplier	output	Quantity Multiplier		to add	
+calcs	SkillTypeStats	Cooldown	output	Skill Cooldown		to add	
+calcs	SkillTypeStats	StoredUses	output	Stored Uses		to add	
+calcs	SkillTypeStats	DurationMod	output	Duration Mod		to add	
+calcs	SkillTypeStats	Duration	output	Skill Duration		to add	
+calcs	SkillTypeStats	DurationSecondary	output	Secondary Duration		to add	
+calcs	SkillTypeStats	DurationTertiary	output	Tertiary Duration		to add	
+calcs	SkillTypeStats	AuraDuration	output	Aura Duration		to add	
+calcs	SkillTypeStats	ReserveDuration	output	Reserve Duration		to add	
+calcs	SkillTypeStats	SoulGainPreventionDuration	output	Soul Gain Prevent.		to add	
+calcs	SkillTypeStats	KtashSoulRefundChance	output	Soul Refund Chance		to add	
+calcs	SkillTypeStats	DurationUptime	output	Uptime		to add	
+calcs	SkillTypeStats	DurationSecondaryUptime	output	Secondary Uptime		to add	
+calcs	SkillTypeStats	DurationTertiaryUptime	output	Tertiary Uptime		to add	
+calcs	SkillTypeStats	AuraDurationUptime	output	Aura Uptime		to add	
+calcs	SkillTypeStats	ReserveDurationUptime	output	Reserve Uptime		to add	
+calcs	SkillTypeStats	SustainableTrauma	output	Sustainable Trauma		to add	Duration,ExtraTrauma,PrimaryDuration,RepeatCount,SecondaryDuration
+calcs	SkillTypeStats	Repeats	output	Repeat Count		to add	RepeatCount
+calcs	SkillTypeStats	ProjectileCount	output	Projectile Count		to add	NoAdditionalProjectiles,ProjectileCount,ProjectileCountMinimum,SingleProjectile
+calcs	SkillTypeStats	PierceCountString	output	Pierce Count		to add	CannotPierce,PierceAllTargets,PierceCount
+calcs	SkillTypeStats	ForkCountString	output	Fork Count		to add	CannotFork,ForkCountMax
+calcs	SkillTypeStats	ChainMaxString	output	Max Chain Count		to add	CannotChain,ChainCountMax,NoAdditionalChains
+calcs	SkillTypeStats	SplitCountString	output	Split Count		to add	
+calcs	SkillTypeStats	ProjectileSpeedMod	output	Proj. Speed Mod		to add	
+calcs	SkillTypeStats	SelfHitDamage	output	Self hit Damage		to add	
+calcs	SkillTypeStats	BounceCount	output	Bounces Count		to add	BounceCount,ProjectileCount
+calcs	SkillTypeStats	AuraEffectMod	output	Aura Effect Mod		to add	
+calcs	SkillTypeStats	HeraldBuffEffectMod	output	Herald Buff Mod		to add	
+calcs	SkillTypeStats	ManaReservedMod	output	Mana Reserve Mod		to add	
+calcs	SkillTypeStats	LifeReservedMod	output	Life Reserve Mod		to add	
+calcs	SkillTypeStats	CurseEffectMod	output	Curse Effect Mod		to add	
+calcs	SkillTypeStats	EnemyCurseLimit	output	Curse Limit		to add	
+calcs	SkillTypeStats	WarcryEffectMod	output	Warcry Effect Mod		to add	
+calcs	SkillTypeStats	LinkEffectMod	output	Link Effect Mod		to add	
+calcs	SkillTypeStats	AreaOfEffectMod	output	Area of Effect Mod		to add	
+calcs	SkillTypeStats	AreaOfEffectRadiusMetres	output	Radius		to add	
+calcs	SkillTypeStats	AreaOfEffectRadiusSecondaryMetres	output	Secondary Radius		to add	
+calcs	SkillTypeStats	AreaOfEffectRadiusTertiaryMetres	output	Tertiary Radius		to add	
+calcs	SkillTypeStats	WeaponRangeMetre	output	Weapon Range		to add	
+calcs	SkillTypeStats	StrikeTargets	output	Strike Targets		to add	
+calcs	SkillTypeStats	BrandAttachmentRangeMetre	output	Attachment Range		to add	
+calcs	SkillTypeStats	MaxExplosiveArrowFuseCalculated	output	Max Sust. Fuses		to add	
+calcs	SkillTypeStats	HitSpeed	output	Explosions /s	HitSpeed	in the slice	
+calcs	SkillTypeStats	OverlapChance	output	Overlap Chance		to add	
+calcs	SkillTypeStats	TrapCooldown	output	Trap Cooldown		to add	
+calcs	SkillTypeStats	WavePulseRate	output	Wave Pulse Rate		to add	SeismicPulseFrequency,TrapThrowingSpeed
+calcs	SkillTypeStats	PulsesPerTrap	output	Pulses Per Trap		to add	
+calcs	SkillTypeStats	SmallExplosionsPerTrap	output	Small Explosions		to add	
+calcs	SkillTypeStats	NormalHitsPerCast	output	Normal Hits/Cast		to add	
+calcs	SkillTypeStats	SuperchargedHitsPerCast	output	Super Hits/Cast		to add	
+calcs	SkillTypeStats	SkillDPSMultiplier	output	DPS Multiplier		to add	
+calcs	SkillTypeStats	KineticFusilladeAvgMoreMult	output	Average Seq More		to add	
+calcs	SkillTypeStats	KineticFusilladeMaxEffectiveAPS	output	Max Effective APS		to add	
+calcs	SkillTypeStats	AverageActiveTraps	output	Avg. Active Traps		to add	
+calcs	SkillTypeStats	ActiveTrapLimit	output	Active Trap Limit		to add	ActiveTrapLimit
+calcs	SkillTypeStats	TrapThrowingSpeed	output	Trap Throw Rate		to add	
+calcs	SkillTypeStats	TrapThrowingTime	output	Trap Throw Time		to add	
+calcs	SkillTypeStats	TrapThrowCount	output	Avg. Traps per Throw		to add	TrapThrowCount
+calcs	SkillTypeStats	TrapTriggerRadiusMetre	output	Trap Trigg. Radius		to add	
+calcs	SkillTypeStats	SealCooldown	output	Seal Gain Rate		to add	
+calcs	SkillTypeStats	ActiveMineLimit	output	Active Mine Limit		to add	ActiveMineLimit
+calcs	SkillTypeStats	MineLayingSpeed	output	Mine Throw Rate		to add	
+calcs	SkillTypeStats	MineLayingTime	output	Mine Throw Time		to add	
+calcs	SkillTypeStats	MineThrowCount	output	Avg. Mines per Throw		to add	MineThrowCount
+calcs	SkillTypeStats	MineDetonationRadiusMetre	output	Mine Deton. Radius		to add	
+calcs	SkillTypeStats	MineAuraRadiusMetre	output	Mine Aura Radius		to add	
+calcs	SkillTypeStats	TotemPlacementTime	output	Totem Place Time		to add	
+calcs	SkillTypeStats	ActiveTotemLimit	output	Active Totem Limit		to add	
+calcs	SkillTypeStats	TotemDurationMod	output	Totem Dur. Mod		to add	
+calcs	SkillTypeStats	TotemDuration	output	Totem Duration		to add	
+calcs	SkillTypeStats	TotemLifeMod	output	Totem Life Mod		to add	
+calcs	SkillTypeStats	TotemLife	output	Totem Life		to add	
+calcs	SkillTypeStats	TotemEnergyShield	output	Totem ES		to add	
+calcs	SkillTypeStats	TotemBlockChance	output	Totem Block Chance		to add	
+calcs	SkillTypeStats	TotemArmour	output	Totem Armour		to add	
+calcs	SkillTypeStats	ActiveBrandLimit	output	Active Brand Limit		to add	ActiveBrandLimit
+calcs	SkillTypeStats	TotemFireResist	output	Totem Fire Res		to add	
+calcs	SkillTypeStats	TotemFireResistOverCap	output	Totem Fire Res		to add	
+calcs	SkillTypeStats	TotemColdResist	output	Totem Cold Res		to add	
+calcs	SkillTypeStats	TotemColdResistOverCap	output	Totem Cold Res		to add	
+calcs	SkillTypeStats	TotemLightningResist	output	Totem Light. Res		to add	
+calcs	SkillTypeStats	TotemLightningResistOverCap	output	Totem Light. Res		to add	
+calcs	SkillTypeStats	TotemChaosResist	output	Totem Chaos Res		to add	
+calcs	SkillTypeStats	TotemChaosResistOverCap	output	Totem Chaos Res		to add	
+calcs	SkillTypeStats	CorpseLevel	output	Corpse Level		to add	
+calcs	SkillTypeStats	CorpseLife	output	Corpse Life		to add	
+calcs	SkillTypeStats	AverageBurstDamage	output	Burst Damage		to add	
+calcs	Warcries	TheoreticalOffensiveWarcryEffect	output	Exerting Warcries		to add	
+calcs	Warcries	TheoreticalMaxOffensiveWarcryEffect	output	Exerting Warcries		to add	
+calcs	Warcries	SeismicHitEffect	output	Seismic Cry		to add	
+calcs	Warcries	SeismicAvgDmg	output	Seismic Cry		to add	
+calcs	Warcries	SeismicUpTimeRatio	output	Seismic Cry		to add	
+calcs	Warcries	SeismicExertsCount	output	Seismic Cry		to add	
+calcs	Warcries	SeismicMaxHitEffect	output	Seismic Cry		to add	
+calcs	Warcries	IntimidatingHitEffect	output	Intimidating Cry		to add	
+calcs	Warcries	IntimidatingAvgDmg	output	Intimidating Cry		to add	
+calcs	Warcries	IntimidatingUpTimeRatio	output	Intimidating Cry		to add	
+calcs	Warcries	IntimidatingExertsCount	output	Intimidating Cry		to add	
+calcs	Warcries	IntimidatingMaxHitEffect	output	Intimidating Cry		to add	
+calcs	Warcries	RallyingHitEffect	output	Rallying Cry		to add	
+calcs	Warcries	RallyingAvgDmg	output	Rallying Cry		to add	
+calcs	Warcries	RallyingUpTimeRatio	output	Rallying Cry		to add	
+calcs	Warcries	RallyingExertsCount	output	Rallying Cry		to add	
+calcs	Warcries	RallyingMaxHitEffect	output	Rallying Cry		to add	
+calcs	Warcries	InfernalUpTimeRatio	output	Infernal Cry		to add	
+calcs	Warcries	InfernalExertsCount	output	Infernal Cry		to add	
+calcs	Warcries	BattlemageUpTimeRatio	output	Battlemage's Cry		to add	
+calcs	Warcries	BattleCryExertsCount	output	Battlemage's Cry		to add	
+calcs	Warcries	AncestralUpTimeRatio	output	Ancestral Cry		to add	
+calcs	Warcries	AncestralExertsCount	output	Ancestral Cry		to add	
+calcs	Warcries	ExertedAttackHitEffect	output	Exerted Attacks		to add	
+calcs	Warcries	ExertedAttackAvgDmg	output	Exerted Attacks		to add	ExertAttackIncrease,ExertIncrease
+calcs	Warcries	ExertedAttackUptimeRatio	output	Exerted Attacks		to add	
+calcs	Warcries	ExertedAttackMaxHitEffect	output	Exerted Attacks		to add	ExertAttackIncrease,ExertIncrease
+calcs	Warcries	AvgFistOfWarDamageEffect	output	Fist of War		to add	
+calcs	Warcries	AvgFistOfWarDamage	output	Fist of War		to add	FistOfWarDamageMultiplier
+calcs	Warcries	FistOfWarUptimeRatio	output	Fist of War		to add	
+calcs	Warcries	MaxFistOfWarDamageEffect	output	Fist of War		to add	
+calcs	Pacts	BeidatUpTimeRatio	output	Pact of Beidat		to add	
+calcs	Pacts	BeidatEmpoweredCount	output	Pact of Beidat		to add	
+calcs	Pacts	BeidatAdditionalProjectiles	output	Pact of Beidat		to add	
+calcs	Pacts	BeidatAdditionalBeamChains	output	Pact of Beidat		to add	
+calcs	Pacts	BeidatAdditionalCascades	output	Pact of Beidat		to add	
+calcs	Pacts	GhorrUpTimeRatio	output	Pact of Ghorr		to add	
+calcs	Pacts	GhorrEmpoweredCount	output	Pact of Ghorr		to add	
+calcs	Pacts	KtashUpTimeRatio	output	Pact of K'Tash		to add	
+calcs	Pacts	KtashEmpoweredCount	output	Pact of K'Tash		to add	
+calcs	Pacts	LyciaUpTimeRatio	output	Pact of Lycia		to add	
+calcs	Pacts	LyciaEmpoweredCount	output	Pact of Lycia		to add	
+calcs	HitDamage	DisplayDamage	output	Skill Hit Damage		to add	
+calcs	HitDamage	Damage	mod	Total Increased		to add	Damage
+calcs	HitDamage	PhysicalDamage	mod	Total Increased		to add	PhysicalDamage
+calcs	HitDamage	LightningDamage	mod	Total Increased		to add	ElementalDamage,LightningDamage
+calcs	HitDamage	ColdDamage	mod	Total Increased		to add	ColdDamage,ElementalDamage
+calcs	HitDamage	FireDamage	mod	Total Increased		to add	ElementalDamage,FireDamage
+calcs	HitDamage	ChaosDamage	mod	Total Increased		to add	ChaosDamage
+calcs	HitDamage	PhysicalEffMult	output	Effective DPS Mod		to add	
+calcs	HitDamage	LightningEffMult	output	Enemy modifiers		to add	
+calcs	HitDamage	ColdEffMult	output	Enemy modifiers		to add	
+calcs	HitDamage	FireEffMult	output	Enemy modifiers		to add	
+calcs	HitDamage	ChaosEffMult	output	Enemy modifiers		to add	
+calcs	HitDamage	TotalMin	output	Skill Hit Damage		to add	
+calcs	HitDamage	TotalMax	output	Skill Hit Damage		to add	
+calcs	HitDamage	PhysicalMin	output	Skill Hit Damage		to add	
+calcs	HitDamage	PhysicalMax	output	Skill Hit Damage		to add	
+calcs	HitDamage	LightningMin	output	Conversions		to add	
+calcs	HitDamage	LightningMax	output	Conversions		to add	
+calcs	HitDamage	ColdMin	output	Conversions		to add	
+calcs	HitDamage	ColdMax	output	Conversions		to add	
+calcs	HitDamage	FireMin	output	Conversions		to add	
+calcs	HitDamage	FireMax	output	Conversions		to add	
+calcs	HitDamage	ChaosMin	output	Conversions		to add	
+calcs	HitDamage	ChaosMax	output	Conversions		to add	
+calcs	HitDamage	AverageHit	output	Skill Average Hit		to add	
+calcs	HitDamage	PvpAverageHit	output	Skill PvP Average Hit		out: PvP	
+calcs	HitDamage	MainHand	output	MH Eff. DPS Mod		to add	
+calcs	HitDamage	OffHand	output	OH Eff. DPS Mod		to add	
+calcs	HitDamage	AverageDamage	output	Average Damage	Minion.AverageDamage	in the slice	
+calcs	HitDamage	HitChance	output	Chance to Hit	Minion.HitChance	in the slice	
+calcs	HitDamage	ExplodeChance	output	Chance to Explode		to add	
+calcs	HitDamage	PvpAverageDamage	output	PvP Average Dmg		out: PvP	
+calcs	HitDamage	TotalDPS	output	Skill DPS	Minion.TotalDPS	in the slice	DPS
+calcs	HitDamage	PvpTotalDPS	output	Skill PvP DPS		out: PvP	
+calcs	Dot	TotalDotCalcSection	output	Skill Damage over Time		to add	
+calcs	Dot	Damage	mod	Total Increased		to add	Damage
+calcs	Dot	PhysicalDamage	mod	Total Increased		to add	PhysicalDamage
+calcs	Dot	LightningDamage	mod	Total Increased		to add	ElementalDamage,LightningDamage
+calcs	Dot	ColdDamage	mod	Total Increased		to add	ColdDamage,ElementalDamage
+calcs	Dot	FireDamage	mod	Total Increased		to add	ElementalDamage,FireDamage
+calcs	Dot	ChaosDamage	mod	Total Increased		to add	ChaosDamage
+calcs	Dot	DotMultiplier	mod	Total Multiplier		to add	DotMultiplier
+calcs	Dot	PhysicalDotMultiplier	mod	Total Multiplier		to add	PhysicalDotMultiplier
+calcs	Dot	LightningDotMultiplier	mod	Total Multiplier		to add	LightningDotMultiplier
+calcs	Dot	ColdDotMultiplier	mod	Total Multiplier		to add	ColdDotMultiplier
+calcs	Dot	FireDotMultiplier	mod	Total Multiplier		to add	FireDotMultiplier
+calcs	Dot	ChaosDotMultiplier	mod	Total Multiplier		to add	ChaosDotMultiplier
+calcs	Dot	PhysicalDotEffMult	output	Effective DPS Mod		to add	
+calcs	Dot	LightningDotEffMult	output	Enemy modifiers		to add	
+calcs	Dot	ColdDotEffMult	output	Enemy modifiers		to add	
+calcs	Dot	FireDotEffMult	output	Enemy modifiers		to add	
+calcs	Dot	ChaosDotEffMult	output	Enemy modifiers		to add	
+calcs	Dot	TotalDotInstance	output	Damage over Time		to add	
+calcs	Dot	PhysicalDot	output	Damage over Time		to add	
+calcs	Dot	LightningDot	output	Damage over Time		to add	
+calcs	Dot	ColdDot	output	Damage over Time		to add	
+calcs	Dot	FireDot	output	Damage over Time		to add	
+calcs	Dot	ChaosDot	output	Damage over Time		to add	
+calcs	Speed	Speed	output	Attack/Cast Rate	Minion.Speed	in the slice	
+calcs	Speed	Speed	mod	MH Inc. Att. Speed		to add	Speed
+calcs	Speed	MainHand	output	MH Att. per second		to add	
+calcs	Speed	OffHand	output	OH Att. per second		to add	
+calcs	Speed	Time	output	Attack time		to add	
+calcs	Speed	addsCastTime	output	Cast Time		to add	
+calcs	Speed	TriggerRateCap	output	Trigger Rate Cap		to add	CooldownRecovery
+calcs	Speed	EffectiveSourceRate	output	Eff. Source Rate		to add	
+calcs	Speed	SkillTriggerRate	output	Skill Trigger Rate		to add	
+calcs	Speed	CWDTThreshold	output	CWDT Threshold		to add	
+calcs	Speed	HitTime	output	Channel time		to add	
+calcs	Speed	HitSpeed	output	Hit Rate	HitSpeed	in the slice	
+calcs	Speed	WarcrySpeed	mod	Inc. Warcry Speed		to add	WarcrySpeed
+calcs	Speed	WarcryCastTime	output	Warcry Cast Time		to add	
+calcs	Crit	CritChance	output	Crits	Minion.CritChance	in the slice	
+calcs	Crit	CritMultiplier	output	Crits	Minion.CritMultiplier	in the slice	
+calcs	Crit	CritBifurcates	output	Crit Bifurcates		to add	
+calcs	Crit	CritEffect	output	Crit Effect Mod		to add	
+calcs	Crit	MainHand	output	MH Crit Chance		to add	
+calcs	Crit	OffHand	output	OH Crit Chance		to add	
+calcs	HitChance	HitChance	output	Accuracy	Minion.HitChance	in the slice	
+calcs	HitChance	MainHand	output	MH Accuracy		to add	
+calcs	HitChance	OffHand	output	OH Accuracy		to add	
+calcs	HitChance	BlindEffectMod	output	Effect of Blind		to add	BlindEffect,BuffEffectOnSelf
+calcs	LeechGain	MaxLifeLeechRate	output	Life Leech Cap	MaxLifeLeechRate	in the slice	
+calcs	LeechGain	LifeLeechRate	output	Life Leech Rate	LifeLeechRate	in the slice	
+calcs	LeechGain	LifeLeechPerHit	output	Life Leech per Hit		to add	
+calcs	LeechGain	LifeOnHitRate	output	Life Gain Rate		to add	
+calcs	LeechGain	LifeOnHit	output	Life Gain per Hit		to add	
+calcs	LeechGain	LifeOnKill	output	Life Gain on Kill		to add	
+calcs	LeechGain	MaxEnergyShieldLeechRate	output	ES Leech Cap	MaxEnergyShieldLeechRate	in the slice	
+calcs	LeechGain	EnergyShieldLeechRate	output	ES Leech Rate	EnergyShieldLeechRate	in the slice	
+calcs	LeechGain	EnergyShieldLeechPerHit	output	ES Leech per Hit		to add	
+calcs	LeechGain	EnergyShieldOnHitRate	output	ES Gain Rate		to add	
+calcs	LeechGain	EnergyShieldOnHit	output	ES Gain per Hit		to add	
+calcs	LeechGain	EnergyShieldOnKill	output	ES Gain on Kill		to add	
+calcs	LeechGain	MaxManaLeechRate	output	Mana Leech Cap	MaxManaLeechRate	in the slice	
+calcs	LeechGain	ManaLeechRate	output	Mana Leech Rate	ManaLeechRate	in the slice	
+calcs	LeechGain	ManaLeechPerHit	output	Mana Leech per Hit		to add	
+calcs	LeechGain	ManaOnHitRate	output	Mana Gain Rate		to add	
+calcs	LeechGain	ManaOnHit	output	Mana Gain per Hit		to add	
+calcs	LeechGain	ManaOnKill	output	Mana Gain on Kill		to add	
+calcs	MiscEffects	EnemyStunThresholdMod	output	Stun Threshold		to add	EnemyStunThreshold
+calcs	MiscEffects	EnemyStunDuration	output	Stun Duration		to add	
+calcs	MiscEffects	MainHand	output	MH Stun Threshold		to add	EnemyStunThreshold
+calcs	MiscEffects	OffHand	output	OH Stun Threshold		to add	EnemyStunThreshold
+calcs	MiscEffects	KnockbackChance	output	Knockback Chance		to add	
+calcs	MiscEffects	KnockbackDistance	output	Knockback Dist.		to add	
+calcs	MiscEffects	LootQuantity	mod	Inc. Item Quantity		to add	LootQuantity
+calcs	MiscEffects	LootQuantityNormalEnemies	output	IIQ for Normal Mobs		to add	LootQuantity,LootQuantityNormalEnemies
+calcs	MiscEffects	LootRarity	mod	Inc. Item Rarity		to add	LootRarity
+calcs	MiscEffects	LootRarityMagicEnemies	output	IIR for Magic Mobs		to add	LootRarity,LootRarityMagicEnemies
+calcs	MiscEffects	CullPercent	output	Culling Strike		to add	CriticalCullPercent,CullPercent
+calcs	MiscEffects	EnemyLifeRegen	output	Enemy Life Recovery		to add	LifeRegen
+calcs	MiscEffects	EnemyManaRegen	output	Enemy Mana Recovery		to add	ManaRegen
+calcs	MiscEffects	EnemyEnergyShieldRegen	output	Enemy ES Recovery		to add	EnergyShieldRegen
+calcs	Attributes	Str	output	Attributes	Str	in the slice	
+calcs	Attributes	Dex	output	Attributes	Dex	in the slice	
+calcs	Attributes	Int	output	Attributes	Int	in the slice	
+calcs	Attributes	Omni	output	Attributes		to add	
+calcs	Attributes	ReqStrString	output	Str. Required		to add	
+calcs	Attributes	ReqDexString	output	Dex. Required		to add	
+calcs	Attributes	ReqIntString	output	Int. Required		to add	
+calcs	Attributes	ReqOmniString	output	Omni. Required		to add	
+calcs	Life	LifeUnreserved	output	Life	LifeUnreserved	in the slice	
+calcs	Life	Life	output	Life	Minion.Life	in the slice	
+calcs	Life	Life	mod	Base from Gear		to add	Life
+calcs	Life	LifeReserved	output	Reserved		to add	
+calcs	Life	LifeReservedPercent	output	Reserved		to add	
+calcs	Life	LifeReservationEfficiency	output	Reservation Eff.		to add	
+calcs	Life	LifeUnreservedPercent	output	Unreserved		to add	
+calcs	Life	LifeRecoverable	output	Total Recoverable		to add	
+calcs	Life	LifeRecharge	output	Recharge Rate		to add	
+calcs	Life	EnergyShieldRechargeDelay	output	Recharge Delay	EnergyShieldRechargeDelay	in the slice	
+calcs	Life	LifeRegenRecovery	output	Recovery		to add	
+calcs	Life	LifeRegenPercent	output	Recovery		to add	
+calcs	Life	LifeRecoup	output	Recoup		to add	
+calcs	Life	PhysicalLifeRecoup	output	Phys Recoup		to add	
+calcs	Life	LightningLifeRecoup	output	Light Recoup		to add	
+calcs	Life	ColdLifeRecoup	output	Cold Recoup		to add	
+calcs	Life	FireLifeRecoup	output	Fire Recoup		to add	
+calcs	Life	ChaosLifeRecoup	output	Chaos Recoup		to add	
+calcs	Life	PhysicalDamageMitigatedLifePseudoRecoup	output	Dmg. Mit. Regen		to add	
+calcs	Mana	ManaUnreserved	output	Mana	ManaUnreserved	in the slice	
+calcs	Mana	Mana	output	Mana	Mana	in the slice	
+calcs	Mana	Mana	mod	Base from Gear		to add	Mana
+calcs	Mana	ManaReserved	output	Reserved		to add	
+calcs	Mana	ManaReservedPercent	output	Reserved		to add	
+calcs	Mana	ManaReservationEfficiency	output	Reservation Eff.		to add	
+calcs	Mana	ManaUnreservedPercent	output	Unreserved		to add	
+calcs	Mana	ManaRegenRecovery	output	Recovery		to add	
+calcs	Mana	ManaRegenPercent	output	Recovery		to add	
+calcs	Mana	ManaRecoup	output	Recoup		to add	
+calcs	EnergyShield	EnergyShield	output	Energy Shield	Minion.EnergyShield	in the slice	
+calcs	EnergyShield	Gear	output	Base from Armours		to add	
+calcs	EnergyShield	EnergyShield	mod	Global Base		to add	EnergyShield
+calcs	EnergyShield	EnergyShieldRecoveryCap	output	Total Recoverable		to add	
+calcs	EnergyShield	EnergyShieldRecharge	output	Recharge Rate	EnergyShieldRecharge	in the slice	
+calcs	EnergyShield	EnergyShieldRechargeDelay	output	Recharge Delay	EnergyShieldRechargeDelay	in the slice	
+calcs	EnergyShield	EnergyShieldRegenRecovery	output	Recovery		to add	
+calcs	EnergyShield	EnergyShieldRegenPercent	output	Recovery		to add	
+calcs	EnergyShield	EnergyShieldRecoup	output	Recoup		to add	
+calcs	EnergyShield	PhysicalEnergyShieldRecoup	output	Phys Recoup		to add	
+calcs	EnergyShield	LightningEnergyShieldRecoup	output	Light Recoup		to add	
+calcs	EnergyShield	ColdEnergyShieldRecoup	output	Cold Recoup		to add	
+calcs	EnergyShield	FireEnergyShieldRecoup	output	Fire Recoup		to add	
+calcs	EnergyShield	ChaosEnergyShieldRecoup	output	Chaos Recoup		to add	
+calcs	EnergyShield	PhysicalDamageMitigatedEnergyShieldPseudoRecoup	output	Dmg. Mit. Regen		to add	
+calcs	Ward	Ward	output	Ward		to add	
+calcs	Ward	Gear	output	Base from Armours		to add	
+calcs	Ward	Ward	mod	Global Base		to add	Ward
+calcs	Ward	WardRechargeDelay	output	Recharge Delay		to add	
+calcs	Resist	FireResist	output	Resists	Minion.FireResist	in the slice	
+calcs	Resist	FireResistOverCap	output	Resists		to add	
+calcs	Resist	ColdResist	output	Resists	Minion.ColdResist	in the slice	
+calcs	Resist	ColdResistOverCap	output	Resists		to add	
+calcs	Resist	LightningResist	output	Resists	Minion.LightningResist	in the slice	
+calcs	Resist	LightningResistOverCap	output	Resists		to add	
+calcs	Resist	ChaosResist	output	Chaos Resist	Minion.ChaosResist	in the slice	
+calcs	Resist	ChaosResistOverCap	output	Chaos Resist		to add	
+calcs	Armour	Armour	output	Armour	Minion.Armour	in the slice	
+calcs	Armour	Gear	output	Base from Armours		to add	
+calcs	Armour	Armour	mod	Global Base		to add	Armour,ArmourAndEvasion
+calcs	Armour	RawArmourDefense	output	Armour Defense		to add	ArmourDefense
+calcs	Armour	PhysicalDamageReduction	output	Phys. Dmg. Reduct	PhysicalDamageReduction	in the slice	
+calcs	Armour	FireDamageReduction	output	Fire Dmg. Reduct	FireDamageReduction	in the slice	
+calcs	Armour	ColdDamageReduction	output	Cold Dmg. Reduct	ColdDamageReduction	in the slice	
+calcs	Armour	LightningDamageReduction	output	Light. Dmg. Reduct	LightningDamageReduction	in the slice	
+calcs	Armour	ChaosDamageReduction	output	Chaos Dmg. Reduct	ChaosDamageReduction	in the slice	
+calcs	Evasion	Evasion	output	Evasion	Minion.Evasion	in the slice	
+calcs	Evasion	Gear	output	Base from Armours		to add	
+calcs	Evasion	Evasion	mod	Global Base		to add	ArmourAndEvasion,Evasion
+calcs	Evasion	EvadeChance	output	Evade Chance	EvadeChance	in the slice	
+calcs	Evasion	MeleeEvadeChance	output	Melee Evade Ch.	MeleeEvadeChance	in the slice	
+calcs	Evasion	ProjectileEvadeChance	output	Proj. Evade Ch.	ProjectileEvadeChance	in the slice	
+calcs	Evasion	BlindEffectMod	output	Effect of Blind		to add	BlindEffect,BuffEffectOnSelf
+calcs	Flasks	FlaskEffect	output	Flasks		to add	
+calcs	Flasks	FlaskChargeGen	output	Flasks		to add	
+calcs	Flasks	FlaskEffect	mod	Inc. Effect		to add	FlaskEffect
+calcs	Flasks	FlaskDuration	mod	Inc. Duration		to add	FlaskDuration
+calcs	Flasks	FlaskChargesGained	mod	Inc. Charges Gain		to add	FlaskChargesGained
+calcs	Flasks	FlaskChargesUsed	mod	Inc. Charges Used		to add	FlaskChargesUsed
+calcs	Flasks	FlaskChanceNotConsumeCharges	mod	% to not Consume		to add	FlaskChanceNotConsumeCharges
+calcs	Flasks	FlaskChargeOnCritChance	output	Charge on crit %		to add	FlaskChargeOnCritChance
+calcs	Flasks	UtilityFlaskChargeGen	output	Utility Flasks		to add	
+calcs	Flasks	LifeFlaskChargeGen	output	Life Flasks		to add	
+calcs	Flasks	FlaskLifeRecovery	mod	Inc. Recovery		to add	FlaskLifeRecovery
+calcs	Flasks	FlaskLifeRecoveryRate	mod	More Recovery Rate		to add	FlaskLifeRecoveryRate
+calcs	Flasks	ManaFlaskChargeGen	output	Mana Flasks		to add	
+calcs	Flasks	FlaskManaRecovery	mod	Inc. Recovery		to add	FlaskManaRecovery
+calcs	Flasks	TinctureEffect	output	Tinctures		to add	
+calcs	Flasks	TinctureLimit	output	Tinctures		to add	
+calcs	Flasks	TinctureEffect	mod	Inc. Effect		to add	TinctureEffect
+calcs	Flasks	TinctureLimit	mod	Tincture Limit		to add	TinctureLimit
+calcs	Flasks	TinctureManaBurnRate	mod	ManaBurn inc Rate		to add	TinctureManaBurnRate
+calcs	Flasks	TincturesNotInflictManaBurn	mod	% Not Inflict ManaBurn		to add	TincturesNotInflictManaBurn
+calcs	Flasks	TinctureCooldownRecovery	mod	Cooldown Recovery		to add	TinctureCooldownRecovery
+calcs	Rage	Rage	output	Rage		to add	
+calcs	Rage	RageEffect	output	Rage		to add	
+calcs	Rage	MaximumRage	output	Maximum Rage		to add	MaximumRage
+calcs	Rage	RageRegenRecovery	output	Recovery		to add	
+calcs	Rage	RageRegenPercent	output	Recovery		to add	
+calcs	Rage	InherentRageLossDelay	output	Rage Loss Delay		to add	InherentRageLossDelay
+calcs	Rage	InherentRageLoss	output	Inherent Rage Loss		to add	InherentRageLoss,InherentRageLossIsPrevented
+calcs	Charges	EnduranceCharges	output	Charges		to add	
+calcs	Charges	FrenzyCharges	output	Charges		to add	
+calcs	Charges	PowerCharges	output	Charges		to add	
+calcs	Charges	EnduranceChargesMax	output	Endurance		to add	
+calcs	Charges	RemovableEnduranceCharges	output	Spendable		to add	
+calcs	Charges	EnduranceChargesDuration	output	Duration		to add	ChargeDuration,EnduranceChargesDuration
+calcs	Charges	FrenzyChargesMax	output	Frenzy		to add	
+calcs	Charges	RemovableFrenzyCharges	output	Spendable		to add	
+calcs	Charges	FrenzyChargesDuration	output	Duration		to add	ChargeDuration,FrenzyChargesDuration
+calcs	Charges	PowerChargesMax	output	Power		to add	
+calcs	Charges	RemovablePowerCharges	output	Spendable		to add	
+calcs	Charges	PowerChargesDuration	output	Duration		to add	ChargeDuration,PowerChargesDuration
