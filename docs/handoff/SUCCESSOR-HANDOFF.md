@@ -750,6 +750,8 @@ Sessions are fresh; the repository is the only memory. **Related work is bundled
 
 ## Next action
 
+**CI streamlined (maintainer 2026-12-01; branch `chore/ci-streamline`, PR #192, base `dev`; `docs/release/ci.md`):** pull requests run on Linux only; Windows, the packages, and the e2e run on the push to `dev` and on PRs labelled `full-ci`; macOS on `main`, `experimental`, weekly, and by hand. **Before every push run `sh tools/ci/local-checks.sh`** (Windows is checked there).
+
 - **Claude in the application:** watch CI's `e2e` (its assistant steps run there first), then C5 after the maintainer's terms check and C9 (the maintainer's eval), in `dev/active/claude-in-app/claude-in-app-tasks.md`; C5 waits for the maintainer's terms check.
 
 **1.0's data run (2026-11-28; branch `feat/data-run-3-30`, PR #189):** follow `dev/active/data-run-3-30/`. D2 to D5 are done: 0 unexpected differences public and corpus. Next: D6, the maintainer's (`docs/release/data-run-3-30.md`, "Left for the maintainer"; every maintainer step, in order: `dev/active/open-items/maintainer-steps.md`, 2026-11-30); D7 done (this report). Local inputs: the extract `local/determinism/poe1/run1` (rerun `check-determinism.sh`), PoB's export `local/dr30/pob-data-269.json`, the evidence bundle with packs `local/dr30/r4-3_25` (rebuilt by `sh local/dr30/rebuild.sh <tag>`), the oracle outputs `local/dr30/oracle-269` (public) and `local/dr30/corpus-win` (corpus), the evidence script `local/dr30/evidence.sh`.
