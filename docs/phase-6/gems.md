@@ -577,3 +577,10 @@ Plan: `dev/active/full-coverage/`, step F1. Before this batch, a gem that was no
 - **Vampiric Link waits:** its `Buff` part acts on you (no life leech, maximum leech rate).
 - **Test:** `hit.rs::a_link_should_do_nothing_on_you_and_be_a_reason_when_linked_to_a_minion`.
 - **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 46 to 41.
+
+**Batch 7 (2026-12-01): exposure debuffs.**
+- **Pyroclast Mine:** its aura's fire exposure is modelled as Pyroclast Mine of Sabotage's (an `AuraDebuff`).
+- **Hydrosphere:** a `Debuff` with cold and lightning exposure (`SkillExposure`), the strongest exposure winning as every skill's.
+- **Fixture:** `exposure-from-hydrosphere-smite-templar.xml`. Its average damage with the exposure equals PoB's (101.03); its Q11 entries are DIV-1283 to DIV-1288.
+- **Left for F7:** Icicle and Stormblast Mine. PoB scales their auras by the active mine count (`effectStackVar` `ActiveMineCount`) up to a limit, which is the mine family's port.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 41 to 39.

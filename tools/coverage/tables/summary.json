@@ -14,7 +14,7 @@
   "C3 mode": 28
  },
  "gems": {
-  "active:G1": 41,
+  "active:G1": 39,
   "active:G2": 25,
   "active:G3": 222,
   "active:G4": 276,
@@ -33,7 +33,7 @@
    "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
    "steam_build": 26856720
   },
-  "commit": "847a820276cec4b26b805415d87806cee1832410",
+  "commit": "1dee3a645cc408558923df5782eb9cdf2472ef2b",
   "pob": "v2.69.0",
   "tree": "3_30"
  },

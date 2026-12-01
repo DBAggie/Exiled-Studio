@@ -2147,6 +2147,34 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("HolyHammers", Kind::Inert),
     ("HolyHammersAltX", Kind::Inert),
     ("HolyStrike", Kind::Inert),
+    // Full coverage F1, batch 7: Hydrosphere's cold and lightning exposure
+    // (PoB v2.69.0, a \`Debuff\`: \`ColdExposure\` and \`LightningExposure\`
+    // BASE), the strongest exposure winning as every skill's.
+    (
+        "Hydrosphere",
+        Kind::Debuff {
+            name: "Hydrosphere",
+            stats: &[(
+                "water_sphere_cold_lightning_exposure_%",
+                BuffStat::Rows(&[
+                    (
+                        Quantity::Poe1(Poe1Quantity::SkillExposure(DamageType::Cold)),
+                        Op::Base,
+                        1.0,
+                        NONE,
+                        NONE,
+                    ),
+                    (
+                        Quantity::Poe1(Poe1Quantity::SkillExposure(DamageType::Lightning)),
+                        Op::Base,
+                        1.0,
+                        NONE,
+                        NONE,
+                    ),
+                ]),
+            )],
+        },
+    ),
     ("IceCrash", Kind::Inert),
     ("IceCrashAltX", Kind::Inert),
     ("IceNova", Kind::Inert),
@@ -2788,6 +2816,24 @@ pub const SKILLS: &[(&str, Kind)] = &[
                     )]),
                 ),
             ],
+        },
+    ),
+    // Full coverage F1, batch 7: as Pyroclast Mine of Sabotage (above), its
+    // aura's fire exposure (PoB v2.69.0, \`AuraDebuff\` \`FireExposure\` BASE).
+    (
+        "PyroclastMine",
+        Kind::Debuff {
+            name: "Pyroclast Mine Fire Exposure",
+            stats: &[(
+                "pyroclast_mine_aura_fire_exposure_%_to_apply",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::SkillExposure(DamageType::Fire)),
+                    Op::Base,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
         },
     ),
     // P6-11fg: Pyroclast Mine of Sabotage (`PyroclastMineAltX`): its aura on

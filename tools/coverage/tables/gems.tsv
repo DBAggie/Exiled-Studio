@@ -240,7 +240,7 @@ Holy Flame Totem of Ire	HolyFlameTotemAltX	active		G4 own stats (2)	partial	part
 Holy Hammers	HolyHammers	active	One Hand Mace	G3 skill data ; G4 own stats (3)	partial	partial		holy_hammers_damage_+%_final_for_initial_hammer_in_cascade,holy_hammers_maximum_number_of_hammerslam_cascades,holy_hammers_num_additional_hammerslams_if_consuming_power_charge
 Holy Hammers of Spirals	HolyHammersAltX	active	One Hand Mace	G3 skill data ; G4 own stats (3)	partial	partial		holy_hammers_damage_+%_final_per_power_charge_consumed,holy_hammers_maximum_number_of_hammerslam_cascades,holy_hammers_num_additional_hammerslams_per_consumed_power_charge
 Holy Strike	HolyStrike	active	One Hand Mace	G5 full-dps-skill	unsupported	unsupported		
-Hydrosphere	Hydrosphere	active		G1 non-main kind ; G3 skill data ; G4 own stats (3)	partial	partial		hydro_sphere_base_pulse_frequency_ms,water_sphere_cold_lightning_exposure_%,water_sphere_does_weird_conversion_stuff
+Hydrosphere	Hydrosphere	active		G3 skill data ; G4 own stats (3)	partial	partial		hydro_sphere_base_pulse_frequency_ms,water_sphere_cold_lightning_exposure_%,water_sphere_does_weird_conversion_stuff
 Ice Crash	IceCrash	active	Two Hand Axe	G3 skill data ; G4 own stats (3)	partial	partial		active_skill_base_tertiary_area_of_effect_radius,ice_crash_second_hit_damage_+%_final,ice_crash_third_hit_damage_+%_final
 Ice Crash of Cadence	IceCrashAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		active_skill_main_hand_weapon_damage_+%_final
 Ice Nova	IceNova	active		none	complete	complete		
@@ -337,7 +337,7 @@ Purity of Elements	PurityOfElements	active		none	unsupported	unsupported
 Purity of Fire	PurityOfFire	active		none	unsupported	unsupported		
 Purity of Ice	PurityOfIce	active		none	unsupported	unsupported		
 Purity of Lightning	PurityOfLightning	active		none	unsupported	unsupported		
-Pyroclast Mine	PyroclastMine	active		G1 non-main kind ; G3 skill data ; G4 own stats (5)	partial	partial		base_mine_detonation_time_ms,base_mine_duration,display_additional_projectile_per_3_mines_in_detonation_sequence,exposure_uses_aura_effect_+%_instead_of_effect_+%,pyroclast_mine_aura_fire_exposure_%_to_apply
+Pyroclast Mine	PyroclastMine	active		G3 skill data ; G4 own stats (5)	partial	partial		base_mine_detonation_time_ms,base_mine_duration,display_additional_projectile_per_3_mines_in_detonation_sequence,exposure_uses_aura_effect_+%_instead_of_effect_+%,pyroclast_mine_aura_fire_exposure_%_to_apply
 Pyroclast Mine of Sabotage	PyroclastMineAltX	active		G3 skill data ; G4 own stats (5)	partial	partial		base_mine_detonation_time_ms,base_mine_duration,display_additional_projectile_per_3_mines_in_detonation_sequence,exposure_uses_aura_effect_+%_instead_of_effect_+%,pyroclast_mine_aura_fire_exposure_%_to_apply
 Steelskin	QuickGuard	active		none	unsupported	unsupported		
 Quickstep	QuickstepHardMode	active		none	unsupported	unsupported		

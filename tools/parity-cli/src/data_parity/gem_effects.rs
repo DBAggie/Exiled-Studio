@@ -264,6 +264,9 @@ const ALLOWED_TYPES: &[(&str, &str)] = &[
     // every kind); the non-curse aura effect makes it a reason.
     ("PyroclastMineAltX", "Aura"),
     ("PyroclastMineAltX", "HasReservation"),
+    // Full coverage F1, batch 7: as its variant.
+    ("PyroclastMine", "Aura"),
+    ("PyroclastMine", "HasReservation"),
     // The offerings buff minions alone (P6-9e).
     ("BoneOffering", "Minion"),
     ("Convocation", "Minion"),
@@ -459,6 +462,8 @@ const EXTRA_BUFFS: &[(&str, &str)] = &[
         "PyroclastMineAltX",
         "AuraDebuff Pyroclast Mine Fire Exposure",
     ),
+    // Full coverage F1, batch 7: as its variant.
+    ("PyroclastMine", "AuraDebuff Pyroclast Mine Fire Exposure"),
     ("AncestralCry", "Buff Ancestral Cry"),
     ("AncestralCry", "Warcry Ancestral Cry"),
     ("InfernalCry", "Buff Infernal Cry"),
