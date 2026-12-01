@@ -6059,3 +6059,17 @@ Plan step F3, class C1: config options whose PoB `apply` only sets `Condition:` 
   - 4 that also set `UsedSkillRecently`, which is `NAMED_ONLY`'s for the warcry input;
   - `conditionBleeding`, kept a reason for a `NoEffect` row (`NO_EFFECT_DEPENDS_ON_INPUTS`).
 - **Evidence:** public and corpus 0 unexpected, no value moves; the config probe's `unmodelled-config` entries 77 fewer.
+
+## Full coverage F3, batch 2 (2026-12-01): config counts that only set a multiplier
+- **What changed:** 21 C1 count options whose PoB `apply` sets only `Multiplier:<name>` BASE to the count (tagged at most `Combat` or `Effective`), read only by parsed lines and skill data, are now `stacks::NAMED_COUNTS`. Examples: Steel Wards, nearby bleeding enemies, ailments applied recently.
+- **The new kind:** a row per stack of the new `StackKind::Named(name)` takes the count. A value that is not a number is a reason. No row reads them yet, so no value moves.
+- **Left for later:** counts with a cap or offset (Barkskin's `m_min(val, 10)`, banner stages' `val - 1`), counts gated to a skill, counts that also set conditions, and the enemy's counts.
+- **Test:** `stacks::tests::the_named_counts_should_be_sorted_read_and_apart`.
+
+## Shared settled states (2026-12-01): the calculation a third faster
+Every query context a phase builds held a copy of the settled conditions (`Calc::context`). With F3's conditions, the map grew to about 240 entries, and copying it took a quarter of the calculation time.
+
+`QueryContext::states` and the actor's states are now one shared `Rc` map. A write copies only while the map is shared (`Rc::make_mut`).
+
+- **Public calc-run** (757 builds, the 3.30 evidence bundle): 3.3 s with F3's conditions, 2.65 s before them, 1.9 s now.
+- **Output:** every calc result document is byte-identical.

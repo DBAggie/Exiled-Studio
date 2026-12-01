@@ -496,7 +496,7 @@ fn collect(
     Ok(ActorState {
         store,
         global,
-        states,
+        states: std::rc::Rc::new(states),
         skill_sources: std::collections::BTreeSet::new(),
         skill: own_skill,
         weapon: variety

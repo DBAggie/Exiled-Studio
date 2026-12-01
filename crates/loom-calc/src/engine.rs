@@ -106,8 +106,8 @@ pub struct ActorState {
     pub store: ModStore,
     /// The reasons collecting it gave.
     pub global: Reasons,
-    /// Its settled conditions.
-    pub states: BTreeMap<ConditionKey, bool>,
+    /// Its settled conditions, shared with every context built from it.
+    pub states: std::rc::Rc<BTreeMap<ConditionKey, bool>>,
     /// The sources of its computed skill's own list
     /// ([`Calc::set_skill_sources`]; per actor, P6-7b2 review).
     pub skill_sources: std::collections::BTreeSet<Source>,
@@ -307,7 +307,9 @@ impl<'a> Calc<'a> {
     /// threshold on a field), for the later phases' contexts. A condition
     /// the rules settled before the phases keeps its value.
     pub fn settle_state(&mut self, key: ConditionKey, value: bool) {
-        self.current_mut().states.entry(key).or_insert(value);
+        std::rc::Rc::make_mut(&mut self.current_mut().states)
+            .entry(key)
+            .or_insert(value);
     }
 
     /// `base * increased * more` on `quantity` (or its override); see
@@ -425,7 +427,7 @@ pub(crate) fn collected<'a>(
         player: ActorState {
             store,
             global,
-            states,
+            states: std::rc::Rc::new(states),
             skill_sources: std::collections::BTreeSet::new(),
             skill: None,
             weapon: None,
@@ -582,7 +584,7 @@ mod tests {
         ActorState {
             store: ModStore::default(),
             global,
-            states: BTreeMap::new(),
+            states: std::rc::Rc::default(),
             skill_sources: std::collections::BTreeSet::new(),
             skill: None,
             weapon: None,
