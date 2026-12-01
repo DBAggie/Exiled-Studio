@@ -162,13 +162,15 @@ impl Shell {
         self.ok("execute", json!({"command": command}))
     }
 
-    /// Waits for `calc-finished` of the outcome's version.
+    /// Waits for `calc-finished` of the outcome's version. The bound is
+    /// generous: a first calculation on a slow runner (macOS CI, with the
+    /// other tests in parallel) took over 30 seconds.
     fn calculated(&self, outcome: &Value) -> String {
         let version = outcome["done"]["version"].as_u64().unwrap();
         loop {
             let e = self
                 .events
-                .recv_timeout(Duration::from_secs(30))
+                .recv_timeout(Duration::from_secs(120))
                 .expect("no calc-finished event");
             if e["version"] == version && e["kind"].get("calc-finished").is_some() {
                 break;
