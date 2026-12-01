@@ -24,7 +24,7 @@ The maintainer's request (2026-11-28): "look at each thing that must be complete
 
 **Not in 1.0** (they stay reasons the calculation marks, as today):
 - Lines PoB does not model (W6) and the unparsed rest of partly modelled lines (W7). They need game evidence. F13 still lists them early as game checks, so the checks can run alongside; each one answered before 1.0 is implemented with its `game-truth` entry.
-- Legacy unique variants (Q7), PvP, loot, and the main and off hand splits of the sidebar (Q3). PoB calculates these, so they are out only if the maintainer confirms the 2026-11-28 decisions under the new wording (Q11, open).
+- Legacy unique variants (Q7) and PvP (confirmed 2026-12-01, Q11). The main and off hand splits and loot are in.
 - PoE2.
 
 **Order.** The work starts now, on branch `feat/full-coverage` from `dev`, one PR per milestone. The maintainer's word of 2026-12-01 is the exception to CLAUDE.md's gate rule that this plan asked for. How it fits with the maintainer's 1.0 steps is in "Sequence with the 1.0 steps" below.
@@ -260,7 +260,8 @@ Each step is one commit with its evidence on the PR (ADR-012 Amendment 1). Effor
 | F12 | Tree: unconnected nodes, jewels, tree packs for 3_13, 3_15, 3_22, 3_23, and 3_26_alternate (maintainer-run fetch), with the radius check per version | The tree probe has no `unconnected-node`; the new packs pass parity | F9 | L |
 | F14 | The outputs in Q3's order: F14b the sidebar fields (in batches: damage summary, skill numbers, defences and resources, minion), then F14c onward one Calcs section per step | Each new field is `Complete` in the public run or registered; a slice revision per step | F14a; F7, F8 for the skill and minion numbers | XL |
 | F15 | The application: item making, slots, uniques, new fields shown (mockups approved first) | e2e passes; app tests pass | F0b, F14 | L |
-| F17 | The report and the gate | The gate below | all | S |
+| F18 | The final data run and oracle re-pin (Q9): the installed game's build and PoB's latest release; the probes and allowlist re-baselined | Parity and divergence diff at 0 unexpected; the allowlist only shrinks or carries reviewed new entries | F14, F15 | M |
+| F17 | The report and the gate | The gate below | all, F18 | S |
 
 ### Milestones (one PR each, from `dev`)
 - M1, the tool and the lists: F0, F0b, F13, F14a.
@@ -269,7 +270,7 @@ Each step is one commit with its evidence on the PR (ADR-012 Amendment 1). Effor
 - M4, lines, items, and the tree: F11, F12.
 - M5, outputs: F14.
 - M6, the application: F15.
-- F17 closes the plan.
+- F18 (the final data run and re-pin), then F17, close the plan.
 
 Within a milestone, the steps that real builds use come first: the 134 stats seen in public or corpus builds, then current droppable content.
 
@@ -278,7 +279,7 @@ The maintainer's 1.0 steps are in `dev/active/open-items/maintainer-steps.md`. E
 
 | Can run any time | Waits for this plan's gate |
 |---|---|
-| A2 (`patches.json`), A3 (the bench, re-checked per milestone anyway) | A1 and A5: sign and publish the bundle once. F0b, F11, and E1 and E2 may need tables or bases the current bundle lacks; they go into one data run first |
+| A1 and A5 now, as the interim bundle (Q10): the current 3.30 bundle signed and published for `experimental` and 0.9; A2 (`patches.json`); A3 (the bench, re-checked per milestone anyway) | The final signing and publishing: after F18's data run, which also takes in what F0b, F11, and E1 and E2 need |
 | B4 (keyboard and screen reader), B6 (the keys offline), G1 to G5 (decisions, the Claude eval) | B2 and B3: the release run and the update from 0.9, on the 1.0 candidate |
 | The in-game checks (section F, and F13's list) | C1 to C5 (the tree gate) and D1 (the corpus), on the final signed bundle |
 | B5 (the tree's pan and zoom) can run now, but F12 and F15 change the tree and item screens, so a repeat at the end is safer | D3: the merge into `main` for 1.0 |
@@ -299,11 +300,11 @@ Checkable by script (F0's tool) and CI:
 7. **For 1.0, the probes:** every allowlist entry carries its class, computed by F0's tool from PoB's parse, never typed by hand. An entry left at 1.0 is one of these, and no other:
    - a W6 line;
    - the unparsed part of a W7 line (the parsed part is mapped);
-   - a legacy variant, PvP, loot, or the main and off hand splits;
+   - a legacy variant or PvP;
    - an entry the maintainer moved to 1.x by a recorded decision (Fallback).
 
    Maintainer data needs (`missing-data` bases, `flask-base`, the older tree packs) and probe artifacts are gone by 1.0, either fixed or moved by such a decision.
-8. **For 1.0, the outputs:** every output in F14a's committed list has a slice field that is `Complete` in the public run, or registered. Every output left out names its reason (PvP, loot, the hand splits).
+8. **For 1.0, the outputs:** every output in F14a's committed list has a slice field that is `Complete` in the public run, or registered. Every output left out names its reason (PvP only). The hand splits and loot outputs are in the list.
 9. **For 1.0, the application:** F15's e2e and app tests pass, with the maintainer's mockups approved.
 
 ## Fallback if the gate fails
@@ -314,13 +315,13 @@ For 1.0, only the maintainer moves an entry PoB calculates out of 1.0, by a reco
 ## Risks and mitigations
 - **The size.** 500 to 800 steps over many context resets. Mitigation: milestones; the tasks file is updated after every step; the handoff's Next action names the next task.
 - **1.0 waits on it.** 1.0 now ships after M1 to M6, months away. Mitigation: each milestone merges into `dev` and can go to `experimental`; the 0.9 stable release stays on `main` until then; the steps real builds use come first in every milestone.
-- **The game and PoB move during the run.** A new league or a PoB release before 1.0 makes "current data" (ACTION-PLAN item 2) stale and moves the oracle under the probes' baselines. The rule is the maintainer's (Q9, open). Until then the plan works on 3.30.0.1 and PoB v2.69.0. Any later data run or re-pin:
-  - is its own named step before A1;
+- **The game and PoB move during the run.** A new league or a PoB release before 1.0 makes "current data" (ACTION-PLAN item 2) stale and moves the oracle under the probes' baselines. The rule (Q9, 2026-12-01): the plan works on 3.30.0.1 and PoB v2.69.0, and one final data run and re-pin (F18):
+  - is its own named step before the final signing;
   - re-baselines F0's probes and the allowlist;
   - carries its parity and divergence diff (ADR-006).
 - **Users on old data, and the feed's schema.** Signing one bundle at the end leaves `main` (0.9) on 3.29 data for months. The work will likely raise the data schema (F0b, E1, E2, F11), and the feed gives each client the newest pack (`docs/phase-5/data-bundles.md`). Mitigation:
   - a test that a 0.9 client refuses a newer-schema pack gracefully and keeps its data;
-  - an interim signed 3.30 bundle (schema 6) for `experimental` and 0.9, which is the maintainer's choice (Q10, open).
+  - an interim signed 3.30 bundle (schema 6) for `experimental` and 0.9, now (Q10, 2026-12-01).
 - **Branches during the run.** A 0.9.x hotfix branched from `dev` would carry unfinished milestone work, so stable hotfixes branch from `main` and are merged back into `dev`. Milestones M2 to M5 are XL, so a milestone may merge in parts at step boundaries, each part one PR (ADR-012 Amendment 1). This limits conflicts in `mapping.rs` and `gems.rs` with other PRs.
 - **Corpus data in the appendix.** `appendix/` is git-ignored (`.gitignore`) until F0 reduces corpus data to counts; the plan names corpus items only as counts.
 - **Regressions while mapping in bulk.** Mitigation: every commit runs the evidence (`local/p6/evidence.sh`) and needs 0 unexpected; batches stay small enough to bisect; gate 3 checks values on the probes.
@@ -358,10 +359,12 @@ One PR per milestone, each on a new branch from `dev` after the one before it me
     4. skill-type stats;
     5. warcries and pacts;
     6. the rest.
-  - PvP and loot stay out.
+  - PvP and loot stay out. **Changed 2026-12-01 (Q11):** loot and the main and off hand splits are in; PvP stays out.
+
+## Decisions (maintainer, 2026-12-01)
+- **Q9, data and oracle during the run:** freeze, re-pin at the end. The work uses 3.30.0.1 and PoB v2.69.0. One final data run and oracle re-pin is a named step (F18) before the final signed bundle, with its parity and divergence diff (ADR-006), and F0's probes and allowlist re-baselined.
+- **Q10, an interim bundle:** yes. The maintainer signs and publishes the current 3.30 bundle (schema 6) now, for `experimental` and 0.9 users. A second signing follows at the gate.
+- **Q11, PoB-calculated exclusions:** legacy unique variants and PvP stay out. **The main and off hand splits and loot are in 1.0.** F14's output list includes them, and the W1 loot stats become rows feeding those outputs, not `NoEffect` rows.
 
 ## Open questions
-None block F0. Open for the maintainer (from the 1.0 rescoping review, 2026-12-01):
-- **Q9, data and oracle during the run:** freeze 1.0 on 3.30.0.1 and PoB v2.69.0, or do a final data run and re-pin before A1?
-- **Q10, an interim bundle:** sign and publish a 3.30 bundle now for `experimental` and 0.9 users, or sign once at the end?
-- **Q11, PoB-calculated exclusions:** do legacy unique variants, PvP, and the main and off hand splits stay out of 1.0?
+None.

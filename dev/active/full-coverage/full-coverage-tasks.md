@@ -17,7 +17,7 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
 - [x] The maintainer answers Q3 (2026-11-28: option (b), the sidebar first, then the Calcs sections one at a time).
 - [x] The maintainer's word to start before the Phase 5 and 6 gates (2026-12-01); recorded in ACTION-PLAN, "Version 1.0", item 5.
 - [x] Plan review of the 1.0 rescoping (`plan-reviewer`, 2026-12-01: ready with changes; all applied: gates 7 to 9, the Fallback's 1.0 rule, three risks, the maintainer's section H, the appendix git-ignored, D6 deferred).
-- [ ] The maintainer answers Q9 to Q11 (not blocking F0).
+- [x] The maintainer answers Q9 to Q11 (2026-12-01: freeze and re-pin at the end, F18; an interim bundle now; legacy variants and PvP out, the hand splits and loot in).
 
 ## M1: the tool and the lists (one PR from `dev`)
 - [ ] F0: `tools/coverage/`. Two runs identical. Corrected tables:
@@ -62,6 +62,7 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
   5. warcries and pacts;
   6. the rest.
 
-  PvP and loot stay out.
+  PvP stays out; loot and the main and off hand splits are in (Q11).
 - [ ] F15: the application: item making, slots, uniques, new fields (mockups approved first).
+- [ ] F18: the final data run and oracle re-pin (Q9); probes and allowlist re-baselined.
 - [ ] F17: the report and the gate.
