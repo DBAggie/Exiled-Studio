@@ -34,7 +34,7 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
 - [x] F14a (2026-12-01): `tools/coverage/tables/outputs.tsv`, written by the tool from PoB's `BuildDisplayStats.lua` and `CalcSections.lua`: the sidebar (player and minion), then the Calcs sections in Q3's order, each output with its kind (output, main hand, off hand, minion, or a modifier's sum), the modifiers PoB's row names, its slice field, and its state. 818 rows: 151 in the slice, 8 PvP out, 606 distinct outputs to add (loot and the hand splits included, Q11). Each stat's `feeds PoB outputs` column comes from those rows; a W1 stat that feeds one is now a row: W1 104 to 27, W2 943, W3 831.
 
 ## M2: states and rows
-- [ ] F1: G1, kinds for the 391 non-main gems (`gem_effects` checks kind). Branch `feat/full-coverage-m2`.
+- [ ] F1: G1, kinds for the 391 non-main gems (`gem_effects` checks kind). Branch `feat/full-coverage-m2`, PR #193.
   - [x] Batch 1 (2026-12-01): 328 granted effects PoB gives no `GlobalEffect` mod, as `Kind::Inert` (`docs/phase-6/gems.md`, "Full coverage F1").
     - G1 391 to 70, G2 138 to 47, active gems with nothing left 108 to 157.
     - The allowlist went from 15,734 to 15,321 entries.
