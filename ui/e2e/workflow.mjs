@@ -356,9 +356,14 @@ try {
     `//aside//button[starts-with(@aria-label, 'Approve request')]`,
     'approve',
   )
+  // The panel shows pending requests only; the AI connection page behind
+  // it keeps the request in its history, so wait for the panel's card.
   await until('the request applied', async () => {
-    const source = await wd('GET', `/session/${session}/source`)
-    return !source.includes('conditionFullLife = enabled')
+    const left = await wd('POST', `/session/${session}/elements`, {
+      using: 'xpath',
+      value: `//aside//button[starts-with(@aria-label, 'Approve request')]`,
+    })
+    return Array.isArray(left) && left.length === 0
   })
   await text('Up to date')
   await click(button('Undo'), 'undo the change')
