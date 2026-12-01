@@ -56,6 +56,9 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
     - headers whose effect is the next line ("While your Passive Skill Tree connects...", "Every 10 seconds:"). The coverage tool keeps only the header when two matched lines run together; for a header PoB parses to nothing, it should class the next line. That is a tool fix (F0 follow-up).
     - lines whose effect PoB ignores (Warlord's Mark on hit, shield bonuses to minions, triggered skills): game checks.
 - [ ] F3: C1, W3's states, the dual-wield block condition.
+  - [x] Batch 1 (2026-12-01): 77 C1 check inputs settled in `conditions::CHECKS`. Each one's PoB `apply` sets only plain `Condition:` flags (tags at most `Combat` or `Effective`), which only parsed lines and skill data read, and which no engine row reads yet. The inputs count as read; no value moves. W3 to W2 for 82 stats whose condition now exists.
+    - Left for later: 7 with a skill-name or flask gate; 7 setting the enemy's condition; 1 on by default; 4 that also set `UsedSkillRecently` (`NAMED_ONLY`'s); `conditionBleeding` (`NO_EFFECT_DEPENDS_ON_INPUTS`).
+  - [ ] Next: the C1 count inputs (35 `Multiplier:`, 7 mixed), then the 77 C1 inputs PoB's calc modules read (each a model), then the 7 enemy conditions.
 - [ ] F16: the per-calculation cache and the full DPS pass (RV-23).
 - [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.
 - [ ] F5: W3 rows, by state.

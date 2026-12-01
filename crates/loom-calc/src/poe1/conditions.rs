@@ -410,29 +410,119 @@ pub const PHASING: &str = "Phasing";
 /// input (a test checks); an input may set several, and several inputs
 /// one: the condition holds when any of its inputs is on (P6-11g).
 pub const CHECKS: &[(&str, &str)] = &[
+    // Full coverage F3: PoB's check sets `Condition:BrandLastHalf` alone; only parsed lines
+    // and skill data read it.
+    ("BrandsInLastHalf", "BrandLastHalf"),
+    // Full coverage F3: PoB's check sets `Condition:BrandLastHalf` alone; only parsed lines
+    // and skill data read it.
+    ("BrandsInLastQuarter", "BrandLastHalf"),
+    // Full coverage F3: PoB's check sets `Condition:BrandLastQuarter` alone; only parsed lines
+    // and skill data read it.
+    ("BrandsInLastQuarter", "BrandLastQuarter"),
+    // Full coverage F3: PoB's check sets `Condition:Disgorged` alone; only parsed lines
+    // and skill data read it.
+    ("Disgorged", "Disgorged"),
     // P6-11hy: Emperor's Vigilance's bypass disabled.
     ("EVBypass", EV_BYPASS),
+    // Full coverage F3: PoB's check sets `Condition:LostNonVaalBuffRecently` alone; only parsed lines
+    // and skill data read it.
+    ("LostNonVaalBuffRecently", "LostNonVaalBuffRecently"),
+    // Full coverage F3: PoB's check sets `Condition:Unbound` alone; only parsed lines
+    // and skill data read it.
+    ("Unbound", "Unbound"),
+    // Full coverage F3: PoB's check sets `Condition:AnimatingLingeringBlades` alone; only parsed lines
+    // and skill data read it.
+    ("animateWeaponLingeringBlade", "AnimatingLingeringBlades"),
+    // Full coverage F3: PoB's check sets `Condition:AviansFlightActive` alone; only parsed lines
+    // and skill data read it.
+    ("aspectOfTheAvianAviansFlight", "AviansFlightActive"),
+    // Full coverage F3: PoB's check sets `Condition:AviansMightActive` alone; only parsed lines
+    // and skill data read it.
+    ("aspectOfTheAvianAviansMight", "AviansMightActive"),
+    // Full coverage F3: PoB's check sets `Condition:CatsAgilityActive` alone; only parsed lines
+    // and skill data read it.
+    ("aspectOfTheCatCatsAgility", "CatsAgilityActive"),
+    // Full coverage F3: PoB's check sets `Condition:CatsStealthActive` alone; only parsed lines
+    // and skill data read it.
+    ("aspectOfTheCatCatsStealth", "CatsStealthActive"),
+    // Full coverage F3: PoB's check sets `Condition:BloodSacramentReservationEHP` alone; only parsed lines
+    // and skill data read it.
+    (
+        "bloodSacramentReservationEHP",
+        "BloodSacramentReservationEHP",
+    ),
     ("buffArcaneSurge", ARCANE_SURGE),
+    // Full coverage F3: PoB's check sets `Condition:BastionOfHopeActive` alone; only parsed lines
+    // and skill data read it.
+    ("buffBastionOfHope", "BastionOfHopeActive"),
+    // Full coverage F3: PoB's check sets `Condition:Divinity` alone; only parsed lines
+    // and skill data read it.
+    ("buffDivinity", "Divinity"),
     ("buffLifetap", LIFETAP),
     // P6-11gp: Magmatic Strikes.
     ("buffNgamahuFlamesAdvance", NGAMAHU_FLAMES_ADVANCE),
     // Open items S3, part 8: phasing (The Hidden Blade's trigger,
     // `poe1::triggers`, and the "while Phasing" lines).
     ("buffPhasing", PHASING),
+    // Full coverage F3: PoB's check sets `Condition:CarrionEqualChaosGolem` alone; only parsed lines
+    // and skill data read it.
+    ("carrionGolemEqualsChaosGolem", "CarrionEqualChaosGolem"),
     // The agent list (2026-11-27): a stance changed recently.
     ("changedStance", CHANGED_STANCE_RECENTLY),
     ("channellingCycloneCheck", CHANNELLING_CYCLONE),
+    // Full coverage F3: PoB's check sets `Condition:ChaosEqualStoneGolem` alone; only parsed lines
+    // and skill data read it.
+    ("chaosGolemEqualsStoneGolem", "ChaosEqualStoneGolem"),
+    // Full coverage F3: PoB's check sets `Condition:CombatRushActive` alone; only parsed lines
+    // and skill data read it.
+    ("closeCombatCombatRush", "CombatRushActive"),
     ("conditionAtCloseRange", AT_CLOSE_RANGE),
     // P6-11em: attacked recently; the main skill too (`settle`).
     ("conditionAttackedRecently", ATTACKED_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:BeenCritRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionBeenCritRecently", "BeenCritRecently"),
+    // Full coverage F3: PoB's check sets `Condition:BeenHitByAttackRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionBeenHitByAttackRecently",
+        "BeenHitByAttackRecently",
+    ),
     ("conditionBeenHitRecently", BEEN_HIT_RECENTLY),
     ("conditionBlockedAttackRecently", "BlockedAttackRecently"),
     ("conditionBlockedAttackRecently", BLOCKED_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:BlockedHitFromUniqueEnemyInPast10Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionBlockedHitFromUniqueEnemyInPast10Sec",
+        "BlockedHitFromUniqueEnemyInPast10Sec",
+    ),
     ("conditionBlockedRecently", BLOCKED_RECENTLY),
     ("conditionBlockedSpellRecently", BLOCKED_RECENTLY),
     ("conditionBlockedSpellRecently", "BlockedSpellRecently"),
+    // Full coverage F3: PoB's check sets `Condition:CastLast1Seconds` alone; only parsed lines
+    // and skill data read it.
+    ("conditionCastLast1Seconds", "CastLast1Seconds"),
+    // Full coverage F3: PoB's check sets `Condition:CastMarkRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionCastMarkRecently", "CastMarkRecently"),
     // P6-11em: cast a spell recently; the main skill too (`settle`).
     ("conditionCastSpellRecently", CAST_SPELL_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:StanceChangeLastSecond` alone; only parsed lines
+    // and skill data read it.
+    ("conditionChangedStanceLastSecond", "StanceChangeLastSecond"),
+    // Full coverage F3: PoB's check sets `Condition:Consumed12SteelShardsRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionConsumed12SteelShardsRecently",
+        "Consumed12SteelShardsRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:Consumed8SteelShardsRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionConsumed8SteelShardsRecently",
+        "Consumed8SteelShardsRecently",
+    ),
     // P6-11gp: a corpse consumed recently (the past 2 seconds implies it).
     (
         "conditionConsumedCorpseInPast2Sec",
@@ -444,6 +534,15 @@ pub const CHECKS: &[(&str, &str)] = &[
     ),
     ("conditionConsumedCorpseRecently", CONSUMED_CORPSE_RECENTLY),
     ("conditionCritRecently", CRIT_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:CritWithHeraldSkillRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionCritWithHeraldSkillRecently",
+        "CritWithHeraldSkillRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:CursedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionCursedEnemyRecently", "CursedEnemyRecently"),
     ("conditionEnemyBleeding", ENEMY_BLEEDING),
     // P6-11hr: blinded, for the rows against a blinded enemy (the blind's
     // less evasion is `damage_taken`'s).
@@ -469,17 +568,80 @@ pub const CHECKS: &[(&str, &str)] = &[
     ("conditionEnemyRareOrUnique", ENEMY_RARE_OR_UNIQUE),
     ("conditionEnemyShocked", ENEMY_SHOCKED),
     ("conditionEnemyTaunted", ENEMY_TAUNTED),
+    // Full coverage F3: PoB's check sets `Condition:EnergyShieldRechargePastTwoSec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionEnergyShieldRechargePastTwoSec",
+        "EnergyShieldRechargePastTwoSec",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:EnergyShieldRechargeRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionEnergyShieldRechargeRecently",
+        "EnergyShieldRechargeRecently",
+    ),
     // P6-11gk: focused.
     ("conditionFocused", FOCUSED),
+    // Full coverage F3: PoB's check sets `Condition:FrozenEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionFrozenEnemyRecently", "FrozenEnemyRecently"),
     // Close-out M1: on full energy shield.
     ("conditionFullEnergyShield", FULL_ENERGY_SHIELD),
     ("conditionFullLife", FULL_LIFE),
+    // Full coverage F3: PoB's check sets `Condition:FullMana` alone; only parsed lines
+    // and skill data read it.
+    ("conditionFullMana", "FullMana"),
+    // Full coverage F3: PoB's check sets `Condition:GainedFrenzyChargeRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionGainedFrenzyChargeRecently",
+        "GainedFrenzyChargeRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:GainedPowerChargeRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionGainedPowerChargeRecently",
+        "GainedPowerChargeRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:SacrificeManaForLightning` alone; only parsed lines
+    // and skill data read it.
+    ("conditionHaveManaStorm", "SacrificeManaForLightning"),
+    // Full coverage F3: PoB's check sets `Condition:HitRecentlyWithWeapon` alone; only parsed lines
+    // and skill data read it.
+    ("conditionHitRecentlyWithWeapon", "HitRecentlyWithWeapon"),
     // Close-out M1: hit with a spell recently; the main skill too
     // (`settle`).
     ("conditionHitSpellRecently", HIT_SPELL_RECENTLY),
     // P6-11ei: being ignited.
     ("conditionIgnited", IGNITED),
+    // Full coverage F3: PoB's check sets `Condition:IgnitedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionIgnitedEnemyRecently", "IgnitedEnemyRecently"),
+    // Full coverage F3: PoB's check sets `Condition:Insane` alone; only parsed lines
+    // and skill data read it.
+    ("conditionInsane", "Insane"),
+    // Full coverage F3: PoB's check sets `Condition:KilledAffectedByDotRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionKilledAffectedByDoT",
+        "KilledAffectedByDotRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:KilledLast3Seconds` alone; only parsed lines
+    // and skill data read it.
+    ("conditionKilledLast3Seconds", "KilledLast3Seconds"),
+    // Full coverage F3: PoB's check sets `Condition:KilledPoisonedLast2Seconds` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionKilledPoisonedLast2Seconds",
+        "KilledPoisonedLast2Seconds",
+    ),
     ("conditionKilledRecently", KILLED_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:KilledTauntedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionKilledTauntedEnemyRecently",
+        "KilledTauntedEnemyRecently",
+    ),
     // P6-11if: a rare or unique enemy killed.
     ("conditionKilledUniqueEnemy", KILLED_UNIQUE_ENEMY),
     // P6-11bv: each leeching check sets `Leeching` (PoB's `implyCond`).
@@ -490,22 +652,121 @@ pub const CHECKS: &[(&str, &str)] = &[
     ("conditionLeechingLife", LEECHING_LIFE),
     ("conditionLeechingMana", LEECHING),
     ("conditionLeechingMana", "LeechingMana"),
+    // Full coverage F3: PoB's check sets `Condition:LinkedRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionLinkedRecently", "LinkedRecently"),
+    // Full coverage F3: PoB's check sets `Condition:LostEnduranceChargeInPast8Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionLostEnduranceChargeInPast8Sec",
+        "LostEnduranceChargeInPast8Sec",
+    ),
     // P6-11ei: low life (Pain Attunement, movement speed).
     ("conditionLowLife", LOW_LIFE),
+    // Full coverage F3: PoB's check sets `Condition:LowMana` alone; only parsed lines
+    // and skill data read it.
+    ("conditionLowMana", "LowMana"),
+    // Full coverage F3: PoB's check sets `Condition:MinionsDiedRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionMinionsDiedRecently", "MinionsDiedRecently"),
+    // Full coverage F3: PoB's check sets `Condition:MinionsKilledRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionMinionsKilledRecently", "MinionsKilledRecently"),
     ("conditionMoving", MOVING),
+    // Full coverage F3: PoB's check sets `Condition:NonCritRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionNonCritRecently", "NonCritRecently"),
     ("conditionOnBurningGround", ON_BURNING_GROUND),
     // P6-11gp: on caustic ground.
     ("conditionOnCausticGround", ON_CAUSTIC_GROUND),
+    // Full coverage F3: PoB's check sets `Condition:OnFungalGround` alone; only parsed lines
+    // and skill data read it.
+    ("conditionOnFungalGround", "OnFungalGround"),
+    // Full coverage F3: PoB's check sets `Condition:OnProfaneGround` alone; only parsed lines
+    // and skill data read it.
+    ("conditionOnProfaneGround", "OnProfaneGround"),
+    // Full coverage F3: PoB's check sets `Condition:PoisonedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionPoisonedEnemyRecently", "PoisonedEnemyRecently"),
+    // Full coverage F3: PoB's check sets `Condition:RavenousCorpseConsumed` alone; only parsed lines
+    // and skill data read it.
+    ("conditionRavenousCorpseConsumed", "RavenousCorpseConsumed"),
     ("conditionShatteredEnemyRecently", SHATTERED_ENEMY_RECENTLY),
     ("conditionShockedEnemyRecently", SHOCKED_ENEMY_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:SkillCritRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionSkillCritRecently", "SkillCritRecently"),
+    // Full coverage F3: PoB's check sets `Condition:SoulGainPrevention` alone; only parsed lines
+    // and skill data read it.
+    ("conditionSoulGainPrevention", "SoulGainPrevention"),
     (
         "conditionStoppedTakingDamageOverTimeRecently",
         STOPPED_TAKING_DOT_RECENTLY,
     ),
+    // Full coverage F3: PoB's check sets `Condition:StunnedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionStunnedEnemyRecently", "StunnedEnemyRecently"),
+    // Full coverage F3: PoB's check sets `Condition:StunnedRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionStunnedRecently", "StunnedRecently"),
+    // Full coverage F3: PoB's check sets `Condition:StunnedWhileCastingRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionStunnedWhileCastingRecently",
+        "StunnedWhileCastingRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:SummonedGolemInPast10Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionSummonedGolemInPast10Sec",
+        "SummonedGolemInPast10Sec",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:SummonedGolemInPast8Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionSummonedGolemInPast8Sec",
+        "SummonedGolemInPast8Sec",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:SummonedSpectreInPast8Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionSummonedSpectreInPast8Sec",
+        "SummonedSpectreInPast8Sec",
+    ),
     // P6-11hu: summoned a totem recently; a totem main skill too (`settle`).
     ("conditionSummonedTotemRecently", SUMMONED_TOTEM_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:SummonedZombieInPast8Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionSummonedZombieInPast8Sec",
+        "SummonedZombieInPast8Sec",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:SuppressedRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionSuppressedRecently", "SuppressedRecently"),
+    // Full coverage F3: PoB's check sets `Condition:TauntedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionTauntedEnemyRecently", "TauntedEnemyRecently"),
+    // Full coverage F3: PoB's check sets `Condition:TrapOrMineThrownRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionThrownTrapOrMineRecently",
+        "TrapOrMineThrownRecently",
+    ),
     // Close-out M1: your totems hit with a spell recently.
     ("conditionTotemsHitSpellRecently", TOTEMS_HIT_SPELL_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:TotemsKilledRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionTotemsKilledRecently", "TotemsKilledRecently"),
+    // Full coverage F3: PoB's check sets `Condition:NoSummonedTotemsInPastTwoSeconds` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionTotemsNotSummonedInPastTwoSeconds",
+        "NoSummonedTotemsInPastTwoSeconds",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:UsedBrandRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionUsedBrandRecently", "UsedBrandRecently"),
     (USED_MINION_SKILL_INPUT, USED_MINION_SKILL_RECENTLY),
     // P6-11hz: warcried in the past 8 seconds; implied too (`settle`).
     (
@@ -515,6 +776,42 @@ pub const CHECKS: &[(&str, &str)] = &[
     // P6-11ev: used a warcry recently; a warcry count too (`settle`).
     ("conditionUsedWarcryRecently", USED_WARCRY_RECENTLY),
     ("conditionUsingFlask", USING_FLASK),
+    // Full coverage F3: PoB's check sets `Condition:WardBrokenPast2Seconds` alone; only parsed lines
+    // and skill data read it.
+    ("conditionWardBrokenPast2Seconds", "WardBrokenPast2Seconds"),
+    // Full coverage F3: PoB's check sets `Condition:EnemyHasDeathmark` alone; only parsed lines
+    // and skill data read it.
+    ("deathmarkDeathmarkActive", "EnemyHasDeathmark"),
+    // Full coverage F3: PoB's check sets `Condition:AffectedByGloriousMadness` alone; only parsed lines
+    // and skill data read it.
+    ("embraceMadnessActive", "AffectedByGloriousMadness"),
+    // Full coverage F3: PoB's check sets `Condition:InRFOrScorchingRay` alone; only parsed lines
+    // and skill data read it.
+    ("enemyInRFOrScorchingRay", "InRFOrScorchingRay"),
+    // Full coverage F3: PoB's check sets `Condition:FreshMeatActive` alone; only parsed lines
+    // and skill data read it.
+    ("freshMeatBuffs", "FreshMeatActive"),
+    // Full coverage F3: PoB's check sets `Condition:GreaterHarbingerOfTime` alone; only parsed lines
+    // and skill data read it.
+    ("greaterHarbingerOfTimeSlipstream", "GreaterHarbingerOfTime"),
+    // Full coverage F3: PoB's check sets `Condition:HarbingerOfTime` alone; only parsed lines
+    // and skill data read it.
+    ("harbingerOfTimeSlipstream", "HarbingerOfTime"),
+    // Full coverage F3: PoB's check sets `Condition:InnervationActive` alone; only parsed lines
+    // and skill data read it.
+    ("innervateInnervation", "InnervationActive"),
+    // Full coverage F3: PoB's check sets `Condition:MinionsCreatedRecently` alone; only parsed lines
+    // and skill data read it.
+    ("minionsConditionCreatedRecently", "MinionsCreatedRecently"),
+    // Full coverage F3: PoB's check sets `Condition:PhysicalAegisDepleted` alone; only parsed lines
+    // and skill data read it.
+    ("physicalAegisDepleted", "PhysicalAegisDepleted"),
+    // Full coverage F3: PoB's check sets `Condition:StoneEqualCarrionGolem` alone; only parsed lines
+    // and skill data read it.
+    ("stoneGolemEqualsCarrionGolem", "StoneEqualCarrionGolem"),
+    // Full coverage F3: PoB's check sets `Condition:HolyRelicBoonActive` alone; only parsed lines
+    // and skill data read it.
+    ("summonHolyRelicEnableHolyRelicBoon", "HolyRelicBoonActive"),
 ];
 
 /// Whether the main skill makes the character have used a minion skill

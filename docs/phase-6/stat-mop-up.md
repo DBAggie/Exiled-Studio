@@ -6044,3 +6044,18 @@ Plan: `dev/active/full-coverage/`, step F2. The coverage tool (`tools/coverage/`
   - The rest are lines whose effect PoB ignores (Warlord's Mark on hit, shield bonuses to minions, triggered skills): game checks.
 - **The charge and fortification guards:** three rows name a charge or fortification. Each is checked and listed in its guard test (`charges::tests`, `config::tests`).
 - **Evidence:** public and corpus calc-parity 0 unexpected (no value moves).
+
+## Full coverage F3, batch 1 (2026-12-01): config checks that only set a condition
+Plan step F3, class C1: config options whose PoB `apply` only sets `Condition:` or `Multiplier:` flags.
+- **The survey:** each C1 option's names, and who in PoB reads them (`Modules/Calc*.lua`, `ModParser.lua`, `Data/`).
+  - 77 are read by the calc modules; each needs a model of its own.
+  - 152 are read only by parsed lines or skill data.
+  - 1 (`conditionFullMana`) is read by nothing in PoB.
+- **Settled:** 77 check inputs from the 152, in `conditions::CHECKS`. Each one's `apply` sets only plain `Condition:` flags, tagged at most `Combat` or `Effective` (both on in PoB's main view). Each name is new to the engine, so no engine row reads it yet. The input counts as read, and the rows F5 adds will read the settled state.
+- **Left for later:**
+  - 7 options gated to a skill or a flask;
+  - 7 setting the enemy's condition;
+  - 1 on by default;
+  - 4 that also set `UsedSkillRecently`, which is `NAMED_ONLY`'s for the warcry input;
+  - `conditionBleeding`, kept a reason for a `NoEffect` row (`NO_EFFECT_DEPENDS_ON_INPUTS`).
+- **Evidence:** public and corpus 0 unexpected, no value moves; the config probe's `unmodelled-config` entries 77 fewer.
