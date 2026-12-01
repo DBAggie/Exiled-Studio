@@ -158,6 +158,9 @@ pub enum StackKind {
     /// chilled, frozen, shocked, scorched, brittle, sapped,
     /// [`enemy_elemental_ailments`]).
     EnemyElementalAilments,
+    /// A count the config sets as a named multiplier alone (full coverage
+    /// F3): PoB's `Multiplier:<name>`, from [`NAMED_COUNTS`].
+    Named(&'static str),
 }
 
 impl StackKind {
@@ -192,6 +195,8 @@ impl StackKind {
             Self::EnemyPresenceSeconds => "enemy-presence-seconds",
             Self::Defiance => "defiance",
             Self::EnemyElementalAilments => "enemy-elemental-ailments",
+            // PoB's multiplier name.
+            Self::Named(name) => name,
         }
     }
 }
@@ -1030,8 +1035,58 @@ pub const TOTEMS_INPUT: &str = "TotemsSummoned";
 /// Whether `input` is one this module reads.
 #[must_use]
 pub fn is_input(input: &str) -> bool {
-    INPUTS.contains(&input)
+    INPUTS.contains(&input) || NAMED_COUNTS.iter().any(|(i, _)| *i == input)
 }
+
+/// Config counts whose PoB `apply` only sets `Multiplier:<name>` BASE to the
+/// count (tagged at most `Combat` or `Effective`, both on in PoB's main
+/// view), read only by parsed lines and skill data (full coverage F3), sorted
+/// by input: `(input, name)`. A row per stack of [`StackKind::Named`]
+/// takes the count; a value that is not a number is a reason.
+pub const NAMED_COUNTS: &[(&str, &str)] = &[
+    ("BlockedPast10Sec", "BlockedPast10Sec"),
+    ("cinderflameStacks", "CinderflameStacks"),
+    ("heraldOfAgonyVirulenceStack", "VirulenceStack"),
+    ("inventionMineTrapPlacedDuration", "PlacedDuration"),
+    (
+        "multiplierAffectedByWarcryBuffDuration",
+        "AffectedByWarcryBuffDuration",
+    ),
+    (
+        "multiplierAppliedAilmentsRecently",
+        "AppliedAilmentsRecently",
+    ),
+    ("multiplierCastLast8Seconds", "CastLast8Seconds"),
+    (
+        "multiplierEnemyAffectedByGraspingVines",
+        "GraspingVinesAffectingEnemy",
+    ),
+    (
+        "multiplierFreezeShockIgniteOnEnemy",
+        "FreezeShockIgniteOnEnemy",
+    ),
+    ("multiplierIgniteAppliedRecently", "IgniteAppliedRecently"),
+    ("multiplierLifeSpentRecently", "LifeSpentRecently"),
+    ("multiplierLinkedTargets", "LinkedTargets"),
+    ("multiplierPoisonAppliedRecently", "PoisonAppliedRecently"),
+    (
+        "multiplierShockedEnemyKilledRecently",
+        "ShockedEnemyKilledRecently",
+    ),
+    (
+        "multiplierShockedNonShockedEnemyRecently",
+        "ShockedNonShockedEnemyRecently",
+    ),
+    ("multiplierTrapTriggeredRecently", "TrapTriggeredRecently"),
+    ("nearbyBleedingEnemies", "NearbyBleedingEnemies"),
+    (
+        "raiseSpectreKaomFireBeamTotemStage",
+        "KaomFireBeamTotemStage",
+    ),
+    ("sacrificedRageCount", "RageSacrificedStacks"),
+    ("steelWards", "SteelWardCount"),
+    ("weepingBlackStacks", "WeepingBlackStacks"),
+];
 
 /// A count option (`BuildModList`: the input, else the placeholder; a
 /// count applies when not 0, a `countAllowZero` also when 0): `Ok(None)`
@@ -1252,6 +1307,19 @@ pub fn stacks(set: Option<&ConfigSet>, data: &dyn CalcData, ingest: &mut Ingest<
             Err(()) => ingest.reason(reason(SPELLS_INPUT)),
             Ok(None) => {}
             Ok(Some(n)) => apply(ingest, &effects, multiplier(n), None),
+        }
+    }
+
+    // Full coverage F3: the named counts, each to its rows per stack.
+    for &(input, name) in NAMED_COUNTS {
+        let effects = per(ingest, StackKind::Named(name));
+        if effects.is_empty() {
+            continue;
+        }
+        match count(set, input, false) {
+            Err(()) => ingest.reason(reason(input)),
+            Ok(None) => {}
+            Ok(Some(n)) => apply(ingest, &effects, multiplier(n), Some(&config(input))),
         }
     }
 
@@ -1966,6 +2034,20 @@ mod tests {
             modifier("maximum_rage"),
             Some((StackKind::Rage, StackValue::Maximum))
         );
+    }
+
+    /// Full coverage F3: the named counts are sorted, read, apart from the
+    /// other count inputs and the named-only ones, and none is a condition
+    /// the config also settles.
+    #[test]
+    fn the_named_counts_should_be_sorted_read_and_apart() {
+        assert!(NAMED_COUNTS.windows(2).all(|w| w[0].0 < w[1].0));
+        for (input, name) in NAMED_COUNTS {
+            assert!(is_input(input), "{input}");
+            assert!(!INPUTS.contains(input), "{input}");
+            assert!(!super::super::config::named_only(input), "{input}");
+            assert_eq!(StackKind::Named(name).name(), *name);
+        }
     }
 
     #[test]

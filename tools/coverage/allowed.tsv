@@ -1,5 +1,4 @@
 probe	subject	reason	class	owner	approved
-config	BlockedPast10Sec	unmodelled-config | BlockedPast10Sec	C1 condition-only	F3	
 config	ColdSnapBypassCD	unmodelled-config | ColdSnapBypassCD	C2 effect	F10	
 config	ConcPathBypassCD	unmodelled-config | ConcPathBypassCD	C2 effect	F10	
 config	EHPUnluckyWorstOf	unmodelled-config | EHPUnluckyWorstOf	C3 mode	F10	
@@ -77,7 +76,6 @@ config	buffResonatingShrine	unmodelled-config | buffResonatingShrine	C1 conditio
 config	buffSacrificialZeal	unmodelled-config | buffSacrificialZeal	C1 condition-only	F3	
 config	buffVaalArcLuckyHits	unmodelled-config | buffVaalArcLuckyHits	C2 effect	F10	
 config	buffWildSavagery	unmodelled-config | buffWildSavagery	C1 condition-only	F3	
-config	cinderflameStacks	unmodelled-config | cinderflameStacks	C1 condition-only	F3	
 config	conditionBeenSavageHitRecently	unmodelled-config | conditionBeenSavageHitRecently	C1 condition-only	F3	
 config	conditionBetweenYouAndLinkedTarget	unmodelled-config | conditionBetweenYouAndLinkedTarget	C1 condition-only	F3	
 config	conditionBleeding	unmodelled-config | conditionBleeding	C1 condition-only	F3	
@@ -164,13 +162,11 @@ config	enemyRadius	unmodelled-config | enemyRadius	C2 effect	F10
 config	enemySizePreset	unmodelled-config | enemySizePreset	C2 effect	F10	
 config	fleshrendStacks	unmodelled-config | fleshrendStacks	C1 condition-only	F3	
 config	goreblossomBlooms	unmodelled-config | goreblossomBlooms	C1 condition-only	F3	
-config	heraldOfAgonyVirulenceStack	unmodelled-config | heraldOfAgonyVirulenceStack	C1 condition-only	F3	
 config	highestDamageType	unmodelled-config | highestDamageType	C2 effect	F10	
 config	hoaOverkill	unmodelled-config | hoaOverkill	C2 effect	F10	
 config	holyStrikeSkillDamageCountedOnce	unmodelled-config | holyStrikeSkillDamageCountedOnce	C1 condition-only	F3	
 config	iceNovaCastOnFrostbolt	unmodelled-config | iceNovaCastOnFrostbolt	C1 condition-only	F3	
 config	ignoreJewelLimits	unmodelled-config | ignoreJewelLimits	C3 mode	F10	
-config	inventionMineTrapPlacedDuration	unmodelled-config | inventionMineTrapPlacedDuration	C1 condition-only	F3	
 config	lifeRegenMode	unmodelled-config | lifeRegenMode	C1 condition-only	F3	
 config	linkedSourceRate	unmodelled-config | linkedSourceRate	C2 effect	F10	
 config	manabondMissingUnreservedManaPercentage	unmodelled-config | manabondMissingUnreservedManaPercentage	C2 effect	F10	
@@ -191,33 +187,24 @@ config	minionsUseEnduranceCharges	unmodelled-config | minionsUseEnduranceCharges
 config	minionsUseFrenzyCharges	unmodelled-config | minionsUseFrenzyCharges	C2 effect	F10	
 config	minionsUsePowerCharges	unmodelled-config | minionsUsePowerCharges	C2 effect	F10	
 config	missingUnreservedLifePercent	unmodelled-config | missingUnreservedLifePercent	C2 effect	F10	
-config	multiplierAffectedByWarcryBuffDuration	unmodelled-config | multiplierAffectedByWarcryBuffDuration	C1 condition-only	F3	
-config	multiplierAppliedAilmentsRecently	unmodelled-config | multiplierAppliedAilmentsRecently	C1 condition-only	F3	
 config	multiplierBarnacleStacks	unmodelled-config | multiplierBarnacleStacks	C2 effect	F10	
 config	multiplierBleedsOnEnemy	unmodelled-config | multiplierBleedsOnEnemy	C1 condition-only	F3	
-config	multiplierCastLast8Seconds	unmodelled-config | multiplierCastLast8Seconds	C1 condition-only	F3	
 config	multiplierCorrosionStackCount	unmodelled-config | multiplierCorrosionStackCount	C2 effect	F10	
 config	multiplierCritRecently	unmodelled-config | multiplierCritRecently	C1 condition-only	F3	
 config	multiplierCurseDurationExpiredOnEnemy	unmodelled-config | multiplierCurseDurationExpiredOnEnemy	C1 condition-only	F3	
 config	multiplierCurseExpiredOnEnemy	unmodelled-config | multiplierCurseExpiredOnEnemy	C1 condition-only	F3	
 config	multiplierEnduranceChargesLostRecently	unmodelled-config | multiplierEnduranceChargesLostRecently	C1 condition-only	F3	
-config	multiplierEnemyAffectedByGraspingVines	unmodelled-config | multiplierEnemyAffectedByGraspingVines	C1 condition-only	F3	
 config	multiplierFragileRegrowth	unmodelled-config | multiplierFragileRegrowth	C1 condition-only	F3	
-config	multiplierFreezeShockIgniteOnEnemy	unmodelled-config | multiplierFreezeShockIgniteOnEnemy	C1 condition-only	F3	
 config	multiplierFrozenByYouSeconds	unmodelled-config | multiplierFrozenByYouSeconds	C1 condition-only	F3	
 config	multiplierHexDoom	unmodelled-config | multiplierHexDoom	C1 condition-only	F3	
 config	multiplierHitsSuppressedRecently	unmodelled-config | multiplierHitsSuppressedRecently	C1 condition-only	F3	
-config	multiplierIgniteAppliedRecently	unmodelled-config | multiplierIgniteAppliedRecently	C1 condition-only	F3	
 config	multiplierImpalesOnEnemy	unmodelled-config | multiplierImpalesOnEnemy	C1 condition-only	F3	
-config	multiplierLifeSpentRecently	unmodelled-config | multiplierLifeSpentRecently	C1 condition-only	F3	
-config	multiplierLinkedTargets	unmodelled-config | multiplierLinkedTargets	C1 condition-only	F3	
 config	multiplierMapModEffect	unmodelled-config | multiplierMapModEffect	C3 mode	F10	
 config	multiplierMapModTier	unmodelled-config | multiplierMapModTier	C3 mode	F10	
 config	multiplierMinionSoulEater	unmodelled-config | multiplierMinionSoulEater	C2 effect	F10	
 config	multiplierMinionsKilledRecently	unmodelled-config | multiplierMinionsKilledRecently	C1 condition-only	F3	
 config	multiplierNonVaalSummonedMinion	unmodelled-config | multiplierNonVaalSummonedMinion	C1 condition-only	F3	
 config	multiplierPermanentMinion	unmodelled-config | multiplierPermanentMinion	C1 condition-only	F3	
-config	multiplierPoisonAppliedRecently	unmodelled-config | multiplierPoisonAppliedRecently	C1 condition-only	F3	
 config	multiplierPoisonOnEnemy	unmodelled-config | multiplierPoisonOnEnemy	C1 condition-only	F3	
 config	multiplierPoisonOnSelf	unmodelled-config | multiplierPoisonOnSelf	C1 condition-only	F3	
 config	multiplierPvpDamage	unmodelled-config | multiplierPvpDamage	C2 effect	F10	
@@ -225,14 +212,10 @@ config	multiplierPvpTvalueOverride	unmodelled-config | multiplierPvpTvalueOverri
 config	multiplierRampage	unmodelled-config | multiplierRampage	C1 condition-only	F3	
 config	multiplierRuptureStacks	unmodelled-config | multiplierRuptureStacks	C1 condition-only	F3	
 config	multiplierSextant	unmodelled-config | multiplierSextant	C1 condition-only	F3	
-config	multiplierShockedEnemyKilledRecently	unmodelled-config | multiplierShockedEnemyKilledRecently	C1 condition-only	F3	
-config	multiplierShockedNonShockedEnemyRecently	unmodelled-config | multiplierShockedNonShockedEnemyRecently	C1 condition-only	F3	
 config	multiplierSkillUsedRecently	unmodelled-config | multiplierSkillUsedRecently	C1 condition-only	F3	
 config	multiplierTotemsKilledRecently	unmodelled-config | multiplierTotemsKilledRecently	C1 condition-only	F3	
-config	multiplierTrapTriggeredRecently	unmodelled-config | multiplierTrapTriggeredRecently	C1 condition-only	F3	
 config	multiplierUsedVaalSkillInPast8Seconds	unmodelled-config | multiplierUsedVaalSkillInPast8Seconds	C1 condition-only	F3	
 config	multiplierWoCExpiredDuration	unmodelled-config | multiplierWoCExpiredDuration	C1 condition-only	F3	
-config	nearbyBleedingEnemies	unmodelled-config | nearbyBleedingEnemies	C1 condition-only	F3	
 config	overrideBleedStackPotential	unmodelled-config | overrideBleedStackPotential	C2 effect	F10	
 config	overrideBlitzCharges	unmodelled-config | overrideBlitzCharges	C2 effect	F10	
 config	overrideBloodCharges	unmodelled-config | overrideBloodCharges	C2 effect	F10	
@@ -272,15 +255,12 @@ config	raiseSpectreEnableCurses	unmodelled-config | raiseSpectreEnableCurses	C2 
 config	raiseSpectreEnableSanguimancerDemonLowLife	unmodelled-config | raiseSpectreEnableSanguimancerDemonLowLife	C2 effect	F10	
 config	raiseSpectreEnableSlashingHorrorEnrage	unmodelled-config | raiseSpectreEnableSlashingHorrorEnrage	C2 effect	F10	
 config	raiseSpectreEnableSummonedUrsaRallyingCry	unmodelled-config | raiseSpectreEnableSummonedUrsaRallyingCry	C2 effect	F10	
-config	raiseSpectreKaomFireBeamTotemStage	unmodelled-config | raiseSpectreKaomFireBeamTotemStage	C1 condition-only	F3	
 config	repeatMode	unmodelled-config | repeatMode	C2 effect	F10	
 config	resourceGainMode	unmodelled-config | resourceGainMode	C1 condition-only	F3	
-config	sacrificedRageCount	unmodelled-config | sacrificedRageCount	C1 condition-only	F3	
 config	shardsConsumed	unmodelled-config | shardsConsumed	C1 condition-only	F3	
 config	siphoningTrapAffectedEnemies	unmodelled-config | siphoningTrapAffectedEnemies	C1 condition-only	F3	
 config	skillForkCount	unmodelled-config | skillForkCount	C2 effect	F10	
 config	skillPierceCount	unmodelled-config | skillPierceCount	C2 effect	F10	
-config	steelWards	unmodelled-config | steelWards	C1 condition-only	F3	
 config	summonElementalRelicEnableAngerAura	unmodelled-config | summonElementalRelicEnableAngerAura	C2 effect	F10	
 config	summonElementalRelicEnableHatredAura	unmodelled-config | summonElementalRelicEnableHatredAura	C2 effect	F10	
 config	summonElementalRelicEnableWrathAura	unmodelled-config | summonElementalRelicEnableWrathAura	C2 effect	F10	
@@ -297,7 +277,6 @@ config	voltaxicBurstSpellsQueued	unmodelled-config | voltaxicBurstSpellsQueued	C
 config	vortexCastOnFrostbolt	unmodelled-config | vortexCastOnFrostbolt	C1 condition-only	F3	
 config	waitForMaxSeals	unmodelled-config | waitForMaxSeals	C2 effect	F10	
 config	warcryMode	unmodelled-config | warcryMode	C1 condition-only	F3	
-config	weepingBlackStacks	unmodelled-config | weepingBlackStacks	C1 condition-only	F3	
 config	witchhuntersPyreBurningDebuffs	unmodelled-config | witchhuntersPyreBurningDebuffs	C1 condition-only	F3	
 gem	Absolution	unmodelled-skill | full-dps-skill		F7	
 gem	Absolution	unmodelled-skill | minion-modifier		F7	
@@ -5786,8 +5765,8 @@ mod	ModExplicit:BlockWhileDualWieldingUber2	unmapped-stat | block_while_dual_wie
 mod	ModExplicit:BlockWhileDualWieldingUber3_	unmapped-stat | block_while_dual_wielding_%	W2 row	F4	
 mod	ModExplicit:BreachBodyAddedColdDamagePerPowerCharge1	unmapped-stat | spell_maximum_added_cold_damage_per_power_charge	W2 row	F4	
 mod	ModExplicit:BreachBodyAddedColdDamagePerPowerCharge1	unmapped-stat | spell_minimum_added_cold_damage_per_power_charge	W2 row	F4	
-mod	ModExplicit:BreachBodyAddedLightningDamagePerShockedEnemyKilled1	unmapped-stat | maximum_added_lightning_damage_per_shocked_enemy_killed_recently	W3 row+state	F5	
-mod	ModExplicit:BreachBodyAddedLightningDamagePerShockedEnemyKilled1	unmapped-stat | minimum_added_lightning_damage_per_shocked_enemy_killed_recently	W3 row+state	F5	
+mod	ModExplicit:BreachBodyAddedLightningDamagePerShockedEnemyKilled1	unmapped-stat | maximum_added_lightning_damage_per_shocked_enemy_killed_recently	W2 row	F4	
+mod	ModExplicit:BreachBodyAddedLightningDamagePerShockedEnemyKilled1	unmapped-stat | minimum_added_lightning_damage_per_shocked_enemy_killed_recently	W2 row	F4	
 mod	ModExplicit:BreachBodyArcticArmourReservationCost1	unresolved-line | {"reason": "ambiguous"}		F11	
 mod	ModExplicit:BreachBodyArcticArmourReservationEfficiency1	unresolved-line | {"reason": "ambiguous"}		F11	
 mod	ModExplicit:BreachBodyArmourIncreasedByUncappedFireResistance1____	unmapped-stat | armour_increased_by_overcapped_fire_resistance	W2 row	F4	
@@ -8361,8 +8340,8 @@ mod	ModJewelCharm:AnimalCharmOverkillLeech2	unmapped-stat | life_leech_on_overki
 mod	ModJewelCharm:AnimalCharmOverwhelmIfBlockedinPast20Seconds	unmapped-stat | hits_ignore_enemy_monster_physical_damage_reduction_if_blocked_in_past_20_seconds	W6 pob-none	GC:hits_ignore_enemy_monster_physical_damage_reduction_if_blocked_in_past_20_seconds	
 mod	ModJewelCharm:AnimalCharmPhysicalDamageAsRandomElement1	unmapped-stat | physical_damage_%_to_add_as_random_element	W2 row	F4	
 mod	ModJewelCharm:AnimalCharmPhysicalDamageAsRandomElement2	unmapped-stat | physical_damage_%_to_add_as_random_element	W2 row	F4	
-mod	ModJewelCharm:AnimalCharmPoisonDurationPerPoisonAppliedRecently1	unmapped-stat | poison_duration_+%_per_poison_applied_recently	W3 row+state	F5	
-mod	ModJewelCharm:AnimalCharmPoisonDurationPerPoisonAppliedRecently2	unmapped-stat | poison_duration_+%_per_poison_applied_recently	W3 row+state	F5	
+mod	ModJewelCharm:AnimalCharmPoisonDurationPerPoisonAppliedRecently1	unmapped-stat | poison_duration_+%_per_poison_applied_recently	W2 row	F4	
+mod	ModJewelCharm:AnimalCharmPoisonDurationPerPoisonAppliedRecently2	unmapped-stat | poison_duration_+%_per_poison_applied_recently	W2 row	F4	
 mod	ModJewelCharm:AnimalCharmRecoverBannerStagesOnPlacingBanner1	unmapped-stat | on_leaving_banner_area_recover_%_of_planted_banner_resources	W6 pob-none	GC:on_leaving_banner_area_recover_%_of_planted_banner_resources	
 mod	ModJewelCharm:AnimalCharmRecoverBannerStagesOnPlacingBanner2	unmapped-stat | on_leaving_banner_area_recover_%_of_planted_banner_resources	W6 pob-none	GC:on_leaving_banner_area_recover_%_of_planted_banner_resources	
 mod	ModJewelCharm:AnimalCharmRecoverLifeOnFlaskUse1	unmapped-stat | recover_%_maximum_life_on_flask_use	W6 pob-none	GC:recover_%_maximum_life_on_flask_use	
@@ -10097,7 +10076,7 @@ tree	node 16810	unmapped-stat | avoid_stun_%_while_holding_shield	W2 row	F4
 tree	node 16810	unmapped-stat | intimidate_enemies_for_4_seconds_on_block_while_holding_a_shield	W4 system	F9	
 tree	node 16940	unmapped-stat | immune_to_ignite_and_shock	W2 row	F4	
 tree	node 16940	unmapped-stat | life_regeneration_rate_per_minute_%_per_mine_detonated_recently_up_to_20%	W3 row+state	F5	
-tree	node 16940	unmapped-stat | life_regeneration_rate_per_minute_%_per_trap_triggered_recently_up_to_20%	W3 row+state	F5	
+tree	node 16940	unmapped-stat | life_regeneration_rate_per_minute_%_per_trap_triggered_recently_up_to_20%	W2 row	F4	
 tree	node 16994	unmapped-stat | base_cannot_gain_bleeding	W2 row	F4	
 tree	node 17020	unmapped-stat | attack_damage_+%_while_in_blood_stance	W2 row	F4	
 tree	node 17127	unmapped-stat | %_of_your_damage_cannot_be_reflected	W6 pob-none	GC:%_of_your_damage_cannot_be_reflected	
@@ -10152,11 +10131,11 @@ tree	node 19098	unmapped-stat | wand_physical_damage_%_to_add_as_lightning	W2 ro
 tree	node 19228	unmapped-stat | claw_ailment_damage_+%	W2 row	F4	
 tree	node 19388	unmapped-stat | axe_accuracy_rating_+%	W2 row	F4	
 tree	node 19388	unmapped-stat | axe_hit_and_ailment_damage_+%	W2 row	F4	
-tree	node 19417	unmapped-stat | inquisitor_attack_damage_+%_final_per_non_instant_spell_cast_in_8_seconds_max_30%	W3 row+state	F5	
+tree	node 19417	unmapped-stat | inquisitor_attack_damage_+%_final_per_non_instant_spell_cast_in_8_seconds_max_30%	W2 row	F4	
 tree	node 19417	unmapped-stat | keystone_battlemage	W2 row	F4	
 tree	node 1945	unmapped-stat | spell_critical_strikes_bifurcate	W2 row	F4	
 tree	node 19488	unmapped-stat | base_tincture_mod_effect_+%	W2 row	F4	
-tree	node 19598	unmapped-stat | poison_duration_+%_per_poison_applied_recently	W3 row+state	F5	
+tree	node 19598	unmapped-stat | poison_duration_+%_per_poison_applied_recently	W2 row	F4	
 tree	node 19598	unmapped-stat | poison_from_critical_strikes_damage_+%_final	W3 row+state	F5	
 tree	node 19598	unmapped-stat | recover_permyriad_maximum_life_per_poison_on_enemy_on_kill	W6 pob-none	GC:recover_permyriad_maximum_life_per_poison_on_enemy_on_kill	
 tree	node 19641	unmapped-stat | can_trigger_summon_elemental_relic_on_nearby_ally_kill_or_on_hit_rare_or_unique	W4 system	F9	
@@ -11464,7 +11443,7 @@ tree	node 59335	unmapped-stat | damage_over_time_taken_+%_while_you_have_at_leas
 tree	node 59335	unmapped-stat | duration_of_ailments_on_self_+%_per_fortification	W3 row+state	F5	
 tree	node 59335	unmapped-stat | gain_X_fortification_on_killing_rare_or_unique_monster	W7 pob-partial	GC:gain_X_fortification_on_killing_rare_or_unique_monster	
 tree	node 59335	unmapped-stat | recover_X_life_when_fortification_expires_per_fortification_lost	W6 pob-none	GC:recover_X_life_when_fortification_expires_per_fortification_lost	
-tree	node 59423	unmapped-stat | melee_damage_+%_per_second_of_warcry_affecting_you	W3 row+state	F5	
+tree	node 59423	unmapped-stat | melee_damage_+%_per_second_of_warcry_affecting_you	W2 row	F4	
 tree	node 59501	unmapped-stat | avoid_blind_%	W2 row	F4	
 tree	node 59501	unmapped-stat | blind_duration_+%	W7 pob-partial	GC:blind_duration_+%	
 tree	node 59926	unmapped-stat | life_regeneration_%_per_minute_if_detonated_mine_recently	W2 row	F4	
@@ -12558,8 +12537,8 @@ unique	Entropic Devastation	unmapped-stat | spell_impale_on_crit_%_chance	W5 ski
 unique	Entropic Devastation	unresolved-line | {"reason": "no-template"}		F11	
 unique	Ephemeral Edge (Current)	unmapped-stat | ephemeral_edge_maximum_lightning_damage_from_es_%	W3 row+state	F5	
 unique	Ephemeral Edge (Current)	unmapped-stat | old_dagger_implicit_critical_strike_chance_+50%	W2 row	F4	
-unique	Esh's Mirror (Current)	unmapped-stat | maximum_added_lightning_damage_per_shocked_enemy_killed_recently	W3 row+state	F5	
-unique	Esh's Mirror (Current)	unmapped-stat | minimum_added_lightning_damage_per_shocked_enemy_killed_recently	W3 row+state	F5	
+unique	Esh's Mirror (Current)	unmapped-stat | maximum_added_lightning_damage_per_shocked_enemy_killed_recently	W2 row	F4	
+unique	Esh's Mirror (Current)	unmapped-stat | minimum_added_lightning_damage_per_shocked_enemy_killed_recently	W2 row	F4	
 unique	Esh's Mirror (Current)	unresolved-line | {"reason": "ambiguous"}		F11	
 unique	Esh's Visage (Current)	unmapped-stat | chaos_damage_does_not_bypass_energy_shield_while_not_low_life	W2 row	F4	
 unique	Esh's Visage (Current)	unmapped-stat | reflect_shocks_to_enemies_in_radius	W6 pob-none	GC:reflect_shocks_to_enemies_in_radius	
@@ -14055,7 +14034,7 @@ unique	Storm Secret	unmapped-stat | take_X_lightning_damage_when_herald_of_thund
 unique	Storm's Gift	unmapped-stat | enemy_shock_on_kill	W6 pob-none	GC:enemy_shock_on_kill	
 unique	Storm's Gift	unresolved-line | {"reason": "ambiguous"}		F11	
 unique	Stormcharger (Current)	unmapped-stat | unaffected_by_shocked_ground	W6 pob-none	GC:unaffected_by_shocked_ground	
-unique	Stormfire (Current)	unmapped-stat | burning_damage_+%_per_non_shocked_enemy_shocked_recently_up_to_120%	W3 row+state	F5	
+unique	Stormfire (Current)	unmapped-stat | burning_damage_+%_per_non_shocked_enemy_shocked_recently_up_to_120%	W2 row	F4	
 unique	Stormfire (Current)	unmapped-stat | global_maximum_added_lightning_damage_vs_ignited_enemies	W2 row	F4	
 unique	Stormfire (Current)	unmapped-stat | global_minimum_added_lightning_damage_vs_ignited_enemies	W2 row	F4	
 unique	Stormfire (Current)	unmapped-stat | lightning_damage_can_ignite	W2 row	F4	

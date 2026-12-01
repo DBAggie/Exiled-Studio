@@ -58,7 +58,9 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
 - [ ] F3: C1, W3's states, the dual-wield block condition.
   - [x] Batch 1 (2026-12-01): 77 C1 check inputs settled in `conditions::CHECKS`. Each one's PoB `apply` sets only plain `Condition:` flags (tags at most `Combat` or `Effective`), which only parsed lines and skill data read, and which no engine row reads yet. The inputs count as read; no value moves. W3 to W2 for 82 stats whose condition now exists.
     - Left for later: 7 with a skill-name or flask gate; 7 setting the enemy's condition; 1 on by default; 4 that also set `UsedSkillRecently` (`NAMED_ONLY`'s); `conditionBleeding` (`NO_EFFECT_DEPENDS_ON_INPUTS`).
-  - [ ] Next: the C1 count inputs (35 `Multiplier:`, 7 mixed), then the 77 C1 inputs PoB's calc modules read (each a model), then the 7 enemy conditions.
+  - [x] Batch 2 (2026-12-01): 21 C1 count inputs that only set `Multiplier:<name>` BASE to the count, now `stacks::NAMED_COUNTS` with the new `StackKind::Named(name)`. A row per stack of it takes the count; a value that is not a number is a reason. No row reads them yet, so no value moves. Left: counts with a cap or offset (`m_min(val, 10)`, `val - 1`), skill-gated, mixed condition and multiplier, and the enemy's.
+  - [x] Performance (2026-12-01): each query context copied the settled states. With F3's conditions that took a quarter of the calculation. `QueryContext` and the actor's states now share one `Rc` map. Public calc-run 3.3 to 1.9 s (2.65 s before F3), documents byte-identical.
+  - [ ] Next: the C1 inputs PoB's calc modules read (77, each a model), the counts with caps, then the 7 enemy conditions.
 - [ ] F16: the per-calculation cache and the full DPS pass (RV-23).
 - [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.
 - [ ] F5: W3 rows, by state.
