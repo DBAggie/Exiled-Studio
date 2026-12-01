@@ -83,6 +83,7 @@ Each check lets an agent map the line with a `game-truth` register entry. Backgr
 - [ ] F10. Aggravated bleeding: what an aggravated bleed does to bleeding DPS (both the attack line and the exerted-attack line).
 - [ ] F11. The keystones Corrupted Defences, Soul Tether, Quiet Might, and Nature's Presence.
 - [ ] F12. Vaal Summon Skeletons' minion level. The game's data says 68 at gem level 20, PoB says 70 (DIV-0111 to DIV-0113, DIV-0174). Your check of 2026-11-26 was inconclusive.
+- [ ] F14. **Full coverage's check list** (F13, 2026-12-01): `tools/coverage/tables/game-checks.tsv`, 761 lines PoB does not calculate, sorted with the 16 that real builds use first. Each row names the unique, mod, or node to look at. These are not required for 1.0; each one answered before 1.0 goes in with its `game-truth` entry. Many overlap F1 to F12.
 - [ ] F13. Q12 (optional, does not block): where global and skill attack speed enter (`docs/phase-3/attack-hits.md`).
 
 ## G. Decisions

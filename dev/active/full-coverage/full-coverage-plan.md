@@ -66,7 +66,7 @@ The tool is `tools/coverage/` (README there), and its tables are `tools/coverage
 |---|---|---|---|
 | Active gems | 561 | 108 | G1 391, G2 138, G3 222, G4 276, G5 134 |
 | Support gems | 275 | 138 | S1 33, S2 118, S3 20 |
-| Unmapped stats | 3,842 | | W1 81, W2 824, W3 751, W4 644, W5 569, W6 619, W7 320, W8 0, W9 34 |
+| Unmapped stats | 3,842 | | W1 104, W2 896, W3 801, W4 675, W5 569, W6 553, W7 208, W8 0, W9 36 |
 | Config options | 594 | 215 | C1 232, C2 119, C3 28 |
 | Uniques | 1,787 current variants (1,503 legacy ones left out) | | `other.tsv` |
 | Mods | 15,767 lines on 314 items | | 485 grafts with no slot (F11) |
@@ -77,11 +77,15 @@ The tool is `tools/coverage/` (README there), and its tables are `tools/coverage
 
   | Step | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10 | F11 | F12 | F13 |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-  | Entries | 391 | 258 | 266 | 2,406 | 2,120 | 252 | 1,069 | 138 | 1,520 | 147 | 2,433 | 113 | 4,621 |
+  | Entries | 391 | 387 | 266 | 2,714 | 2,264 | 252 | 1,069 | 138 | 1,535 | 147 | 2,433 | 113 | 4,025 |
 
-  F13's entries are the lines PoB does not calculate.
+  F13's 4,025 entries are the lines PoB does not calculate; each names its game check (`GC:<stat>`).
 - **F0's corrections, all made:**
-  - PoB's own lines: the probe's item line, and the node lines split and joined as `PassiveTree.lua` does, matched by the bundle's stat descriptions, Lua's continued strings included. W8 fell to 0.
+  - PoB's own lines, each stat matched to its own line by the bundle's stat descriptions:
+    - item lines: a hybrid mod's lines searched, and a line PoB cannot read joined with the next, as `Item.lua` does;
+    - node lines: split and joined as `PassiveTree.lua` does, Lua's continued strings included.
+    
+    W8 fell to 0. 22 stats still match no single line and keep all their node's lines.
   - "Parses to nothing" is W9, apart from "unparsed" (W6).
   - Stats keyed with their slots; legacy variants dropped.
   - The subtraction checked by subject: the gem's own group and gem.

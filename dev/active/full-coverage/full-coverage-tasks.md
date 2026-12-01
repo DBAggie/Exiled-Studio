@@ -30,7 +30,7 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
 
   The allowlist frozen.
 - [x] F0b (2026-12-01): the game files do not give a unique's mods. The 3.30.0.1 extraction has `Mods` (16,745 unique-generation mods), `Words`, and `UniqueStashLayout` (name to art and stash tab), but no table links a unique to its base or mods; of 168 extracted files only `Mods` names a unique mod. ADR-005 Amendment 3 is drafted (proposed): PoB's `Data/Uniques` as an input for the unique list only, lines resolved to stat IDs, checked by a `data-parity` table. It waits for the maintainer (maintainer-steps H2).
-- [ ] F13: Q2's triage; the check list in `maintainer-follow-ups.md`.
+- [x] F13 (2026-12-01): the check list is `tools/coverage/tables/game-checks.tsv`, written by the tool: 761 stats PoB does not calculate (W6 553, W7 208), 4,025 rows by stat and subject (the unique, mod, or node to look at), the 16 stats real builds use first. Each row's follow-up ID is `GC:<stat>`, which the allowlist names. It is in `maintainer-follow-ups.md`, "In-game checks", and maintainer-steps F14. Q2's `NoEffect` triage of a W6 line is made when its step maps it, with the stat description as evidence (F2).
 - [ ] F14a: Q3's output set; W1 rows tagged with the output each would feed.
 
 ## M2: states and rows

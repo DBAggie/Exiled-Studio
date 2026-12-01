@@ -621,7 +621,7 @@ def norm(text):
     t = re.sub(r'\[[^\]|]*\|([^\]]*)\]', r'\1', t)
     t = re.sub(r'\[([^\]]*)\]', r'\1', t)
     t = NUMBER.sub('#', t)
-    t = t.replace('+#', '#').replace('-#', '#')
+    t = t.replace('+#', '#').replace('-#', '#').replace('#%', '#')
     return re.sub(r'\s+', ' ', t).strip().lower()
 
 
@@ -676,6 +676,13 @@ class TreeText:
         return [' '.join(ls[start:end]) for end in range(start + 1, len(ls) + 1)]
 
 
+def first_of_runs(indexes):
+    """The first index of each run of consecutive indexes: a wrapped line's later parts are left out,
+    since PoB reads them joined to the first."""
+    s = sorted(set(indexes))
+    return [x for k, x in enumerate(s) if k == 0 or s[k - 1] != x - 1]
+
+
 def stat_texts(probes, descriptions, tree_text):
     """For every unmapped stat a probe reports: where it comes from and the PoB texts for it.
     Returns {stat: {'origins': Counter, 'texts': {text: [candidates]}, 'subjects': Counter, 'slots': Counter}}."""
@@ -693,9 +700,18 @@ def stat_texts(probes, descriptions, tree_text):
             origin = {'unique': 'unique', 'mod': 'mod'}.get(label, 'item')
             meta = probes.index[label][name]
             e['slots'][meta.get('slot') or meta.get('class') or '?'] += 1
+            # The reason names the modifier's first line; a modifier of several lines (a hybrid mod)
+            # holds the stat on any of them, so the line whose description matches the stat is used.
             try:
-                t = probes.items(label, name)[str(src['item']['item'])][src['item']['line']]
-                e['texts'].setdefault(plain(t), [plain(t)])
+                ls = probes.items(label, name)[str(src['item']['item'])]
+                i = src['item']['line']
+                near = [plain(x) for x in ls[i:i + 4]]
+                hit = [j for j, x in enumerate(near) if descriptions.matches(st, x)] or [0]
+                # PoB joins a line it cannot read with the next (`Item.lua`, ParseRaw); a matched line
+                # right after another matched one is that line's second half.
+                for j in first_of_runs(hit):
+                    e['texts'].setdefault(near[j], [near[j]] + ([near[j] + ' ' + near[j + 1]]
+                                                                if j + 1 < len(near) else []))
             except (KeyError, IndexError, TypeError):
                 e['unmatched'] += 1
         elif 'passive' in src:
@@ -708,7 +724,7 @@ def stat_texts(probes, descriptions, tree_text):
             if not hit:
                 e['unmatched'] += 1
                 hit = list(range(len(ls)))
-            for i in hit:
+            for i in first_of_runs(hit):
                 e['texts'].setdefault(ls[i], tree_text.candidates(node, i))
         elif 'gem' in src:
             origin = 'support' if label == 'support' else 'gem'
@@ -864,7 +880,10 @@ def entries(probes, classes, config_classes):
         if isinstance(u, dict) and 'unmodelled-config' in u:
             c = config_classes.get(u['unmodelled-config'].get('input'))
         ek = f'{label}\t{subject}\t{k}'
-        out[ek] = {'probe': label, 'subject': subject, 'reason': k, 'class': c, 'owner': owner(label, k, c)}
+        own = owner(label, k, c)
+        if own == 'F13':  # a line PoB does not calculate: its game check (game-checks.tsv)
+            own = f'GC:{st}'
+        out[ek] = {'probe': label, 'subject': subject, 'reason': k, 'class': c, 'owner': own}
     # Mods with no base the probe can place them on (grafts have no slot): F11's slots.
     for m in load(os.path.join(probes.out, 'probe', 'mods', 'unplaced.json')):
         out[f'mod\t{m}\tunplaced | no slot'] = {'probe': 'mod', 'subject': m, 'reason': 'unplaced | no slot',
@@ -931,6 +950,24 @@ def cmd_tables(a):
     write_tsv(os.path.join(t, 'stats.tsv'), ['class', 'origin', 'stat', 'slots', 'public builds', 'corpus builds',
                                              'sample text', 'PoB parse', 'PoB mods', 'PoB tags',
                                              'vars the engine lacks', 'subjects'], rows)
+
+    # game-checks.tsv (F13): the lines PoB does not calculate, as the maintainer's in-game check list.
+    # One row per stat and subject (the unique, mod, or node to look at), lines real builds use first.
+    # The follow-up ID is `GC:<stat>`; the allowlist's W6 and W7 entries name it.
+    rows = []
+    for st in sorted(stats):
+        c = classes[st]
+        if c['class'][:2] not in ('W6', 'W7'):
+            continue
+        e = stats[st]
+        what = 'the unparsed part' if c['class'].startswith('W7') else 'the whole line'
+        for subj in sorted(e['subjects']):
+            rows.append([pub_s.get(st, 0) + cor_s.get(st, 0), f'GC:{st}', c['class'], c['origin'], subj, what,
+                         ' | '.join(sorted(e['texts'])[:2])[:240], pub_s.get(st, 0), cor_s.get(st, 0)])
+    rows.sort(key=lambda r: (-r[0], r[3], r[4], r[1]))
+    write_tsv(os.path.join(t, 'game-checks.tsv'), ['follow-up', 'class', 'origin', 'subject', 'to check',
+                                                   'PoB text', 'public builds', 'corpus builds'],
+              [r[1:] for r in rows])
 
     # gems.tsv: what each gem needs
     by_gem = collections.defaultdict(lambda: collections.defaultdict(set))
@@ -1086,7 +1123,7 @@ def cmd_check(a):
         print('ADDED without approval:', k.replace('\t', ' | '))
     print(f'{len(now)} reasons; {len(new)} new; {len(gone)} gone (shrink the list with --freeze); '
           f'{len(unapproved)} added without approval')
-    owners = collections.Counter(e['owner'] for e in now.values())
+    owners = collections.Counter('game checks' if e['owner'].startswith('GC:') else e['owner'] for e in now.values())
     print('by owner:', dict(sorted(owners.items())))
     return 1 if new or unapproved else 0
 

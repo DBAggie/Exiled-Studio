@@ -27,8 +27,10 @@ python tools/coverage/coverage.py check local/coverage/run1
 1. `coverage.py gen` writes the probe builds.
 2. `calc-run` runs each probe folder, the public builds, and the corpus.
 3. `coverage.py texts` collects the PoB text of every unmapped stat:
-   - for items, the probe's own item line, taken from PoB's data;
-   - for passives, PoB's node lines, split and joined the way `PassiveTree.lua` does, matched to the stat through the bundle's stat descriptions.
+   - for items, the probe's own item line, taken from PoB's data. A hybrid mod's lines are searched for the stat's own line, and a line is also tried joined with the next, as `Item.lua` does;
+   - for passives, PoB's node lines, split and joined the way `PassiveTree.lua` does.
+
+   Each stat is matched to its own line through the bundle's stat descriptions.
 4. `tools/oracle/data/pob_parse_lines.lua` gets PoB's parse of those lines from the pinned PoB.
 5. `coverage.py tables` writes `tables/`.
 
@@ -54,6 +56,7 @@ Each reason goes to its subject: the gem, unique, mod, node, or option.
 | `gems.tsv` | what each gem needs (G1 to G5, S1 to S3) |
 | `config.tsv` | each option the engine does not read, by what PoB's `apply` does (C1 to C3) |
 | `other.tsv` | every other reason kind, per probe and in real builds |
+| `game-checks.tsv` | F13's check list: each line PoB does not calculate (W6, W7), by stat and the subject to look at in the game, with the lines real builds use first. The follow-up ID is `GC:<stat>` |
 | `summary.json` | the counts, and the manifest: bundle hash, game build, PoB pin, tree, and commit |
 
 The stat classes:
