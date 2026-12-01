@@ -1,8 +1,8 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "tools/*"]
-# Oracle and tree export files (manifests, acquire scripts), the item rewording table, the timeless keystone table, packaging scripts, and the site builder, not crates.
-exclude = ["tools/oracle", "tools/tree", "tools/rewordings", "tools/timeless", "tools/package", "tools/site", "fuzz"]
+# Oracle and tree export files (manifests, acquire scripts), the item rewording table, the timeless keystone table, packaging scripts, the site builder, and the coverage probes, not crates.
+exclude = ["tools/oracle", "tools/tree", "tools/rewordings", "tools/timeless", "tools/package", "tools/site", "tools/coverage", "fuzz"]
 
 [workspace.package]
 version = "0.9.0"
