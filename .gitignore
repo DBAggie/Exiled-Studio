@@ -31,3 +31,5 @@ __pycache__/
 
 # The oracle job's per-PR fixture list (.github/scripts/oracle-select.py)
 tools/oracle/fixtures/selected*.json
+# The full-coverage appendix carries corpus flags until F0 reduces them to counts (ADR-007).
+/dev/active/full-coverage/appendix/
