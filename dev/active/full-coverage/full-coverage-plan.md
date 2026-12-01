@@ -59,6 +59,35 @@ Each probe's reasons were credited to the right item: a host skill's own reasons
 
 **Scale.** Steps 74 to 80 ported about one skill each; G3 alone is 222 gems, G2 136 paths, F9 about 11 systems, F14 about 30 output sections. That makes about **500 to 800 steps**, months of work over many context resets, so the plan runs in milestones (below). These docs keep the state so a session can resume after each reset. Every commit leaves the tree green with 0 unexpected differences.
 
+## F0's baseline (2026-12-01, 3.30.0.1, PoB v2.69.0, tree 3_30)
+The tool is `tools/coverage/` (README there), and its tables are `tools/coverage/tables/`. They replace the appendix's counts below.
+
+| Area | Total | Nothing left | Gaps |
+|---|---|---|---|
+| Active gems | 561 | 108 | G1 391, G2 138, G3 222, G4 276, G5 134 |
+| Support gems | 275 | 138 | S1 33, S2 118, S3 20 |
+| Unmapped stats | 3,842 | | W1 81, W2 824, W3 751, W4 644, W5 569, W6 619, W7 320, W8 0, W9 34 |
+| Config options | 594 | 215 | C1 232, C2 119, C3 28 |
+| Uniques | 1,787 current variants (1,503 legacy ones left out) | | `other.tsv` |
+| Mods | 15,767 lines on 314 items | | 485 grafts with no slot (F11) |
+
+- **Stats by origin:** uniques 1,796, mods 809, tree 668, gems 400, supports 169.
+- **Real builds:** 92 of the stats appear in public builds, 45 in the corpus. 16 appear only in the corpus and in no probe; they are counted, not named.
+- **The allowlist:** `tools/coverage/allowed.tsv`, 15,734 entries. By owning step:
+
+  | Step | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10 | F11 | F12 | F13 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | Entries | 391 | 258 | 266 | 2,406 | 2,120 | 252 | 1,069 | 138 | 1,520 | 147 | 2,433 | 113 | 4,621 |
+
+  F13's entries are the lines PoB does not calculate.
+- **F0's corrections, all made:**
+  - PoB's own lines: the probe's item line, and the node lines split and joined as `PassiveTree.lua` does, matched by the bundle's stat descriptions, Lua's continued strings included. W8 fell to 0.
+  - "Parses to nothing" is W9, apart from "unparsed" (W6).
+  - Stats keyed with their slots; legacy variants dropped.
+  - The subtraction checked by subject: the gem's own group and gem.
+  - Corpus data reduced to counts.
+- **A fix found on the way:** the gem probe wrote the Lua table key as `gemId`, where PoB's export writes the entry's `gameId`. With the key, every support showed as not modelled.
+
 ## Current state (2026-11-28, `feat/s3-triggers` at `8da2177e`, PR #188)
 These counts are from the 3.29 data (bundle `b-ig`) and the oracle at PoB v2.67.2. Since then `dev` moved to the 3.30.0.1 data and PoB v2.69.0 (PR #189). F0 reruns every probe on those and replaces the counts below; the 3.30 run changed no calculation, so they should move little.
 

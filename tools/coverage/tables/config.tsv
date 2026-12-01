@@ -1,0 +1,380 @@
+class	input	type	section	label	PoB apply mods	PoB modules reading it
+C1 condition-only	BlockedPast10Sec	count	When In Combat	Number of times you've Blocked in the past 10s	Multiplier:BlockedPast10Sec	
+C1 condition-only	BrandsInLastHalf	check	Skill Options	Last 50% of attached duration?	Condition:BrandLastHalf	
+C1 condition-only	BrandsInLastQuarter	check	Skill Options	Last 25% of attached duration?	Condition:BrandLastHalf,Condition:BrandLastQuarter	
+C1 condition-only	Disgorged	check	Skill Options	Is Disgorge active?	Condition:Disgorged	
+C1 condition-only	LostNonVaalBuffRecently	check	When In Combat	Lost a Non-Vaal Guard Skill buff recently?	Condition:LostNonVaalBuffRecently	
+C1 condition-only	TriggeredTrapsRecently	check	When In Combat	Have you Triggered a Trap Recently?	Condition:TriggeredTrapsRecently	
+C1 condition-only	Unbound	check	Skill Options	Are you Unbound?	Condition:Unbound	
+C1 condition-only	absolutionSkillDamageCountedOnce	check	Skill Options	Absolution: Count skill damage once	Condition:AbsolutionSkillDamageCountedOnce	
+C1 condition-only	animateWeaponLingeringBlade	check	Skill Options	Are you animating Lingering Blades?	Condition:AnimatingLingeringBlades	
+C1 condition-only	armourCalculationMode	list	General	Armour calculation mode	Condition:ArmourAvg,Condition:ArmourMax	
+C1 condition-only	aspectOfTheAvianAviansFlight	check	Skill Options	Is Avian's Flight active?	Condition:AviansFlightActive	
+C1 condition-only	aspectOfTheAvianAviansMight	check	Skill Options	Is Avian's Might active?	Condition:AviansMightActive	
+C1 condition-only	aspectOfTheCatCatsAgility	check	Skill Options	Is Cat's Agility active?	Condition:CatsAgilityActive	
+C1 condition-only	aspectOfTheCatCatsStealth	check	Skill Options	Is Cat's Stealth active?	Condition:CatsStealthActive	
+C1 condition-only	bannerValour	count	Skill Options	Banner Valour	Multiplier:ValourStacks	
+C1 condition-only	barkskinStacks	count	Skill Options	# of Barkskin Stacks	Multiplier:BarkskinStacks,Multiplier:MissingBarkskinStacks	
+C1 condition-only	bladestormInBloodstorm	check	Skill Options	Are you in a Bloodstorm?	Condition:BladestormInBloodstorm	
+C1 condition-only	bladestormInSandstorm	check	Skill Options	Are you in a Sandstorm?	Condition:BladestormInSandstorm	
+C1 condition-only	bloodSacramentReservationEHP	check	Skill Options	Count Skill Reservation towards eHP?	Condition:BloodSacramentReservationEHP	
+C1 condition-only	bloodsoakedBannerStages	count	Skill Options	# of Bloodsoaked Banner stacks on enemy	Multiplier:BloodsoakedBannerStageAfterFirst	
+C1 condition-only	buffAccelerationShrine	check	When In Combat	Have Acceleration Shrine?	Condition:AccelerationShrine	
+C1 condition-only	buffBastionOfHope	check	When In Combat	Is Bastion of Hope active?	Condition:BastionOfHopeActive	
+C1 condition-only	buffBloodShrineOfBats	check	When In Combat	Have Blood Shrine of Bats?	Condition:BloodShrineOfBats	
+C1 condition-only	buffBloodShrineOfCrows	check	When In Combat	Have Blood Shrine of Crows?	Condition:BloodShrineOfCrows	
+C1 condition-only	buffBloodShrineOfLocusts	check	When In Combat	Have Blood Shrine of Locusts?	Condition:BloodShrineOfLocusts	
+C1 condition-only	buffBloodShrineOfRats	check	When In Combat	Have Blood Shrine of Rats?	Condition:BloodShrineOfRats	
+C1 condition-only	buffBloodShrineOfToads	check	When In Combat	Have Blood Shrine of Toads?	Condition:BloodShrineOfToads	
+C1 condition-only	buffBrutalShrine	check	When In Combat	Have Brutal Shrine?	Condition:BrutalShrine	
+C1 condition-only	buffChaoticMight	check	When In Combat	Do you have Chaotic Might?	Condition:ChaoticMight	
+C1 condition-only	buffConflux	list	When In Combat	Conflux Buff	Condition:ChillingConflux,Condition:IgnitingConflux,Condition:ShockingConflux	
+C1 condition-only	buffDiamondShrine	check	When In Combat	Have Diamond Shrine?	Condition:DiamondShrine	
+C1 condition-only	buffDivineShrine	check	When In Combat	Have Divine Shrine?	Condition:DivineShrine	
+C1 condition-only	buffDivinity	check	When In Combat	Do you have Divinity?	Condition:Divinity	
+C1 condition-only	buffEchoingShrine	check	When In Combat	Have Echoing Shrine?	Condition:EchoingShrine	
+C1 condition-only	buffFanaticism	check	When In Combat	Do you have Fanaticism?	Condition:Fanaticism	
+C1 condition-only	buffGloomShrine	check	When In Combat	Have Gloom Shrine?	Condition:GloomShrine	
+C1 condition-only	buffGreaterFreezingShrine	check	When In Combat	Have Greater Freezing Shrine?	Condition:GreaterFreezingShrine	
+C1 condition-only	buffGreaterShockingShrine	check	When In Combat	Have Greater Shocking Shrine?	Condition:GreaterShockingShrine	
+C1 condition-only	buffGreaterSkeletalShrine	check	When In Combat	Have Greater Skeletal Shrine?	Condition:GreaterSkeletalShrine	
+C1 condition-only	buffHeartstopper	list	When In Combat	Heartstopper Mode	Condition:HeartstopperAVERAGE,Condition:HeartstopperDOT,Condition:HeartstopperHIT	
+C1 condition-only	buffImpenetrableShrine	check	When In Combat	Have Impenetrable Shrine?	Condition:ImpenetrableShrine	
+C1 condition-only	buffLesserAccelerationShrine	check	When In Combat	Have Lesser Acceleration Shrine?	Condition:LesserAccelerationShrine	
+C1 condition-only	buffLesserBrutalShrine	check	When In Combat	Have Lesser Brutal Shrine?	Condition:LesserBrutalShrine	
+C1 condition-only	buffLesserImpenetrableShrine	check	When In Combat	Have Lesser Impenetrable Shrine?	Condition:LesserImpenetrableShrine	
+C1 condition-only	buffLesserMassiveShrine	check	When In Combat	Have Lesser Massive Shrine?	Condition:LesserMassiveShrine	
+C1 condition-only	buffLesserReplenishingShrine	check	When In Combat	Have Lesser Replenishing Shrine?	Condition:LesserReplenishingShrine	
+C1 condition-only	buffLesserResistanceShrine	check	When In Combat	Have Lesser Resistance Shrine?	Condition:LesserResistanceShrine	
+C1 condition-only	buffMassiveShrine	check	When In Combat	Have Massive Shrine?	Condition:MassiveShrine	
+C1 condition-only	buffPendulum	list	When In Combat	Is Pendulum of Destruction active?	Condition:PendulumOfDestructionAreaOfEffect,Condition:PendulumOfDestructionElementalDamage	
+C1 condition-only	buffReplenishingShrine	check	When In Combat	Have Replenishing Shrine?	Condition:ReplenishingShrine	
+C1 condition-only	buffResistanceShrine	check	When In Combat	Have Resistance Shrine?	Condition:ResistanceShrine	
+C1 condition-only	buffResonatingShrine	check	When In Combat	Have Resonating Shrine?	Condition:ResonatingShrine	
+C1 condition-only	buffSacrificialZeal	check	When In Combat	Do you have Sacrificial Zeal?	Condition:SacrificialZeal	
+C1 condition-only	buffWildSavagery	check	When In Combat	Do you have Wild Savagery?	Condition:WildSavagery	
+C1 condition-only	carrionGolemEqualsChaosGolem	check	Skill Options	# Carrion Golem = # Chaos Golem	Condition:CarrionEqualChaosGolem	
+C1 condition-only	chaosGolemEqualsStoneGolem	check	Skill Options	# Chaos Golem = # Stone Golem	Condition:ChaosEqualStoneGolem	
+C1 condition-only	cinderflameStacks	count	Skill Options	# of Cinderflame stacks on enemy	Multiplier:CinderflameStacks	
+C1 condition-only	closeCombatCombatRush	check	Skill Options	Is Combat Rush active?	Condition:CombatRushActive	
+C1 condition-only	conditionBeenCritRecently	check	When In Combat	Have you been Crit Recently?	Condition:BeenCritRecently	
+C1 condition-only	conditionBeenHitByAttackRecently	check	When In Combat	Have you been Hit by an Attack Recently?	Condition:BeenHitByAttackRecently	
+C1 condition-only	conditionBeenSavageHitRecently	check	When In Combat	Have you taken a Savage Hit Recently?	Condition:BeenHitRecently,Condition:BeenSavageHitRecently	
+C1 condition-only	conditionBetweenYouAndLinkedTarget	check	For Effective DPS	Is the enemy in your Link beams?	Condition:BetweenYouAndLinkedTarget (enemy)	
+C1 condition-only	conditionBleeding	check	When In Combat	Are you Bleeding?	Condition:Bleeding	
+C1 condition-only	conditionBlinded	check	When In Combat	Are you Blinded?	Condition:Blinded	
+C1 condition-only	conditionBlockedHitFromUniqueEnemyInPast10Sec	check	When In Combat	Blocked a Hit from a Unique enemy in the past 10s?	Condition:BlockedHitFromUniqueEnemyInPast10Sec	
+C1 condition-only	conditionBrittle	check	When In Combat	Are you Brittle?	Condition:Brittle	
+C1 condition-only	conditionBurning	check	When In Combat	Are you Burning?	Condition:Burning	
+C1 condition-only	conditionCastLast1Seconds	check	When In Combat	Have you Cast a Spell in the last second?	Condition:CastLast1Seconds	
+C1 condition-only	conditionCastMarkRecently	check	When In Combat	Have you cast a Mark Spell Recently?	Condition:CastMarkRecently	
+C1 condition-only	conditionChangedStanceLastSecond	check	When In Combat	Changed Stance in the last 1s?	Condition:StanceChangeLastSecond	
+C1 condition-only	conditionChannelling	check	When In Combat	Are you Channelling?	Condition:Channelling	
+C1 condition-only	conditionChilled	check	When In Combat	Are you Chilled?	Condition:Chilled	
+C1 condition-only	conditionConsumed12SteelShardsRecently	check	When In Combat	Consumed 12 Steel Shards Recently?	Condition:Consumed12SteelShardsRecently	
+C1 condition-only	conditionConsumed8SteelShardsRecently	check	When In Combat	Consumed 8 Steel Shards Recently?	Condition:Consumed8SteelShardsRecently	
+C1 condition-only	conditionCorruptingCryStages	count	Skill Options	# of Corrupting Cry stacks on enemy	Multiplier:CorruptingCryStageAfterFirst	
+C1 condition-only	conditionCritWithHeraldSkillRecently	check	When In Combat	Have your Herald Skills Crit Recently?	Condition:CritWithHeraldSkillRecently	
+C1 condition-only	conditionCursedEnemyRecently	check	When In Combat	Have you Cursed an enemy Recently?	Condition:CursedEnemyRecently	
+C1 condition-only	conditionEnemyChilledByYourHits	check	For Effective DPS	Is the enemy Chilled by your Hits?	Condition:Chilled,Condition:ChilledByYourHits (enemy)	
+C1 condition-only	conditionEnemyExcommunicated	check	For Effective DPS	Is the enemy Excommunicated?	Condition:Excommunicated (enemy)	
+C1 condition-only	conditionEnemyHallowingFlame	check	For Effective DPS	Is enemy affected by Hallowing Flame?	Condition:HallowingFlame (enemy)	
+C1 condition-only	conditionEnemyHaveEnergyShield	check	For Effective DPS	Does the enemy have Energy Shield?	Condition:HaveEnergyShield (enemy)	
+C1 condition-only	conditionEnemyInChillingArea	check	For Effective DPS	Is the enemy in a Chilling area?	Condition:InChillingArea (enemy)	
+C1 condition-only	conditionEnemyLifeHigherThanPlayer	check	For Effective DPS	Is the enemy Life% higher than yours?	Condition:HigherLifePercentThanPlayer (enemy)	
+C1 condition-only	conditionEnemyOnFungalGround	check	For Effective DPS	Is the enemy on Fungal Ground?	Condition:OnFungalGround (enemy)	
+C1 condition-only	conditionEnemyOnShockedGround	check	For Effective DPS	Is the enemy on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked (enemy)	
+C1 condition-only	conditionEnemyPacified	check	For Effective DPS	Is the enemy Pacified?	Condition:Pacified (enemy)	
+C1 condition-only	conditionEnemyStunned	check	For Effective DPS	Is the enemy Stunned?	Condition:Stunned (enemy)	
+C1 condition-only	conditionEnergyShieldRechargePastTwoSec	check	When In Combat	ES Recharge started past 2 seconds?	Condition:EnergyShieldRechargePastTwoSec	
+C1 condition-only	conditionEnergyShieldRechargeRecently	check	When In Combat	Energy Shield Recharge started Recently?	Condition:EnergyShieldRechargeRecently	
+C1 condition-only	conditionFrozen	check	When In Combat	Are you Frozen?	Condition:Frozen	
+C1 condition-only	conditionFrozenEnemyRecently	check	When In Combat	Have you Frozen an enemy Recently?	Condition:FrozenEnemyRecently	
+C1 condition-only	conditionFullMana	check	General	Are you always on Full Mana?	Condition:FullMana	
+C1 condition-only	conditionGainedFrenzyChargeRecently	check	When In Combat	Gained a Frenzy Charge Recently?	Condition:GainedFrenzyChargeRecently	
+C1 condition-only	conditionGainedPowerChargeRecently	check	When In Combat	Gained a Power Charge Recently?	Condition:GainedPowerChargeRecently	
+C1 condition-only	conditionHaveManaStorm	check	When In Combat	Do you have Manastorm's Buff?	Condition:SacrificeManaForLightning	
+C1 condition-only	conditionHaveTotem	check	When In Combat	Do you have a Totem summoned?	Condition:HaveTotem	
+C1 condition-only	conditionHitByColdDamageRecently	check	When In Combat	Have you been hit by Cold Recently?	Condition:BeenHitRecently,Condition:HitByColdDamageRecently	
+C1 condition-only	conditionHitByFireDamageRecently	check	When In Combat	Have you been hit by Fire Recently?	Condition:BeenHitRecently,Condition:HitByFireDamageRecently	
+C1 condition-only	conditionHitByLightningDamageRecently	check	When In Combat	Have you been hit by Light. Recently?	Condition:BeenHitRecently,Condition:HitByLightningDamageRecently	
+C1 condition-only	conditionHitBySpellDamageRecently	check	When In Combat	Have you taken Spell Damage Recently?	Condition:BeenHitRecently,Condition:HitBySpellDamageRecently	
+C1 condition-only	conditionHitRecentlyWithWeapon	check	When In Combat	Have you Hit Recently with Your Weapon?	Condition:HitRecentlyWithWeapon	
+C1 condition-only	conditionIgnitedEnemyRecently	check	When In Combat	Have you Ignited an enemy Recently?	Condition:IgnitedEnemyRecently	
+C1 condition-only	conditionInsane	check	Skill Options	Are you Insane?	Condition:Insane	
+C1 condition-only	conditionKilledAffectedByDoT	check	When In Combat	Killed enemy affected by your DoT Recently?	Condition:KilledAffectedByDotRecently	
+C1 condition-only	conditionKilledLast3Seconds	check	When In Combat	Have you Killed in the last 3 Seconds?	Condition:KilledLast3Seconds	
+C1 condition-only	conditionKilledPoisonedLast2Seconds	check	When In Combat	Killed a poisoned enemy in the last 2 Seconds?	Condition:KilledPoisonedLast2Seconds	
+C1 condition-only	conditionKilledTauntedEnemyRecently	check	When In Combat	Killed a taunted enemy recently?	Condition:KilledTauntedEnemyRecently	
+C1 condition-only	conditionLinkedRecently	check	When In Combat	Have you Linked recently?	Condition:LinkedRecently	
+C1 condition-only	conditionLostEnduranceChargeInPast8Sec	check	When In Combat	Lost an Endurance Charge in the past 8s?	Condition:LostEnduranceChargeInPast8Sec	
+C1 condition-only	conditionLowMana	check	General	Are you always on Low Mana?	Condition:LowMana	
+C1 condition-only	conditionMinionsDiedRecently	check	When In Combat	Has a Minion Died Recently?	Condition:MinionsDiedRecently	
+C1 condition-only	conditionMinionsKilledRecently	check	When In Combat	Have your Minions Killed Recently?	Condition:MinionsKilledRecently	
+C1 condition-only	conditionNearLinkedTarget	check	For Effective DPS	Is the enemy near you Linked target?	Condition:NearLinkedTarget (enemy)	
+C1 condition-only	conditionNonCritRecently	check	When In Combat	Have you dealt a Non-Crit Recently?	Condition:NonCritRecently	
+C1 condition-only	conditionNonPoisonedOnly	check	For Effective DPS	Is the enemy non-Poisoned?	Condition:NonPoisonedOnly	
+C1 condition-only	conditionOnChilledGround	check	When In Combat	Are you on Chilled Ground?	Condition:Chilled,Condition:OnChilledGround	
+C1 condition-only	conditionOnFungalGround	check	When In Combat	Are you on Fungal Ground?	Condition:OnFungalGround	
+C1 condition-only	conditionOnProfaneGround	check	When In Combat	Are you on Profane Ground?	Condition:OnProfaneGround	
+C1 condition-only	conditionOnShockedGround	check	When In Combat	Are you on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked	
+C1 condition-only	conditionPoisoned	check	When In Combat	Are you Poisoned?	Condition:Poisoned	
+C1 condition-only	conditionPoisonedEnemyRecently	check	When In Combat	Have you Poisoned an enemy Recently?	Condition:PoisonedEnemyRecently	
+C1 condition-only	conditionRavenousCorpseConsumed	check	When In Combat	Has Ravenous consumed a corpse?	Condition:RavenousCorpseConsumed	
+C1 condition-only	conditionSapped	check	When In Combat	Are you Sapped?	Condition:Sapped	
+C1 condition-only	conditionScorched	check	When In Combat	Are you Scorched?	Condition:Scorched	
+C1 condition-only	conditionShocked	check	When In Combat	Are you Shocked?	Condition:Shocked	
+C1 condition-only	conditionSingleBleed	check	For Effective DPS	Cap to Single Bleed on enemy?	Condition:SingleBleed	
+C1 condition-only	conditionSkillCritRecently	check	When In Combat	Have your Skills Crit Recently?	Condition:SkillCritRecently	
+C1 condition-only	conditionSoulGainPrevention	check	When In Combat	Do you have Soul Gain Prevention?	Condition:SoulGainPrevention	
+C1 condition-only	conditionStunnedEnemyRecently	check	When In Combat	Have you Stunned an enemy Recently?	Condition:StunnedEnemyRecently	
+C1 condition-only	conditionStunnedRecently	check	When In Combat	Have you been Stunned Recently?	Condition:StunnedRecently	
+C1 condition-only	conditionStunnedWhileCastingRecently	check	When In Combat	Stunned while Casting Recently?	Condition:StunnedWhileCastingRecently	
+C1 condition-only	conditionSummonedGolemInPast10Sec	check	When In Combat	Summoned Golem in past 10 Seconds?	Condition:SummonedGolemInPast10Sec	
+C1 condition-only	conditionSummonedGolemInPast8Sec	check	When In Combat	Summoned Golem in past 8 Seconds?	Condition:SummonedGolemInPast8Sec	
+C1 condition-only	conditionSummonedSpectreInPast8Sec	check	Skill Options	Summoned Spectre in past 8 Seconds?	Condition:SummonedSpectreInPast8Sec	
+C1 condition-only	conditionSummonedZombieInPast8Sec	check	Skill Options	Summoned Zombie in past 8 Seconds?	Condition:SummonedZombieInPast8Sec	
+C1 condition-only	conditionSuppressedRecently	check	When In Combat	Have you Suppressed Recently?	Condition:SuppressedRecently	
+C1 condition-only	conditionTakenFireDamageFromEnemyHitRecently	check	When In Combat	Taken Fire Damage from enemy Hit Recently?	Condition:BeenHitRecently,Condition:TakenFireDamageFromEnemyHitRecently	
+C1 condition-only	conditionTauntedEnemyRecently	check	When In Combat	Taunted an enemy Recently?	Condition:TauntedEnemyRecently	
+C1 condition-only	conditionThrownTrapOrMineRecently	check	When In Combat	Have you thrown a Trap or Mine Recently?	Condition:TrapOrMineThrownRecently	
+C1 condition-only	conditionTotemsHitRecently	check	When In Combat	Have your Totems Hit Recently?	Condition:TotemsHitRecently	
+C1 condition-only	conditionTotemsKilledRecently	check	When In Combat	Have your Totems Killed Recently?	Condition:TotemsKilledRecently	
+C1 condition-only	conditionTotemsNotSummonedInPastTwoSeconds	check	When In Combat	No summoned Totems in the past 2 seconds?	Condition:NoSummonedTotemsInPastTwoSeconds	
+C1 condition-only	conditionUnbrokenWard	check	General	Do you have unbroken Ward?	Condition:UnbrokenWard	
+C1 condition-only	conditionUsedAmethystFlaskRecently	check	When In Combat	Used an Amethyst Flask recently?	Condition:UsedAmethystFlaskRecently	
+C1 condition-only	conditionUsedBrandRecently	check	When In Combat	Have you used a Brand Skill recently?	Condition:UsedBrandRecently	
+C1 condition-only	conditionUsedColdSkillRecently	check	When In Combat	Have you used a Cold Skill Recently?	Condition:UsedColdSkillRecently,Condition:UsedSkillRecently	
+C1 condition-only	conditionUsedDashRecently	check	When In Combat	Have you cast Dash Recently?	Condition:CastDashRecently,Condition:UsedMovementSkillRecently,Condition:UsedSkillRecently,Condition:UsedTravelSkillRecently	
+C1 condition-only	conditionUsedFireSkillRecently	check	When In Combat	Have you used a Fire Skill Recently?	Condition:UsedFireSkillRecently,Condition:UsedSkillRecently	
+C1 condition-only	conditionUsedMovementSkillRecently	check	When In Combat	Have you used a Movement Skill Recently?	Condition:UsedMovementSkillRecently,Condition:UsedSkillRecently	
+C1 condition-only	conditionUsedRetaliationRecently	check	When In Combat	Have you used a Retaliation Skill Recently?	Condition:UsedRetaliationRecently,Condition:UsedSkillRecently	
+C1 condition-only	conditionUsedRubyFlaskRecently	check	When In Combat	Used a Ruby Flask recently?	Condition:UsedRubyFlaskRecently	
+C1 condition-only	conditionUsedSapphireFlaskRecently	check	When In Combat	Used a Sapphire Flask recently?	Condition:UsedSapphireFlaskRecently	
+C1 condition-only	conditionUsedSkillRecently	check	When In Combat	Have you used a Skill Recently?	Condition:UsedSkillRecently	
+C1 condition-only	conditionUsedTopazFlaskRecently	check	When In Combat	Used a Topaz Flask recently?	Condition:UsedTopazFlaskRecently	
+C1 condition-only	conditionUsedTravelSkillRecently	check	When In Combat	Have you used a Travel Skill Recently?	Condition:UsedMovementSkillRecently,Condition:UsedSkillRecently,Condition:UsedTravelSkillRecently	
+C1 condition-only	conditionUsedVaalSkillRecently	check	When In Combat	Have you used a Vaal Skill Recently?	Condition:UsedSkillRecently,Condition:UsedVaalSkillRecently	
+C1 condition-only	conditionUsingTincture	check	When In Combat	Do you have a Tincture active?	Condition:UsingTincture	
+C1 condition-only	conditionWardBrokenPast2Seconds	check	When In Combat	Has your Ward broken in the past 2s?	Condition:WardBrokenPast2Seconds	
+C1 condition-only	configSnipeStages	count	Skill Options	# of Snipe stages	Multiplier:SnipeStage	
+C1 condition-only	configSpectralWolfCount	count	Skill Options	# of Active Spectral Wolves	Multiplier:SpectralWolfConfig,Multiplier:SpectralWolfCount	
+C1 condition-only	configUnholyResonanceCount	count	Skill Options	Lowest Resonance Count	Multiplier:UnholyResonanceCount	
+C1 condition-only	curseOverlaps	count	Skill Options	Curse overlaps	Multiplier:CurseOverlaps	
+C1 condition-only	deathmarkDeathmarkActive	check	Skill Options	Is the enemy marked with Signal Prey?	Condition:EnemyHasDeathmark	
+C1 condition-only	dominatingBlowSkillDamageCountedOnce	check	Skill Options	Dom. Blow: Count skill damage once	Condition:DominatingBlowSkillDamageCountedOnce	
+C1 condition-only	embraceMadnessActive	check	Skill Options	Is Embrace Madness active?	Condition:AffectedByGloriousMadness	
+C1 condition-only	enemyHitMistyReflection	check	Skill Options	Enemy hit by Misty Reflection?	Condition:MistyReflection (enemy)	
+C1 condition-only	enemyInRFOrScorchingRay	check	For Effective DPS	Is the enemy in RF or Scorching Ray	Condition:InRFOrScorchingRay	
+C1 condition-only	fleshrendStacks	count	Skill Options	# of Fleshrend stacks on enemy	Multiplier:FleshrendCount	
+C1 condition-only	freshMeatBuffs	check	Skill Options	Is Fresh Meat active?	Condition:FreshMeatActive	
+C1 condition-only	goreblossomBlooms	count	Skill Options	# of Blooms nearby (if not maximum)	Multiplier:GoreblossomBloom	
+C1 condition-only	greaterHarbingerOfTimeSlipstream	check	Skill Options	Is Slipstream active?	Condition:GreaterHarbingerOfTime	
+C1 condition-only	harbingerOfTimeSlipstream	check	Skill Options	Is Slipstream active?	Condition:HarbingerOfTime	
+C1 condition-only	heraldOfAgonyVirulenceStack	count	Skill Options	# of Virulence Stacks	Multiplier:VirulenceStack	
+C1 condition-only	holyStrikeSkillDamageCountedOnce	check	Skill Options	Holy Strike: Count skill damage once	Condition:HolyStrikeSkillDamageCountedOnce	
+C1 condition-only	iceNovaCastOnFrostbolt	check	Skill Options	Cast on Frostbolt?	Condition:CastOnFrostbolt	
+C1 condition-only	innervateInnervation	check	Skill Options	Is Innervation active?	Condition:InnervationActive	
+C1 condition-only	inventionMineTrapPlacedDuration	count	Skill Options	Placed duration of Mine / Traps	Multiplier:PlacedDuration	
+C1 condition-only	lifeRegenMode	list	General	Life regen calculation mode	Condition:LifeRegenBurstAvg,Condition:LifeRegenBurstFull	
+C1 condition-only	linkedToMinion	check	Skill Options	Linked To Minion?	Condition:LinkedToMinion	
+C1 condition-only	minionPactLife	count	Skill Options	Damageable Minion Life	Multiplier:MinionLife	
+C1 condition-only	minionsConditionCreatedRecently	check	General	Have your Minions been created Recently?	Condition:MinionsCreatedRecently	
+C1 condition-only	multiplierAffectedByWarcryBuffDuration	count	When In Combat	# of seconds Affected by a Warcry Buff	Multiplier:AffectedByWarcryBuffDuration	
+C1 condition-only	multiplierAppliedAilmentsRecently	count	When In Combat	# of Recently Applied Ailments	Multiplier:AppliedAilmentsRecently	
+C1 condition-only	multiplierBleedsOnEnemy	count	When In Combat	# of Bleeds on enemy (if not maximum)	Condition:Bleeding,Multiplier:BleedStacks (enemy)	
+C1 condition-only	multiplierCastLast8Seconds	count	When In Combat	How many spells cast in the last 8 seconds?	Multiplier:CastLast8Seconds	
+C1 condition-only	multiplierCritRecently	count	When In Combat	# of times your Attacks have Crit Recently	Condition:SkillCritRecently,Multiplier:CritRecently	
+C1 condition-only	multiplierCurseDurationExpiredOnEnemy	count	For Effective DPS	Curse Duration Expired on enemy	Multiplier:CurseDurationExpired (enemy)	
+C1 condition-only	multiplierCurseExpiredOnEnemy	count	For Effective DPS	#% of Curse Expired on enemy	Multiplier:CurseExpired (enemy)	
+C1 condition-only	multiplierEnduranceChargesLostRecently	count	When In Combat	# of Endurance Charges lost Recently	Condition:LostEnduranceChargeInPast8Sec,Multiplier:EnduranceChargesLostRecently	
+C1 condition-only	multiplierEnemyAffectedByGraspingVines	count	For Effective DPS	# of Grasping Vines affecting enemy	Multiplier:GraspingVinesAffectingEnemy	
+C1 condition-only	multiplierFragileRegrowth	count	When In Combat	# of Fragile Regrowth Stacks	Multiplier:FragileRegrowthCount	
+C1 condition-only	multiplierFreezeShockIgniteOnEnemy	count	For Effective DPS	# of Freeze / Shock / Ignite on enemy	Multiplier:FreezeShockIgniteOnEnemy	
+C1 condition-only	multiplierFrozenByYouSeconds	count	For Effective DPS	Seconds of freeze on enemy?	Condition:FrozenByYou,Multiplier:FrozenByYouSeconds (enemy)	
+C1 condition-only	multiplierHexDoom	count	Skill Options	Doom on Hex	Multiplier:HexDoomStack	
+C1 condition-only	multiplierHitsSuppressedRecently	count	When In Combat	# of Hits Suppressed Recently	Condition:SuppressedRecently,Multiplier:HitsSuppressedRecently	
+C1 condition-only	multiplierIgniteAppliedRecently	count	When In Combat	# of Ignites applied Recently	Multiplier:IgniteAppliedRecently	
+C1 condition-only	multiplierImpalesOnEnemy	countAllowZero	When In Combat	# of Impales on enemy (if not maximum)	Multiplier:ImpaleStacks (enemy)	
+C1 condition-only	multiplierLifeSpentRecently	count	When In Combat	# of Life spent Recently	Multiplier:LifeSpentRecently	
+C1 condition-only	multiplierLinkedTargets	count	Skill Options	# of linked Targets	Multiplier:LinkedTargets	
+C1 condition-only	multiplierMinionsKilledRecently	count	When In Combat	# of Enemies Killed by Minions Recently	Condition:MinionsKilledRecently,Multiplier:EnemyKilledByMinionsRecently	
+C1 condition-only	multiplierNonVaalSummonedMinion	count	When In Combat	# of non-vaal skill Summoned Minions	Multiplier:NonVaalSummonedMinion	
+C1 condition-only	multiplierPermanentMinion	count	When In Combat	# of Permanent Minions (if not maximum)	Multiplier:PermanentMinion	
+C1 condition-only	multiplierPoisonAppliedRecently	count	When In Combat	# of Poisons applied Recently	Multiplier:PoisonAppliedRecently	
+C1 condition-only	multiplierPoisonOnEnemy	count	For Effective DPS	# of Poison on enemy	Multiplier:PoisonStack (enemy)	CalcOffence.lua
+C1 condition-only	multiplierPoisonOnSelf	count	When In Combat	# of Poison on You	Multiplier:PoisonStack	
+C1 condition-only	multiplierRampage	count	When In Combat	# of Rampage Kills	Multiplier:Rampage	
+C1 condition-only	multiplierRuptureStacks	count	For Effective DPS	# of Rupture stacks?	Multiplier:RuptureStack (enemy)	
+C1 condition-only	multiplierSextant	count	Map Modifiers and Player Debuffs	# of Sextants affecting the area	Multiplier:Sextant	
+C1 condition-only	multiplierShockedEnemyKilledRecently	count	When In Combat	# of Shocked Enemies Killed Recently	Multiplier:ShockedEnemyKilledRecently	
+C1 condition-only	multiplierShockedNonShockedEnemyRecently	count	When In Combat	# of Non-Shocked Enemies Shocked  Recently	Multiplier:ShockedNonShockedEnemyRecently	
+C1 condition-only	multiplierSkillUsedRecently	count	When In Combat	# of Skills Used Recently	Condition:UsedSkillRecently,Multiplier:SkillUsedRecently	
+C1 condition-only	multiplierTotemsKilledRecently	count	When In Combat	# of Enemies Killed by Totems Recently	Condition:TotemsKilledRecently,Multiplier:EnemyKilledByTotemsRecently	
+C1 condition-only	multiplierTrapTriggeredRecently	count	When In Combat	# of Traps Triggered Recently	Multiplier:TrapTriggeredRecently	
+C1 condition-only	multiplierUsedVaalSkillInPast8Seconds	count	When In Combat	# of Vaal Skills used in the past 8 Seconds	Multiplier:VaalSkillsUsedInPast8Seconds	
+C1 condition-only	multiplierWoCExpiredDuration	count	Skill Options	% Wave of Conviction duration expired	Multiplier:WoCDurationExpired	
+C1 condition-only	nearbyBleedingEnemies	count	Skill Options	# of Nearby Bleeding Enemies	Multiplier:NearbyBleedingEnemies	
+C1 condition-only	pactMode	list	General	Pact calc mode	Condition:PactMaxHit	
+C1 condition-only	physicalAegisDepleted	check	Skill Options	Is Physical Aegis depleted?	Condition:PhysicalAegisDepleted	
+C1 condition-only	raiseSpectreKaomFireBeamTotemStage	count	Skill Options	Scorching Ray Totem stage count	Multiplier:KaomFireBeamTotemStage	
+C1 condition-only	resourceGainMode	list	General	Resource gain calculation mode	Condition:AverageResourceGain,Condition:MaxResourceGain	
+C1 condition-only	sacrificedRageCount	count	Skill Options	Amount of Rage Sacrificed (if not maximum)	Multiplier:RageSacrificedStacks	
+C1 condition-only	shardsConsumed	count	Skill Options	Steel Shards consumed	Multiplier:SteelShardConsumed	
+C1 condition-only	siphoningTrapAffectedEnemies	count	Skill Options	# of Enemies affected	Condition:SiphoningTrapSiphoning,Multiplier:EnemyAffectedBySiphoningTrap	
+C1 condition-only	steelWards	count	Skill Options	Steel Wards	Multiplier:SteelWardCount	
+C1 condition-only	stoneGolemEqualsCarrionGolem	check	Skill Options	# Stone Golem = # Carrion Golem	Condition:StoneEqualCarrionGolem	
+C1 condition-only	summonHolyRelicEnableHolyRelicBoon	check	Skill Options	Enable Holy Relic's Boon Aura	Condition:HolyRelicBoonActive	
+C1 condition-only	targetBrandedEnemy	check	Skill Options	Skill is targeting the Branded enemy	Condition:TargetingBrandedEnemy	
+C1 condition-only	voltaxicBurstSpellsQueued	count	Skill Options	# of Casts currently waiting	Multiplier:VoltaxicWaitingStages	
+C1 condition-only	vortexCastOnFrostbolt	check	Skill Options	Cast on Frostbolt?	Condition:CastOnFrostbolt	
+C1 condition-only	warcryMode	list	General	Exerted/Boosted calc mode	Condition:WarcryMaxHit	
+C1 condition-only	weepingBlackStacks	count	Skill Options	# of Weeping Black stacks on enemy	Multiplier:WeepingBlackStacks	
+C1 condition-only	witchhuntersPyreBurningDebuffs	count	Skill Options	# of burning debuffs on enemy	Multiplier:WitchhuntersPyreAdditionalBurningDebuff	
+C2 effect	ColdSnapBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
+C2 effect	ConcPathBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
+C2 effect	EverlastingSacrifice	check	When In Combat	Do you have Everlasting Sacrifice?	ChaosResistMax,ElementalResistMax	
+C2 effect	FlickerStrikeBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
+C2 effect	GamblesprintMovementSpeed	list	When In Combat	Gamblesprint Movement Speed	MovementSpeed	
+C2 effect	HoarfrostStacks	count	For Effective DPS	Hoarfrost Stacks	HoarfrostFreezeDuration (enemy)	
+C2 effect	MoltenShellDamageMitigated	count	Skill Options	Damage mitigated	SkillData	
+C2 effect	PvpScaling	check	Map Modifiers and Player Debuffs	PvP damage scaling in effect	HasPvpScaling	CalcDefence.lua,CalcOffence.lua
+C2 effect	ShrapnelBallistaProjectileOverlap	count	Skill Options	# of Shotgunning Projectiles	SkillData	
+C2 effect	TotalMinionLife	integer	Skill Options	Minion Life override	TotalMinionLife	
+C2 effect	TotalRadianceSentinelLife	integer	Skill Options	Sentinel of Radiance Life override	TotalRadianceSentinelLife	
+C2 effect	TotalTotemLife	integer	Skill Options	Nearest Totem Life override	TotalTotemLife	
+C2 effect	TotalVaalRejuvenationTotemLife	integer	Skill Options	Vaal Rejuvenation Totem Life override	TotalVaalRejuvenationTotemLife	
+C2 effect	TotalVoidSpawnLife	integer	Skill Options	Total Void Spawn Life override	TotalVoidSpawnLife	
+C2 effect	VaalMoltenShellDamageMitigated	count	Skill Options	Damage mitigated	SkillData	
+C2 effect	VigilantStrikeBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
+C2 effect	aspectOfTheSpiderWebStacks	countAllowZero	Skill Options	# of Spider's Web Stacks	Condition:AspectOfTheSpiderActive,ExtraSkillMod	
+C2 effect	buffHerEmbrace	check	When In Combat	Are you in Her Embrace?	HerEmbrace	
+C2 effect	buffVaalArcLuckyHits	check	When In Combat	Do you have Vaal Arc's Lucky Buff?	LuckyHits	
+C2 effect	conditionCanBeCurseImmune	check	When In Combat	Are you Immune to Curses?	AvoidCurse	
+C2 effect	conditionChilledEffect	count	When In Combat	Effect of Chill	ChillVal	
+C2 effect	conditionEnemyColdResZero	check	For Effective DPS	Enemy hit you with Cold Damage?	ColdResist (enemy)	
+C2 effect	conditionEnemyFireResZero	check	For Effective DPS	Enemy hit you with Fire Damage?	FireResist (enemy)	
+C2 effect	conditionEnemyLightningResZero	check	For Effective DPS	Enemy hit you with Light. Damage?	LightningResist (enemy)	
+C2 effect	conditionEnemyOnBrineGround	check	For Effective DPS	Is the enemy on Brine Ground?	Armour,Condition:OnBrineGround,Evasion,SelfBrittleEffect,SelfChillEffect,SelfSapEffect,SelfShockEffect (enemy)	
+C2 effect	conditionEnemyOnProfaneGround	check	For Effective DPS	Is the enemy on Profane Ground?	Condition:OnProfaneGround,CurseEffectOnSelf,SelfCritChance (enemy)	
+C2 effect	conditionHallowingFlameMagnitude	countAllowZero	For Effective DPS	Inc. magnitude of Hallowing Flame stacks	HallowingFlameMagnitude	
+C2 effect	conditionHaveArborix	check	When In Combat	Do you have Iron Reflexes?	Condition:HaveIronReflexes,Keystone	
+C2 effect	conditionHaveAugyre	list	When In Combat	Augyre rotating buff	Condition:HaveElementalOverload,Condition:HaveResoluteTechnique,Keystone	
+C2 effect	conditionHaveVulconus	check	When In Combat	Do you have Avatar Of Fire?	Condition:HaveAvatarOfFire,Keystone	
+C2 effect	conditionHitsAlwaysStun	check	When In Combat	Do your hits always stun?	CullPercent	
+C2 effect	conditionOnBrineGround	check	When In Combat	Are you on Brine Ground?	Condition:OnBrineGround,PhysicalDamageGainAsCold,PhysicalDamageGainAsLightning	
+C2 effect	conditionPlayerShockEffect	count	When In Combat	Effect of Shock	ShockVal	
+C2 effect	darkPactSkeletonLife	count	Skill Options	Skeleton Life	SkillData	
+C2 effect	divineSentinelChaosResistance	check	Skill Options	Chaos Resistance	Condition:DivineSentinelChaosResistance,MinionModifier	
+C2 effect	divineSentinelPhysAsFire	check	Skill Options	Phys as Fire	Condition:DivineSentinelPhysAsFire,MinionModifier	
+C2 effect	divineSentinelPhysAsLightning	check	Skill Options	Phys as Lightning	Condition:DivineSentinelPhysAsLightning,MinionModifier	
+C2 effect	divineSentinelRegenLife	check	Skill Options	Regen Life	Condition:DivineSentinelRegenLife,MinionModifier	
+C2 effect	divineSentinelRegenMana	check	Skill Options	Mana Regeneration Rate	Condition:DivineSentinelRegenMana,MinionModifier	
+C2 effect	divineSentinelSelfCurseEffect	check	Skill Options	Curse Effect on Self	Condition:DivineSentinelSelfCurseEffect,MinionModifier	
+C2 effect	enemyBlockChance	countAllowZero	Enemy Stats	Enemy Block Chance	BlockChance (enemy)	
+C2 effect	enemyMaxResist	check	Enemy Stats	Enemy Max Resistance is always 75%	DoNotChangeMaxResFromConfig (enemy)	
+C2 effect	enemyMultiplierPvpDamage	count	Enemy Stats	Custom PvP Damage multiplier percent	MultiplierPvpDamage (enemy)	CalcDefence.lua
+C2 effect	enemyPhysicalReduction	integer	Enemy Stats	Enemy Phys. Damage Reduction	PhysicalDamageReduction (enemy)	
+C2 effect	enemyRadius	integer	Skill Options	Enemy radius	EnemyRadius	
+C2 effect	enemySizePreset	list	Skill Options	Enemy size preset	EnemyRadius	
+C2 effect	highestDamageType	list	When In Combat	Highest damage type Override	Condition:,IsHighestDamageTypeOVERRIDE	
+C2 effect	hoaOverkill	count	Skill Options	Overkill damage	SkillData	
+C2 effect	linkedSourceRate	float	Skill Options	Source rate for Intuitive Link	IntuitiveLinkSourceRate	
+C2 effect	manabondMissingUnreservedManaPercentage	count	Skill Options	Missing Unreserved Mana %	SkillData	
+C2 effect	maniaDebuffsCount	countAllowZero	For Effective DPS	# of Mania Stacks	ActionSpeed,DamageTaken,EnergyShieldRecoveryRate,LifeRecoveryRate (enemy)	
+C2 effect	minionBuffOnslaught	check	When In Combat	Do your minions have Onslaught?	MinionModifier	
+C2 effect	minionConditionOnBrineGround	check	When In Combat	Minion on Brine Ground?	MinionModifier	
+C2 effect	minionConditionOnProfaneGround	check	When In Combat	Minion on Profane Ground?	MinionModifier	
+C2 effect	minionbuffChaoticMight	check	When In Combat	Do your minions have Chaotic Might?	MinionModifier	
+C2 effect	minionbuffUnholyMight	check	When In Combat	Do your minions have Unholy Might?	MinionModifier	
+C2 effect	minionsConditionFullEnergyShield	check	General	Minion is always on Full Energy Shield?	MinionModifier	
+C2 effect	minionsConditionLeechingEnergyShield	check	When In Combat	Minion is Leeching Energy Shield?	MinionModifier	
+C2 effect	minionsConditionLowLife	check	General	Are your Minions always on Low Life?	MinionModifier	
+C2 effect	minionsOverrideEnduranceCharges	count	When In Combat	# of Endurance Charges (if not maximum)	MinionModifier	
+C2 effect	minionsOverrideFrenzyCharges	count	When In Combat	# of Frenzy Charges (if not maximum)	MinionModifier	
+C2 effect	minionsOverridePowerCharges	count	When In Combat	# of Power Charges (if not maximum)	MinionModifier	
+C2 effect	minionsUseEnduranceCharges	check	When In Combat	Do your Minions use Endur. Charges?	MinionModifier	
+C2 effect	minionsUseFrenzyCharges	check	When In Combat	Do your Minions use Frenzy Charges?	MinionModifier	
+C2 effect	minionsUsePowerCharges	check	When In Combat	Do your Minions use Power Charges?	MinionModifier	
+C2 effect	missingUnreservedLifePercent	countAllowZero	General	Missing unreserved Life % (override)	MissingUnreservedLifePercent	
+C2 effect	multiplierBarnacleStacks	count	For Effective DPS	Barnacle Stacks	Multiplier:BarnacleStack,PhysicalDamageConvertToCold,SelfChillDuration,SelfFreezeDuration (enemy)	
+C2 effect	multiplierCorrosionStackCount	count	For Effective DPS	# of Corrosion Stacks	Armour,Evasion,Multiplier:CorrosionStack (enemy)	
+C2 effect	multiplierMinionSoulEater	count	When In Combat	# of Minion Soul Eater Stacks	MinionModifier	
+C2 effect	multiplierPvpDamage	count	When In Combat	Custom PvP Damage multiplier percent	PvpDamageMultiplier	
+C2 effect	multiplierPvpTvalueOverride	count	When In Combat	PvP Tvalue override (ms)	MultiplierPvpTvalueOverride	CalcOffence.lua
+C2 effect	overrideBleedStackPotential	count	For Effective DPS	Bleed Stack Potential override	BleedStackPotentialOverride	
+C2 effect	overrideBlitzCharges	count	When In Combat	# of Blitz Charges (if not maximum)	BlitzCharges	
+C2 effect	overrideBloodCharges	countAllowZero	When In Combat	# of Blood Charges (if not maximum)	BloodCharges	
+C2 effect	overrideBrineCharges	count	When In Combat	# of Brine Charges (if not maximum)	BrineCharges	
+C2 effect	overrideBuffBlinded	count	For Effective DPS	Effect of Blind (if not maximum)	BlindEffect (enemy)	
+C2 effect	overrideChallengerCharges	count	When In Combat	# of Challenger Charges (if not maximum)	ChallengerCharges	
+C2 effect	overrideCrabBarriers	countAllowZero	Skill Options	# of Crab Barriers (if not maximum)	CrabBarriers	
+C2 effect	overrideCruelty	count	Skill Options	Damage % (if not maximum)	Cruelty	
+C2 effect	overrideGhostShrouds	count	When In Combat	# of Ghost Shrouds (if not maximum)	GhostShrouds	
+C2 effect	overrideIgniteStackPotential	count	For Effective DPS	Ignite Stack Potential override	IgniteStackPotentialOverride	
+C2 effect	overrideSiphoningCharges	count	When In Combat	# of Siphoning Charges (if not maximum)	SiphoningCharges	
+C2 effect	overrideSpiritCharges	countAllowZero	When In Combat	# of Spirit Charges	SpiritCharges	
+C2 effect	overrideSpiritInfusion	countAllowZero	When In Combat	# of Spirit Infusions	SpiritInfusion	
+C2 effect	playerCursedWithAssassinsMark	count	Map Modifiers and Player Debuffs	Assassin's Mark	ExtraCurse	
+C2 effect	playerCursedWithConductivity	count	Map Modifiers and Player Debuffs	Conductivity	ExtraCurse	
+C2 effect	playerCursedWithDespair	count	Map Modifiers and Player Debuffs	Despair	ExtraCurse	
+C2 effect	playerCursedWithElementalWeakness	count	Map Modifiers and Player Debuffs	Elemental Weakness	ExtraCurse	
+C2 effect	playerCursedWithEnfeeble	count	Map Modifiers and Player Debuffs	Enfeeble	ExtraCurse	
+C2 effect	playerCursedWithFlammability	count	Map Modifiers and Player Debuffs	Flammability	ExtraCurse	
+C2 effect	playerCursedWithFrostbite	count	Map Modifiers and Player Debuffs	Frostbite	ExtraCurse	
+C2 effect	playerCursedWithPoachersMark	count	Map Modifiers and Player Debuffs	Poacher's Mark	ExtraCurse	
+C2 effect	playerCursedWithProjectileWeakness	count	Map Modifiers and Player Debuffs	Projectile Weakness	ExtraCurse	
+C2 effect	playerCursedWithPunishment	count	Map Modifiers and Player Debuffs	Punishment	ExtraCurse	
+C2 effect	playerCursedWithTemporalChains	count	Map Modifiers and Player Debuffs	Temporal Chains	ExtraCurse	
+C2 effect	playerCursedWithVulnerability	count	Map Modifiers and Player Debuffs	Vulnerability	ExtraCurse	
+C2 effect	playerCursedWithWarlordsMark	count	Map Modifiers and Player Debuffs	Warlord's Mark	ExtraCurse	
+C2 effect	presetBossSkills	list	Enemy Stats	Boss Skill Preset	BossSkillActive,Damage (enemy)	
+C2 effect	raiseSpectreBladeVortexBladeCount	count	Skill Options	Blade Vortex blade count	SkillData	
+C2 effect	raiseSpectreEnableBuffs	check	Skill Options	Enable buffs	SkillData	
+C2 effect	raiseSpectreEnableCurses	check	Skill Options	Enable curses	SkillData	
+C2 effect	raiseSpectreEnableSanguimancerDemonLowLife	check	Skill Options	Sanguimancer Demon not on Low Life	SkillData	
+C2 effect	raiseSpectreEnableSlashingHorrorEnrage	check	Skill Options	Disable Slashing Horror's Enrage	SkillData	
+C2 effect	raiseSpectreEnableSummonedUrsaRallyingCry	check	Skill Options	Enable Summoned Ursa's Rallying Cry	SkillData	
+C2 effect	repeatMode	list	When In Combat	Repeat Mode	Condition:alwaysFinalRepeat,Condition:averageRepeat,MinionModifier	CalcOffence.lua
+C2 effect	skillForkCount	count	For Effective DPS	# of times Skill has Forked	ForkedCount	
+C2 effect	skillPierceCount	count	For Effective DPS	# of times Skill has Pierced	PiercedCount	
+C2 effect	summonElementalRelicEnableAngerAura	check	Skill Options	Enable Anger Aura	SkillData	
+C2 effect	summonElementalRelicEnableHatredAura	check	Skill Options	Enable Hatred Aura	SkillData	
+C2 effect	summonElementalRelicEnableWrathAura	check	Skill Options	Enable Wrath Aura	SkillData	
+C2 effect	summonReaperConsumeRecently	check	Skill Options	Reaper Consumed recently?	SkillData	
+C2 effect	tornadoShotSecondaryHitChance	count	Skill Options	% chance for second proj to hit	SkillData	
+C2 effect	touchedDebuffsCount	countAllowZero	Skill Options	Glorious Madness Stacks	ActionSpeed,DamageTaken,EnergyShieldRecoveryRate,FlaskChargesGained,FlaskEffect,LifeRecoveryRate	
+C2 effect	useBlitzCharges	check	When In Combat	Do you use Blitz Charges?	UseBlitzCharges	
+C2 effect	useBrineCharges	check	When In Combat	Do you use Brine Charges?	UseBrineCharges	
+C2 effect	useChallengerCharges	check	When In Combat	Do you use Challenger Charges?	UseChallengerCharges	
+C2 effect	useGhostShrouds	check	When In Combat	Do you use Ghost Shrouds?	UseGhostShrouds	
+C2 effect	useSiphoningCharges	check	When In Combat	Do you use Siphoning Charges?	UseSiphoningCharges	
+C2 effect	waitForMaxSeals	check	When In Combat	Do you wait for Max Unleash Seals?	UseMaxUnleash	
+C3 mode	EHPUnluckyWorstOf	list	General	EHP calc unlucky		CalcDefence.lua
+C3 mode	MapPrefix1	list	Map Modifiers and Player Debuffs	Prefix		
+C3 mode	MapPrefix2	list	Map Modifiers and Player Debuffs	Prefix		
+C3 mode	MapPrefix3	list	Map Modifiers and Player Debuffs	Prefix		
+C3 mode	MapPrefix4	list	Map Modifiers and Player Debuffs	Prefix		
+C3 mode	MapSuffix1	list	Map Modifiers and Player Debuffs	Suffix		
+C3 mode	MapSuffix2	list	Map Modifiers and Player Debuffs	Suffix		
+C3 mode	MapSuffix3	list	Map Modifiers and Player Debuffs	Suffix		
+C3 mode	MapSuffix4	list	Map Modifiers and Player Debuffs	Suffix		
+C3 mode	ailmentMode	list	General	Ailment calculation mode		CalcOffence.lua
+C3 mode	balanceOfTerrorSelfCastConductivity	check	Skill Options	Conductivity self-only		
+C3 mode	balanceOfTerrorSelfCastDespair	check	Skill Options	Despair self-only		
+C3 mode	balanceOfTerrorSelfCastElementalWeakness	check	Skill Options	Elemental Weakness self-only		
+C3 mode	balanceOfTerrorSelfCastEnfeeble	check	Skill Options	Enfeeble self-only		
+C3 mode	balanceOfTerrorSelfCastFlammability	check	Skill Options	Flammability self-only		
+C3 mode	balanceOfTerrorSelfCastFrostbite	check	Skill Options	Frostbite self-only		
+C3 mode	balanceOfTerrorSelfCastPunishment	check	Skill Options	Punishment self-only		
+C3 mode	balanceOfTerrorSelfCastTemporalChains	check	Skill Options	Temporal Chains self-only		
+C3 mode	balanceOfTerrorSelfCastVulnerability	check	Skill Options	Vulnerability self-only		
+C3 mode	doomBlastSource	list	Skill Options	Doom Blast Trigger Source		
+C3 mode	ignoreJewelLimits	check	General	Ignore Jewel Limits		CalcSetup.lua
+C3 mode	multiplierMapModEffect	count	Map Modifiers and Player Debuffs	% increased effect of map mods		
+C3 mode	multiplierMapModTier	list	Map Modifiers and Player Debuffs	Map Tier		
+C3 mode	overrideEmptyBlueSockets	count	General	# of Empty Blue Sockets		CalcSetup.lua
+C3 mode	overrideEmptyGreenSockets	count	General	# of Empty Green Sockets		CalcSetup.lua
+C3 mode	overrideEmptyRedSockets	count	General	# of Empty Red Sockets		CalcSetup.lua
+C3 mode	overrideEmptyWhiteSockets	count	General	# of Empty White Sockets		CalcSetup.lua
+C3 mode	physMode	list	General	Random element mode		CalcOffence.lua

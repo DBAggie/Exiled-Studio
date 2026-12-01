@@ -20,7 +20,7 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
 - [x] The maintainer answers Q9 to Q11 (2026-12-01: freeze and re-pin at the end, F18; an interim bundle now; legacy variants and PvP out, the hand splits and loot in).
 
 ## M1: the tool and the lists (one PR from `dev`)
-- [ ] F0: `tools/coverage/`. Two runs identical. Corrected tables:
+- [x] F0 (2026-12-01): `tools/coverage/` (`run.sh`, `coverage.py`, README), tables in `tools/coverage/tables/`, allowlist `tools/coverage/allowed.tsv` (15,734 entries). Two runs identical. Corrected tables:
   - PoB's own unique lines, multi-line descriptions joined;
   - "parses to an empty list" classed apart from "unparsed";
   - stats keyed by slot;
