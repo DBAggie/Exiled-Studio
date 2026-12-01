@@ -9,18 +9,18 @@
   "unique": 1787
  },
  "config": {
-  "C1 condition-only": 232,
+  "C1 condition-only": 231,
   "C2 effect": 119,
   "C3 mode": 28
  },
  "gems": {
-  "active:G1": 57,
-  "active:G2": 37,
+  "active:G1": 48,
+  "active:G2": 32,
   "active:G3": 222,
   "active:G4": 276,
   "active:G5": 134,
-  "active:needs": 395,
-  "active:none": 166,
+  "active:needs": 392,
+  "active:none": 169,
   "support:S1": 32,
   "support:S2": 118,
   "support:S3": 20,
@@ -33,7 +33,7 @@
    "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
    "steam_build": 26856720
   },
-  "commit": "67067cc137d0e0e9cafddb395d031e96479db4e3",
+  "commit": "f35be9179ec182f0ec818ebd22b1b5ef4cdb9640",
   "pob": "v2.69.0",
   "tree": "3_30"
  },

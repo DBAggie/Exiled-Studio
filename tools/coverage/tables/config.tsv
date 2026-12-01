@@ -16,7 +16,6 @@ C1 condition-only	aspectOfTheCatCatsStealth	check	Skill Options	Is Cat's Stealth
 C1 condition-only	bannerValour	count	Skill Options	Banner Valour	Multiplier:ValourStacks	
 C1 condition-only	barkskinStacks	count	Skill Options	# of Barkskin Stacks	Multiplier:BarkskinStacks,Multiplier:MissingBarkskinStacks	
 C1 condition-only	bladestormInBloodstorm	check	Skill Options	Are you in a Bloodstorm?	Condition:BladestormInBloodstorm	
-C1 condition-only	bladestormInSandstorm	check	Skill Options	Are you in a Sandstorm?	Condition:BladestormInSandstorm	
 C1 condition-only	bloodSacramentReservationEHP	check	Skill Options	Count Skill Reservation towards eHP?	Condition:BloodSacramentReservationEHP	
 C1 condition-only	bloodsoakedBannerStages	count	Skill Options	# of Bloodsoaked Banner stacks on enemy	Multiplier:BloodsoakedBannerStageAfterFirst	
 C1 condition-only	buffAccelerationShrine	check	When In Combat	Have Acceleration Shrine?	Condition:AccelerationShrine	

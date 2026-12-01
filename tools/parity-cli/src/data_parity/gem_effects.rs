@@ -480,6 +480,8 @@ const POB_ROW_COMPANIONS: &[(&str, &str)] = &[
 ];
 
 const ALLOWED_BLOCKED: &[(&str, &str)] = &[
+    // Full coverage F1, batch 4: Smoke Mine's mine duration on its own buff.
+    ("SmokeMine", "mineDurationAppliesToSkill"),
     // Full coverage F1, batch 3: Cleave of Rage's double hits when dual
     // wielding are its own hits' (its main-skill path is vetted on its own).
     ("CleaveAltX", "doubleHitsWhenDualWielding"),
@@ -717,6 +719,14 @@ const SUPPORT_FORBIDDEN: &[&str] = &[
 /// field (regeneration, recharge, movement, degeneration, leech, freeze,
 /// damage taken by you).
 const NO_SLICE_NAMES: &[&str] = &[
+    // Full coverage F1, batch 4: brand range, a skill's own stage limit,
+    // blood charges, and two outputs the slice does not have yet (projectile
+    // block, your debuffs' expiry; F14 adds the outputs).
+    "BloodChargesMax",
+    "BrandAttachmentRange",
+    "Multiplier:SnipeStagesMax",
+    "ProjectileBlockChance",
+    "SelfDebuffExpirationRate",
     // P6-11fx: Sigil of Power's stage limit, read only with its stages.
     "Multiplier:SigilOfPowerMaxStages",
     // P6-11fk: Frost Shield's stage limit, read only with its stages.

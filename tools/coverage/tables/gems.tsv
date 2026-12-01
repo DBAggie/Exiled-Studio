@@ -50,8 +50,8 @@ Bladefall	Bladefall	active		G4 own stats (2)	partial	partial		bladefall_number_o
 Bladefall of Volleys	BladefallAltX	active		G3 skill data ; G4 own stats (3)	partial	partial		bladefall_critical_strike_chance_+%_per_stage,bladefall_damage_per_stage_+%_final,bladefall_number_of_volleys
 Bladefall of Impaling	BladefallAltY	active		G3 skill data ; G4 own stats (3)	partial	partial		bladefall_number_of_volleys,no_critical_strike_multiplier,spell_impale_on_crit_%_chance
 Bladefall of Trarthus	BladefallAltZ	active		G5 cost-resource ; G5 full-dps-skill	unsupported	unsupported		
-Bladestorm	Bladestorm	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		bladestorm_attack_speed_+%_final_while_in_bloodstorm,bladestorm_maximum_number_of_storms_allowed,bladestorm_movement_speed_+%_while_in_sandstorm,bladestorm_storm_damage_+%_final
-Bladestorm of Uncertainty	BladestormAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		bladestorm_attack_speed_+%_final_while_in_bloodstorm,bladestorm_maximum_number_of_storms_allowed,bladestorm_movement_speed_+%_while_in_sandstorm,bladestorm_storm_damage_+%_final
+Bladestorm	Bladestorm	active	Two Hand Axe	G3 skill data ; G4 own stats (4)	partial	partial		bladestorm_attack_speed_+%_final_while_in_bloodstorm,bladestorm_maximum_number_of_storms_allowed,bladestorm_movement_speed_+%_while_in_sandstorm,bladestorm_storm_damage_+%_final
+Bladestorm of Uncertainty	BladestormAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (4)	partial	partial		bladestorm_attack_speed_+%_final_while_in_bloodstorm,bladestorm_maximum_number_of_storms_allowed,bladestorm_movement_speed_+%_while_in_sandstorm,bladestorm_storm_damage_+%_final
 Blast Rain	BlastRain	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		blast_rain_arrow_delay_ms
 Blast Rain of Trarthus	BlastRainAltX	active	Bow	G4 own stats (2)	partial	partial	partial	blast_rain_arrow_delay_ms,modifiers_to_projectile_count_do_not_apply
 Blazing Salvo	BlazingSalvo	active		G3 skill data	partial	partial		
@@ -69,7 +69,7 @@ Bone Offering	BoneOffering	active		none	unsupported	unsupported
 Boneshatter	Boneshatter	active	Two Hand Axe	none	complete	complete		
 Boneshatter of Complex Trauma	BoneshatterAltX	active	Two Hand Axe	none	complete	complete		
 Boneshatter of Carnage	BoneshatterAltY	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		chance_to_double_stun_duration_%
-Brand Recall	BrandRecall	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Brand Recall	BrandRecall	active		none	unsupported	unsupported		
 Arcanist Brand	BrandSupport	active		none	unsupported	unsupported		
 Burning Arrow	BurningArrow	active	Bow	none	complete	complete		
 Burning Arrow of Vigour	BurningArrowAltX	active	Bow	G3 skill data ; G4 own stats (1)	partial	partial		added_fire_damage_to_attacks_equal_to_%_maximum_life
@@ -189,7 +189,7 @@ Flammability	Flammability	active		none	unsupported	unsupported
 Flesh and Stone	FleshAndStone	active		none	unsupported	unsupported		
 Flesh Offering	FleshOffering	active		none	unsupported	unsupported		
 Flicker Strike	FlickerStrike	active	Two Hand Axe	G5 full-dps-skill	unsupported	unsupported		
-Flicker Strike of Power	FlickerStrikeAltX	active	Two Hand Axe	G1 non-main kind ; G2 main path ; G5 full-dps-skill	unsupported	unsupported		
+Flicker Strike of Power	FlickerStrikeAltX	active	Two Hand Axe	G5 full-dps-skill	unsupported	unsupported		
 Forbidden Rite	ForbiddenRite	active		G3 skill data ; G4 own stats (4)	partial	partial		skill_base_chaos_damage_%_maximum_energy_shield,skill_base_chaos_damage_%_maximum_life,soulfeast_take_%_maximum_energy_shield_as_chaos_damage,soulfeast_take_%_maximum_life_as_chaos_damage
 Forbidden Rite of Soul Sacrifice	ForbiddenRiteAltX	active		G3 skill data ; G4 own stats (2)	partial	partial		skill_base_chaos_damage_%_maximum_energy_shield,soulfeast_take_%_maximum_energy_shield_as_chaos_damage
 Freezing Pulse	FreezingPulse	active		G3 skill data ; G4 own stats (1)	partial	partial		display_what_freezing_pulse_does
@@ -370,7 +370,7 @@ Seismic Cry	SeismicCry	active		none	unsupported	unsupported
 Seismic Trap	SeismicTrap	active		G3 skill data ; G4 own stats (3)	partial	partial		modifiers_to_trap_throw_speed_apply_to_seismic_trap_frequency,phys_cascade_trap_base_interval_duration_ms,phys_cascade_trap_number_of_cascades
 Seismic Trap of Swells	SeismicTrapAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		phys_cascade_trap_number_of_cascades
 Shattering Steel	ShatteringSteel	active	Two Hand Axe	none	complete	complete		
-Shattering Steel of Ammunition	ShatteringSteelAltX	active	Two Hand Axe	G1 non-main kind ; G3 skill data ; G4 own stats (4)	partial	partial		additional_block_chance_against_projectiles_%_per_steel_charge,fires_1_projectile_if_no_steel_ammo,shattering_steel_hit_damage_+%_final_scaled_by_projectile_distance_per_ammo_consumed,steel_ammo_consumed_per_use
+Shattering Steel of Ammunition	ShatteringSteelAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (4)	partial	partial		additional_block_chance_against_projectiles_%_per_steel_charge,fires_1_projectile_if_no_steel_ammo,shattering_steel_hit_damage_+%_final_scaled_by_projectile_distance_per_ammo_consumed,steel_ammo_consumed_per_use
 Shield Charge	ShieldCharge	active		G5 full-dps-skill	unsupported	unsupported		
 Shield Crush	ShieldCrush	active		G5 full-dps-skill	unsupported	unsupported		
 Shield Crush of the Chieftain	ShieldCrushAltX	active		G5 full-dps-skill	unsupported	unsupported		
@@ -389,8 +389,8 @@ Siphoning Trap	SiphoningTrap	active		G1 non-main kind ; G4 own stats (5) ; G5 gu
 Siphoning Trap of Pain	SiphoningTrapAltX	active		G1 non-main kind ; G4 own stats (1) ; G5 guaranteed-chill	unsupported	unsupported	unsupported	ice_siphon_trap_max_beam_targets
 Smite	Smite	active	Two Hand Axe	none	complete	complete		
 Smite of Divine Judgement	SmiteAltX	active	Two Hand Axe	none	complete	complete		
-Smoke Mine	SmokeMine	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Snipe	Snipe	active	Bow	G1 non-main kind ; G3 skill data ; G4 own stats (6)	partial	partial		is_snipe_default_projectile,is_snipe_default_projectile_2,override_turn_duration_ms,snipe_max_stacks,snipe_triggered_skill_ailment_damage_+%_final_per_stage,snipe_triggered_skill_hit_damage_+%_final_per_stage
+Smoke Mine	SmokeMine	active		none	unsupported	unsupported		
+Snipe	Snipe	active	Bow	G3 skill data ; G4 own stats (6)	partial	partial		is_snipe_default_projectile,is_snipe_default_projectile_2,override_turn_duration_ms,snipe_max_stacks,snipe_triggered_skill_ailment_damage_+%_final_per_stage,snipe_triggered_skill_hit_damage_+%_final_per_stage
 Sniper's Mark	SnipersMark	active		none	unsupported	unsupported		
 Somatic Shell	SomaticShell	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
 Soul Link	SoulLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
@@ -741,7 +741,7 @@ Tectonic Slam	TectonicSlam	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	
 Tectonic Slam of Cataclysm	TectonicSlamAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		endurance_charge_slam_damage_+%_final_per_endurance_charge_consumed,tectonic_slam_area_of_effect_+%_final_per_endurance_charge_consumed
 Tempest Shield	TempestShield	active		G5 full-dps-skill	unsupported	unsupported		
 Temporal Chains	TemporalChains	active		none	unsupported	unsupported		
-Temporal Rift	TemporalRift	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Temporal Rift	TemporalRift	active		none	unsupported	unsupported		
 Thunderstorm	Thunderstorm	active	Bow	G3 skill data ; G4 own stats (8) ; G5 full-dps-skill	partial	partial		base_skill_show_average_damage_instead_of_dps,base_windstorm_storm_stage_gained_per_X_ms,modifiers_to_projectile_count_do_not_apply,windstorm_storm_area_of_effect_+%_final_per_stage,windstorm_storm_hit_damage_+%_final_on_detonation,windstorm_storm_limit,windstorm_storm_maximum_stages,windstorm_storm
 Tornado	Tornado	active		none	complete	complete		
 Tornado of Elemental Turbulence	TornadoAltY	active		G3 skill data ; G4 own stats (1)	partial	partial		elemental_strike_physical_damage_%_to_convert
@@ -792,7 +792,7 @@ Vaal Molten Shell	VaalMoltenShell	active		none	unsupported	unsupported
 Vaal Molten Strike	VaalMoltenStrike	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
 Vaal Power Siphon	VaalPowerSiphon	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
 Vaal Rain of Arrows	VaalRainOfArrows	active	Bow	G4 own stats (2)	partial	partial		global_maim_on_hit,rain_of_arrows_additional_sequences
-Vaal Reap	VaalReap	active		G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (3)	partial	partial	partial	blood_scythe_cost_+%_final_per_charge,blood_scythe_damage_+%_final_per_charge,vaal_reap_additional_maximum_blood_charges
+Vaal Reap	VaalReap	active		G3 skill data ; G4 own stats (3)	partial	partial	partial	blood_scythe_cost_+%_final_per_charge,blood_scythe_damage_+%_final_per_charge,vaal_reap_additional_maximum_blood_charges
 Vaal Reave	VaalReave	active	One Hand Sword	G3 skill data ; G4 own stats (6)	partial	partial		base_attack_repeat_count,display_reave_base_maximum_stacks,reave_additional_max_stacks,reave_additional_starting_stacks,reave_area_of_effect_+%_final_per_stage,reave_rotation_on_repeat
 Vaal Rejuvenation Totem	VaalRejuvenationTotem	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Vaal Righteous Fire	VaalRighteousFire	active		none	unsupported	unsupported	complete	

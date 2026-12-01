@@ -750,6 +750,52 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("BladefallAltX", Kind::Inert),
     ("BladefallAltY", Kind::Inert),
     ("BladefallAltZ", Kind::Inert),
+    // Full coverage F1, batch 4: its sandstorm's movement speed (PoB v2.69.0:
+    // `MovementSpeed` INC with `effectCond` `BladestormInSandstorm`, the
+    // config's "Are you in a Sandstorm?").
+    (
+        "Bladestorm",
+        Kind::Buff {
+            name: "Sandstorm",
+            effect: EffectType::Buff,
+            stats: &[(
+                "bladestorm_movement_speed_+%_while_in_sandstorm",
+                BuffStat::WhenInput {
+                    input: "bladestormInSandstorm",
+                    condition: "BladestormInSandstorm",
+                    rows: &[(
+                        Quantity::Poe1(Poe1Quantity::MovementSpeed),
+                        Op::Increased,
+                        1.0,
+                        NONE,
+                        NONE,
+                    )],
+                },
+            )],
+        },
+    ),
+    // Full coverage F1, batch 4: as Bladestorm's.
+    (
+        "BladestormAltX",
+        Kind::Buff {
+            name: "Sandstorm",
+            effect: EffectType::Buff,
+            stats: &[(
+                "bladestorm_movement_speed_+%_while_in_sandstorm",
+                BuffStat::WhenInput {
+                    input: "bladestormInSandstorm",
+                    condition: "BladestormInSandstorm",
+                    rows: &[(
+                        Quantity::Poe1(Poe1Quantity::MovementSpeed),
+                        Op::Increased,
+                        1.0,
+                        NONE,
+                        NONE,
+                    )],
+                },
+            )],
+        },
+    ),
     ("BlastRain", Kind::Inert),
     // P6-11fr: the base skills a Vaal gem also grants, with no global
     // effect in PoB (Blight, Earthquake); Flicker Strike's buff below.
@@ -891,6 +937,18 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("Boneshatter", Kind::Inert),
     ("BoneshatterAltX", Kind::Inert),
     ("BoneshatterAltY", Kind::Inert),
+    // Full coverage F1, batch 4: its one global mod reaches no slice field.
+    (
+        "BrandRecall",
+        Kind::Buff {
+            name: "Brand Recall",
+            effect: EffectType::Buff,
+            stats: &[(
+                "recall_sigil_target_search_range_+%",
+                BuffStat::NoSlice("brand-range"),
+            )],
+        },
+    ),
     ("BrandSupport", Kind::Inert),
     ("BurningArrow", Kind::Inert),
     ("BurningArrowAltX", Kind::Inert),
@@ -1530,6 +1588,25 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // `effectName = "Flick Strike"`).
     (
         "FlickerStrike",
+        Kind::Buff {
+            name: "Flick Strike",
+            effect: EffectType::Buff,
+            stats: &[(
+                "flicker_strike_buff_movement_speed_+%",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::MovementSpeed),
+                    Op::Increased,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
+    // Full coverage F1, batch 4: its buff's movement speed (PoB v2.69.0:
+    // `MovementSpeed` INC, a slice field since P6-10b).
+    (
+        "FlickerStrikeAltX",
         Kind::Buff {
             name: "Flick Strike",
             effect: EffectType::Buff,
@@ -2789,6 +2866,18 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("SeismicTrap", Kind::Inert),
     ("SeismicTrapAltX", Kind::Inert),
     ("ShatteringSteel", Kind::Inert),
+    // Full coverage F1, batch 4: its one global mod reaches no slice field.
+    (
+        "ShatteringSteelAltX",
+        Kind::Buff {
+            name: "Shattering Steel of Ammunition",
+            effect: EffectType::Buff,
+            stats: &[(
+                "additional_block_chance_against_projectiles_%_per_steel_charge",
+                BuffStat::NoSlice("projectile-block"),
+            )],
+        },
+    ),
     ("ShieldCharge", Kind::Inert),
     ("ShieldCrush", Kind::Inert),
     // P6-11fx: Sigil of Power (`act_int.lua`): added lightning damage per
@@ -2912,6 +3001,34 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // Sniper's Mark (P6-9e): projectile hits only ([`super::hit`]).
     ("SmiteAltX", Kind::Inert),
+    // Full coverage F1, batch 4: its buff's movement speed (PoB v2.69.0:
+    // `MovementSpeed` INC, a slice field since P6-10b).
+    (
+        "SmokeMine",
+        Kind::Buff {
+            name: "Smoke Mine",
+            effect: EffectType::Buff,
+            stats: &[(
+                "base_movement_velocity_+%",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::MovementSpeed),
+                    Op::Increased,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
+    // Full coverage F1, batch 4: its one global mod reaches no slice field.
+    (
+        "Snipe",
+        Kind::Buff {
+            name: "Snipe",
+            effect: EffectType::Buff,
+            stats: &[("snipe_max_stacks", BuffStat::NoSlice("own-stages"))],
+        },
+    ),
     (
         "SnipersMark",
         Kind::Curse {
@@ -3332,6 +3449,15 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1, batch 4: its one global mod reaches no slice field.
+    (
+        "TemporalRift",
+        Kind::Buff {
+            name: "Temporal Rift",
+            effect: EffectType::Buff,
+            stats: &[("debuff_time_passed_+%", BuffStat::NoSlice("debuff-expiry"))],
+        },
+    ),
     ("TentacleSmash", Kind::Inert),
     ("Thunderstorm", Kind::Inert),
     ("ThunderstormMiniTornados", Kind::Inert),
@@ -3542,6 +3668,18 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("VaalMoltenStrike", Kind::Inert),
     ("VaalPowerSiphon", Kind::Inert),
     ("VaalRainOfArrows", Kind::Inert),
+    // Full coverage F1, batch 4: its one global mod reaches no slice field.
+    (
+        "VaalReap",
+        Kind::Buff {
+            name: "Vaal Reap",
+            effect: EffectType::Buff,
+            stats: &[(
+                "vaal_reap_additional_maximum_blood_charges",
+                BuffStat::NoSlice("blood-charges"),
+            )],
+        },
+    ),
     ("VaalReave", Kind::Inert),
     (
         "VaalRighteousFire",
@@ -4754,6 +4892,8 @@ pub fn is_input(name: &str) -> bool {
     [
         WRATH_INPUT,
         "flameWallAddedDamage",
+        // Full coverage F1, batch 4: Bladestorm's sandstorm.
+        "bladestormInSandstorm",
         STANCE_INPUT,
         PRIDE_INPUT,
         MOMENTUM_REMOVED_INPUT,

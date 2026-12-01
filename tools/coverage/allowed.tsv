@@ -52,7 +52,6 @@ config	balanceOfTerrorSelfCastVulnerability	unmodelled-config | balanceOfTerrorS
 config	bannerValour	unmodelled-config | bannerValour	C1 condition-only	F3	
 config	barkskinStacks	unmodelled-config | barkskinStacks	C1 condition-only	F3	
 config	bladestormInBloodstorm	unmodelled-config | bladestormInBloodstorm	C1 condition-only	F3	
-config	bladestormInSandstorm	unmodelled-config | bladestormInSandstorm	C1 condition-only	F3	
 config	bloodSacramentReservationEHP	unmodelled-config | bloodSacramentReservationEHP	C1 condition-only	F3	
 config	bloodsoakedBannerStages	unmodelled-config | bloodsoakedBannerStages	C1 condition-only	F3	
 config	buffAccelerationShrine	unmodelled-config | buffAccelerationShrine	C1 condition-only	F3	
@@ -493,7 +492,6 @@ gem	Bodyswap	unmodelled-skill | pob-skill-data		F7
 gem	BodyswapAltX	unmodelled-skill | full-dps-skill		F7	
 gem	BoneshatterAltY	unmapped-stat | chance_to_double_stun_duration_%	W1 no-slice	F2	
 gem	BoneshatterAltY	unmodelled-skill | pob-skill-data		F7	
-gem	BrandRecall	unmodelled-gem | {}		F8	
 gem	BurningArrowAltX	unmapped-stat | added_fire_damage_to_attacks_equal_to_%_maximum_life	W5 skill-data	F7	
 gem	BurningArrowAltX	unmodelled-skill | pob-skill-data		F7	
 gem	CausticArrow	unmodelled-skill | pob-skill-data		F7	
@@ -748,7 +746,6 @@ gem	FlamethrowerTrap	unmodelled-skill | pob-skill-data		F7
 gem	FlamethrowerTrapAltX	unmapped-stat | flamethrower_tower_trap_number_of_flamethrowers	W5 skill-data	F7	
 gem	FlamethrowerTrapAltX	unmodelled-skill | pob-skill-data		F7	
 gem	FlickerStrike	unmodelled-skill | full-dps-skill		F7	
-gem	FlickerStrikeAltX	unmodelled-gem | {}		F8	
 gem	FlickerStrikeAltX	unmodelled-skill | full-dps-skill		F7	
 gem	ForbiddenRite	unmapped-stat | skill_base_chaos_damage_%_maximum_energy_shield	W5 skill-data	F7	
 gem	ForbiddenRite	unmapped-stat | skill_base_chaos_damage_%_maximum_life	W5 skill-data	F7	
@@ -1151,7 +1148,6 @@ gem	SiphoningTrap	unmapped-stat | skill_mana_regeneration_per_minute_with_at_lea
 gem	SiphoningTrap	unmodelled-skill | guaranteed-chill		F7	
 gem	SiphoningTrapAltX	unmapped-stat | ice_siphon_trap_max_beam_targets	W5 skill-data	F7	
 gem	SiphoningTrapAltX	unmodelled-skill | guaranteed-chill		F7	
-gem	SmokeMine	unmodelled-gem | {}		F8	
 gem	Snipe	unmapped-stat | is_snipe_default_projectile	W5 skill-data	F7	
 gem	Snipe	unmapped-stat | is_snipe_default_projectile_2	W5 skill-data	F7	
 gem	Snipe	unmapped-stat | override_turn_duration_ms	W5 skill-data	F7	
@@ -1278,7 +1274,6 @@ gem	TectonicSlamAltX	unmapped-stat | endurance_charge_slam_damage_+%_final_per_e
 gem	TectonicSlamAltX	unmapped-stat | tectonic_slam_area_of_effect_+%_final_per_endurance_charge_consumed	W5 skill-data	F7	
 gem	TectonicSlamAltX	unmodelled-skill | pob-skill-data		F7	
 gem	TempestShield	unmodelled-skill | full-dps-skill		F7	
-gem	TemporalRift	unmodelled-gem | {}		F8	
 gem	Thunderstorm	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
 gem	Thunderstorm	unmapped-stat | base_windstorm_storm_stage_gained_per_X_ms	W5 skill-data	F7	
 gem	Thunderstorm	unmapped-stat | modifiers_to_projectile_count_do_not_apply	W5 skill-data	F7	
@@ -1402,7 +1397,6 @@ gem	VaalRainOfArrows	unmapped-stat | rain_of_arrows_additional_sequences	W5 skil
 gem	VaalReap	unmapped-stat | blood_scythe_cost_+%_final_per_charge	W5 skill-data	F7	
 gem	VaalReap	unmapped-stat | blood_scythe_damage_+%_final_per_charge	W5 skill-data	F7	
 gem	VaalReap	unmapped-stat | vaal_reap_additional_maximum_blood_charges	W5 skill-data	F7	
-gem	VaalReap	unmodelled-gem | {}		F8	
 gem	VaalReap	unmodelled-skill | pob-skill-data		F7	
 gem	VaalReave	unmapped-stat | base_attack_repeat_count	W5 skill-data	F7	
 gem	VaalReave	unmapped-stat | display_reave_base_maximum_stacks	W5 skill-data	F7	
@@ -1501,16 +1495,12 @@ gem-other-nofull	AlchemistsMark	unmodelled-gem | {}		F1
 gem-other-nofull	Ambush	unmodelled-gem | {}		F1	
 gem-other-nofull	ArcaneCloak	unmodelled-gem | {}		F1	
 gem-other-nofull	ArcaneLink	unmodelled-gem | {}		F1	
-gem-other-nofull	Bladestorm	unmodelled-gem | {}		F1	
-gem-other-nofull	BladestormAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	BrandRecall	unmodelled-gem | {}		F1	
 gem-other-nofull	ColdSnap	unmodelled-gem | {}		F1	
 gem-other-nofull	CracklingLanceAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	DestructiveLink	unmodelled-gem | {}		F1	
 gem-other-nofull	DreadBanner	unmodelled-gem | {}		F1	
 gem-other-nofull	EnergyBlade	unmodelled-gem | {}		F1	
 gem-other-nofull	FlameLink	unmodelled-gem | {}		F1	
-gem-other-nofull	FlickerStrikeAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	GalvanicField	unmodelled-gem | {}		F1	
 gem-other-nofull	GalvanicFieldAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	GlacialHammer	unmodelled-gem | {}		F1	
@@ -1523,12 +1513,9 @@ gem-other-nofull	LightningTendrilsAltY	unmodelled-gem | {}		F1
 gem-other-nofull	ManaInfusedStaff	unmodelled-gem | {}		F1	
 gem-other-nofull	ProtectiveLink	unmodelled-gem | {}		F1	
 gem-other-nofull	PyroclastMine	unmodelled-gem | {}		F1	
-gem-other-nofull	ShatteringSteelAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	ShockNova	unmodelled-gem | {}		F1	
 gem-other-nofull	SiphoningTrap	unmodelled-gem | {}		F1	
 gem-other-nofull	SiphoningTrapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SmokeMine	unmodelled-gem | {}		F1	
-gem-other-nofull	Snipe	unmodelled-gem | {}		F1	
 gem-other-nofull	SoulLink	unmodelled-gem | {}		F1	
 gem-other-nofull	SpiritOffering	unmodelled-gem | {}		F1	
 gem-other-nofull	StormblastMine	unmodelled-gem | {}		F1	
@@ -1536,7 +1523,6 @@ gem-other-nofull	SummonHolyRelic	unmodelled-gem | {}		F1
 gem-other-nofull	SummonReaper	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonReaperAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonReaperAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	TemporalRift	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalArc	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalArcticArmour	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalBladeFlurry	unmodelled-gem | {}		F1	
@@ -1549,7 +1535,6 @@ gem-other-nofull	VaalImmortalCall	unmodelled-gem | {}		F1
 gem-other-nofull	VaalImpurityOfFire	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalImpurityOfIce	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalImpurityOfLightning	unmodelled-gem | {}		F1	
-gem-other-nofull	VaalReap	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalRejuvenationTotem	unmodelled-gem | {}		F1	
 gem-other-nofull	VampiricLink	unmodelled-gem | {}		F1	
 gem-other-nofull	VengefulCry	unmodelled-gem | {}		F1	

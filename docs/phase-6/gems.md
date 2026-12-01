@@ -557,3 +557,10 @@ Plan: `dev/active/full-coverage/`, step F1. Before this batch, a gem that was no
 - **The check:** `gem_effects` maps that quantity to PoB's `Condition:CanGainRage`. Cleave of Rage's own double hits when dual wielding is allowed as its own hits'.
 - **Fixture:** `rage-from-chain-hook-smite-templar.xml` (Smite with Chain Hook beside it and 20 rage). Its average damage equals PoB's. Its attack rate and what follows from it are the registered Q11 difference, as for every Smite fixture: DIV-1265 to DIV-1270.
 - **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 60 to 57.
+
+**Batch 4 (2026-12-01): movement speed, and buffs that reach no slice field.**
+- **Movement speed:** Bladestorm and Bladestorm of Uncertainty give `MovementSpeed` INC in their sandstorm. That is PoB's `effectCond` `BladestormInSandstorm`, the config's "Are you in a Sandstorm?" (`bladestormInSandstorm`, now a read input). Flicker Strike of Power and Smoke Mine give it unconditionally.
+- **No slice field:** Brand Recall (brand range), Shattering Steel of Ammunition (projectile block per Steel Ward), Snipe (its own stage limit), Temporal Rift (your debuffs' expiry), and Vaal Reap (maximum blood charges) are `NoSlice`, their PoB modifiers on `gem_effects`' no-slice list. Projectile block and debuff expiry are PoB outputs that F14 adds to the slice later.
+- **Allowed:** Smoke Mine's mine duration on its own buff.
+- **Fixture:** `movement-speed-from-smoke-mine-smite-templar.xml`. Its movement speed equals PoB's (1.29); its Q11 entries are DIV-1271 to DIV-1276.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 57 to 48.
