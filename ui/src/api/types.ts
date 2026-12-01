@@ -37,7 +37,6 @@ import type {
   PassiveLines,
   RecentEntry,
   RecoveryEntry,
-  RequestOrigin,
   SetView,
   SkillGroupView,
   Snapshot,
@@ -59,6 +58,10 @@ import type {
   FieldResult,
   Node,
 } from '../generated/calc-result.v1'
+
+// The generator inlines the schema's `RequestOrigin` as a union, so the
+// name is made here from the field that carries it.
+export type RequestOrigin = NonNullable<ChangeRequest['origin']>
 
 export type {
   ApiError,
@@ -94,7 +97,6 @@ export type {
   PassiveLines,
   RecentEntry,
   RecoveryEntry,
-  RequestOrigin,
   SetView,
   SkillGroupView,
   Snapshot,
