@@ -315,7 +315,7 @@ impl Data {
 /// - `FleshAndStone`: Blood Stance, 10% more physical damage taken by the
 ///   enemy from hits;
 /// - `SummonFlameGolem`: a golem's buff, 20% increased damage.
-const OTHER_GEMS: [&str; 12] = [
+const OTHER_GEMS: [&str; 13] = [
     "Precision",
     "Haste",
     "Discipline",
@@ -328,6 +328,7 @@ const OTHER_GEMS: [&str; 12] = [
     "FleshAndStone",
     "SummonFlameGolem",
     "SoulLink",
+    "VaalArc",
 ];
 
 fn other_gems(sets: &mut Vec<StatSet>) -> Vec<GrantedEffect> {
@@ -390,6 +391,7 @@ fn other_gems(sets: &mut Vec<StatSet>) -> Vec<GrantedEffect> {
         Vec::new(),
         vec![int("fire_golem_grants_damage_+%", 20)],
     ));
+    sets.push(stat_set("VaalArc", Vec::new(), Vec::new()));
     sets.push(stat_set(
         "SoulLink",
         Vec::new(),
@@ -418,6 +420,7 @@ fn other_gems(sets: &mut Vec<StatSet>) -> Vec<GrantedEffect> {
         effect("FleshAndStone", Some("stance"), false, 0),
         effect("SummonFlameGolem", Some("golem"), false, 0),
         effect("SoulLink", Some("link"), false, 0),
+        effect("VaalArc", Some("nova"), false, 0),
     ]
 }
 
@@ -893,6 +896,24 @@ fn a_link_should_do_nothing_on_you_and_be_a_reason_when_linked_to_a_minion() {
         matches!(&r.fields[&Field::Life].state, FieldState::Partial(p) if p.contains(&link)),
         "{:?}",
         r.fields[&Field::Life].state
+    );
+}
+
+/// Full coverage F1: a skill's base mod (PoB's `baseMods`, the table's
+/// stat `""`) reaches the buff loop: Vaal Arc beside the main skill (its
+/// stat set empty here, its base mod PoB's) raises its `lucky-hits`
+/// reason, which before the fix never fired.
+#[test]
+fn a_base_mod_should_reach_the_buff_and_raise_its_reason() {
+    let r = run(&build(vec![group(&["IceNova"]), group(&["VaalArc"])]));
+    let lucky = UnsupportedReason::UnmodelledSkill {
+        source: Source::Gem { group: 1, gem: 0 },
+        what: "lucky-hits",
+    };
+    assert!(
+        matches!(&r.fields[&Field::AverageDamage].state, FieldState::Partial(p) if p.contains(&lucky)),
+        "{:?}",
+        r.fields[&Field::AverageDamage].state
     );
 }
 

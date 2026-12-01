@@ -3157,6 +3157,9 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1 (maintainer approval 2026-12-01): no global mod in PoB;
+    // its guaranteed chill is the engine's reason (`guaranteed-chill`).
+    ("SiphoningTrapAltX", Kind::Inert),
     // Smite's aura (P6-8a: Smite beside the main skill, as Cast On Critical
     // Strike's source): `LightningMin` and `LightningMax` BASE as a
     // `GlobalEffect` aura without flags, and `EnemyShockChance`
@@ -3757,6 +3760,17 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // over time acts on Vaal Blight alone.
     ("VaalAbsolution", Kind::Inert),
     ("VaalAnimateWeapon", Kind::Inert),
+    // Full coverage F1 (maintainer approval 2026-12-01): Vaal Arc's buff makes
+    // your damage lucky (PoB v2.69.0: a base mod, `Condition:CanBeLucky`),
+    // which the engine does not model: a reason.
+    (
+        "VaalArc",
+        Kind::Buff {
+            name: "Vaal Arc",
+            effect: EffectType::Buff,
+            stats: &[("", BuffStat::Reason("lucky-hits"))],
+        },
+    ),
     ("VaalBladeVortex", Kind::Inert),
     (
         "VaalBlight",
@@ -7160,7 +7174,14 @@ fn add_rows(
         config.and_then(|set| last_input(set, STANCE_INPUT, ConfigInputKind::Input)),
         Some(ConfigValue::String(s)) if s == "SAND"
     );
-    for (stat, value) in &instance.stats {
+    // Full coverage F1: a skill's base mods (PoB's `baseMods` with tags,
+    // the table's stat `""`) are no stat of the game's, so they count as one
+    // stat at 1 when PoB's skill has any; before, a `""` row or reason never
+    // fired.
+    let base = super::pob_skill::skill(&r.effect.id)
+        .is_some_and(|s| s.base_mods.iter().any(|m| m.tagged))
+        .then(|| (String::new(), 1_i64));
+    for (stat, value) in instance.stats.iter().chain(base.iter()) {
         let Some(&(id, b)) = table.iter().find(|(id, _)| id == stat) else {
             continue;
         };

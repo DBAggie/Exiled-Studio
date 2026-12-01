@@ -584,3 +584,10 @@ Plan: `dev/active/full-coverage/`, step F1. Before this batch, a gem that was no
 - **Fixture:** `exposure-from-hydrosphere-smite-templar.xml`. Its average damage with the exposure equals PoB's (101.03); its Q11 entries are DIV-1283 to DIV-1288.
 - **Left for F7:** Icicle and Stormblast Mine. PoB scales their auras by the active mine count (`effectStackVar` `ActiveMineCount`) up to a limit, which is the mine family's port.
 - **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 41 to 39.
+
+**Base mods, and two renamed gaps (2026-12-01, the maintainer's approval).**
+- **Base mods:** a skill's base mods (PoB's `baseMods`, the table's stat `""`) now reach the buff loop as one stat at 1 when PoB's skill has a tagged one. Before, a `""` row or reason never fired. Test `hit.rs::a_base_mod_should_reach_the_buff_and_raise_its_reason`.
+- **Vaal Arc:** its buff makes your damage lucky (`Condition:CanBeLucky`), which the engine does not model, so it is a `lucky-hits` reason.
+- **Siphoning Trap of Pressure:** `Inert`, its chill the engine's `guaranteed-chill` reason.
+- **The allowlist:** both give a more exact reason for the same gap. That is a new allowlist entry, which the maintainer approved; each carries the approval tag.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 39 to 37.

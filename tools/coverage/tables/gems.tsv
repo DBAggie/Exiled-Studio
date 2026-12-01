@@ -386,7 +386,7 @@ Siege Ballista of Splintering	SiegeBallistaAltX	active	Bow	G3 skill data ; G4 ow
 Siege Ballista of Trarthus	SiegeBallistaAltY	active	Bow	G4 own stats (4) ; G5 totem-data	partial	partial		active_skill_summon_X_totems_in_ring_override,arrow_base_number_of_targets_to_pierce,totem_fire_in_formation,totem_formation_radius_override
 Sigil of Power	SigilOfPower	active		none	unsupported	unsupported		
 Siphoning Trap	SiphoningTrap	active		G1 non-main kind ; G4 own stats (5) ; G5 guaranteed-chill	unsupported	unsupported	unsupported	ice_siphon_trap_max_beam_targets,skill_life_regeneration_per_minute_per_affected_enemy,skill_life_regeneration_per_minute_with_at_least_1_affected_enemy,skill_mana_regeneration_per_minute_per_affected_enemy,skill_mana_regeneration_per_minute_with_at_least_1_affected_enemy
-Siphoning Trap of Pain	SiphoningTrapAltX	active		G1 non-main kind ; G4 own stats (1) ; G5 guaranteed-chill	unsupported	unsupported	unsupported	ice_siphon_trap_max_beam_targets
+Siphoning Trap of Pain	SiphoningTrapAltX	active		G4 own stats (1) ; G5 guaranteed-chill	unsupported	unsupported	unsupported	ice_siphon_trap_max_beam_targets
 Smite	Smite	active	Two Hand Axe	none	complete	complete		
 Smite of Divine Judgement	SmiteAltX	active	Two Hand Axe	none	complete	complete		
 Smoke Mine	SmokeMine	active		none	unsupported	unsupported		
@@ -753,7 +753,7 @@ Toxic Rain of Withering	ToxicRainAltY	active	Bow	G4 own stats (1) ; G5 stacking-
 Unearth	Unearth	active		G3 skill data ; G4 own stats (1)	partial	partial		unearth_base_corpse_level
 Vaal Absolution	VaalAbsolution	active		G5 full-dps-skill ; G5 minion-modifier	unsupported	unsupported		
 Vaal Animate Weapon	VaalAnimateWeapon	active		none	unsupported	unsupported		
-Vaal Arc	VaalArc	active		G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (1)	partial	partial		lightning_ailment_effect_+%
+Vaal Arc	VaalArc	active		G3 skill data ; G4 own stats (1) ; G5 lucky-hits	partial	partial		lightning_ailment_effect_+%
 Vaal Arctic Armour	VaalArcticArmour	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Vaal Blade Flurry	VaalBladeFlurry	active	One Hand Sword	G1 non-main kind ; G2 main path ; G3 skill data ; G4 own stats (3) ; G5 full-dps-skill	unsupported	unsupported		base_skill_show_average_damage_instead_of_dps,charged_attack_damage_per_stack_+%_final,display_max_charged_attack_stats
 Vaal Blade Vortex	VaalBladeVortex	active		G3 skill data ; G4 own stats (7)	partial	partial		base_blade_vortex_hit_rate_ms,base_skill_show_average_damage_instead_of_dps,blade_vortex_damage_+%_per_blade_final,blade_vortex_hit_rate_+%_per_blade,maximum_number_of_spinning_blades,skill_cannot_gain_repeat_bonuses,vaal_blade_vortex_has_10_spinning_blades
