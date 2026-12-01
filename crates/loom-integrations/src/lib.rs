@@ -4,6 +4,8 @@
 //!
 //! - [`mcp`]: the local MCP server (Phase 4), loopback only.
 //! - [`data_feed`]: the signed data feed and pack downloads (Phase 5, P4).
+//! - [`claude`]: the assistant's Messages API client (ADR-017 Amendment 2).
 
+pub mod claude;
 pub mod data_feed;
 pub mod mcp;

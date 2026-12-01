@@ -25,6 +25,12 @@ reqwest = { version = "0.13", default-features = false, features = ["native-tls"
 sha2.workspace = true
 thiserror.workspace = true
 
+[features]
+# The assistant client may point at another host (the e2e's fake server).
+# Never in a release build: `tests/claude_release.rs` checks a build
+# without it cannot (ADR-017 Amendment 2, plan step C3).
+e2e = []
+
 [dev-dependencies]
 loom-serialization.workspace = true
 

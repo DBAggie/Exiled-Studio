@@ -3,6 +3,7 @@
 import type {
   ApiError,
   ApplicationAPIV1,
+  BuildChange,
   BuildFields,
   BuildView,
   CalcStatus,
@@ -58,8 +59,13 @@ import type {
   Node,
 } from '../generated/calc-result.v1'
 
+// The generator inlines the schema's `RequestOrigin` as a union, so the
+// name is made here from the field that carries it.
+export type RequestOrigin = NonNullable<ChangeRequest['origin']>
+
 export type {
   ApiError,
+  BuildChange,
   BuildFields,
   BuildView,
   CalcResultDocumentV1,
@@ -117,6 +123,12 @@ export type Command = ApplicationAPIV1['command']
 export type UpdateMode = UpdateStatus['mode']
 export type Outcome = ApplicationAPIV1['outcome']
 export type ApiEvent = ApplicationAPIV1['event']
+/** The assistant's state (ADR-017 Amendment 2). */
+export type AssistantStatus = ApplicationAPIV1['assistant']
+/** The assistant's settings, as the user sets them. */
+export type AssistantSettings = ApplicationAPIV1['assistant-settings']
+/** What the assistant panel hears while an answer is written. */
+export type AssistantEvent = ApplicationAPIV1['assistant-event']
 
 /** A failed call: the error's stable code (ADR-014). */
 export class ApiFailure extends Error {
@@ -232,6 +244,26 @@ export interface LoomApi {
   fetchData(): Promise<DataAutoStatus>
   /** The automatic game data reports here. */
   onDataAuto(listener: (status: DataAutoStatus) => void): Promise<() => void>
+  /** The assistant's state (ADR-017 Amendment 2). */
+  assistantStatus(): Promise<AssistantStatus>
+  /** Records or withdraws the user's consent. */
+  assistantConsent(agree: boolean): Promise<AssistantStatus>
+  /** Saves the assistant's settings (`ASSISTANT_SETTINGS`). */
+  assistantSettings(settings: AssistantSettings): Promise<AssistantStatus>
+  /** Saves the API key in the system's store (`ASSISTANT_KEY`). */
+  assistantSetKey(key: string): Promise<AssistantStatus>
+  /** Forgets the API key. */
+  assistantClearKey(): Promise<AssistantStatus>
+  /** Starts a new chat (`ASSISTANT_BUSY`). */
+  assistantNewChat(): Promise<AssistantStatus>
+  /** Sends a message from a screen; the answer comes on `onAssistant`
+   * (`ASSISTANT_OFFLINE`, `ASSISTANT_CONSENT`, `ASSISTANT_NO_KEY`,
+   * `ASSISTANT_ENGINE`, `ASSISTANT_BUSY`, `ASSISTANT_MESSAGE`). */
+  assistantSend(screen: string, text: string): Promise<void>
+  /** Stops the answer being written. */
+  assistantCancel(): Promise<void>
+  /** The answer being written reports here. */
+  onAssistant(listener: (event: AssistantEvent) => void): Promise<() => void>
   onEvent(listener: (event: ApiEvent) => void): Promise<() => void>
   onDrop(listener: (notice: DropNotice) => void): Promise<() => void>
 }

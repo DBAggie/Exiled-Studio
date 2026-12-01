@@ -566,7 +566,7 @@ fn change_requests_should_follow_the_users_permissions() {
     // Read-only by default.
     let e = r
         .app
-        .request_change("client", edit.clone(), None)
+        .request_change("client", api::RequestOrigin::Mcp, edit.clone(), None)
         .unwrap_err();
     assert_eq!(e.code, "APP_REQUESTS_OFF");
 
@@ -578,7 +578,12 @@ fn change_requests_should_follow_the_users_permissions() {
     r.wait("mcp", |e| matches!(e.kind, api::EventKind::McpChanged));
     let req = r
         .app
-        .request_change("client", edit.clone(), Some("why".to_owned()))
+        .request_change(
+            "client",
+            api::RequestOrigin::Mcp,
+            edit.clone(),
+            Some("why".to_owned()),
+        )
         .unwrap();
     assert_eq!(req.status, api::RequestStatus::Pending);
     assert!(req.preview.is_some());
@@ -607,7 +612,9 @@ fn change_requests_should_follow_the_users_permissions() {
     );
 
     // A request made against lines that changed meanwhile is stale.
-    let stale = r.app.request_change("client", edit, None);
+    let stale = r
+        .app
+        .request_change("client", api::RequestOrigin::Mcp, edit, None);
     let stale = match stale {
         Ok(r) => panic!("{r:?}"),
         Err(e) => e,
@@ -616,7 +623,10 @@ fn change_requests_should_follow_the_users_permissions() {
 
     // Decline.
     let edit = replace(&r.app, "+20 to maximum Life", "+21 to maximum Life");
-    let req = r.app.request_change("client", edit.clone(), None).unwrap();
+    let req = r
+        .app
+        .request_change("client", api::RequestOrigin::Mcp, edit.clone(), None)
+        .unwrap();
     r.run(api::Command::Decline { id: req.id }).unwrap();
     assert_eq!(
         r.app.request(req.id).unwrap().status,
@@ -624,7 +634,10 @@ fn change_requests_should_follow_the_users_permissions() {
     );
 
     // A pending request whose lines change before approval fails as stale.
-    let req = r.app.request_change("client", edit.clone(), None).unwrap();
+    let req = r
+        .app
+        .request_change("client", api::RequestOrigin::Mcp, edit.clone(), None)
+        .unwrap();
     let v3 = version(&r.run(api::Command::EditItem(edit.clone())).unwrap());
     r.calculated(v3);
     assert_eq!(
@@ -641,11 +654,13 @@ fn change_requests_should_follow_the_users_permissions() {
     // The 17th pending request is refused.
     let edit = replace(&r.app, "+21 to maximum Life", "+22 to maximum Life");
     for _ in 0..loom_app::MAX_PENDING_REQUESTS {
-        r.app.request_change("client", edit.clone(), None).unwrap();
+        r.app
+            .request_change("client", api::RequestOrigin::Mcp, edit.clone(), None)
+            .unwrap();
     }
     assert_eq!(
         r.app
-            .request_change("client", edit.clone(), None)
+            .request_change("client", api::RequestOrigin::Mcp, edit.clone(), None)
             .unwrap_err()
             .code,
         "APP_REQUESTS_FULL"
@@ -671,7 +686,10 @@ fn change_requests_should_follow_the_users_permissions() {
         standing_grant: true,
     });
     r.wait("mcp", |e| matches!(e.kind, api::EventKind::McpChanged));
-    let req = r.app.request_change("client", edit, None).unwrap();
+    let req = r
+        .app
+        .request_change("client", api::RequestOrigin::Mcp, edit, None)
+        .unwrap();
     assert_eq!(req.status, api::RequestStatus::Applied);
     r.app.set_permissions(api::McpPermissions {
         requests: true,
@@ -679,7 +697,10 @@ fn change_requests_should_follow_the_users_permissions() {
     });
     r.wait("mcp", |e| matches!(e.kind, api::EventKind::McpChanged));
     let edit = replace(&r.app, "+22 to maximum Life", "+23 to maximum Life");
-    let req = r.app.request_change("client", edit, None).unwrap();
+    let req = r
+        .app
+        .request_change("client", api::RequestOrigin::Mcp, edit, None)
+        .unwrap();
     assert_eq!(req.status, api::RequestStatus::Pending);
 
     // Stopping the server ends the standing grant.
@@ -694,6 +715,104 @@ fn change_requests_should_follow_the_users_permissions() {
     r.wait("mcp", |e| matches!(e.kind, api::EventKind::McpChanged));
     r.wait("mcp", |e| matches!(e.kind, api::EventKind::McpChanged));
     assert!(!r.app.mcp_status().permissions.standing_grant);
+}
+
+/// ADR-017 Amendment 2, "Enforcement": the assistant's requests are
+/// admitted by its own consent, not the MCP switch, and never take the
+/// standing grant; a skill or configuration change request applies as one
+/// undoable step recorded with its request.
+#[test]
+fn assistant_requests_should_need_their_own_consent_and_always_wait() {
+    let dir = Scratch::new("assistant-requests");
+    let r = start(&dir.path("data"), Some(bundle_dir()), "assistant-requests");
+    let v = version(
+        &r.run(api::Command::ImportText { text: synthetic() })
+            .unwrap(),
+    );
+    r.calculated(v);
+    let change = api::BuildChange::SetConfigInput {
+        name: "conditionFullLife".to_owned(),
+        value: api::ConfigValueView::Boolean(true),
+    };
+
+    // The preview runs on a scratch copy: every field, nothing applied.
+    let preview = r.app.preview_build_change(&change).unwrap();
+    assert!(!preview.fields.is_empty());
+    assert_eq!(r.app.snapshot().version, v);
+
+    // The MCP switch and a standing grant do not admit the assistant.
+    r.app
+        .set_endpoint(Some(("http://127.0.0.1:1/mcp".to_owned(), "t".to_owned())));
+    r.app.set_permissions(api::McpPermissions {
+        requests: true,
+        standing_grant: true,
+    });
+    r.wait("mcp", |e| matches!(e.kind, api::EventKind::McpChanged));
+    let e = r
+        .app
+        .request_build_change(
+            "assistant",
+            api::RequestOrigin::Assistant,
+            change.clone(),
+            None,
+        )
+        .unwrap_err();
+    assert_eq!(e.code, "APP_REQUESTS_OFF");
+
+    // Its consent admits it; under the standing grant it still waits.
+    r.app.set_assistant_requests(true);
+    r.wait("mcp", |e| matches!(e.kind, api::EventKind::McpChanged));
+    let req = r
+        .app
+        .request_build_change(
+            "assistant",
+            api::RequestOrigin::Assistant,
+            change.clone(),
+            None,
+        )
+        .unwrap();
+    assert_eq!(req.status, api::RequestStatus::Pending);
+    assert_eq!(req.origin, api::RequestOrigin::Assistant);
+    assert!(req.change_preview.is_some());
+    assert_eq!(r.app.snapshot().version, v, "nothing applied yet");
+
+    // An MCP client's request under the same grant applies at once.
+    let other = api::BuildChange::SetConfigInput {
+        name: "conditionLowLife".to_owned(),
+        value: api::ConfigValueView::Boolean(true),
+    };
+    let mcp = r
+        .app
+        .request_build_change("client", api::RequestOrigin::Mcp, other, None)
+        .unwrap();
+    assert_eq!(mcp.status, api::RequestStatus::Applied);
+
+    // Approved: one undoable step, recorded with its request.
+    let v2 = version(&r.run(api::Command::Approve { id: req.id }).unwrap());
+    r.calculated(v2);
+    assert_eq!(
+        r.app.request(req.id).unwrap().status,
+        api::RequestStatus::Applied
+    );
+    assert_eq!(r.app.snapshot().history.undo.unwrap().request, Some(req.id));
+    let v3 = version(&r.run(api::Command::Undo).unwrap());
+    r.calculated(v3);
+    assert_ne!(
+        r.app.snapshot().history.undo.unwrap().request,
+        Some(req.id),
+        "undone"
+    );
+
+    // Consent withdrawn: refused again.
+    r.app.set_assistant_requests(false);
+    r.wait("mcp", |e| matches!(e.kind, api::EventKind::McpChanged));
+    assert_eq!(
+        r.app
+            .request_build_change("assistant", api::RequestOrigin::Assistant, change, None)
+            .unwrap_err()
+            .code,
+        "APP_REQUESTS_OFF"
+    );
 }
 
 #[test]
@@ -772,7 +891,10 @@ fn a_pending_request_should_fail_when_another_build_is_opened() {
         standing_grant: false,
     });
     let edit = replace(&r.app, "+15 to maximum Life", "+20 to maximum Life");
-    let req = r.app.request_change("client", edit, None).unwrap();
+    let req = r
+        .app
+        .request_change("client", api::RequestOrigin::Mcp, edit, None)
+        .unwrap();
     // The same text imported again is another build with identical lines.
     let v = version(
         &r.run(api::Command::ImportText { text: synthetic() })

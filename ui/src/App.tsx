@@ -23,6 +23,7 @@ import {
 import { errorText, t, tDynamic } from './i18n'
 import {
   actions,
+  assistantActions,
   attempt,
   fetchData,
   closeBuild,
@@ -43,6 +44,7 @@ import { Config } from './screens/Config'
 import { Skills } from './screens/Skills'
 import { Start } from './screens/Start'
 import { Tree } from './screens/Tree'
+import { AssistantPanel, ConsentDialog } from './screens/Assistant'
 import {
   buildStatus,
   dataName,
@@ -324,6 +326,7 @@ function Header() {
         </button>
       </span>
       <ExportMenu />
+      <AskClaude />
       <button
         type="button"
         className="primary"
@@ -333,6 +336,23 @@ function Header() {
         {t('header.save')}
       </button>
     </header>
+  )
+}
+
+/** Opens and closes the assistant panel (ADR-017 Amendment 2). */
+function AskClaude() {
+  const dispatch = useAppDispatch()
+  const open = useAppSelector((s) => s.assistant.open)
+  return (
+    <button
+      type="button"
+      className="ask-claude"
+      aria-pressed={open}
+      onClick={() => dispatch(assistantActions.open(!open))}
+    >
+      <Icon name="chat" size={16} />
+      {t('assistant.open')}
+    </button>
   )
 }
 
@@ -886,6 +906,7 @@ export function App() {
 
 function Workspace({ screen }: { screen: Screen }) {
   const rail = useAppSelector((s) => s.ui.prefs.rail === true)
+  const assistant = useAppSelector((s) => s.assistant.open)
   const content = useRef<HTMLElement>(null)
   // The page scrolls inside the frame (the header and the side menu stay
   // put): a new page starts at its top.
@@ -893,7 +914,9 @@ function Workspace({ screen }: { screen: Screen }) {
     content.current?.scrollTo?.(0, 0)
   }, [screen])
   return (
-    <div className={rail ? 'app nav-rail' : 'app'}>
+    <div
+      className={`app${rail ? ' nav-rail' : ''}${assistant ? ' assistant-open' : ''}`}
+    >
       <Header />
       <SideNav />
       <main className="content" ref={content}>
@@ -904,6 +927,8 @@ function Workspace({ screen }: { screen: Screen }) {
         <PinnedData />
         <Content key={screen} screen={screen} />
       </main>
+      {assistant && <AssistantPanel />}
+      <ConsentDialog />
       <ShareCodeDialog />
     </div>
   )

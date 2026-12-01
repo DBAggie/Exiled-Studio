@@ -35,7 +35,9 @@ Read-only unless marked. Results are app API v1 DTOs (`schemas/app-api.v1.schema
 | `preview_item_edit(edit)` | Every field before and after an item edit, without applying it |
 | `get_tree`, `find_tree_nodes(text)`, `get_tree_node(node)` | The passive spec and the loaded tree |
 | `preview_tree_change(change)` | Every field before and after a tree change, without applying it |
-| `request_item_edit`, `request_tree_change` (**write**) | Ask the user to apply a change; refused unless they allow requests (`APP_REQUESTS_OFF`); poll `get_request(id)` |
+| `find_gems(query, group?)` | Gems by name, with the gem effect ID `add-gem` takes; with `group`, which supports fit it |
+| `preview_build_change(change)` | Every field before and after a skill or configuration change (gems, socket groups, config inputs; `get_build`'s `skill-groups` and `config` name them), without applying it |
+| `request_item_edit`, `request_tree_change`, `request_build_change` (**write**) | Ask the user to apply a change; refused unless they allow requests (`APP_REQUESTS_OFF`); poll `get_request(id)` |
 
 ## Rules for answers
 1. **Check every number before stating it.** DPS, EHP, resistances, the effect of a change: read it from `list_fields`/`get_breakdown`, or from `preview_item_edit`/`preview_tree_change` for a what-if. Quote the tool's value, not your own arithmetic. Without the app, label numbers **estimates**.

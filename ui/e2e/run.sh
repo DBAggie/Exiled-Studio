@@ -36,6 +36,8 @@ cargo run -q --locked -p loom-release -- pack crates/loom-data/tests/fixtures/bu
 export LOOM_E2E_DIR="$work"
 export LOOM_DATA_DIR="$work/data"
 export LOOM_BUNDLE_DIR="$root/crates/loom-data/tests/fixtures/bundle-poe1-tree"
+# The assistant's fake Messages API, which workflow.mjs serves (plan C8).
+export LOOM_ASSISTANT_URL="http://127.0.0.1:4455"
 
 if [ -n "$native" ] && [ ! -f "$native" ]; then
   echo "no native driver at $native" >&2

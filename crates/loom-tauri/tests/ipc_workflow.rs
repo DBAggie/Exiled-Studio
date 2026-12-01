@@ -14,6 +14,7 @@ use std::sync::Mutex;
 use std::sync::mpsc::{self, Receiver};
 use std::time::Duration;
 
+use loom_tauri::assistant::EngineHook;
 use loom_tauri::{FilePicker, Paths, Pick};
 use serde_json::{Value, json};
 use tauri::ipc::{CallbackFn, InvokeBody};
@@ -62,6 +63,7 @@ struct Shell {
     _app: tauri::App<MockRuntime>,
     webview: tauri::WebviewWindow<MockRuntime>,
     events: Receiver<Value>,
+    assistant: Receiver<Value>,
     dir: PathBuf,
 }
 
@@ -72,6 +74,10 @@ impl Drop for Shell {
 }
 
 fn shell(test: &str) -> Shell {
+    shell_with(test, None)
+}
+
+fn shell_with(test: &str, engine: Option<EngineHook>) -> Shell {
     let dir = std::env::temp_dir().join(format!("loom-tauri-{test}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
@@ -90,6 +96,7 @@ fn shell(test: &str) -> Shell {
             keep_token: false,
             shipped: None,
             load_in_background: false,
+            assistant_engine: engine,
         },
         move |_| Box::new(FakePicker(picks)),
     )
@@ -110,6 +117,14 @@ fn shell(test: &str) -> Shell {
             .unwrap()
             .send(serde_json::from_str(e.payload()).unwrap());
     });
+    let (tx, assistant) = mpsc::channel();
+    let tx = Mutex::new(tx);
+    app.listen_any(loom_tauri::assistant::ASSISTANT_EVENT, move |e| {
+        let _ = tx
+            .lock()
+            .unwrap()
+            .send(serde_json::from_str(e.payload()).unwrap());
+    });
     let webview = tauri::WebviewWindowBuilder::new(&app, "main", Default::default())
         .build()
         .unwrap();
@@ -117,6 +132,7 @@ fn shell(test: &str) -> Shell {
         _app: app,
         webview,
         events,
+        assistant,
         dir,
     }
 }
@@ -146,13 +162,15 @@ impl Shell {
         self.ok("execute", json!({"command": command}))
     }
 
-    /// Waits for `calc-finished` of the outcome's version.
+    /// Waits for `calc-finished` of the outcome's version. The bound is
+    /// generous: a first calculation on a slow runner (macOS CI, with the
+    /// other tests in parallel) took over 30 seconds.
     fn calculated(&self, outcome: &Value) -> String {
         let version = outcome["done"]["version"].as_u64().unwrap();
         loop {
             let e = self
                 .events
-                .recv_timeout(Duration::from_secs(30))
+                .recv_timeout(Duration::from_secs(120))
                 .expect("no calc-finished event");
             if e["version"] == version && e["kind"].get("calc-finished").is_some() {
                 break;
@@ -487,4 +505,264 @@ fn ui_prefs_should_round_trip_and_refuse_what_is_not_json() {
     assert_eq!(e["code"], "UI_PREFS");
     // The saved document is unchanged by the refusals.
     assert_eq!(s.ok("ui_prefs", json!({})), json!(text));
+}
+
+mod assistant {
+    //! The assistant's commands (ADR-017 Amendment 2, plan step C6) on a
+    //! scripted model: no test connects.
+
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::time::Instant;
+
+    use loom_integrations::claude::api::{ApiError, Request};
+    use loom_integrations::claude::message::{Message, Progress};
+    use loom_integrations::claude::models::Usage;
+    use loom_integrations::claude::session::Engine;
+
+    use super::*;
+
+    const KEY: &str = "sk-ant-api03-LEAKKEY0000000000-abcd";
+
+    /// Reads the build, then answers.
+    struct Scripted(Mutex<u32>);
+
+    impl Engine for Scripted {
+        fn send(
+            &self,
+            _request: &Request,
+            _cancel: &AtomicBool,
+            progress: &mut dyn FnMut(Progress<'_>),
+        ) -> Result<Message, ApiError> {
+            let mut round = self.0.lock().unwrap();
+            *round += 1;
+            let (stop, content) = if *round == 1 {
+                (
+                    "tool_use",
+                    vec![json!({"type": "tool_use", "id": "t1", "name": "get_build", "input": {}})],
+                )
+            } else {
+                progress(Progress::Text("LEAKANSWER: your life is fine."));
+                (
+                    "end_turn",
+                    vec![json!({"type": "text", "text": "LEAKANSWER: your life is fine."})],
+                )
+            };
+            Ok(Message {
+                id: "m".into(),
+                model: "claude-opus-5-5".into(),
+                content,
+                stop_reason: Some(stop.into()),
+                stop_details: None,
+                usage: Usage {
+                    input: 1_000,
+                    output: 100,
+                    cache_write: 0,
+                    cache_read: 0,
+                },
+                bad_tool_inputs: Vec::new(),
+            })
+        }
+    }
+
+    /// Waits until the user stops it.
+    struct Stalled;
+
+    impl Engine for Stalled {
+        fn send(
+            &self,
+            _request: &Request,
+            cancel: &AtomicBool,
+            _progress: &mut dyn FnMut(Progress<'_>),
+        ) -> Result<Message, ApiError> {
+            while !cancel.load(Ordering::Relaxed) {
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            Err(ApiError::Cancelled)
+        }
+    }
+
+    fn code(e: &Value) -> &str {
+        e["code"].as_str().unwrap_or_default()
+    }
+
+    /// Waits for the answer's end: `done` or `failed`, with every event.
+    fn answer(s: &Shell) -> Vec<Value> {
+        let mut events = Vec::new();
+        loop {
+            let e = s
+                .assistant
+                .recv_timeout(Duration::from_secs(30))
+                .expect("no end of the answer");
+            let end = e.get("done").is_some() || e.get("failed").is_some();
+            events.push(e);
+            if end {
+                return events;
+            }
+        }
+    }
+
+    /// Every file under `dir`, read as text where it reads.
+    fn files(dir: &Path, out: &mut Vec<(PathBuf, String)>) {
+        for entry in std::fs::read_dir(dir).into_iter().flatten().flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                files(&path, out);
+            } else if let Ok(bytes) = std::fs::read(&path) {
+                out.push((path, String::from_utf8_lossy(&bytes).into_owned()));
+            }
+        }
+    }
+
+    #[test]
+    fn an_answer_should_need_consent_and_a_key_and_leave_nothing_behind() {
+        let hook = EngineHook(Arc::new(|| Box::new(Scripted(Mutex::new(0)))));
+        let s = shell_with("assistant", Some(hook));
+        let outcome = s.execute(json!({"import-text": {"text": std::fs::read_to_string(root().join("tools/parity-cli/testdata/build-round-trip/synthetic-poe1.xml")).unwrap()}}));
+        s.calculated(&outcome);
+        let send = json!({"screen": "Dashboard", "text": "LEAKQUESTION: is my life low?"});
+
+        let status = s.ok("assistant_status", json!({}));
+        assert_eq!(status["consented"], false);
+        assert_eq!(status["model"], "claude-opus-5-5");
+        assert_eq!(status["effort"], "balanced");
+        assert_eq!(status["spend-warning"], 2.0);
+        assert_eq!(
+            code(&s.invoke("assistant_send", send.clone()).unwrap_err()),
+            "ASSISTANT_CONSENT"
+        );
+        let status = s.ok("assistant_consent", json!({"agree": true}));
+        assert_eq!(status["consented"], true);
+        assert_eq!(
+            code(&s.invoke("assistant_send", send.clone()).unwrap_err()),
+            "ASSISTANT_NO_KEY"
+        );
+        assert_eq!(
+            code(
+                &s.invoke("assistant_set_key", json!({"key": "not a key"}))
+                    .unwrap_err()
+            ),
+            "ASSISTANT_KEY"
+        );
+        let status = s.ok("assistant_set_key", json!({"key": KEY}));
+        assert_eq!(status["key-saved"], true);
+        assert_eq!(status["key-hint"], "sk-ant-…abcd");
+
+        s.ok("assistant_send", send);
+        let events = answer(&s);
+        assert!(
+            events.contains(&json!({"tool-started": {"name": "get_build"}})),
+            "{events:?}"
+        );
+        assert!(events.contains(&json!({"text": {"text": "LEAKANSWER: your life is fine."}})));
+        assert_eq!(
+            events.last(),
+            Some(&json!({"done": {"outcome": "answered", "tools": 1}}))
+        );
+        let status = s.ok("assistant_status", json!({}));
+        assert_eq!(status["chatting"], true);
+        assert_eq!(status["answering"], false);
+        assert!(status["cost"].as_f64().unwrap_or_default() > 0.0);
+
+        // Nothing of the key or the chat is anywhere on disk or in the
+        // diagnostic package.
+        let diagnostics = s.ok("diagnostics", json!({})).to_string();
+        let mut on_disk = Vec::new();
+        files(&s.dir.join("data"), &mut on_disk);
+        assert!(on_disk.iter().any(|(p, _)| p.ends_with("settings.json")));
+        for secret in ["LEAKKEY", "LEAKQUESTION", "LEAKANSWER"] {
+            assert!(
+                !diagnostics.contains(secret),
+                "{secret} in the diagnostic package"
+            );
+            for (path, text) in &on_disk {
+                assert!(!text.contains(secret), "{secret} in {}", path.display());
+            }
+        }
+        assert_eq!(s.ok("crashes", json!({})), json!([]));
+
+        // A new chat forgets it; withdrawing consent turns it off.
+        let status = s.ok("assistant_new_chat", json!({}));
+        assert_eq!(status["chatting"], false);
+        let status = s.ok("assistant_consent", json!({"agree": false}));
+        assert_eq!(status["consented"], false);
+    }
+
+    #[test]
+    fn settings_should_be_checked_and_kept() {
+        let s = shell_with("assistant-settings", None);
+        let bad = s
+            .invoke(
+                "assistant_settings",
+                json!({"settings": {"engine": "api-key", "model": "claude-opus-5", "effort": "quick"}}),
+            )
+            .unwrap_err();
+        assert_eq!(code(&bad), "ASSISTANT_SETTINGS");
+        let status = s.ok(
+            "assistant_settings",
+            json!({"settings": {"engine": "api-key", "model": "claude-haiku-5-5", "effort": "thorough", "spend-warning": 0.5}}),
+        );
+        assert_eq!(status["model"], "claude-haiku-5-5");
+        assert_eq!(status["effort"], "thorough");
+        assert_eq!(status["spend-warning"], 0.5);
+        let off = s.ok(
+            "assistant_settings",
+            json!({"settings": {"engine": "api-key", "model": "claude-opus-5-5", "effort": "balanced"}}),
+        );
+        assert_eq!(off["spend-warning"], Value::Null);
+        let settings = std::fs::read_to_string(s.dir.join("data/settings.json")).unwrap();
+        assert!(
+            settings.contains("\"spend-warning-cents\": 0"),
+            "{settings}"
+        );
+        // Claude Code is not available yet.
+        s.ok("assistant_consent", json!({"agree": true}));
+        s.ok("assistant_set_key", json!({"key": KEY}));
+        s.ok(
+            "assistant_settings",
+            json!({"settings": {"engine": "claude-code", "model": "claude-opus-5-5", "effort": "balanced"}}),
+        );
+        let refused = s
+            .invoke("assistant_send", json!({"screen": "Skills", "text": "hi"}))
+            .unwrap_err();
+        assert_eq!(code(&refused), "ASSISTANT_ENGINE");
+    }
+
+    #[test]
+    fn strict_offline_should_stop_a_running_answer_and_refuse_the_next() {
+        let hook = EngineHook(Arc::new(|| Box::new(Stalled)));
+        let s = shell_with("assistant-offline", Some(hook));
+        s.ok("assistant_consent", json!({"agree": true}));
+        s.ok("assistant_set_key", json!({"key": KEY}));
+        s.ok(
+            "assistant_send",
+            json!({"screen": "Dashboard", "text": "hello"}),
+        );
+        assert_eq!(s.ok("assistant_status", json!({}))["answering"], true);
+        let busy = s
+            .invoke(
+                "assistant_send",
+                json!({"screen": "Dashboard", "text": "again"}),
+            )
+            .unwrap_err();
+        assert_eq!(code(&busy), "ASSISTANT_BUSY");
+
+        let started = Instant::now();
+        s.ok("set_update_mode", json!({"mode": "strict-offline"}));
+        let events = answer(&s);
+        assert!(started.elapsed() < Duration::from_secs(2));
+        assert_eq!(
+            events.last(),
+            Some(&json!({"done": {"outcome": "cancelled", "tools": 0}}))
+        );
+        let status = s.ok("assistant_status", json!({}));
+        assert_eq!(status["offline"], true);
+        let refused = s
+            .invoke(
+                "assistant_send",
+                json!({"screen": "Dashboard", "text": "hello"}),
+            )
+            .unwrap_err();
+        assert_eq!(code(&refused), "ASSISTANT_OFFLINE");
+    }
 }

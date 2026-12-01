@@ -102,6 +102,9 @@ pub struct Session {
     generation: u64,
     /// The last [`Change`] ID issued.
     change_id: u64,
+    /// The change request the next [`Session::change_build`] applies
+    /// ([`Session::apply_change`]), recorded in its history entry.
+    request_tag: Option<u64>,
 }
 
 /// A new build's PoB XML ([`Session::new_build`]); `{tree}` is the spec's
@@ -152,7 +155,68 @@ impl Session {
             notices: Vec::new(),
             generation: 0,
             change_id: 0,
+            request_tag: None,
         }
+    }
+
+    /// A scratch session holding `state` and `data`, to run a change on a
+    /// copy of the open build ([`preview_build_change`]); it writes no
+    /// file (only saving and opening touch the store).
+    fn scratch(state: Arc<State>, data: Arc<GameData>) -> Self {
+        let mut s = Self::new(Store::new());
+        s.current = Some(state);
+        s.data = Some(data);
+        s
+    }
+
+    /// Applies a skill or configuration change ([`api::BuildChange`]), as
+    /// the command of the same name, recording `request` in its history
+    /// entry.
+    ///
+    /// # Errors
+    /// The command's codes.
+    pub fn apply_change(
+        &mut self,
+        change: &api::BuildChange,
+        request: Option<u64>,
+    ) -> Result<Option<u64>, AppError> {
+        self.request_tag = request;
+        let applied = match change {
+            api::BuildChange::EditGem {
+                group,
+                gem,
+                level,
+                quality,
+                enabled,
+            } => self.edit_gem(*group, *gem, *level, *quality, *enabled),
+            api::BuildChange::EditSocketGroup {
+                group,
+                enabled,
+                main,
+                main_gem,
+                slot,
+                label,
+            } => self.edit_socket_group(
+                *group,
+                *enabled,
+                *main,
+                *main_gem,
+                GroupPlace {
+                    slot: slot.clone(),
+                    label: label.clone(),
+                },
+            ),
+            api::BuildChange::AddGem { group, gem, at } => self.add_gem(*group, gem, *at),
+            api::BuildChange::RemoveGem { group, gem } => self.remove_gem(*group, *gem),
+            api::BuildChange::AddSocketGroup { slot, label } => {
+                self.add_socket_group(slot.clone(), label.clone())
+            }
+            api::BuildChange::RemoveSocketGroup { group } => self.remove_socket_group(*group),
+            api::BuildChange::SetConfigInput { name, value } => self.set_config_input(name, value),
+            api::BuildChange::RemoveConfigInput { name } => self.remove_config_input(name),
+        };
+        self.request_tag = None;
+        applied
     }
 
     /// Which build is open: it changes when another build is opened (an
@@ -462,7 +526,8 @@ impl Session {
         item: u32,
         change: impl FnOnce(&mut Build) -> Result<(), AppError>,
     ) -> Result<Option<u64>, AppError> {
-        self.change_build_for(kind, item, None, change)
+        let request = self.request_tag;
+        self.change_build_for(kind, item, request, change)
     }
 
     /// [`Session::change_build`], recording the change request it applies.
@@ -1690,6 +1755,47 @@ pub fn calculate(
         &options,
         cancel,
     )?)
+}
+
+/// A skill or configuration change's effect, calculated off the writer
+/// thread (decision 6) on a scratch copy of the build: each field before
+/// and after. `before` is the current result when it is of `state`, else
+/// it is calculated.
+///
+/// # Errors
+/// The change's codes ([`Session::apply_change`]); the calculation's.
+pub fn preview_build_change(
+    state: Arc<State>,
+    data: Arc<GameData>,
+    change: &api::BuildChange,
+    before: Option<&CalcResult>,
+    cancel: &dyn Fn() -> bool,
+) -> Result<api::BuildChangePreview, AppError> {
+    check_data(&state.build, &data)?;
+    let computed;
+    let before = match before {
+        Some(b) => b,
+        None => {
+            computed = calculate(&state, &data, cancel)?;
+            &computed
+        }
+    };
+    let mut scratch = Session::scratch(Arc::clone(&state), Arc::clone(&data));
+    scratch.apply_change(change, None)?;
+    let after_state = scratch.need_state()?;
+    let after = calculate(&after_state, &data, cancel)?;
+    let fields = view::fields(before)
+        .into_iter()
+        .zip(view::fields(&after))
+        .map(|((field, b, sb), (_, a, sa))| api::FieldDelta {
+            field,
+            before: b,
+            after: a,
+            state_before: sb,
+            state_after: sa,
+        })
+        .collect();
+    Ok(api::BuildChangePreview { fields })
 }
 
 /// An item edit's effect, calculated off the writer thread (decision 6):

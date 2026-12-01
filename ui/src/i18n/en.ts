@@ -1154,6 +1154,22 @@ export const en = {
   'ai.request': 'Change request',
   'ai.wants': '{client} wants to change {item}',
   'ai.passiveTree': 'the passive tree',
+  'ai.skills': 'the skills',
+  'ai.configuration': 'the configuration',
+  'ai.groupN': 'socket group {n}',
+  'ai.gemN': 'gem {n}',
+  'ai.newGroup': 'a new socket group',
+  'ai.changeTo': '{what}: {how}',
+  'ai.gemLevel': 'level {n}',
+  'ai.gemQuality': 'quality {n}%',
+  'ai.turnOn': 'enabled',
+  'ai.turnOff': 'disabled',
+  'ai.makeMain': 'made the main skill group',
+  'ai.mainGemIs': 'main skill {gem}',
+  'ai.socketIn': 'socketed in {slot}',
+  'ai.noSlot': 'in no slot',
+  'ai.namedAs': 'named “{label}”',
+  'ai.configValue': '{name} = {value}',
   'ai.nodeN': 'node {n}',
   'ai.masteryEffect': '{node}: {effect}',
   'ai.removeFrom': 'Remove from {item}',
@@ -1426,6 +1442,178 @@ export const en = {
     'The game data you chose did not load, so the newest installed game data is in use.',
   'notice.APP_RESOLUTION_CHANGED':
     'This build’s lines were read with an earlier reading of the data; that reading is kept and rolled values are not settled.',
+  // The assistant panel (ADR-017 Amendment 2), worded as the approved
+  // mockups (2026-11-30).
+  'assistant.open': 'Ask Claude',
+  'assistant.title': 'Claude',
+  'assistant.via': '{model} · {engine}',
+  'assistant.engine.api-key': 'your API key',
+  'assistant.engine.claude-code': 'Claude Code',
+  'assistant.newChat': 'New chat',
+  'assistant.close': 'Close the panel',
+  'assistant.intro':
+    'Ask about this build. Claude reads it through Exiled Studio, checks every number with the app’s calculation, and suggests changes you approve.',
+  'assistant.try': 'Try:',
+  'assistant.example1': 'Why is my energy shield lower than I expected?',
+  'assistant.example2': 'Which support would add the most damage?',
+  'assistant.example3': 'What do the lines with warnings mean?',
+  'assistant.askLabel': 'Ask about this build (Claude sees the {screen})',
+  'assistant.keys': 'Enter to send · Shift+Enter for a new line',
+  'assistant.send': 'Send',
+  'assistant.answering': 'Claude is answering…',
+  'assistant.thinking': 'Claude is thinking…',
+  'assistant.stop': 'Stop',
+  'assistant.chat': 'Chat with Claude',
+  'assistant.you': 'You',
+  'assistant.looked': 'What Claude looked at',
+  'assistant.tool.get_build': 'Read the build',
+  'assistant.tool.list_fields': 'Read the calculated numbers',
+  'assistant.tool.get_breakdown': 'Read a breakdown',
+  'assistant.tool.list_items': 'Listed the items',
+  'assistant.tool.get_item': 'Read an item',
+  'assistant.tool.list_warnings': 'Read the lines with warnings',
+  'assistant.tool.preview_item_edit': 'Previewed an item change',
+  'assistant.tool.request_item_edit': 'Asked you to change an item',
+  'assistant.tool.get_tree': 'Read the passive tree',
+  'assistant.tool.find_tree_nodes': 'Searched the passive tree',
+  'assistant.tool.get_tree_node': 'Read a passive',
+  'assistant.tool.preview_tree_change': 'Previewed a tree change',
+  'assistant.tool.request_tree_change': 'Asked you to change the tree',
+  'assistant.tool.find_gems': 'Searched the gems',
+  'assistant.tool.preview_build_change':
+    'Previewed a skill or configuration change',
+  'assistant.tool.request_build_change':
+    'Asked you to change the skills or configuration',
+  'assistant.tool.get_request': 'Checked a change request',
+  'assistant.tool.get_snapshot_info': 'Checked the game data',
+  'assistant.tool.search_mods': 'Searched the modifiers',
+  'assistant.tool.get_gem': 'Looked up a gem',
+  'assistant.tool.get_unique': 'Looked up a unique',
+  'assistant.tool.get_base': 'Looked up a base item',
+  'assistant.tool.get_passive': 'Looked up a passive',
+  'assistant.tool.resolve_stat': 'Looked up a stat',
+  'assistant.tool.get_price': 'Looked up a price',
+  'assistant.tool.other': 'Used {name}',
+  'assistant.toolFailed': '{what} (it failed)',
+  'assistant.toolCut':
+    '{what} (cut short: {sent} of {total} characters sent to Claude)',
+  'assistant.fallback': '{from} declined; {to} answered instead.',
+  'assistant.refusedTitle': 'Claude declined this request',
+  'assistant.refusedHelp':
+    'Rephrase it, or start a new chat. Nothing in your build changed.',
+  'assistant.end.cut-off':
+    'The answer reached its length limit and was cut off.',
+  'assistant.end.round-limit':
+    'Claude used as many tools as one message allows. Send “go on” to continue.',
+  'assistant.end.context-full':
+    'This chat is longer than Claude can read. Start a new chat.',
+  'assistant.end.cancelled': 'Stopped.',
+  'assistant.errorTitle': 'Claude could not be reached',
+  'assistant.tryAgain': 'Try again',
+  'assistant.kept': 'Your message is kept.',
+  'assistant.wrongKey': 'Wrong key?',
+  'assistant.openSettings': 'Open AI assistant settings',
+  'assistant.cost': 'This answer ≈ {message} · this chat ≈ {chat} (estimates)',
+  'assistant.costPartial': 'Some answers came from a model without a price.',
+  'assistant.warnTitle': 'This chat has cost about {cost}',
+  'assistant.warnHelp':
+    'That is over the {limit} you set. You can keep going; a new chat starts cheaper, because Claude rereads less.',
+  'assistant.changeAmount': 'Change the amount',
+  'assistant.dismiss': 'Keep going',
+  'assistant.off': 'Off',
+  'assistant.offlineTitle': 'Exiled Studio is set never to connect',
+  'assistant.offlineHelp':
+    'In strict offline mode nothing leaves this computer, so Claude cannot answer. Your build and calculations work as always.',
+  'assistant.offlineLink': 'Change the connection setting',
+  'assistant.requests': 'Changes Claude asked for',
+
+  'assistant.consent.title': 'Before you ask Claude',
+  'assistant.consent.intro':
+    'Claude is an AI model made by Anthropic. To answer, it reads your build through Exiled Studio. When you send a message, these go to Anthropic:',
+  'assistant.consent.message':
+    'your message, and the name of the screen you are on;',
+  'assistant.consent.build':
+    'the parts of the build Claude asks to read: items, gems, passives, configuration, and calculated numbers;',
+  'assistant.consent.data': 'game data it looks up (gems, uniques, modifiers).',
+  'assistant.consent.never':
+    'Nothing is sent until you send a message. Claude never changes your build by itself: every change it suggests waits for you to approve it. Your chats are not saved after you close the application.',
+  'assistant.consent.billing':
+    'With your API key, Anthropic bills your account for each message; the panel shows an estimate. With Claude Code, your Claude plan is used.',
+  'assistant.consent.notNow': 'Not now',
+  'assistant.consent.agree': 'I agree, use Claude',
+  'assistant.consent.offAgain':
+    'You can turn Claude off again on the AI connection page, under AI assistant. In strict offline mode it is always off.',
+
+  'assistant.settings.title': 'AI assistant',
+  'assistant.settings.help':
+    'Claude answers questions about your build and suggests changes you approve. It is off until you agree to what it sends.',
+  'assistant.settings.agreedOn': 'You agreed on {date}.',
+  'assistant.settings.engine': 'How Exiled Studio reaches Claude',
+  'assistant.settings.apiKey': 'Your Anthropic API key',
+  'assistant.settings.apiKeyHelp':
+    'Pay for each message on your Anthropic account. Works on its own.',
+  'assistant.settings.claudeCode': 'Claude Code on this computer',
+  'assistant.settings.claudeCodeHelp':
+    'Uses your Claude plan. It runs with no access to your files, shell or the web: only the build and game data. Not available yet.',
+  'assistant.settings.key': 'API key',
+  'assistant.settings.keySaved': 'Key saved',
+  'assistant.settings.keyNone': 'No key saved',
+  'assistant.settings.keyInput': 'Anthropic API key',
+  'assistant.settings.saveKey': 'Save key',
+  'assistant.settings.replace': 'Replace',
+  'assistant.settings.remove': 'Remove',
+  'assistant.settings.keyHelp':
+    'Kept in your system’s credential store, never in a file. Get a key at console.anthropic.com.',
+  'assistant.settings.keyLinux':
+    'On Linux the key is kept until the computer restarts; then enter it again.',
+  'assistant.settings.model': 'Model',
+  'assistant.settings.thinking': 'Thinking',
+  'assistant.settings.effort.quick': 'Quick',
+  'assistant.settings.effort.balanced': 'Balanced',
+  'assistant.settings.effort.thorough': 'Thorough (costs more)',
+  'assistant.settings.model.claude-opus-5-5': 'Claude Opus 5.5 (best answers)',
+  'assistant.settings.model.claude-sonnet-5-5':
+    'Claude Sonnet 5.5 (faster, half the price)',
+  'assistant.settings.model.claude-haiku-5-5': 'Claude Haiku 5.5 (cheapest)',
+  'assistant.settings.prices':
+    'Anthropic’s price per million tokens read and written (a token is about three quarters of a word): Opus $4 and $20, Sonnet $2 and $10, Haiku $0.10 and $0.50.',
+  'assistant.settings.nextChat':
+    'A new model or thinking applies from the next chat.',
+  'assistant.settings.spend': 'Spending',
+  'assistant.settings.warn': 'Warn me when one chat costs more than',
+  'assistant.settings.amount': 'Amount in dollars',
+  'assistant.settings.spendHelp':
+    'A warning only: the panel keeps working. Costs are estimates from Anthropic’s prices; your Anthropic account shows what you paid.',
+  'assistant.settings.turnOff': 'Turn off and forget my agreement',
+  'assistant.settings.turnOn': 'Agree and turn Claude on',
+
+  'error.family.ASSISTANT': 'Claude could not do that.',
+  'error.family.CLAUDE': 'Claude could not be reached.',
+  'error.ASSISTANT_OFFLINE':
+    'Strict offline mode is on: Exiled Studio never connects, so Claude cannot answer.',
+  'error.ASSISTANT_CONSENT': 'Agree to what Claude is sent first.',
+  'error.ASSISTANT_NO_KEY':
+    'Save your Anthropic API key in the AI assistant settings first.',
+  'error.ASSISTANT_ENGINE':
+    'Claude Code is not available yet. Use an API key in the AI assistant settings.',
+  'error.ASSISTANT_BUSY': 'Claude is still answering.',
+  'error.ASSISTANT_MESSAGE': 'A message must have 1 to 20,000 characters.',
+  'error.ASSISTANT_KEY':
+    'That is not an API key, or your system’s credential store did not keep it.',
+  'error.ASSISTANT_SETTINGS': 'Those settings could not be saved.',
+  'error.CLAUDE_AUTH': 'Anthropic refused the API key.',
+  'error.CLAUDE_PERMISSION': 'The API key may not use this model.',
+  'error.CLAUDE_INVALID_REQUEST': 'Anthropic refused the request.',
+  'error.CLAUDE_REQUEST_TOO_LARGE':
+    'The chat is too large to send. Start a new chat.',
+  'error.CLAUDE_RATE_LIMITED':
+    'Too many messages for your Anthropic account right now. Tried 3 times.',
+  'error.CLAUDE_OVERLOADED': 'Anthropic is busy right now. Tried 3 times.',
+  'error.CLAUDE_SERVER': 'Anthropic had an error. Tried 3 times.',
+  'error.CLAUDE_CONNECTION': 'No connection to Anthropic.',
+  'error.CLAUDE_STREAM': 'The answer could not be read.',
+  'error.CLAUDE_TOO_LARGE': 'The answer was larger than Exiled Studio reads.',
+  'error.CLAUDE_CANCELLED': 'Stopped.',
 } as const
 
 export type MessageKey = keyof typeof en

@@ -188,11 +188,23 @@ struct Published {
     calc: Option<(u64, Arc<CalcResult>, Arc<String>)>,
     requests: Vec<api::ChangeRequest>,
     permissions: api::McpPermissions,
+    /// The in-app assistant may request changes ([`App::set_assistant_requests`]).
+    assistant: bool,
     endpoint: Option<(String, String)>,
     recent: Vec<api::RecentEntry>,
     recovery: Vec<api::RecoveryEntry>,
     /// The open build's generation ([`Session::generation`]).
     generation: u64,
+}
+
+/// Whether a request from `origin` is admitted: an MCP client's by the MCP
+/// screen's switch, the assistant's by its own consent (ADR-017
+/// Amendment 2, "Enforcement").
+fn allows(permissions: &api::McpPermissions, assistant: bool, origin: api::RequestOrigin) -> bool {
+    match origin {
+        api::RequestOrigin::Mcp => permissions.requests,
+        api::RequestOrigin::Assistant => assistant,
+    }
 }
 
 type Reply = Sender<Result<api::Outcome, AppError>>;
@@ -214,6 +226,7 @@ enum Msg {
         reply: Sender<Result<api::ChangeRequest, AppError>>,
     },
     Permissions(api::McpPermissions, Sender<()>),
+    Assistant(bool, Sender<()>),
     Endpoint(Option<(String, String)>, Sender<()>),
     /// Install the shipped packs, then load the data, at start
     /// ([`Config::load_in_background`]).
@@ -330,6 +343,7 @@ impl App {
                 requests: false,
                 standing_grant: false,
             },
+            assistant: false,
             endpoint: None,
             recent: Vec::new(),
             recovery: Vec::new(),
@@ -375,6 +389,7 @@ impl App {
                 requests: false,
                 standing_grant: false,
             },
+            assistant: false,
             endpoint: None,
             recent_list: Vec::new(),
             recovery_list: Vec::new(),
@@ -841,12 +856,13 @@ impl App {
     pub fn request_change(
         &self,
         client: &str,
+        origin: api::RequestOrigin,
         edit: api::ItemEdit,
         note: Option<String>,
     ) -> Result<api::ChangeRequest, AppError> {
-        self.admit()?;
+        self.admit(origin)?;
         let (preview, generation) = self.preview_with_generation(&edit)?;
-        let mut request = self.new_request(client, note);
+        let mut request = self.new_request(client, origin, note);
         request.edit = Some(edit);
         request.preview = Some(preview);
         self.submit(request, generation)
@@ -861,20 +877,100 @@ impl App {
     pub fn request_tree_change(
         &self,
         client: &str,
+        origin: api::RequestOrigin,
         change: api::TreeChange,
         note: Option<String>,
     ) -> Result<api::ChangeRequest, AppError> {
-        self.admit()?;
+        self.admit(origin)?;
         let (spec, edit) = crate::tree::change_edit(&change);
         let (preview, generation) = self.preview_tree_edit(spec, 0, Some(edit), Hover::No)?;
-        let mut request = self.new_request(client, note);
+        let mut request = self.new_request(client, origin, note);
         request.tree = Some(change);
         request.tree_preview = Some(preview);
         self.submit(request, generation)
     }
 
+    /// A skill or configuration change's effect ([`api::BuildChange`]),
+    /// calculated on the caller's thread with the latest snapshot, as
+    /// [`App::preview`]: the change runs on a scratch copy of the open
+    /// build, and nothing is committed.
+    ///
+    /// # Errors
+    /// `APP_NO_BUILD`, `APP_NO_DATA`, the change's and calculation's codes.
+    pub fn preview_build_change(
+        &self,
+        change: &api::BuildChange,
+    ) -> Result<api::BuildChangePreview, AppError> {
+        self.preview_build_change_with_generation(change)
+            .map(|(p, _)| p)
+    }
+
+    /// [`App::preview_build_change`], with the build generation it was
+    /// made against.
+    fn preview_build_change_with_generation(
+        &self,
+        change: &api::BuildChange,
+    ) -> Result<(api::BuildChangePreview, u64), AppError> {
+        let (state, data, calc, version, generation) = self.read(|p| {
+            (
+                p.state.clone(),
+                p.data.clone(),
+                p.calc.clone(),
+                p.snapshot.version,
+                p.generation,
+            )
+        });
+        let state = state.ok_or_else(|| AppError::new(Code::NoBuild, "no build is open"))?;
+        let data = data.ok_or_else(|| AppError::new(Code::NoData, "no game data is loaded"))?;
+        let before = calc
+            .as_ref()
+            .filter(|(v, _, _)| *v == version)
+            .map(|(_, r, _)| Arc::clone(r));
+        let shared = &self.shared;
+        let cancel = || shared.latest.load(Ordering::SeqCst) != version;
+        session::preview_build_change(state, data, change, before.as_deref(), &cancel)
+            .map(|p| (p, generation))
+    }
+
+    /// A client asks for a skill or configuration change (ADR-017
+    /// Amendment 2, plan step C1), as [`App::request_change`] asks for an
+    /// item edit.
+    ///
+    /// # Errors
+    /// `APP_REQUESTS_OFF`, `APP_REQUESTS_FULL`, the preview's codes.
+    pub fn request_build_change(
+        &self,
+        client: &str,
+        origin: api::RequestOrigin,
+        change: api::BuildChange,
+        note: Option<String>,
+    ) -> Result<api::ChangeRequest, AppError> {
+        self.admit(origin)?;
+        let (preview, generation) = self.preview_build_change_with_generation(&change)?;
+        let mut request = self.new_request(client, origin, note);
+        request.change = Some(change);
+        request.change_preview = Some(preview);
+        self.submit(request, generation)
+    }
+
+    /// Lets the in-app assistant request changes (its user's consent and
+    /// a running session), or stops it; returns once it applies. The MCP
+    /// screen's switch does not cover the assistant, and the standing
+    /// grant never applies to it (ADR-017 Amendment 2).
+    pub fn set_assistant_requests(&self, on: bool) {
+        let (done, wait) = mpsc::channel();
+        if self.tx.send(Msg::Assistant(on, done)).is_ok() {
+            let _ = wait.recv();
+        }
+    }
+
     /// A pending request with no change yet.
-    fn new_request(&self, client: &str, note: Option<String>) -> api::ChangeRequest {
+    fn new_request(
+        &self,
+        client: &str,
+        origin: api::RequestOrigin,
+        note: Option<String>,
+    ) -> api::ChangeRequest {
         api::ChangeRequest {
             id: self.shared.requests.fetch_add(1, Ordering::Relaxed) + 1,
             client: client.chars().take(64).collect(),
@@ -885,6 +981,9 @@ impl App {
             error: None,
             tree: None,
             tree_preview: None,
+            origin,
+            change: None,
+            change_preview: None,
         }
     }
 
@@ -907,10 +1006,10 @@ impl App {
 
     /// Whether clients may request changes now (checked again on the
     /// writer).
-    fn admit(&self) -> Result<(), AppError> {
+    fn admit(&self, origin: api::RequestOrigin) -> Result<(), AppError> {
         let (allowed, pending) = self.read(|p| {
             (
-                p.permissions.requests,
+                allows(&p.permissions, p.assistant, origin),
                 p.requests
                     .iter()
                     .filter(|r| r.status == api::RequestStatus::Pending)
@@ -1023,6 +1122,8 @@ struct Writer {
     calc: CalcTrack,
     requests: Vec<api::ChangeRequest>,
     permissions: api::McpPermissions,
+    /// The in-app assistant may request changes.
+    assistant: bool,
     endpoint: Option<(String, String)>,
     /// The recent list and recovery snapshots, read when they can change
     /// (not on every publish).
@@ -1130,6 +1231,12 @@ impl Writer {
                     let _ = done.send(());
                     self.emit(None, api::EventKind::McpChanged);
                 }
+                Msg::Assistant(on, done) => {
+                    self.assistant = on;
+                    self.publish();
+                    let _ = done.send(());
+                    self.emit(None, api::EventKind::McpChanged);
+                }
                 Msg::Endpoint(e, done) => {
                     // A start or a stop ends any standing grant.
                     self.permissions.standing_grant = false;
@@ -1195,6 +1302,7 @@ impl Writer {
             calc: self.calc.done.clone(),
             requests: self.requests.clone(),
             permissions: self.permissions.clone(),
+            assistant: self.assistant,
             endpoint: self.endpoint.clone(),
             recent: self.recent_list.clone(),
             recovery: self.recovery_list.clone(),
@@ -1789,14 +1897,18 @@ impl Writer {
             .get(index)
             .cloned()
             .ok_or_else(|| AppError::new(Code::Request, "no such request"))?;
-        match (request.edit, request.tree) {
-            (Some(e), _) => self.session.edit(&e, Some(request.id)),
-            (None, Some(change)) => {
+        match (request.edit, request.tree, request.change) {
+            (Some(e), _, _) => self.session.edit(&e, Some(request.id)),
+            (None, Some(change), _) => {
                 let (spec, edit) = crate::tree::change_edit(&change);
                 let applied = self.session.edit_tree_for(spec, edit, Some(request.id))?;
                 Ok(applied.unwrap_or_else(|| self.session.version()))
             }
-            (None, None) => Err(AppError::new(Code::Request, "the request has no change")),
+            (None, None, Some(change)) => {
+                let applied = self.session.apply_change(&change, Some(request.id))?;
+                Ok(applied.unwrap_or_else(|| self.session.version()))
+            }
+            (None, None, None) => Err(AppError::new(Code::Request, "the request has no change")),
         }
     }
 
@@ -1823,7 +1935,7 @@ impl Writer {
                 "another build was opened meanwhile",
             ));
         }
-        if !self.permissions.requests {
+        if !allows(&self.permissions, self.assistant, request.origin) {
             return Err(AppError::new(
                 Code::RequestsOff,
                 "change requests are off in the application",
@@ -1841,10 +1953,13 @@ impl Writer {
             ));
         }
         let id = request.id;
+        // The standing grant is the MCP screen's, for MCP clients only: the
+        // assistant's requests always wait (ADR-017 Amendment 2).
+        let granted = self.permissions.standing_grant && request.origin == api::RequestOrigin::Mcp;
         self.request_generation.insert(id, generation);
         self.requests.push(request);
         let index = self.requests.len() - 1;
-        if self.permissions.standing_grant {
+        if granted {
             let before = self.session.version();
             let result = self.apply_request(index);
             self.settle(index, &result);

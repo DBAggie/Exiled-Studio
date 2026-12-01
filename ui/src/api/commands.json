@@ -40,5 +40,13 @@
   "check_data_feed",
   "download_data",
   "data_auto_status",
-  "fetch_data"
+  "fetch_data",
+  "assistant_status",
+  "assistant_consent",
+  "assistant_settings",
+  "assistant_set_key",
+  "assistant_clear_key",
+  "assistant_new_chat",
+  "assistant_send",
+  "assistant_cancel"
 ]

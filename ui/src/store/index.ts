@@ -29,6 +29,13 @@ import { historyText } from '../util'
 import { type BuildDashboards, writeBuildDashboards } from '../buildDashboards'
 import { type Kept, keptKey, readKept, writeKept } from '../kept'
 import { importFlow, importActions } from './importFlow'
+import {
+  assistantActions,
+  assistantReducer,
+  followAssistant,
+  loadAssistant,
+} from './assistant'
+import type { AssistantSettings, AssistantStatus } from '../api/types'
 
 export type Screen =
   | 'start'
@@ -275,6 +282,8 @@ export const actions = {
   ...importActions,
 }
 
+export { assistantActions }
+
 export function makeStore(api: LoomApi) {
   return configureStore({
     reducer: {
@@ -282,6 +291,7 @@ export function makeStore(api: LoomApi) {
       ui: ui.reducer,
       lists: lists.reducer,
       importFlow: importFlow.reducer,
+      assistant: assistantReducer,
     },
     middleware: (getDefault) =>
       getDefault({ thunk: { extraArgument: api }, serializableCheck: false }),
@@ -562,6 +572,106 @@ export const fetchData = (): Thunk => async (dispatch, _getState, api) => {
   await dispatch(refresh())
 }
 
+/** The screen's name as the assistant reads it (the application's
+ * words, not the user's). */
+const SCREEN_NAMES: Record<Screen, string> = {
+  start: 'Start',
+  'import-review': 'Import review',
+  dashboard: 'Dashboard',
+  breakdown: 'Breakdown',
+  items: 'Equipment',
+  item: 'Item editor',
+  skills: 'Skills',
+  tree: 'Passive tree',
+  config: 'Configuration',
+  warnings: 'Warnings',
+  ai: 'AI connection',
+  about: 'About',
+}
+
+/** Sends a message to Claude (ADR-017 Amendment 2): before the user has
+ * agreed, the consent dialog opens with the message waiting. */
+export const askClaude =
+  (text: string): Thunk =>
+  async (dispatch, getState, api) => {
+    const state = getState()
+    if (state.assistant.status?.consented !== true) {
+      dispatch(assistantActions.consent(text))
+      return
+    }
+    dispatch(assistantActions.asked(text))
+    try {
+      await api.assistantSend(SCREEN_NAMES[state.ui.screen], text)
+    } catch (e) {
+      const error =
+        e instanceof ApiFailure
+          ? { code: e.code, message: e.message }
+          : { code: codeOf(e), message: '' }
+      dispatch(assistantActions.failedToSend({ error, text }))
+    }
+  }
+
+/** The user answered the consent dialog: agreeing sends the waiting
+ * message. */
+export const answerConsent =
+  (agree: boolean): Thunk =>
+  async (dispatch, getState, api) => {
+    const waiting = getState().assistant.consent
+    dispatch(assistantActions.consent(null))
+    if (!agree) return
+    const status = await api.assistantConsent(true).catch(() => null)
+    if (status === null) return
+    dispatch(assistantActions.status(status))
+    // From the settings there is no message waiting ('').
+    if (waiting !== null && waiting !== '') await dispatch(askClaude(waiting))
+  }
+
+/** A call that answers with the assistant's state; a failure shows. */
+export const assistantCall =
+  (call: (api: LoomApi) => Promise<AssistantStatus>): Thunk<boolean> =>
+  async (dispatch, _getState, api) => {
+    try {
+      dispatch(assistantActions.status(await call(api)))
+      dispatch(actions.error(null))
+      return true
+    } catch (e) {
+      dispatch(actions.error(codeOf(e)))
+      return false
+    }
+  }
+
+/** Starts a new chat. */
+export const newChat = (): Thunk => async (dispatch) => {
+  if (await dispatch(assistantCall((api) => api.assistantNewChat()))) {
+    dispatch(assistantActions.cleared())
+  }
+}
+
+/** Withdraws the consent: Claude is off, and the chat is forgotten. */
+export const turnClaudeOff = (): Thunk => async (dispatch) => {
+  if (await dispatch(assistantCall((api) => api.assistantConsent(false)))) {
+    dispatch(assistantActions.cleared())
+  }
+}
+
+/** Saves the assistant's settings. */
+export const saveAssistantSettings =
+  (settings: AssistantSettings): Thunk<boolean> =>
+  (dispatch) =>
+    dispatch(assistantCall((api) => api.assistantSettings(settings)))
+
+/** Reads the assistant's state again (the panel and its settings, when
+ * they open). */
+export const refreshAssistant =
+  (): Thunk => async (dispatch, _getState, api) => {
+    await loadAssistant(dispatch, api)
+  }
+
+/** Stops the answer being written. */
+export const stopClaude = (): Thunk => async (_dispatch, _getState, api) => {
+  await api.assistantCancel().catch(() => undefined)
+}
+
 /** Installs the offered update (the user approved it); the application
  * restarts when it is done. */
 export const installUpdate = (): Thunk => async (dispatch, _getState, api) => {
@@ -613,8 +723,13 @@ export async function startSync(store: Store, api: LoomApi) {
     store.dispatch(actions.dataAuto(status))
     if (status.state === 'done') void store.dispatch(refresh())
   })
+  // The assistant's answers; its change requests are the lists'.
+  const stopAssistant = await followAssistant(store.dispatch, api, () => {
+    void store.dispatch(refreshLists())
+  })
   await store.dispatch(refresh())
   await store.dispatch(refreshLists())
+  await loadAssistant(store.dispatch, api)
   const updates = await api.updateStatus().catch(() => null)
   if (updates !== null) store.dispatch(actions.updates(updates))
   const dataAuto = await api.dataAutoStatus().catch(() => null)
@@ -628,5 +743,6 @@ export async function startSync(store: Store, api: LoomApi) {
     stopDrop()
     stopUpdates()
     stopData()
+    stopAssistant()
   }
 }

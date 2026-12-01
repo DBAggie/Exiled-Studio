@@ -33,7 +33,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 
-use loom_app::App;
+use loom_app::{App, api};
 use serde_json::{Value, json};
 
 pub use http::{DEADLINE, MAX_BODY};
@@ -347,7 +347,7 @@ impl Conn {
                 let name = params["name"].as_str().unwrap_or_default();
                 let args = params.get("arguments").cloned().unwrap_or(Value::Null);
                 let client = self.client.lock().map(|c| c.clone()).unwrap_or_default();
-                match tools::call(&self.app, &client, name, &args) {
+                match tools::call(&self.app, &client, api::RequestOrigin::Mcp, name, &args) {
                     Ok(value) => Ok(json!({
                         "content": [{"type": "text", "text": value.to_string()}],
                         "structuredContent": value,

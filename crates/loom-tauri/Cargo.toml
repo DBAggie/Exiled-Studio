@@ -11,7 +11,7 @@ publish.workspace = true
 [features]
 # The end-to-end test picker (Phase 4 plan, decision 14 d): fixed files
 # instead of native dialogs. Never in a release build.
-e2e = []
+e2e = ["loom-integrations/e2e"]
 
 [dependencies]
 loom-app.workspace = true
