@@ -39,7 +39,8 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
     - G1 391 to 70, G2 138 to 47, active gems with nothing left 108 to 157.
     - The allowlist went from 15,734 to 15,321 entries.
     - Data-parity is at 0 uncategorized; public and corpus calc-parity at 0 unexpected, with public `Complete` unchanged (63,393).
-  - [ ] Batch 2: the golem variants (11), each a `Buff` setting its golem condition.
+  - [x] Batch 2 (2026-12-01): the 10 golem variants, each a `Buff` setting its golem condition (their minions checked as the golems' are); G1 70 to 60, G2 47 to 37; 0 unexpected; allowlist 15,321 to 15,301.
+  - [ ] Batch 3: rage and luck from a gem's buff (Chain Hook and its variant, Cleave of Rage: `CanGainRage`; Vaal Arc: `CanBeLucky`). A gem buff must set `poe1::stacks`' `CanGain`; a design step.
   - [ ] Then the links (5), the mine auras and Vaal impurities (8), the rage-condition skills (4), the one-off buffs (about 20), and the 13 held back.
     - The 13: Cold Snap, Vaal Cold Snap, Glacial Hammer, Vaal Glacial Hammer, Shock Nova, Crackling Lance of Disintegration, Lightning Tendrils of Eccentricity, Wintertide Brand, and Siphoning Trap of Pressure (their chill or shock); Snipe's support part, Dark Ritual and its variant, and Intuitive Link's support part (they trigger skills).
 - [ ] F2: W1, the no-slice rows outside the chosen outputs.

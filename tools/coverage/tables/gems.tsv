@@ -429,21 +429,21 @@ Stormbind	Stormbind	active		G3 skill data ; G4 own stats (6)	partial	partial		ba
 Stormbind of Teleportation	StormbindAltX	active		G3 skill data ; G4 own stats (6)	partial	partial		base_movement_velocity_+%,base_skill_show_average_damage_instead_of_dps,rune_paint_area_of_effect_+%_final_per_rune_level,rune_paint_damage_+%_final_per_rune_level,rune_paint_mana_spend_per_rune_upgrade,rune_paint_max_rune_level
 Stormblast Mine	StormblastMine	active		G1 non-main kind ; G4 own stats (3)	partial	partial		base_mine_detonation_time_ms,base_mine_duration,lightning_explosion_mine_aura_damage_taken_+%
 Summon Carrion Golem	SummonCarrionGolem	active		G4 own stats (4)	unsupported	unsupported		bone_golem_damage_+%_final_per_non_golem_minion_nearby,bone_golem_damage_per_non_golem_minion_nearby_maximum_%,bone_golem_grants_minion_maximum_added_physical_damage,bone_golem_grants_minion_minimum_added_physical_damage
-Summon Carrion Golem of Hordes	SummonCarrionGolemAltX	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Summon Carrion Golem of Scavenging	SummonCarrionGolemAltY	active		G1 non-main kind ; G2 main path ; G4 own stats (2)	unsupported	unsupported		bone_golem_damage_+%_final_per_non_golem_minion_nearby,bone_golem_damage_per_non_golem_minion_nearby_maximum_%
+Summon Carrion Golem of Hordes	SummonCarrionGolemAltX	active		none	unsupported	unsupported		
+Summon Carrion Golem of Scavenging	SummonCarrionGolemAltY	active		G4 own stats (2)	unsupported	unsupported		bone_golem_damage_+%_final_per_non_golem_minion_nearby,bone_golem_damage_per_non_golem_minion_nearby_maximum_%
 Summon Chaos Golem	SummonChaosGolem	active		none	unsupported	unsupported		
-Summon Chaos Golem of Hordes	SummonChaosGolemAltX	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Summon Chaos Golem of the Maelström	SummonChaosGolemAltY	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Summon Chaos Golem of Hordes	SummonChaosGolemAltX	active		none	unsupported	unsupported		
+Summon Chaos Golem of the Maelström	SummonChaosGolemAltY	active		none	unsupported	unsupported		
 Summon Flame Golem	SummonFlameGolem	active		none	unsupported	unsupported		
-Summon Flame Golem of Hordes	SummonFlameGolemAltX	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Summon Flame Golem of the Meteor	SummonFlameGolemAltY	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Summon Flame Golem of Hordes	SummonFlameGolemAltX	active		none	unsupported	unsupported		
+Summon Flame Golem of the Meteor	SummonFlameGolemAltY	active		none	unsupported	unsupported		
 Summon Holy Relic	SummonHolyRelic	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
 Summon Holy Relic of Conviction	SummonHolyRelicAltX	active		none	unsupported	unsupported		
 Summon Ice Golem	SummonIceGolem	active		none	unsupported	unsupported		
-Summon Ice Golem of Hordes	SummonIceGolemAltX	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Summon Ice Golem of Shattering	SummonIceGolemAltY	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Summon Ice Golem of Hordes	SummonIceGolemAltX	active		none	unsupported	unsupported		
+Summon Ice Golem of Shattering	SummonIceGolemAltY	active		none	unsupported	unsupported		
 Summon Lightning Golem	SummonLightningGolem	active		none	unsupported	unsupported		
-Summon Lightning Golem of Hordes	SummonLightningGolemAltX	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Summon Lightning Golem of Hordes	SummonLightningGolemAltX	active		none	unsupported	unsupported		
 Summon Raging Spirit	SummonRagingSpirit	active		none	unsupported	unsupported		
 Summon Raging Spirit of Enormity	SummonRagingSpiritAltX	active		G4 own stats (1)	unsupported	unsupported		minion_always_crit
 Summon Reaper	SummonReaper	active		G1 non-main kind ; G2 main path ; G4 own stats (3) ; G5 minion-modifier	unsupported	unsupported		active_skill_minion_bleeding_damage_+%_final,active_skill_non_reaper_minion_damage_+%_final,active_skill_non_reaper_minion_maximum_life_+%_final
@@ -454,7 +454,7 @@ Summon Skeletons of Archers	SummonSkeletonsAltX	active		none	unsupported	unsuppo
 Summon Skeletons of Mages	SummonSkeletonsAltY	active		none	unsupported	unsupported		
 Summon Skitterbots	SummonSkitterbots	active		none	unsupported	unsupported		
 Summon Stone Golem	SummonStoneGolem	active		none	unsupported	unsupported		
-Summon Stone Golem of Hordes	SummonStoneGolemAltX	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
+Summon Stone Golem of Hordes	SummonStoneGolemAltX	active		none	unsupported	unsupported		
 Summon Stone Golem of Safeguarding	SummonStoneGolemAltY	active		none	unsupported	unsupported		
 Sunder	Sunder	active	Two Hand Axe	G3 skill data ; G4 own stats (4)	partial	partial		shockwave_slam_explosion_damage_+%_final,sunder_wave_delay_+%,sunder_wave_max_steps,sunder_wave_radius_+_per_step
 Sunder of Earthbreaking	SunderAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (3)	partial	partial		shockwave_slam_explosion_damage_+%_final,sunder_wave_delay_+%,sunder_wave_max_steps

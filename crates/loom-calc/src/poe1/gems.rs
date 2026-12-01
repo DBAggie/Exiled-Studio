@@ -2924,6 +2924,26 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1: Summon Carrion Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonCarrionGolemAltX",
+        Kind::Buff {
+            name: "Summon Carrion Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
+    // Full coverage F1: Summon Carrion Golem of Scavenging; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonCarrionGolemAltY",
+        Kind::Buff {
+            name: "Summon Carrion Golem of Scavenging",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
     (
         "SummonChaosGolem",
         Kind::Buff {
@@ -2948,6 +2968,26 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1: Summon Chaos Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonChaosGolemAltX",
+        Kind::Buff {
+            name: "Summon Chaos Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
+    // Full coverage F1: Summon Chaos Golem of the Maelstrom; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonChaosGolemAltY",
+        Kind::Buff {
+            name: "Summon Chaos Golem of the Maelstrom",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
     (
         "SummonFlameGolem",
         Kind::Buff {
@@ -2964,6 +3004,26 @@ pub const SKILLS: &[(&str, Kind)] = &[
                     BuffStat::Rows(&[(Quantity::Damage, Op::Increased, 1.0, NONE, NONE)]),
                 ),
             ],
+        },
+    ),
+    // Full coverage F1: Summon Flame Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonFlameGolemAltX",
+        Kind::Buff {
+            name: "Summon Flame Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
+    // Full coverage F1: Summon Flame Golem of the Meteor; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonFlameGolemAltY",
+        Kind::Buff {
+            name: "Summon Flame Golem of the Meteor",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
         },
     ),
     ("SummonHolyRelicAltX", Kind::Inert),
@@ -2983,6 +3043,26 @@ pub const SKILLS: &[(&str, Kind)] = &[
                     BuffStat::Rows(&[(Quantity::CritChance, Op::Increased, 1.0, NONE, NONE)]),
                 ),
             ],
+        },
+    ),
+    // Full coverage F1: Summon Ice Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonIceGolemAltX",
+        Kind::Buff {
+            name: "Summon Ice Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
+    // Full coverage F1: Summon Ice Golem of Shattering; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonIceGolemAltY",
+        Kind::Buff {
+            name: "Summon Ice Golem of Shattering",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
         },
     ),
     (
@@ -3007,6 +3087,16 @@ pub const SKILLS: &[(&str, Kind)] = &[
                     )]),
                 ),
             ],
+        },
+    ),
+    // Full coverage F1: Summon Lightning Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonLightningGolemAltX",
+        Kind::Buff {
+            name: "Summon Lightning Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
         },
     ),
     ("SummonRagingSpirit", Kind::Inert),
@@ -3073,6 +3163,16 @@ pub const SKILLS: &[(&str, Kind)] = &[
                     ]),
                 ),
             ],
+        },
+    ),
+    // Full coverage F1: Summon Stone Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonStoneGolemAltX",
+        Kind::Buff {
+            name: "Summon Stone Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
         },
     ),
     // Summon Stone Golem of Safeguarding: its golem takes part of your

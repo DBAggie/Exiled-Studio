@@ -546,3 +546,8 @@ Plan: `dev/active/full-coverage/`, step F1. Before this batch, a gem that was no
 - **Public calc-parity:** 0 unexpected on the 3.30 evidence bundle; `Complete` unchanged at 63,393, two `unmodelled-gem` reasons gone.
 - **Corpus:** 0 unexpected.
 - **Probes:** G1 391 to 70. G2 (gems that cannot be the main skill) 138 to 47: many Vaal gems failed only because their second effect had no kind. Active gems with nothing left went from 108 to 157. The allowlist went from 15,734 to 15,321 entries.
+
+**Batch 2 (2026-12-01): the golem variants.** The ten "of Hordes" and other variants of the Carrion, Chaos, Flame, Ice, Lightning, and Stone Golems have one global mod in PoB v2.69.0: the golem condition (`Condition:HaveFireGolem` and kin). Each is a `Kind::Buff` with `GOLEM_CONDITION` alone, as Summon Stone Golem of Safeguarding was. Their minion types are allowed as the golems' are (`minion_skill_globals.py`: none of their minions' skills has a `GlobalEffect` mod).
+- Data-parity: 0 uncategorized.
+- Public and corpus: 0 unexpected, `Complete` unchanged.
+- Probes: G1 70 to 60, G2 47 to 37; the allowlist 15,321 to 15,301 entries.

@@ -324,6 +324,28 @@ const ALLOWED_TYPES: &[(&str, &str)] = &[
     ("KineticRainKineticInstability", "Triggered"),
     ("ThunderstormMiniTornados", "Triggered"),
     ("TriggeredHeavensScourge", "Triggered"),
+    // Full coverage F1, batch 2: the golem variants, as the golems above
+    // (their minions' skills have no `GlobalEffect` mod).
+    ("SummonCarrionGolemAltX", "CreatesMinion"),
+    ("SummonCarrionGolemAltX", "Minion"),
+    ("SummonCarrionGolemAltY", "CreatesMinion"),
+    ("SummonCarrionGolemAltY", "Minion"),
+    ("SummonChaosGolemAltX", "CreatesMinion"),
+    ("SummonChaosGolemAltX", "Minion"),
+    ("SummonChaosGolemAltY", "CreatesMinion"),
+    ("SummonChaosGolemAltY", "Minion"),
+    ("SummonFlameGolemAltX", "CreatesMinion"),
+    ("SummonFlameGolemAltX", "Minion"),
+    ("SummonFlameGolemAltY", "CreatesMinion"),
+    ("SummonFlameGolemAltY", "Minion"),
+    ("SummonIceGolemAltX", "CreatesMinion"),
+    ("SummonIceGolemAltX", "Minion"),
+    ("SummonIceGolemAltY", "CreatesMinion"),
+    ("SummonIceGolemAltY", "Minion"),
+    ("SummonLightningGolemAltX", "CreatesMinion"),
+    ("SummonLightningGolemAltX", "Minion"),
+    ("SummonStoneGolemAltX", "CreatesMinion"),
+    ("SummonStoneGolemAltX", "Minion"),
 ];
 
 /// Active skills whose minions the engine knows (their skills give the
@@ -377,6 +399,17 @@ const ALLOWED_MINIONS: &[&str] = &[
     "MirrorArrowAltX",
     "MirrorArrowAltY",
     "VaalAnimateWeapon",
+    // Full coverage F1, batch 2: the golem variants (same check).
+    "SummonCarrionGolemAltX",
+    "SummonCarrionGolemAltY",
+    "SummonChaosGolemAltX",
+    "SummonChaosGolemAltY",
+    "SummonFlameGolemAltX",
+    "SummonFlameGolemAltY",
+    "SummonIceGolemAltX",
+    "SummonIceGolemAltY",
+    "SummonLightningGolemAltX",
+    "SummonStoneGolemAltX",
 ];
 
 /// A skill's buff identities besides its kind's, with why: Flesh and

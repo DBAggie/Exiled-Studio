@@ -1233,18 +1233,9 @@ gem	SummonCarrionGolem	unmapped-stat | bone_golem_damage_+%_final_per_non_golem_
 gem	SummonCarrionGolem	unmapped-stat | bone_golem_damage_per_non_golem_minion_nearby_maximum_%	W5 skill-data	F7	
 gem	SummonCarrionGolem	unmapped-stat | bone_golem_grants_minion_maximum_added_physical_damage	W5 skill-data	F7	
 gem	SummonCarrionGolem	unmapped-stat | bone_golem_grants_minion_minimum_added_physical_damage	W5 skill-data	F7	
-gem	SummonCarrionGolemAltX	unmodelled-gem | {}		F8	
 gem	SummonCarrionGolemAltY	unmapped-stat | bone_golem_damage_+%_final_per_non_golem_minion_nearby	W5 skill-data	F7	
 gem	SummonCarrionGolemAltY	unmapped-stat | bone_golem_damage_per_non_golem_minion_nearby_maximum_%	W5 skill-data	F7	
-gem	SummonCarrionGolemAltY	unmodelled-gem | {}		F8	
-gem	SummonChaosGolemAltX	unmodelled-gem | {}		F8	
-gem	SummonChaosGolemAltY	unmodelled-gem | {}		F8	
-gem	SummonFlameGolemAltX	unmodelled-gem | {}		F8	
-gem	SummonFlameGolemAltY	unmodelled-gem | {}		F8	
 gem	SummonHolyRelic	unmodelled-gem | {}		F8	
-gem	SummonIceGolemAltX	unmodelled-gem | {}		F8	
-gem	SummonIceGolemAltY	unmodelled-gem | {}		F8	
-gem	SummonLightningGolemAltX	unmodelled-gem | {}		F8	
 gem	SummonRagingSpiritAltX	unmapped-stat | minion_always_crit	W5 skill-data	F7	
 gem	SummonReaper	unmapped-stat | active_skill_minion_bleeding_damage_+%_final	W5 skill-data	F7	
 gem	SummonReaper	unmapped-stat | active_skill_non_reaper_minion_damage_+%_final	W5 skill-data	F7	
@@ -1260,7 +1251,6 @@ gem	SummonReaperAltY	unmapped-stat | active_skill_non_reaper_minion_damage_+%_fi
 gem	SummonReaperAltY	unmapped-stat | active_skill_non_reaper_minion_maximum_life_+%_final	W5 skill-data	F7	
 gem	SummonReaperAltY	unmodelled-gem | {}		F8	
 gem	SummonReaperAltY	unmodelled-skill | minion-modifier		F7	
-gem	SummonStoneGolemAltX	unmodelled-gem | {}		F8	
 gem	Sunder	unmapped-stat | shockwave_slam_explosion_damage_+%_final	W5 skill-data	F7	
 gem	Sunder	unmapped-stat | sunder_wave_delay_+%	W5 skill-data	F7	
 gem	Sunder	unmapped-stat | sunder_wave_max_steps	W5 skill-data	F7	
@@ -1545,20 +1535,10 @@ gem-other-nofull	Snipe	unmodelled-gem | {}		F1
 gem-other-nofull	SoulLink	unmodelled-gem | {}		F1	
 gem-other-nofull	SpiritOffering	unmodelled-gem | {}		F1	
 gem-other-nofull	StormblastMine	unmodelled-gem | {}		F1	
-gem-other-nofull	SummonCarrionGolemAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SummonCarrionGolemAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	SummonChaosGolemAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SummonChaosGolemAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	SummonFlameGolemAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SummonFlameGolemAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonHolyRelic	unmodelled-gem | {}		F1	
-gem-other-nofull	SummonIceGolemAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SummonIceGolemAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	SummonLightningGolemAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonReaper	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonReaperAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonReaperAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	SummonStoneGolemAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	TemporalRift	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalArc	unmodelled-gem | {}		F1	
 gem-other-nofull	VaalArcticArmour	unmodelled-gem | {}		F1	
