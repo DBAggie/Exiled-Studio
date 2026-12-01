@@ -14,7 +14,7 @@ Arc	Arc	active		none	complete	complete
 Arc of Surging	ArcAltX	active		G4 own stats (2)	partial	partial		active_skill_beam_splits_instead_of_chaining,projectile_number_to_split
 Arc of Oscillating	ArcAltY	active		none	complete	complete		
 Arcane Cloak	ArcaneCloak	active		G1 non-main kind ; G2 main path	unsupported	unsupported		
-Arcane Link	ArcaneLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
+Arcane Link	ArcaneLink	active		G5 cost-resource	unsupported	unsupported		
 Arctic Armour	ArcticArmour	active		none	unsupported	unsupported		
 Armageddon Brand	ArmageddonBrand	active		G5 full-dps-skill	unsupported	unsupported		
 Armageddon Brand of Volatility	ArmageddonBrandAltX	active		G5 full-dps-skill	unsupported	unsupported		
@@ -114,7 +114,7 @@ Decoy Totem	DecoyTotem	active		none	unsupported	unsupported
 Defiance Banner	DefianceBanner	active		none	unsupported	unsupported		
 Desecrate	Desecrate	active		G4 own stats (3)	unsupported	unsupported	partial	desecrate_corpse_level,desecrate_number_of_corpses_to_create,pact_of_ghorr_can_modify_damage_over_time_of_skill
 Despair	Despair	active		none	unsupported	unsupported		
-Destructive Link	DestructiveLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
+Destructive Link	DestructiveLink	active		G5 cost-resource	unsupported	unsupported		
 Determination	Determination	active		none	unsupported	unsupported		
 Detonate Dead	DetonateDead	active		G3 skill data ; G4 own stats (1)	partial	partial		corpse_explosion_monster_life_permillage_fire
 Detonate Dead of Scavenging	DetonateDeadAltX	active		G3 skill data ; G4 own stats (1)	partial	partial		corpse_explosion_monster_life_permillage_fire
@@ -176,7 +176,7 @@ Firestorm of Meteors	FirestormAltX	active		none	complete	complete
 Firestorm of Pelting	FirestormAltY	active		G4 own stats (2)	partial	partial		base_skill_show_average_damage_instead_of_dps,fire_storm_fireball_delay_ms
 Flame Dash	FlameDash	active		G3 skill data	partial	partial	unsupported	
 Flame Dash of Return	FlameDashAltY	active		G3 skill data	partial	partial	unsupported	
-Flame Link	FlameLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
+Flame Link	FlameLink	active		G5 cost-resource	unsupported	unsupported		
 Flame Surge	FlameSurge	active		G3 skill data ; G4 own stats (4)	partial	partial		active_skill_base_area_length_+,flame_surge_ignite_damage_as_burning_ground_damage_%,flame_whip_damage_+%_final_vs_burning_enemies,never_ignite
 Flame Surge of Combusting	FlameSurgeAltX	active		G4 own stats (2)	partial	partial		active_skill_base_area_length_+,flame_surge_burning_ground_on_ignite_damage_%
 Flame Wall	FlameWall	active		G3 skill data ; G4 own stats (6)	unsupported	unsupported	partial	firewall_attached_projectile_effect_mtx,flame_wall_maximum_added_fire_damage,flame_wall_minimum_added_fire_damage,number_of_allowed_firewalls,secondary_base_fire_damage_to_deal_per_minute,wall_maximum_length
@@ -327,7 +327,7 @@ Power Siphon	PowerSiphon	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 
 Power Siphon of the Archmage	PowerSiphonAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
 Precision	Precision	active		none	unsupported	unsupported		
 Pride	Pride	active		none	unsupported	unsupported		
-Protective Link	ProtectiveLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
+Protective Link	ProtectiveLink	active		G5 cost-resource	unsupported	unsupported		
 Puncture	Puncture	active	Bow	G3 skill data ; G4 own stats (1) ; G5 ailment-skill-data	partial	partial		bleed_duration_is_skill_duration
 Puncture of Shanking	PunctureAltX	active	One Hand Sword	G3 skill data ; G4 own stats (1) ; G5 ailment-skill-data	partial	partial		bleed_duration_is_skill_duration
 Punishment	Punishment	active		none	unsupported	unsupported		
@@ -393,7 +393,7 @@ Smoke Mine	SmokeMine	active		none	unsupported	unsupported
 Snipe	Snipe	active	Bow	G3 skill data ; G4 own stats (6)	partial	partial		is_snipe_default_projectile,is_snipe_default_projectile_2,override_turn_duration_ms,snipe_max_stacks,snipe_triggered_skill_ailment_damage_+%_final_per_stage,snipe_triggered_skill_hit_damage_+%_final_per_stage
 Sniper's Mark	SnipersMark	active		none	unsupported	unsupported		
 Somatic Shell	SomaticShell	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Soul Link	SoulLink	active		G1 non-main kind ; G2 main path ; G5 cost-resource	unsupported	unsupported		
+Soul Link	SoulLink	active		G5 cost-resource	unsupported	unsupported		
 Soulrend	Soulrend	active		none	complete	complete	complete	
 Soulrend of Reaping	SoulrendAltX	active		none	complete	complete		
 Soulrend of the Spiral	SoulrendAltY	active		G4 own stats (1)	partial	partial	partial	base_number_of_projectiles_in_spiral_nova

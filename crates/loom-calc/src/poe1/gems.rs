@@ -203,6 +203,10 @@ pub enum EffectType {
     /// A guard (`buff.type == "Guard"`, P6-9e): a buff in PoB's guard slots
     /// (module docs).
     Guard,
+    /// A link (`buff.type == "Link"`, full coverage F1): PoB applies it to a
+    /// linked minion (the config's `linkedToMinion`) or party member, never
+    /// to you (`CalcPerform.lua` 2806 to 2840).
+    Link,
 }
 
 impl EffectType {
@@ -213,6 +217,7 @@ impl EffectType {
             Self::Aura => "Aura",
             Self::Buff => "Buff",
             Self::Guard => "Guard",
+            Self::Link => "Link",
         }
     }
 }
@@ -607,6 +612,38 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("Arc", Kind::Inert),
     ("ArcAltX", Kind::Inert),
     ("ArcAltY", Kind::Inert),
+    // Full coverage F1, batch 6: a link (PoB v2.69.0, \`Link\`): nothing on you;
+    // with "Linked To Minion?" its buff goes to the minion, a reason.
+    (
+        "ArcaneLink",
+        Kind::Buff {
+            name: "Arcane Link",
+            effect: EffectType::Link,
+            stats: &[
+                (
+                    "arcane_link_added_lightning_damage_from_mana_%",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "arcane_link_maximum_lightning_damage",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "arcane_link_minimum_lightning_damage",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+            ],
+        },
+    ),
     (
         "ArcticArmour",
         Kind::Buff {
@@ -1226,6 +1263,38 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1, batch 6: a link (PoB v2.69.0, \`Link\`): nothing on you;
+    // with "Linked To Minion?" its buff goes to the minion, a reason.
+    (
+        "DestructiveLink",
+        Kind::Buff {
+            name: "Destructive Link",
+            effect: EffectType::Link,
+            stats: &[
+                (
+                    "critical_link_grants_accuracy_rating_+%",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "critical_link_grants_base_critical_strike_multiplier_+",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "display_critical_link_overrides_main_hand_critical_strike_chance",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+            ],
+        },
+    ),
     (
         "Determination",
         Kind::Buff {
@@ -1440,6 +1509,38 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // read by the main skill's ignite. Its more damage against burning
     // enemies is its own hit.
     ("FlameDashAltY", Kind::Inert),
+    // Full coverage F1, batch 6: a link (PoB v2.69.0, \`Link\`): nothing on you;
+    // with "Linked To Minion?" its buff goes to the minion, a reason.
+    (
+        "FlameLink",
+        Kind::Buff {
+            name: "Flame Link",
+            effect: EffectType::Link,
+            stats: &[
+                (
+                    "flame_link_added_fire_damage_from_life_%",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "flame_link_maximum_fire_damage",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "flame_link_minimum_fire_damage",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+            ],
+        },
+    ),
     (
         "FlameSurge",
         Kind::Buff {
@@ -2512,6 +2613,31 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // P6-11fr: Primal Aegis (an item's triggered spell): no stat map in PoB
     // (its aegis is the granting modifier's).
     ("PrimalAegis", Kind::Inert),
+    // Full coverage F1, batch 6: a link (PoB v2.69.0, \`Link\`): nothing on you;
+    // with "Linked To Minion?" its buff goes to the minion, a reason.
+    (
+        "ProtectiveLink",
+        Kind::Buff {
+            name: "Protective Link",
+            effect: EffectType::Link,
+            stats: &[
+                (
+                    "bulwark_link_grants_recover_X_life_on_block",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "display_bulwark_link_overrides_attack_block_and_maximum_attack_block",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+            ],
+        },
+    ),
     // Punishment (P6-9e): the enemy's damage taken while it is on low life
     // (PoB's `Condition` `LowLife` on the enemy, from the config).
     ("Puncture", Kind::Inert),
@@ -3079,6 +3205,38 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // Open items S3, part 5: the lightning spell of Mjolner's fixture
     // (PoB's export: no global effect).
     ("SomaticShell", Kind::Inert),
+    // Full coverage F1, batch 6: a link (PoB v2.69.0, \`Link\`): nothing on you;
+    // with "Linked To Minion?" its buff goes to the minion, a reason.
+    (
+        "SoulLink",
+        Kind::Buff {
+            name: "Soul Link",
+            effect: EffectType::Link,
+            stats: &[
+                (
+                    "soul_link_grants_damage_taken_+%_final",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "soul_link_grants_mana_regeneration_+%",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "soul_link_grants_take_%_of_hit_damage_from_soul_link_source_energy_shield_before_you",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+            ],
+        },
+    ),
     ("Soulrend", Kind::Inert),
     ("SoulrendAltX", Kind::Inert),
     ("SoulrendAltY", Kind::Inert),
@@ -4930,12 +5088,17 @@ pub const SIGIL_OF_POWER_STAGES_INPUT: &str = "sigilOfPowerStages";
 /// gem's constant).
 const SIGIL_OF_POWER_MAX_STAGES: u32 = 4;
 
+/// The config's "Linked To Minion?" (`ConfigOptions.lua` 533): a link's buff
+/// goes to your minion, which the engine does not model (full coverage F1).
+pub const LINKED_TO_MINION_INPUT: &str = "linkedToMinion";
+
 /// The config inputs this module reads.
 #[must_use]
 pub fn is_input(name: &str) -> bool {
     [
         WRATH_INPUT,
         "flameWallAddedDamage",
+        LINKED_TO_MINION_INPUT,
         // Full coverage F1, batch 4: Bladestorm's sandstorm.
         "bladestormInSandstorm",
         STANCE_INPUT,

@@ -246,7 +246,6 @@ config	innervateInnervation	unmodelled-config | innervateInnervation	C1 conditio
 config	inventionMineTrapPlacedDuration	unmodelled-config | inventionMineTrapPlacedDuration	C1 condition-only	F3	
 config	lifeRegenMode	unmodelled-config | lifeRegenMode	C1 condition-only	F3	
 config	linkedSourceRate	unmodelled-config | linkedSourceRate	C2 effect	F10	
-config	linkedToMinion	unmodelled-config | linkedToMinion	C1 condition-only	F3	
 config	manabondMissingUnreservedManaPercentage	unmodelled-config | manabondMissingUnreservedManaPercentage	C2 effect	F10	
 config	maniaDebuffsCount	unmodelled-config | maniaDebuffsCount	C2 effect	F10	
 config	minionBuffOnslaught	unmodelled-config | minionBuffOnslaught	C2 effect	F10	
@@ -385,7 +384,6 @@ gem	AlchemistsMark	unmodelled-gem | {}		F8
 gem	ArcAltX	unmapped-stat | active_skill_beam_splits_instead_of_chaining	W5 skill-data	F7	
 gem	ArcAltX	unmapped-stat | projectile_number_to_split	W5 skill-data	F7	
 gem	ArcaneCloak	unmodelled-gem | {}		F8	
-gem	ArcaneLink	unmodelled-gem | {}		F8	
 gem	ArcaneLink	unmodelled-skill | cost-resource		F7	
 gem	ArmageddonBrand	unmodelled-skill | full-dps-skill		F7	
 gem	ArmageddonBrandAltX	unmodelled-skill | full-dps-skill		F7	
@@ -575,7 +573,6 @@ gem	DarkPactAltX	unmodelled-skill | pob-skill-data		F7
 gem	Desecrate	unmapped-stat | desecrate_corpse_level	W5 skill-data	F7	
 gem	Desecrate	unmapped-stat | desecrate_number_of_corpses_to_create	W5 skill-data	F7	
 gem	Desecrate	unmapped-stat | pact_of_ghorr_can_modify_damage_over_time_of_skill	W5 skill-data	F7	
-gem	DestructiveLink	unmodelled-gem | {}		F8	
 gem	DestructiveLink	unmodelled-skill | cost-resource		F7	
 gem	DetonateDead	unmapped-stat | corpse_explosion_monster_life_permillage_fire	W5 skill-data	F7	
 gem	DetonateDead	unmodelled-skill | pob-skill-data		F7	
@@ -704,7 +701,6 @@ gem	FirestormAltY	unmapped-stat | base_skill_show_average_damage_instead_of_dps	
 gem	FirestormAltY	unmapped-stat | fire_storm_fireball_delay_ms	W5 skill-data	F7	
 gem	FlameDash	unmodelled-skill | pob-skill-data		F7	
 gem	FlameDashAltY	unmodelled-skill | pob-skill-data		F7	
-gem	FlameLink	unmodelled-gem | {}		F8	
 gem	FlameLink	unmodelled-skill | cost-resource		F7	
 gem	FlameSurge	unmapped-stat | active_skill_base_area_length_+	W5 skill-data	F7	
 gem	FlameSurge	unmapped-stat | flame_surge_ignite_damage_as_burning_ground_damage_%	W5 skill-data	F7	
@@ -1031,7 +1027,6 @@ gem	PowerSiphon	unmodelled-skill | full-dps-skill		F7
 gem	PowerSiphonAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
 gem	PowerSiphonAltX	unmodelled-item | ambiguous-base		F11	
 gem	PowerSiphonAltX	unmodelled-skill | full-dps-skill		F7	
-gem	ProtectiveLink	unmodelled-gem | {}		F8	
 gem	ProtectiveLink	unmodelled-skill | cost-resource		F7	
 gem	Puncture	unmapped-stat | bleed_duration_is_skill_duration	W5 skill-data	F7	
 gem	Puncture	unmodelled-skill | ailment-skill-data		F7	
@@ -1157,7 +1152,6 @@ gem	Snipe	unmodelled-skill | pob-skill-data		F7
 gem	SomaticShell	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
 gem	SomaticShell	unmodelled-item | ambiguous-base		F11	
 gem	SomaticShell	unmodelled-skill | full-dps-skill		F7	
-gem	SoulLink	unmodelled-gem | {}		F8	
 gem	SoulLink	unmodelled-skill | cost-resource		F7	
 gem	SoulrendAltY	unmapped-stat | base_number_of_projectiles_in_spiral_nova	W5 skill-data	F7	
 gem	SparkAltX	unmodelled-skill | pob-skill-data		F7	
@@ -1491,13 +1485,10 @@ gem	WintertideBrand	unmapped-stat | winter_brand_max_number_of_stages	W5 skill-d
 gem	WintertideBrand	unmodelled-skill | guaranteed-chill		F7	
 gem-other-nofull	AlchemistsMark	unmodelled-gem | {}		F1	
 gem-other-nofull	ArcaneCloak	unmodelled-gem | {}		F1	
-gem-other-nofull	ArcaneLink	unmodelled-gem | {}		F1	
 gem-other-nofull	ColdSnap	unmodelled-gem | {}		F1	
 gem-other-nofull	CracklingLanceAltY	unmodelled-gem | {}		F1	
-gem-other-nofull	DestructiveLink	unmodelled-gem | {}		F1	
 gem-other-nofull	DreadBanner	unmodelled-gem | {}		F1	
 gem-other-nofull	EnergyBlade	unmodelled-gem | {}		F1	
-gem-other-nofull	FlameLink	unmodelled-gem | {}		F1	
 gem-other-nofull	GalvanicField	unmodelled-gem | {}		F1	
 gem-other-nofull	GalvanicFieldAltX	unmodelled-gem | {}		F1	
 gem-other-nofull	GlacialHammer	unmodelled-gem | {}		F1	
@@ -1508,12 +1499,10 @@ gem-other-nofull	IcicleMineAltX	unmodelled-gem | {}		F1
 gem-other-nofull	IcicleMineAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	LightningTendrilsAltY	unmodelled-gem | {}		F1	
 gem-other-nofull	ManaInfusedStaff	unmodelled-gem | {}		F1	
-gem-other-nofull	ProtectiveLink	unmodelled-gem | {}		F1	
 gem-other-nofull	PyroclastMine	unmodelled-gem | {}		F1	
 gem-other-nofull	ShockNova	unmodelled-gem | {}		F1	
 gem-other-nofull	SiphoningTrap	unmodelled-gem | {}		F1	
 gem-other-nofull	SiphoningTrapAltX	unmodelled-gem | {}		F1	
-gem-other-nofull	SoulLink	unmodelled-gem | {}		F1	
 gem-other-nofull	StormblastMine	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonHolyRelic	unmodelled-gem | {}		F1	
 gem-other-nofull	SummonReaper	unmodelled-gem | {}		F1	

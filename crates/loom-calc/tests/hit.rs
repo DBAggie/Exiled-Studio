@@ -275,6 +275,7 @@ impl Data {
                 active("herald", &["Spell", "Buff", "Herald", "Fire"]),
                 active("stance", &["Spell", "Buff", "Aura", "Physical"]),
                 active("golem", &["Spell", "Minion", "Golem", "CreatesMinion"]),
+                active("link", &["Spell", "Buff", "Link"]),
             ],
             gems,
             gem_effects,
@@ -314,7 +315,7 @@ impl Data {
 /// - `FleshAndStone`: Blood Stance, 10% more physical damage taken by the
 ///   enemy from hits;
 /// - `SummonFlameGolem`: a golem's buff, 20% increased damage.
-const OTHER_GEMS: [&str; 11] = [
+const OTHER_GEMS: [&str; 12] = [
     "Precision",
     "Haste",
     "Discipline",
@@ -326,6 +327,7 @@ const OTHER_GEMS: [&str; 11] = [
     "HeraldOfAsh",
     "FleshAndStone",
     "SummonFlameGolem",
+    "SoulLink",
 ];
 
 fn other_gems(sets: &mut Vec<StatSet>) -> Vec<GrantedEffect> {
@@ -388,6 +390,11 @@ fn other_gems(sets: &mut Vec<StatSet>) -> Vec<GrantedEffect> {
         Vec::new(),
         vec![int("fire_golem_grants_damage_+%", 20)],
     ));
+    sets.push(stat_set(
+        "SoulLink",
+        Vec::new(),
+        vec![int("soul_link_grants_mana_regeneration_+%", 10)],
+    ));
     let mut support = effect("SupportFasterAttacks", None, true, 0);
     support.allowed_types = Vec::new();
     support.levels[0].cost_multiplier = 150;
@@ -410,6 +417,7 @@ fn other_gems(sets: &mut Vec<StatSet>) -> Vec<GrantedEffect> {
         effect("HeraldOfAsh", Some("herald"), false, 0),
         effect("FleshAndStone", Some("stance"), false, 0),
         effect("SummonFlameGolem", Some("golem"), false, 0),
+        effect("SoulLink", Some("link"), false, 0),
     ]
 }
 
@@ -845,6 +853,46 @@ fn more_and_increased_damage_should_combine_as_pob_does() {
     assert_eq!(
         value(&r, Field::AverageDamage).to_bits(),
         expected.to_bits()
+    );
+}
+
+/// Full coverage F1, batch 6: a link (`SoulLink`, made-up rows) gives the
+/// character nothing, as in PoB; linked to a minion (the config's
+/// `linkedToMinion`), its buff would go to the minion, which the engine does
+/// not model: a reason, never a silent nothing.
+#[test]
+fn a_link_should_do_nothing_on_you_and_be_a_reason_when_linked_to_a_minion() {
+    let groups = || vec![group(&["IceNova"]), group(&["SoulLink"])];
+    let alone = run(&build(vec![group(&["IceNova"])]));
+    let r = run(&build(groups()));
+    for f in [Field::Life, Field::AverageDamage] {
+        assert_eq!(r.fields[&f], alone.fields[&f], "{f}");
+    }
+    let mut b = build(groups());
+    let mut set = ConfigSet {
+        id: ConfigSetId(1),
+        title: None,
+        inputs: Ordered::new(),
+        custom_modifiers: Vec::new(),
+        attributes: Vec::new(),
+    };
+    set.inputs.push(ConfigInput {
+        name: "linkedToMinion".to_owned(),
+        value: ConfigValue::Boolean(true),
+        kind: loom_domain::ConfigInputKind::Input,
+        lines: Vec::new(),
+        attributes: Vec::new(),
+    });
+    b.config.sets.push(set);
+    let r = run(&b);
+    let link = UnsupportedReason::UnmodelledSkill {
+        source: Source::Gem { group: 1, gem: 0 },
+        what: "link-to-minion",
+    };
+    assert!(
+        matches!(&r.fields[&Field::Life].state, FieldState::Partial(p) if p.contains(&link)),
+        "{:?}",
+        r.fields[&Field::Life].state
     );
 }
 

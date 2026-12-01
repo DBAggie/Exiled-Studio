@@ -570,3 +570,10 @@ Plan: `dev/active/full-coverage/`, step F1. Before this batch, a gem that was no
 - **Spirit Offering:** its buff goes to minions alone, as Flesh Offering's does.
 - **Fixture:** `crit-from-ambush-smite-templar.xml`. Its crit chance (6.6%), crit multiplier (2.88), and average damage equal PoB's; its Q11 entries are DIV-1277 to DIV-1282.
 - **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 48 to 46.
+
+**Batch 6 (2026-12-01): the links.**
+- **What PoB does:** it applies a link's buff (`buff.type == "Link"`) to a linked minion, when the config's "Linked To Minion?" (`linkedToMinion`) is on and a line lets links target minions, or to a party member. It never applies it to you (`CalcPerform.lua` 2806 to 2840).
+- **The model:** Arcane, Destructive, Flame, Protective, and Soul Link are `Kind::Buff` with the new `EffectType::Link`. Each stat is `ReasonWhenInput` on `linkedToMinion`, now a read input. They give nothing on you, as in PoB, and with the input on they raise a `link-to-minion` reason, since the engine does not apply link buffs to minions.
+- **Vampiric Link waits:** its `Buff` part acts on you (no life leech, maximum leech rate).
+- **Test:** `hit.rs::a_link_should_do_nothing_on_you_and_be_a_reason_when_linked_to_a_minion`.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 46 to 41.

@@ -176,7 +176,6 @@ C1 condition-only	iceNovaCastOnFrostbolt	check	Skill Options	Cast on Frostbolt?	
 C1 condition-only	innervateInnervation	check	Skill Options	Is Innervation active?	Condition:InnervationActive	
 C1 condition-only	inventionMineTrapPlacedDuration	count	Skill Options	Placed duration of Mine / Traps	Multiplier:PlacedDuration	
 C1 condition-only	lifeRegenMode	list	General	Life regen calculation mode	Condition:LifeRegenBurstAvg,Condition:LifeRegenBurstFull	
-C1 condition-only	linkedToMinion	check	Skill Options	Linked To Minion?	Condition:LinkedToMinion	
 C1 condition-only	minionPactLife	count	Skill Options	Damageable Minion Life	Multiplier:MinionLife	
 C1 condition-only	minionsConditionCreatedRecently	check	General	Have your Minions been created Recently?	Condition:MinionsCreatedRecently	
 C1 condition-only	multiplierAffectedByWarcryBuffDuration	count	When In Combat	# of seconds Affected by a Warcry Buff	Multiplier:AffectedByWarcryBuffDuration	
