@@ -1,0 +1,68 @@
+Last Updated: 2026-12-01
+
+# Full coverage (tasks)
+
+Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5): everything PoB calculates. Branch `feat/full-coverage` from `dev`, PR #191 (M1).
+
+## Investigation (done 2026-11-28)
+- [x] Probe every gem (main, beside a main skill, supports), unique, mod, passive and mastery, and config option through the engine at `8da2177e`.
+- [x] Classify every unmapped stat by PoB's own parse (W1 to W8), every gem (G1 to G5, S1 to S3), every config option (C1 to C3), and the other reasons.
+- [x] Compare PoB's calculation screen with the slice (536 outputs missing).
+- [x] Write the plan, context, and appendix tables.
+- [x] Plan review (`plan-reviewer`, 2026-11-28: ready with changes); its changes applied to the plan.
+- [x] The maintainer's answers to Q1, Q2, Q4 to Q8 (2026-11-28; plan, "Decisions").
+
+## Before implementation
+- [x] ~~1.0 first (Q6).~~ Replaced 2026-12-01: this plan is in 1.0, ahead of the launch. PR #188 and the data run (#189) are merged.
+- [x] The maintainer answers Q3 (2026-11-28: option (b), the sidebar first, then the Calcs sections one at a time).
+- [x] The maintainer's word to start before the Phase 5 and 6 gates (2026-12-01); recorded in ACTION-PLAN, "Version 1.0", item 5.
+- [x] Plan review of the 1.0 rescoping (`plan-reviewer`, 2026-12-01: ready with changes; all applied: gates 7 to 9, the Fallback's 1.0 rule, three risks, the maintainer's section H, the appendix git-ignored, D6 deferred).
+- [x] The maintainer answers Q9 to Q11 (2026-12-01: freeze and re-pin at the end, F18; an interim bundle now; legacy variants and PvP out, the hand splits and loot in).
+
+## M1: the tool and the lists (one PR from `dev`)
+- [x] F0 (2026-12-01): `tools/coverage/` (`run.sh`, `coverage.py`, README), tables in `tools/coverage/tables/`, allowlist `tools/coverage/allowed.tsv` (15,734 entries). Two runs identical. Corrected tables:
+  - PoB's own unique lines, multi-line descriptions joined;
+  - "parses to an empty list" classed apart from "unparsed";
+  - stats keyed by slot;
+  - legacy variants dropped;
+  - the subtraction checked by subject;
+  - corpus data reduced to counts.
+
+  The allowlist frozen.
+- [x] F0b (2026-12-01): the game files do not give a unique's mods. The 3.30.0.1 extraction has `Mods` (16,745 unique-generation mods), `Words`, and `UniqueStashLayout` (name to art and stash tab), but no table links a unique to its base or mods; of 168 extracted files only `Mods` names a unique mod. ADR-005 Amendment 3 is drafted (proposed): PoB's `Data/Uniques` as an input for the unique list only, lines resolved to stat IDs, checked by a `data-parity` table. It waits for the maintainer (maintainer-steps H2).
+- [x] F13 (2026-12-01): the check list is `tools/coverage/tables/game-checks.tsv`, written by the tool: 761 stats PoB does not calculate (W6 553, W7 208), 4,025 rows by stat and subject (the unique, mod, or node to look at), the 16 stats real builds use first. Each row's follow-up ID is `GC:<stat>`, which the allowlist names. It is in `maintainer-follow-ups.md`, "In-game checks", and maintainer-steps F14. Q2's `NoEffect` triage of a W6 line is made when its step maps it, with the stat description as evidence (F2).
+- [x] F14a (2026-12-01): `tools/coverage/tables/outputs.tsv`, written by the tool from PoB's `BuildDisplayStats.lua` and `CalcSections.lua`: the sidebar (player and minion), then the Calcs sections in Q3's order, each output with its kind (output, main hand, off hand, minion, or a modifier's sum), the modifiers PoB's row names, its slice field, and its state. 818 rows: 151 in the slice, 8 PvP out, 606 distinct outputs to add (loot and the hand splits included, Q11). Each stat's `feeds PoB outputs` column comes from those rows; a W1 stat that feeds one is now a row: W1 104 to 27, W2 943, W3 831.
+
+## M2: states and rows
+- [ ] F1: G1, kinds for the 388 non-main gems (`gem_effects` checks kind).
+- [ ] F2: W1, the no-slice rows outside the chosen outputs.
+- [ ] F3: C1, W3's states, the dual-wield block condition.
+- [ ] F16: the per-calculation cache and the full DPS pass (RV-23).
+- [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.
+- [ ] F5: W3 rows, by state.
+
+## M3: systems and gems
+- [ ] F9: W4 systems (granted and triggered skills, socketed supports, gem properties, minion and enemy modifiers, auras, radius jewels, keystones, explosions, extra curses).
+- [ ] F6: S1 and S2 supports; Sacred Wisps (S5).
+- [ ] F7: G3, G4, G5 by skill family; S5's costs and warcries.
+- [ ] F8: G2's main-skill paths; S6 and RV-12.
+- [ ] F10: C2 and C3.
+
+## M4: lines, items, the tree
+- [ ] F11: lines and items (the maintainer's data run for the missing bases).
+- [ ] F12: tree: unconnected nodes, jewels, the five tree packs with the radius check per version.
+
+## M5 and M6
+- [ ] F14b: PoB's sidebar fields: about 100 player and 18 minion, in batches.
+- [ ] F14c onward: the Calcs sections, one per step:
+  1. other defences and damage avoidance;
+  2. elemental ailments, then ignite, poison, bleed, impale, and decay;
+  3. damage taken;
+  4. skill-type stats;
+  5. warcries and pacts;
+  6. the rest.
+
+  PvP stays out; loot and the main and off hand splits are in (Q11).
+- [ ] F15: the application: item making, slots, uniques, new fields (mockups approved first).
+- [ ] F18: the final data run and oracle re-pin (Q9); probes and allowlist re-baselined.
+- [ ] F17: the report and the gate.

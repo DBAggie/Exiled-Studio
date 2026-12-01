@@ -1,4 +1,4 @@
-Last Updated: 2026-11-30
+Last Updated: 2026-12-01
 
 # Maintainer follow-ups
 
@@ -24,6 +24,13 @@ The evidence bundles on the workstation (`local/p6/packs/b-ct` and kin) are from
 - **Duskblight's Stalking Pustule level** (open items S3, part 7; `docs/phase-6/triggers.md`, "Part 7"): the game's mods (`StalkingPustuleOnKillUnique__1`, `VillageStalkingPustuleOnKill`) grant it at level 1, but the bundle's `StalkingPustule` granted effect has only a level 15 row, so the engine reports `no-level`. A check in the game (the skill's tooltip on Duskblight) or a data run that carries its level 1 row settles it.
 
 ## In-game checks (game truth)
+- **Full coverage's check list** (F13, 2026-12-01; plan `dev/active/full-coverage/`): `tools/coverage/tables/game-checks.tsv`.
+  - **Contents:** 761 stats PoB does not calculate: 553 PoB does not read at all, and 208 it reads only in part.
+  - **Rows:** 4,025, one per stat and subject (the unique, mod, or node to look at).
+  - **Order:** the 16 stats that real builds use come first.
+  - **IDs:** each row's follow-up ID is `GC:<stat>`, and the coverage allowlist names it.
+  - **Overlap:** most of the lines below are on it too.
+  - **Not required for 1.0:** a check answered before 1.0 lets an agent map the line with a `game-truth` entry. The rest stay marked reasons.
 - **Done 2026-11-26** (`docs/phase-6/stat-mop-up.md`, "The maintainer's in-game checks"): Vaal Summon Skeletons' minion level (inconclusive: the tooltip shows no level; the engine keeps the data's 68); Energy From Within (confirmed and mapped; PoB applies it too); General's Cry's maximum mirage warriors (confirmed, 5 to 6; PoB reads it; waits for S5); "Trigger a Socketed Spell when you Use a Skill" (an 8 s cooldown on the spell, its cost 150% more; for the agent list).
 - The game-truth list (class C in `open-items-inventory.md`, 68 stats, 69 C reasons with the older wordings above): 68 lines PoB applies nothing for that change a slice field in the game (`docs/phase-6/phase-6-report.md`, "The maintainer's game-truth list"). A check in the game for each lets an agent map it with a `game-truth` register entry.
 - The four game-truth items in the Phase 6 tasks file: Focal Point's "more Damage taken from other Enemies near your Marked Enemy", Mageblood's "Magic Utility Flasks cannot be Used", "Take no Extra Damage from Critical Strikes if you have taken a Critical Strike Recently", "increased Damage taken while Leeching".

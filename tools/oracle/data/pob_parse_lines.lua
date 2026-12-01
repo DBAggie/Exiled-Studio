@@ -76,7 +76,10 @@ for _, raw in ipairs(input) do
 				local m = mods[i]
 				local tags = {}
 				for j = 1, #m do
-					tags[#tags + 1] = plain(m[j])
+					-- A sparse tag list leaves holes (full coverage's probes met one).
+					if type(m[j]) == "table" then
+						tags[#tags + 1] = plain(m[j])
+					end
 				end
 				local value = m.value
 				if type(value) == "table" then

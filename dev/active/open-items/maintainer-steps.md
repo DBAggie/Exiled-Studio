@@ -1,4 +1,4 @@
-Last Updated: 2026-11-30
+Last Updated: 2026-12-01
 
 # Maintainer steps
 
@@ -10,9 +10,18 @@ The steps only the maintainer can do, in the order to do them. Compiled 2026-11-
 
 Tick a step when it is done, and tell the next agent session; it records the result where the step says. Items an agent can do are not here (they are in `agent-items.md` and `open-items-tasks.md`).
 
-## A. Finish the 1.0 data run (PR #189, D6)
+**Changed 2026-12-01: 1.0 now includes everything PoB calculates** (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5; plan `dev/active/full-coverage/`, months of agent work). Some steps below must run on its final calculation and data, so they wait for its gate. The full table is in the plan, "Sequence with the 1.0 steps".
+- **Do any time:** A2, A3, B4, B6, the in-game checks (section F), E3, E4, and the decisions (section G). F's answers before 1.0 go into 1.0.
+- **Now (Q10, 2026-12-01):** A1 and A5 as an interim bundle, the current 3.30 bundle, for `experimental` and 0.9 users.
+- **Wait for the plan's gate:**
+  - H9: the final signing and publishing, after the plan's final data run and re-pin (F18, Q9), which takes in F0b, F11, E1, and E2.
+  - B2 and B3: the release run and the update from 0.9, on the 1.0 candidate.
+  - C1 to C5, D1, D2, D3.
+  - B5: it can run now, but repeat it at the end, since the tree and item screens change.
+
+## A. Finish the 1.0 data run (D6; PR #189 merged as `e0466e94`; A1 and A5 now as the interim bundle, the final one is H9)
 - [ ] A1. **Build and sign the 3.30 bundle.**
-  - The bundle: data schema 6, tree packs 3_25 to 3_29, and the layout, from Steam build 26856720.
+  - The bundle: the data schema at that time (6 today), every tree pack the final bundle carries (3_25 to 3_30 today, plus full coverage's older packs), and the layout, from the build Q9 settles (Steam build 26856720 today).
   - Steps: `docs/release/signing.md`.
   - The local evidence bundle is `local/dr30/r4-3_25`; rebuild it with `sh local/dr30/rebuild.sh <tag>`.
   - Check: `bundle-check` is clean, and the ignored real-bundle tests pass on it.
@@ -20,7 +29,7 @@ Tick a step when it is done, and tell the next agent session; it records the res
   - Add the row for 26856720: patch 3.30.0.1 and its league.
   - Fix the 26530219 row if it is wrong. It says "3.30.0", but the docs call that build 3.29.
 - [ ] A3. **Check CI's `bench` job** against the larger bundle, and re-baseline the bench if its numbers moved.
-- [ ] A4. **Review and merge PR #189** into `dev`.
+- [x] A4. **Review and merge PR #189** into `dev`. Done 2026-11-30 (`e0466e94`).
 - [ ] A5. **Publish the signed bundle to the data feed.** The application then fetches it at start (`docs/phase-5/data-bundles.md`, "The data feed").
 
 ## B. Release checks (Phase 5 gate)
@@ -42,7 +51,7 @@ Run these on A1's signed bundle:
 - [ ] C2. Run `data-parity` for each pack.
 - [ ] C3. Run the private corpus on the packs.
 - [ ] C4. Check T3's three cluster items (gate 3).
-- [ ] C5. Run `TREES="3_25 3_26 3_27 3_28 3_29" tools/tree/parity.sh <signed bundle>`.
+- [ ] C5. Run `TREES="<every pack the signed bundle carries>" tools/tree/parity.sh <signed bundle>`.
 
 ## D. Phase 6 gate
 - [ ] D1. **Run the private corpus** on the signed bundle and check its fields are `Complete` (`docs/phase-6/phase-6-report.md`). The 3.30 run had 21 corpus builds with 0 differences and 319 fields matching.
@@ -74,6 +83,7 @@ Each check lets an agent map the line with a `game-truth` register entry. Backgr
 - [ ] F10. Aggravated bleeding: what an aggravated bleed does to bleeding DPS (both the attack line and the exerted-attack line).
 - [ ] F11. The keystones Corrupted Defences, Soul Tether, Quiet Might, and Nature's Presence.
 - [ ] F12. Vaal Summon Skeletons' minion level. The game's data says 68 at gem level 20, PoB says 70 (DIV-0111 to DIV-0113, DIV-0174). Your check of 2026-11-26 was inconclusive.
+- [ ] F14. **Full coverage's check list** (F13, 2026-12-01): `tools/coverage/tables/game-checks.tsv`, 761 lines PoB does not calculate, sorted with the 16 that real builds use first. Each row names the unique, mod, or node to look at. These are not required for 1.0; each one answered before 1.0 goes in with its `game-truth` entry. Many overlap F1 to F12.
 - [ ] F13. Q12 (optional, does not block): where global and skill attack speed enter (`docs/phase-3/attack-hits.md`).
 
 ## G. Decisions
@@ -87,3 +97,17 @@ Each check lets an agent map the line with a `game-truth` register entry. Backgr
 - [ ] G3. **RV-10.** Held by you: specific reasons on "Lines to review" (the nearest current line for an older wording).
 - [ ] G4. **RV-25.** Repowise's optional parts: the PR bot's review, runtime evidence uploads, and a line in `AGENTS.md`.
 - [x] G5. **RV-17.** macOS pull request jobs are sometimes not picked up by a runner. Decided 2026-12-01 with the CI streamlining (`docs/release/ci.md`): macOS leaves pull requests and runs on pushes to `main` and `experimental`, weekly, and by hand.
+
+## H. Full coverage (`dev/active/full-coverage/`, in 1.0 since 2026-12-01)
+- [x] H1. **The plan's open questions,** answered 2026-12-01:
+  - Q9: freeze on 3.30.0.1 and PoB v2.69.0, then one final data run and re-pin at the end (F18).
+  - Q10: an interim bundle now (A1, A5).
+  - Q11: legacy variants and PvP out; the hand splits and loot in.
+- [ ] H2. **F0b:** accept or decline ADR-005 Amendment 3, drafted 2026-12-01 (`docs/adr/005-build-and-data-compatibility.md`). The game files do not link a unique to its mods, so the amendment makes PoB's unique list an input for uniques only, its lines resolved to stat IDs and checked against the game's unique mods. Without it, F15's unique list waits.
+- [ ] H3. **F12:** run the tree-pack fetch for the older versions (`tools/tree/`, pins in `tools/tree/manifest.json`; approved 2026-11-28, Q4).
+- [ ] H4. **F11 and section E:** the missing bases and flask bases, and E1 and E2's tables, in the one data run that A1 waits for.
+- [ ] H5. **Gate 3, per milestone:** the probe builds through the oracle, at 0 unexpected.
+- [ ] H6. **F13:** the in-game check list it issues joins section F.
+- [ ] H7. **F15:** approve the mockups for item making, the unique list, the slots, and the new fields.
+- [ ] H8. **Review and merge each milestone PR** (M1 to M6, or their parts) into `dev`.
+- [ ] H9. **The final bundle:** after F18's data run and re-pin, sign and publish it (A1's steps again), then run B2, B3, C, and D on it.

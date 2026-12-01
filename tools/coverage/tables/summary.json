@@ -1,0 +1,75 @@
+{
+ "builds": {
+  "config": 594,
+  "gem": 561,
+  "gem-other-nofull": 561,
+  "mod": 314,
+  "support": 275,
+  "tree": 168,
+  "unique": 1787
+ },
+ "config": {
+  "C1 condition-only": 232,
+  "C2 effect": 119,
+  "C3 mode": 28
+ },
+ "gems": {
+  "active:G1": 391,
+  "active:G2": 138,
+  "active:G3": 222,
+  "active:G4": 276,
+  "active:G5": 134,
+  "active:needs": 453,
+  "active:none": 108,
+  "support:S1": 33,
+  "support:S2": 118,
+  "support:S3": 20,
+  "support:needs": 137,
+  "support:none": 138
+ },
+ "manifest": {
+  "bundle": {
+   "data_schema": 6,
+   "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
+   "steam_build": 26856720
+  },
+  "commit": "5aadce0f2264f1df8fb888e0c47ed56607ff1022",
+  "pob": "v2.69.0",
+  "tree": "3_30"
+ },
+ "outputs": {
+  "calcs: in the slice": 91,
+  "calcs: out: PvP": 4,
+  "calcs: to add": 579,
+  "sidebar minion: in the slice": 11,
+  "sidebar minion: to add": 16,
+  "sidebar: in the slice": 49,
+  "sidebar: out: PvP": 4,
+  "sidebar: to add": 109
+ },
+ "outputs_to_add_distinct": 606,
+ "stats": {
+  "by_class": {
+   "W1 no-slice": 27,
+   "W2 row": 943,
+   "W3 row+state": 831,
+   "W4 system": 675,
+   "W5 skill-data": 569,
+   "W6 pob-none": 553,
+   "W7 pob-partial": 208,
+   "W9 pob-empty": 36
+  },
+  "by_origin": {
+   "gem": 400,
+   "mod": 809,
+   "support": 169,
+   "tree": 668,
+   "unique": 1796
+  },
+  "corpus_only_not_in_probes": 16,
+  "seen_in_corpus": 45,
+  "seen_in_public": 92,
+  "total": 3842
+ },
+ "unplaced_mods": 485
+}
