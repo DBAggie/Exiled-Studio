@@ -36,6 +36,8 @@ if ($LASTEXITCODE -ne 0) { throw 'loom-release pack failed' }
 $env:LOOM_E2E_DIR = $work
 $env:LOOM_DATA_DIR = Join-Path $work 'data'
 $env:LOOM_BUNDLE_DIR = (Resolve-Path 'crates\loom-data\tests\fixtures\bundle-poe1-tree').Path
+# The assistant's fake Messages API, which workflow.mjs serves (plan C8).
+$env:LOOM_ASSISTANT_URL = 'http://127.0.0.1:4455'
 
 $driver = Start-Process $TauriDriver -ArgumentList '--native-driver', $EdgeDriver -PassThru -NoNewWindow
 try {

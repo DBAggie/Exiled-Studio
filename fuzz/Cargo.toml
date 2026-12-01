@@ -19,6 +19,7 @@ members = ["."]
 libfuzzer-sys = "0.4"
 loom-app = { path = "../crates/loom-app" }
 loom-data = { path = "../crates/loom-data" }
+loom-integrations = { path = "../crates/loom-integrations" }
 loom-serialization = { path = "../crates/loom-serialization" }
 
 [[bin]]
@@ -59,6 +60,13 @@ bench = false
 [[bin]]
 name = "data_feed"
 path = "fuzz_targets/data_feed.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "claude_sse"
+path = "fuzz_targets/claude_sse.rs"
 test = false
 doc = false
 bench = false

@@ -77,12 +77,12 @@ Each check lets an agent map the line with a `game-truth` register entry. Backgr
 - [ ] F13. Q12 (optional, does not block): where global and skill attack speed enter (`docs/phase-3/attack-hits.md`).
 
 ## G. Decisions
-- [ ] G1. **Claude in the application.** Decided 2026-11-30: wanted; it is no longer deferred (`docs/plan/ACTION-PLAN.md`, "Claude in the application"). Still yours:
-  - when it comes relative to 1.0;
-  - then ask an agent for the plan and its ADR. Open points:
-    - how the application reaches Claude within ADR-010 (strict offline) and ADR-011 (network only in integration adapters, no telemetry);
-    - whose account or API key it uses;
-    - how its edits keep ADR-017's approval flow.
+- [ ] G1. **Claude in the application, before 1.0** (decided 2026-11-30; plan `dev/active/claude-in-app/`). Still yours:
+  - [x] Accept ADR-017 Amendment 2. Done 2026-11-30, as written.
+  - [ ] Check that Anthropic's current terms allow a desktop app to run the user's own installed Claude Code (the plan's open question 1), and tell the agent the date and the answer. If not, the Claude Code engine moves to 1.x.
+  - [x] Spending: a warning only. Done 2026-11-30.
+  - [x] Approve the panel's mockups (step C2) and the consent wording: approved 2026-11-30.
+  - [ ] Run the eval (step C9): 20 build questions, with your API key and with Claude Code. This costs a little API spend.
 - [ ] G2. **RV-15, the pull request test build.** Keep CI's zip with the `portable` marker, or make the test build an installer and remove the marker code (`loom_tauri::release`, `tools/knowledge-mcp`). ADR-018's text was reworded on 2026-11-30 to match Amendment 1: no portable zip ships.
 - [ ] G3. **RV-10.** Held by you: specific reasons on "Lines to review" (the nearest current line for an older wording).
 - [ ] G4. **RV-25.** Repowise's optional parts: the PR bot's review, runtime evidence uploads, and a line in `AGENTS.md`.

@@ -60,6 +60,16 @@ export const PAIRS: Pair[] = [
   ...['--c-text', '--c-muted', '--c-rarity-rare', '--c-warn-text'].flatMap(
     (fg) => blocks.map((bg) => ({ fg, bg, min: TEXT, use: 'change block' })),
   ),
+  // The assistant's notices: an error, a refusal, the spending warning
+  // (ADR-017 Amendment 2).
+  ...['--c-text', '--c-muted'].flatMap((fg) =>
+    ['--c-danger-fill', '--c-warn-fill', '--c-neutral-fill'].map((bg) => ({
+      fg,
+      bg,
+      min: TEXT,
+      use: 'assistant notice',
+    })),
+  ),
   { fg: '--c-on-primary', bg: '--c-primary', min: TEXT, use: 'primary button' },
   {
     fg: '--c-on-primary',

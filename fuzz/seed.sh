@@ -6,13 +6,15 @@
 # public test key, which the targets trust.
 set -euo pipefail
 corpus=fuzz/corpus
-mkdir -p "$corpus"/{pob_xml,share_code,build_document,signature,install_pack,data_feed}
+mkdir -p "$corpus"/{pob_xml,share_code,build_document,signature,install_pack,data_feed,claude_sse}
 fixture=crates/loom-data/tests/fixtures/bundle-poe1
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 cp tools/oracle/fixtures/*.xml "$corpus/pob_xml/"
 cp crates/loom-serialization/src/dto/v1/testdata/*.json "$corpus/build_document/"
+# A recorded assistant stream, cut after 200 bytes (<split: u16 LE><stream>).
+{ printf '\310\000'; cat crates/loom-integrations/tests/fixtures/claude/tool-turn.sse; } > "$corpus/claude_sse/tool-turn"
 
 release() { cargo run -q --locked -p loom-release -- "$@"; }
 release pack "$fixture" --test-key --out "$corpus/install_pack/signed.loombundle" > /dev/null

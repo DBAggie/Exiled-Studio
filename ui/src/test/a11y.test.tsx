@@ -73,6 +73,11 @@ describe('accessibility', () => {
     await screen.findByRole('heading', { name: 'About Exiled Studio' })
     await expectAccessible()
 
+    // The assistant panel beside the page (ADR-017 Amendment 2).
+    await user.click(screen.getByRole('button', { name: 'Ask Claude' }))
+    await screen.findByRole('complementary', { name: 'Chat with Claude' })
+    await expectAccessible()
+
     await user.click(screen.getByRole('button', { name: /Export/ }))
     await screen.findByRole('menu')
     await expectAccessible()
