@@ -55,6 +55,7 @@ The fuzz workspace (`fuzz/Cargo.lock`) is not checked by this job. Its targets a
 | `signature` | `pack::trust_of` (parses the signature file, then `signature::verify`) against the test key |
 | `install_pack` | `install::install_from` into a fresh folder: whatever installs must verify file by file, and no `.incoming-*` folder may remain |
 | `data_feed` | `pack::verify_feed` against the test key |
+| `claude_sse` | The assistant's stream reader: `claude::sse::Parser` with small caps, then `claude::message::Builder` (ADR-017 Amendment 2, added 2026-11-30); the input is `<split: u16 LE><stream>`, fed in two parts |
 
 - **Two-part inputs.** `signature` and `data_feed` read `<first length: u16 LE><first><second>`.
 - **Seeds.** `fuzz/seed.sh` seeds `fuzz/corpus/` from the public fixtures, including packs, a signature, and a feed signed with the test key.

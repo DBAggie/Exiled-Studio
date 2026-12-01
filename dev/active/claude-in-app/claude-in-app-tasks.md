@@ -26,14 +26,14 @@ Last Updated: 2026-11-30
 - [x] Maintainer approved 2026-11-30, with the consent wording as drawn.
 
 ## C3. API client (`loom_integrations::claude::api`)
-- [ ] `Connect` permission value from the shell; no connection without it (test).
-- [ ] `Secret` key in the OS store.
-- [ ] Base URL fixed at compile time; test-only override; test that release features have none.
-- [ ] Capped SSE parser; fuzz target.
-- [ ] Retries; typed errors.
-- [ ] Cancel within 2 s (stalled fake server test).
-- [ ] `claude::models`: prices (input, output, cache write, cache read) and features; cost from `response.model`, labelled an estimate.
-- [ ] Both request shapes tested (with and without fallbacks and system messages).
+- [x] `Connect` permission value (`Connect::from_mode`; none in strict offline); every network call takes one (test `strict_offline_should_give_no_permission_to_connect`).
+- [x] `Secret` key (no `Debug`, `Display`, `Serialize`, `Clone`) in the OS store (`claude::key`, service "Exiled Studio assistant"); the header marked sensitive; tests that errors carry no key.
+- [x] Base URL fixed at compile time (`https://api.anthropic.com`); `Client::with_base_url` only under `cfg(test)` or the `e2e` feature; `tests/claude_release.rs` checks a build without it has no override and the shell does not turn it on.
+- [x] Capped SSE parser (`claude::sse`: line, event, response); fuzz target `fuzz/fuzz_targets/claude_sse.rs` (parser and message builder), seeded from `tests/fixtures/claude/tool-turn.sse`.
+- [x] Retries (429, 5xx, 529, failed connection; at most 3 tries; `retry-after` up to a minute); typed errors with stable codes (`CLAUDE_*`).
+- [x] Cancel: the request on its own thread, the flag checked every 50 ms; stalled-server and retry-wait tests cancel within 2 s.
+- [x] `claude::models`: prices (input, output, cache write, cache read; Haiku 5.5's second card), features (fallbacks for Opus 5.5 only, system messages), Opus 5 priced as a fallback target; cost from `response.model`, an estimate; none for an unpriced model (Opus 4.8).
+- [x] Both request shapes tested: Opus 5.5 (`fallbacks: "default"`, its beta header, system turns) and the plain request (a model not in the table: system turns folded into the user turn, marked, nothing dropped); API version `2026-10-21`, no sampling parameters.
 
 ## C4. Tool loop (`loom_integrations::claude::session`)
 - [ ] App tools through `mcp::tools::call` with origin `assistant`; parse failures as `is_error`.
@@ -51,7 +51,7 @@ Last Updated: 2026-11-30
 - [ ] Events to `AssistantEvent`; stop and cancel.
 
 ## C6. Shell and app API
-- [ ] Tauri commands and events; TS bindings.
+- [ ] Tauri commands and events; TS bindings. The `claude::api::Client` is reqwest's blocking client: make, use, and drop it on a blocking thread (`spawn_blocking` or the session's own thread), never inside the async runtime, where reqwest panics.
 - [ ] Consent flag in `settings.json`.
 - [ ] Strict offline: no connection, and a running stream cancelled (tests).
 - [ ] Leak test: key and conversation text absent from logs, crash records, the diagnostic package, settings.
