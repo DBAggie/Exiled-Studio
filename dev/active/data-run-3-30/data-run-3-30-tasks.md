@@ -41,5 +41,5 @@ Last Updated: 2026-11-30
   - [x] minion energy shield: `floor(floor(table x life) x energyShield x EnergyShieldRatioOfLife / 100)`, a spectre on its monster table (v2.69.0 `CalcPerform.lua` 1204 to 1211);
   - [x] Bloodrend's Fleshrend debuff: the enemy's `DamageTakenOverTime` INC per stack, at most 3 (`fleshrendStacks`), read by damage over time; data-parity 0 uncategorized;
   - [x] Putrid Seed growth (PoB v2.69.0 `PassiveSpec:BuildBlightcoreSubgraph`): three mechanic fixtures, 231 fields matching.
-- [ ] D6: the signed bundle (the maintainer signs); `patches.json`'s row for 26856720; the bench.
+- [ ] D6: the signed bundle (the maintainer signs); `patches.json`'s row for 26856720; the bench. Signing is deferred to the full-coverage gate (maintainer 2026-12-01; `dev/active/open-items/maintainer-steps.md`, A1 and H); the row and the bench can be done any time.
 - [x] D7: docs and the report `docs/release/data-run-3-30.md` (2026-11-30); `AGENTS.md`, `CLAUDE.md`, the handoff, and `tools/oracle/data/README.md` name v2.69.0 and 26856720. The report lists what D6 leaves for the maintainer.

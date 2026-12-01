@@ -1,4 +1,4 @@
-Last Updated: 2026-11-30
+Last Updated: 2026-12-01
 
 # Maintainer steps
 
@@ -10,9 +10,17 @@ The steps only the maintainer can do, in the order to do them. Compiled 2026-11-
 
 Tick a step when it is done, and tell the next agent session; it records the result where the step says. Items an agent can do are not here (they are in `agent-items.md` and `open-items-tasks.md`).
 
-## A. Finish the 1.0 data run (PR #189, D6)
+**Changed 2026-12-01: 1.0 now includes everything PoB calculates** (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5; plan `dev/active/full-coverage/`, months of agent work). Some steps below must run on its final calculation and data, so they wait for its gate. The full table is in the plan, "Sequence with the 1.0 steps".
+- **Do any time:** A2, A3, B4, B6, the in-game checks (section F), E3, E4, and the decisions (section G). F's answers before 1.0 go into 1.0.
+- **Wait for the plan's gate:**
+  - A1 and A5: sign and publish one bundle, after the plan's data needs (F0b, F11, E1, E2) are in.
+  - B2 and B3: the release run and the update from 0.9, on the 1.0 candidate.
+  - C1 to C5, D1, D2, D3.
+  - B5: it can run now, but repeat it at the end, since the tree and item screens change.
+
+## A. Finish the 1.0 data run (D6; PR #189 merged as `e0466e94`; A1 and A5 wait for the full-coverage gate)
 - [ ] A1. **Build and sign the 3.30 bundle.**
-  - The bundle: data schema 6, tree packs 3_25 to 3_29, and the layout, from Steam build 26856720.
+  - The bundle: the data schema at that time (6 today), every tree pack the final bundle carries (3_25 to 3_30 today, plus full coverage's older packs), and the layout, from the build Q9 settles (Steam build 26856720 today).
   - Steps: `docs/release/signing.md`.
   - The local evidence bundle is `local/dr30/r4-3_25`; rebuild it with `sh local/dr30/rebuild.sh <tag>`.
   - Check: `bundle-check` is clean, and the ignored real-bundle tests pass on it.
@@ -20,7 +28,7 @@ Tick a step when it is done, and tell the next agent session; it records the res
   - Add the row for 26856720: patch 3.30.0.1 and its league.
   - Fix the 26530219 row if it is wrong. It says "3.30.0", but the docs call that build 3.29.
 - [ ] A3. **Check CI's `bench` job** against the larger bundle, and re-baseline the bench if its numbers moved.
-- [ ] A4. **Review and merge PR #189** into `dev`.
+- [x] A4. **Review and merge PR #189** into `dev`. Done 2026-11-30 (`e0466e94`).
 - [ ] A5. **Publish the signed bundle to the data feed.** The application then fetches it at start (`docs/phase-5/data-bundles.md`, "The data feed").
 
 ## B. Release checks (Phase 5 gate)
@@ -42,7 +50,7 @@ Run these on A1's signed bundle:
 - [ ] C2. Run `data-parity` for each pack.
 - [ ] C3. Run the private corpus on the packs.
 - [ ] C4. Check T3's three cluster items (gate 3).
-- [ ] C5. Run `TREES="3_25 3_26 3_27 3_28 3_29" tools/tree/parity.sh <signed bundle>`.
+- [ ] C5. Run `TREES="<every pack the signed bundle carries>" tools/tree/parity.sh <signed bundle>`.
 
 ## D. Phase 6 gate
 - [ ] D1. **Run the private corpus** on the signed bundle and check its fields are `Complete` (`docs/phase-6/phase-6-report.md`). The 3.30 run had 21 corpus builds with 0 differences and 319 fields matching.
@@ -87,3 +95,16 @@ Each check lets an agent map the line with a `game-truth` register entry. Backgr
 - [ ] G3. **RV-10.** Held by you: specific reasons on "Lines to review" (the nearest current line for an older wording).
 - [ ] G4. **RV-25.** Repowise's optional parts: the PR bot's review, runtime evidence uploads, and a line in `AGENTS.md`.
 - [ ] G5. **RV-17.** macOS pull request jobs are sometimes not picked up by a runner. Either accept an occasional rerun, or drop macOS from pull request runs.
+
+## H. Full coverage (`dev/active/full-coverage/`, in 1.0 since 2026-12-01)
+- [ ] H1. **Answer the plan's open questions:**
+  - Q9: freeze 1.0 on 3.30.0.1 and PoB v2.69.0, or do a final data run before A1?
+  - Q10: sign an interim 3.30 bundle now for `experimental` and 0.9 users, or sign once at the end?
+  - Q11: do legacy unique variants, PvP, and the main and off hand splits stay out of 1.0?
+- [ ] H2. **F0b:** accept or decline the ADR-005 amendment, if the game files cannot give the unique mods.
+- [ ] H3. **F12:** run the tree-pack fetch for the older versions (`tools/tree/`, pins in `tools/tree/manifest.json`; approved 2026-11-28, Q4).
+- [ ] H4. **F11 and section E:** the missing bases and flask bases, and E1 and E2's tables, in the one data run that A1 waits for.
+- [ ] H5. **Gate 3, per milestone:** the probe builds through the oracle, at 0 unexpected.
+- [ ] H6. **F13:** the in-game check list it issues joins section F.
+- [ ] H7. **F15:** approve the mockups for item making, the unique list, the slots, and the new fields.
+- [ ] H8. **Review and merge each milestone PR** (M1 to M6, or their parts) into `dev`.

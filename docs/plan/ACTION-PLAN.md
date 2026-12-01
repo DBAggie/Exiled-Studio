@@ -78,7 +78,7 @@ PoE1 mechanics expansion (each promoted through corpus and oracle gates); timele
 **Status:** the PoE1 part started 2026-11-17 at the maintainer's request ("do phase 6 in full without stopping. We can do gate testing after. Include the stat mop up as well."): plan, context, and tasks in `dev/active/phase-6-mechanics/`; the gate runs after the work.
 
 ## Version 1.0 (agreed 2026-11-26)
-0.9 was the first release (2026-11-16). The maintainer set what 1.0 needs on 2026-11-26: PoE1 builds of the common archetypes calculate on current game data, with every gate below met. Everything else is 1.x.
+0.9 was the first release (2026-11-16). The maintainer set what 1.0 needs on 2026-11-26: PoE1 builds of the common archetypes calculate on current game data, with every gate below met. On 2026-12-01 the maintainer widened it to everything PoB calculates (item 5). Everything else is 1.x.
 
 **Scope:** PoE1 only. PoE2 calculations and `.build` import get their own plan after 1.0. The installers stay without code signing; the README and the download page explain SmartScreen's warning. The product name is Exiled Studio (ADR-000).
 
@@ -86,8 +86,15 @@ PoE1 mechanics expansion (each promoted through corpus and oracle gates); timele
 1. **The gates.** Phase 5 (`docs/phase-5/phase-5-report.md`: gate 6's recorded release run, the release run without the portable zip, the tree's pan and zoom on the test laptop, the screen reader pass, a real update from 0.9, the offline copies of the signing keys); the passive tree (`docs/tree/tree-report.md`, "Maintainer-run" 1 to 5); Phase 6 (the private corpus with `Complete` fields).
 2. **Current, complete data in the signed bundle.** The data schema 5 tables (cluster jewels, timeless jewels, tattoos, flasks, minions) and schema 6's passive buffs (the 3_29 ascendancy auras) shipped, and a data run on the installed game's build (Steam build 26856720, 3.30.0.1; the oracle moved to PoB v2.69.0 for it, `docs/parity/oracle-pins.md`; plan `dev/active/data-run-3-30/`).
 3. **The calculation gaps players notice most.** Older item wordings read under ADR-015 Amendment 3 (done on PR #187, `docs/phase-6/item-rewordings.md`); triggers and Spellslinger (open items S3, done on PRs #187 and #188, `docs/phase-6/triggers.md`); full DPS across skills and Blood and Sand (S4, done on PR #188, `docs/phase-6/full-dps-levels.md`); the remaining defences: effective HP's other pools, effective HP against damage over time, degeneration (S7, done on PR #188, `docs/phase-6/recovery.md`, parts 7 and 8).
+5. **Everything PoB calculates** (maintainer 2026-12-01: "I want to include any gems, stats, jewels, passive skills ect that PoB calculates in 1.0. We need to model as much as possible. Make a plan and put this ahead of 1.0 launch"). Item 4, Claude in the application, is added by PR #190. The plan is `dev/active/full-coverage/`, which was 1.x work until then:
+   - **In scope:** every gem and support; every stat PoB parses; jewels; every passive node and mastery, and the older tree packs; every config option PoB reads; item lines and items; PoB's sidebar and Calcs outputs; item making and the unique list in the application.
+   - **Steps:** milestones M1 to M6, one PR each from `dev`, starting with branch `feat/full-coverage`.
+   - **Absorbed 1.x items:** S5 (mine, trap, and totem costs, warcries, Sacred Wisps), S6 and RV-12 (the minion's damage over time, the rest of spectres), and RV-23 (the agent list).
+   - **Gate:** the plan's gate, with no allowlist entry left that PoB calculates.
+   - **Order:** 1.0 is released after it. The maintainer's steps that need the final calculation and data (the signed bundle, the release run, the tree and Phase 6 gates) run after it (the plan, "Sequence with the 1.0 steps").
+   - **Gate rule:** this is the maintainer's exception to the rule that work waits for the earlier gate.
 
-**1.x:** mine, trap, and totem costs, warcries, Sacred Wisps (S5); the minion's damage over time and the rest of spectres (S6, RV-12); the agent list (RV-23); the game-truth list.
+**1.x:** lines PoB does not model, which need game evidence (the game-truth list; the plan's W6 and the unparsed rest of W7), unless a game check answers them before 1.0; legacy unique variants, PvP, and the main and off hand splits (pending the maintainer's confirmation, the plan's Q11); loot; PoE2.
 
 **Claude in the application** (maintainer 2026-11-30: "We want to have claude integrated into the application"): no longer deferred. Today Claude works with the application from outside, through its loopback MCP server (ADR-017) and the knowledge MCP server (ADR-018). Bringing Claude into the application itself (the former "in-app Claude assistant panel") needs its own plan and ADR first: how the application reaches Claude without breaking ADR-011 (no telemetry; network only in integration adapters) and ADR-010 (strict offline), whose account and key it uses, and how edits keep ADR-017's approval flow. When it comes relative to 1.0 is the maintainer's call (`dev/active/open-items/maintainer-steps.md`).
 

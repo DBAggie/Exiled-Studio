@@ -11,6 +11,8 @@ dist/
 
 # Local game data, extractor output, oracle runs (never commit GGG files)
 /local/
+# The full-coverage appendix carries corpus flags until F0 reduces them to counts (ADR-007).
+/dev/active/full-coverage/appendix/
 /out/
 
 # Editors / OS
