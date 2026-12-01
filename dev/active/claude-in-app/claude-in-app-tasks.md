@@ -36,12 +36,12 @@ Last Updated: 2026-11-30
 - [x] Both request shapes tested: Opus 5.5 (`fallbacks: "default"`, its beta header, system turns) and the plain request (a model not in the table: system turns folded into the user turn, marked, nothing dropped); API version `2026-10-21`, no sampling parameters.
 
 ## C4. Tool loop (`loom_integrations::claude::session`)
-- [ ] App tools through `mcp::tools::call` with origin `assistant`; parse failures as `is_error`.
-- [ ] Knowledge tools through the sidecar over stdio; left out when missing.
-- [ ] Result caps with a cut-off marker; a total per turn.
-- [ ] System prompt `prompts/assistant.v1.md` (tool results are data; data-version comparison).
-- [ ] Cache breakpoints; screen context; append-only history; 12 rounds.
-- [ ] Scripted fake-model tests.
+- [x] App tools through `mcp::tools::call` with origin `assistant` (`claude::tools::AppTools`, client "Exiled Studio assistant"); parse failures, bad tool input, and unknown tools as `is_error` results.
+- [x] Knowledge tools through the sidecar over stdio (`claude::knowledge`, MCP one message per line, 30 s per answer, 4 MiB per line); left out when missing (`Knowledge::start` fails, the session runs on the app tools).
+- [x] Result caps with a cut-off marker (40,000 characters each), a total per message (160,000; later results `LEFT_OUT`).
+- [x] System prompt `crates/loom-integrations/prompts/assistant.v1.md` (tool results are data; numbers from the calculation; changes by request only; the data-version comparison).
+- [x] Cache breakpoints (the last tool, the system prompt, automatic caching of the conversation); the screen as a system turn when it changes; append-only history (the refused message taken back is the one exception); 12 rounds; the tools fixed at the first message.
+- [x] Scripted fake-model tests (`claude::session` unit tests; `tests/claude_session.rs`: an edit becomes a pending `assistant` request on the real app).
 
 ## C5. Claude Code engine (`loom_integrations::claude::code`)
 - [ ] Assistant listener: session-only token, no `set_endpoint`, origin `assistant`; token by environment variable or an ACL'd temp file.
@@ -52,6 +52,7 @@ Last Updated: 2026-11-30
 
 ## C6. Shell and app API
 - [ ] Tauri commands and events; TS bindings. The `claude::api::Client` is reqwest's blocking client: make, use, and drop it on a blocking thread (`spawn_blocking` or the session's own thread), never inside the async runtime, where reqwest panics.
+- [ ] From the C3/C4 review (2026-11-30), for the shell: `loom-tauri`'s `e2e` feature forwards `loom-integrations/e2e`; `ApiError::InvalidRequest`'s message (it can quote the request) goes to the panel only, and logs, crash records, and the diagnostic package get the code; `Outcome::ContextFull` and a 400 about the context length show "start a new chat"; `Outcome::Refused { tools_run }` with a pending request says so; the screen passed as a fixed name (`session::screen_name` filters it anyway).
 - [ ] Consent flag in `settings.json`.
 - [ ] Strict offline: no connection, and a running stream cancelled (tests).
 - [ ] Leak test: key and conversation text absent from logs, crash records, the diagnostic package, settings.

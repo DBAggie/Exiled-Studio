@@ -132,6 +132,10 @@ pub struct Request {
     pub messages: Vec<Turn>,
     /// How much the model thinks.
     pub effort: Effort,
+    /// Whether the growing conversation is cached too (top-level automatic
+    /// caching, 5 minutes); the system prompt and tools carry their own
+    /// breakpoints in their blocks.
+    pub cache: bool,
 }
 
 fn text_block(text: &str) -> Value {
@@ -176,6 +180,9 @@ impl Request {
             }
             if fallbacks {
                 map.insert("fallbacks".into(), json!("default"));
+            }
+            if self.cache {
+                map.insert("cache_control".into(), json!({"type": "ephemeral"}));
             }
         }
         let betas = if fallbacks {
@@ -367,6 +374,10 @@ impl Client {
     fn build(base: &str, https_only: bool) -> Result<Self, ApiError> {
         let http = reqwest::blocking::Client::builder()
             .https_only(https_only)
+            // No redirects: reqwest would carry `x-api-key` to another
+            // host (it strips only the standard credential headers). A
+            // 3xx is an error.
+            .redirect(reqwest::redirect::Policy::none())
             .connect_timeout(CONNECT_TIMEOUT)
             .timeout(READ_TIMEOUT)
             .user_agent(concat!("exiled-studio/", env!("CARGO_PKG_VERSION")))

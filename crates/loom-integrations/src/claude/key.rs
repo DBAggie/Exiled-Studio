@@ -27,7 +27,8 @@ impl Secret {
     }
 
     /// What the settings show: the key's start and last four characters,
-    /// as Anthropic's console does (`sk-ant-…4f2a`).
+    /// as Anthropic's console does (`sk-ant-…4f2a`); only `…` for a key
+    /// too short for the tail to hide the rest.
     #[must_use]
     pub fn hint(&self) -> String {
         let chars: Vec<char> = self.0.chars().collect();
@@ -41,7 +42,7 @@ impl Secret {
             .unwrap_or_default()
             .iter()
             .collect();
-        if chars.len() <= head.len() + 4 {
+        if chars.len() < head.len() + 12 {
             return "…".to_owned();
         }
         format!("{head}…{tail}")
@@ -158,7 +159,7 @@ mod tests {
     fn the_memory_store_should_keep_and_forget() {
         let store = MemoryKeyStore::default();
         assert!(store.load().is_none());
-        let key = Secret::new("sk-ant-test-1234").unwrap_or_else(|| unreachable!());
+        let key = Secret::new("sk-ant-api03-test-key-1234").unwrap_or_else(|| unreachable!());
         assert!(store.save(&key));
         assert_eq!(store.load().map(|k| k.hint()), Some("sk-ant-…1234".into()));
         assert!(store.clear());

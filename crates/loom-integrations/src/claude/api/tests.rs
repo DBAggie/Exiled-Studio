@@ -130,6 +130,7 @@ fn request(model: &str) -> Request {
             },
         ],
         effort: Effort::Medium,
+        cache: true,
     }
 }
 
@@ -186,6 +187,7 @@ fn opus_should_get_fallbacks_and_system_turns() {
     assert_eq!(body["model"], "claude-opus-5-5");
     assert_eq!(body["stream"], true);
     assert_eq!(body["fallbacks"], "default");
+    assert_eq!(body["cache_control"], json!({"type": "ephemeral"}));
     assert_eq!(body["thinking"], json!({"type": "adaptive"}));
     assert_eq!(body["output_config"], json!({"effort": "medium"}));
     assert_eq!(body["messages"][0]["role"], "system");
@@ -320,6 +322,22 @@ fn a_refused_request_should_not_be_tried_again_and_keep_no_key() {
     for text in [format!("{error}"), format!("{error:?}")] {
         assert!(!text.contains("TESTKEY"), "{text}");
     }
+}
+
+#[test]
+fn a_redirect_should_not_be_followed_so_the_key_goes_nowhere_else() {
+    let (elsewhere, seen_elsewhere) = serve(vec![Reply::Stream(answer("claude-opus-5-5", "x"))]);
+    let location: &'static str =
+        Box::leak(format!("location: {elsewhere}/v1/messages\r\n").into_boxed_str());
+    let (base, seen) = serve(vec![Reply::Status(307, location, "")]);
+    let (result, _) = go(&client(&base), &request("claude-opus-5-5"));
+    assert_eq!(result.err(), Some(ApiError::Server(307)));
+    assert_eq!(seen.lock().map(|s| s.len()).unwrap_or_default(), 1);
+    std::thread::sleep(Duration::from_millis(100));
+    assert_eq!(
+        seen_elsewhere.lock().map(|s| s.len()).unwrap_or_default(),
+        0
+    );
 }
 
 #[test]
