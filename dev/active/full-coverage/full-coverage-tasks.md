@@ -34,7 +34,7 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
 - [x] F14a (2026-12-01): `tools/coverage/tables/outputs.tsv`, written by the tool from PoB's `BuildDisplayStats.lua` and `CalcSections.lua`: the sidebar (player and minion), then the Calcs sections in Q3's order, each output with its kind (output, main hand, off hand, minion, or a modifier's sum), the modifiers PoB's row names, its slice field, and its state. 818 rows: 151 in the slice, 8 PvP out, 606 distinct outputs to add (loot and the hand splits included, Q11). Each stat's `feeds PoB outputs` column comes from those rows; a W1 stat that feeds one is now a row: W1 104 to 27, W2 943, W3 831.
 
 ## M2: states and rows
-- [ ] F1: G1, kinds for the 391 non-main gems (`gem_effects` checks kind). Branch `feat/full-coverage-m2`, PR #193.
+- [ ] F1 (paused 2026-12-01 at G1 39; the rest are ports with designs of their own, listed below): G1, kinds for the 391 non-main gems (`gem_effects` checks kind). Branch `feat/full-coverage-m2`, PR #193.
   - [x] Batch 1 (2026-12-01): 328 granted effects PoB gives no `GlobalEffect` mod, as `Kind::Inert` (`docs/phase-6/gems.md`, "Full coverage F1").
     - G1 391 to 70, G2 138 to 47, active gems with nothing left 108 to 157.
     - The allowlist went from 15,734 to 15,321 entries.
@@ -49,7 +49,12 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
   - [ ] **For the maintainer (renamed reasons):** Siphoning Trap of Pressure (`unmodelled-gem` to `guaranteed-chill`) and Vaal Arc (`unmodelled-gem` to `lucky-hits`) give a more exact reason for the same gap. That is a new allowlist entry, so it needs the maintainer's approval.
   - [ ] Then the links (5), the mine auras and Vaal impurities (8), the rage-condition skills (4), the one-off buffs (about 20), and the 13 held back.
     - The 13: Cold Snap, Vaal Cold Snap, Glacial Hammer, Vaal Glacial Hammer, Shock Nova, Crackling Lance of Disintegration, Lightning Tendrils of Eccentricity, Wintertide Brand, and Siphoning Trap of Pressure (their chill or shock); Snipe's support part, Dark Ritual and its variant, and Intuitive Link's support part (they trigger skills).
-- [ ] F2: W1, the no-slice rows outside the chosen outputs.
+- [x] F2 (2026-12-01): `NoEffect` rows (`mapping::NO_EFFECT`, `docs/phase-6/stat-mop-up.md`, "Full coverage F2").
+  - All 27 W1 stats: requirements, weapon and melee range, stun, knockback, brand range, trap duration, brine charges, flask charges.
+  - 15 of the 36 W9 stats: item-crafting flags, the tree-allocation flag, the ally-only aura rule.
+  - The other 21 W9 stats are not `NoEffect`:
+    - headers whose effect is the next line ("While your Passive Skill Tree connects...", "Every 10 seconds:"). The coverage tool keeps only the header when two matched lines run together; for a header PoB parses to nothing, it should class the next line. That is a tool fix (F0 follow-up).
+    - lines whose effect PoB ignores (Warlord's Mark on hit, shield bonuses to minions, triggered skills): game checks.
 - [ ] F3: C1, W3's states, the dual-wield block condition.
 - [ ] F16: the per-calculation cache and the full DPS pass (RV-23).
 - [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.

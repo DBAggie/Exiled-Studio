@@ -940,7 +940,13 @@ mod tests {
         }
         // `NoEffect` rows naming fortification, each checked: a chance to
         // fortify, its duration; none reaches a slice field.
-        let checked = ["chance_to_fortify_on_melee_hit_+%", "fortify_duration_+%"];
+        // Full coverage F2: stun and block recovery per fortification
+        // (PoB's `StunRecovery`, no slice field).
+        let checked = [
+            "chance_to_fortify_on_melee_hit_+%",
+            "fortify_duration_+%",
+            "block_and_stun_+%_recovery_per_fortification",
+        ];
         for (id, _) in crate::poe1::mapping::NO_EFFECT {
             assert!(
                 !id.contains("fortif") || checked.contains(id),

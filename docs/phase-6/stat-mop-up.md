@@ -6023,3 +6023,24 @@ Sigil of Power's `data-parity` run found 10 `uncategorized` rows from earlier st
 **Fixture** (original): Essence Drain (level 20), its hit and its damage over time; the combined DPS its average damage. Every field equals PoB's.
 
 **Evidence** (`local/p6/d28ede` on `b-ig`, against `local/p6/d28tre`): public 0 unexpected, `Complete` 63,149 to 63,237 (the fixture's); no other value moved (the public Essence Drain build keeps its other reasons). Corpus 0 unexpected, no value moved.
+
+## Full coverage F2 (2026-12-01): `NoEffect` rows from PoB's parse
+Plan: `dev/active/full-coverage/`, step F2. The coverage tool (`tools/coverage/`) classes each unmapped stat by PoB's own parse of its line. A stat becomes a `NoEffect` row here only when PoB's reading of it can reach no slice field and no output of F14a's planned set (`tools/coverage/tables/outputs.tsv`), as plan decision Q2 asks. Each row's comment says which evidence applies.
+
+- **All 27 W1 stats.** PoB parses each to modifiers that feed nothing in the slice or the planned outputs:
+  - attribute requirements (`StrRequirement` and kin);
+  - weapon and melee strike range (`WeaponRangeMetre`, `MeleeWeaponRangeMetre`);
+  - stun and knockback (`EnemyStunDuration`, `StunRecovery`, `EnemyKnockbackDistance`);
+  - brand attachment range;
+  - trap duration;
+  - Brine Charges;
+  - life flask charges.
+- **15 of the 36 W9 stats.** PoB parses the line to no modifier, and it can reach no calculation:
+  - item-crafting flags ("Cannot roll Attack Modifiers", the Breach ring implicits, Allflame crafting, extra enchantments, all influences, Crucible trees, "Implicit Modifiers Cannot Be Changed");
+  - the tree-allocation flag ("Can Allocate Passives from the ...'s starting point");
+  - the aura rule for linked targets.
+- **Not rows:** the other 21 W9 stats.
+  - Some are headers whose effect is the next line ("While your Passive Skill Tree connects to a class' starting location, you gain:", "Every 10 seconds:"). The tool should class those by the next line.
+  - The rest are lines whose effect PoB ignores (Warlord's Mark on hit, shield bonuses to minions, triggered skills): game checks.
+- **The charge and fortification guards:** three rows name a charge or fortification. Each is checked and listed in its guard test (`charges::tests`, `config::tests`).
+- **Evidence:** public and corpus calc-parity 0 unexpected (no value moves).

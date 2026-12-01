@@ -1036,6 +1036,13 @@ mod tests {
     /// `NoEffect` rows that name a charge, each checked: none scales a
     /// slice field per charge or changes a count PoB's calc reads.
     const NO_EFFECT_CHARGE_ROWS: &[&str] = &[
+        // Full coverage F2: a Brine Charge in place of an Endurance Charge;
+        // PoB's `BrineChargeGainChance` and `CanGainBrineCharges` feed no slice
+        // field, and the charge counts are the config's.
+        "chance_%_to_gain_brine_charge_instead_of_endurance_charge",
+        // Full coverage F2: flask charges on low life (PoB's
+        // `LifeFlaskChargesGenerated`), no character charge, no slice field.
+        "life_flask_charges_recovered_per_3_seconds_on_low_life",
         // Close-out N: an unparsed line, no slice field.
         "local_display_nearby_enemies_flask_charges_granted_+%",
         // Close-out N: an unparsed line, no slice field.

@@ -68,7 +68,7 @@ Bodyswap of Sacrifice	BodyswapAltX	active		G5 full-dps-skill	unsupported	unsuppo
 Bone Offering	BoneOffering	active		none	unsupported	unsupported		
 Boneshatter	Boneshatter	active	Two Hand Axe	none	complete	complete		
 Boneshatter of Complex Trauma	BoneshatterAltX	active	Two Hand Axe	none	complete	complete		
-Boneshatter of Carnage	BoneshatterAltY	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		chance_to_double_stun_duration_%
+Boneshatter of Carnage	BoneshatterAltY	active	Two Hand Axe	G3 skill data	partial	partial		
 Brand Recall	BrandRecall	active		none	unsupported	unsupported		
 Arcanist Brand	BrandSupport	active		none	unsupported	unsupported		
 Burning Arrow	BurningArrow	active	Bow	none	complete	complete		
@@ -277,8 +277,8 @@ Lacerate of Butchering	LacerateAltX	active	Two Hand Axe	G4 own stats (1)	partial
 Lacerate of Haemorrhage	LacerateAltY	active	One Hand Sword	none	complete	complete		
 Lancing Steel	LancingSteel	active	Two Hand Axe	G3 skill data ; G4 own stats (3)	partial	partial		lancing_steel_damage_+%_final_after_first_hit_on_target,number_of_projectiles_to_fire_+%_final_per_steel_ammo_consumed,steel_ammo_consumed_per_use
 Lancing Steel of Spraying	LancingSteelAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		lancing_steel_damage_+%_final_after_first_hit_on_target
-Leap Slam	LeapSlam	active	Two Hand Axe	G3 skill data ; G4 own stats (2)	partial	partial		additional_weapon_base_attack_time_ms,stun_duration_+%_vs_enemies_that_are_on_full_life
-Leap Slam of Groundbreaking	LeapSlamAltX	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		stun_duration_+%_vs_enemies_that_are_on_full_life
+Leap Slam	LeapSlam	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		additional_weapon_base_attack_time_ms
+Leap Slam of Groundbreaking	LeapSlamAltX	active	Two Hand Axe	G3 skill data	partial	partial		
 Lightning Arrow	LightningArrow	active	Bow	G4 own stats (1)	partial	partial		active_skill_shock_as_though_damage_+%_final
 Lightning Arrow of Electrocution	LightningArrowAltX	active	Bow	G3 skill data ; G4 own stats (3)	partial	partial		lightning_arrow_alt_additional_strikes,lightning_arrow_alt_strike_frequency_ms,lightning_arrow_stack_limit
 Lightning Conduit	LightningConduit	active		G3 skill data ; G4 own stats (3)	partial	partial		energy_release_damage_+%_final_per_5%_increased_damage_taken_from_shock_on_target,never_shock,spell_cast_time_added_to_cooldown_if_triggered
@@ -644,7 +644,7 @@ Iron Will	SupportIronWill	support	Fireball	S2 own stats (1)				strong_casting
 Item Quantity	SupportItemQuantity	support	Fireball	S2 own stats (1)				base_killed_monster_dropped_item_quantity_+%
 Item Rarity	SupportItemRarity	support	Fireball	S2 own stats (1)				base_killed_monster_dropped_item_rarity_+%
 Kinetic Instability	SupportKineticInstability	support	BurningArrow	S1 not modelled ; S2 own stats (1) ; S3 full-dps-skill				support_kinetic_instability_chance_to_create_instability_on_kill_%
-Knockback	SupportKnockback	support	Fireball	S2 own stats (1)				knockback_distance_+%
+Knockback	SupportKnockback	support	Fireball	none				
 Less Duration	SupportLessDuration	support	FireTrap	S2 own stats (1)				support_reduced_duration_damage_+%_final
 Multiple Projectiles	SupportLesserMultipleProjectiles	support	Fireball	none				
 Lethal Dose	SupportLethalDose	support	Fireball	S2 own stats (2)				additional_poisons_+_to_apply_vs_non_poisoned_enemies,support_lethal_dose_poison_damage_+%_final
