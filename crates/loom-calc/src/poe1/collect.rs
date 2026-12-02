@@ -2989,6 +2989,9 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         || super::ailments_on_you::handles(&input.name, &input.value)
         // The warcry mode: its step gives the reason (full coverage F3).
         || input.name == super::buffs::WARCRY_MODE_INPUT
+        // The impales on the enemy: the impale step reads it (full coverage
+        // F3).
+        || input.name == super::ailment::IMPALES_ON_ENEMY_INPUT
         || super::buffs::is_buff_input(&input.name)
         || input.name == BANDIT_INPUT
         || super::pantheon::is_input(&input.name)

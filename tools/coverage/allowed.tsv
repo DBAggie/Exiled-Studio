@@ -121,7 +121,6 @@ config	multiplierCorrosionStackCount	unmodelled-config | multiplierCorrosionStac
 config	multiplierCurseDurationExpiredOnEnemy	unmodelled-config | multiplierCurseDurationExpiredOnEnemy	C1 condition-only	F3	
 config	multiplierCurseExpiredOnEnemy	unmodelled-config | multiplierCurseExpiredOnEnemy	C1 condition-only	F3	
 config	multiplierFrozenByYouSeconds	unmodelled-config | multiplierFrozenByYouSeconds	C1 condition-only	F3	
-config	multiplierImpalesOnEnemy	unmodelled-config | multiplierImpalesOnEnemy	C1 condition-only	F3	
 config	multiplierMapModEffect	unmodelled-config | multiplierMapModEffect	C3 mode	F10	
 config	multiplierMapModTier	unmodelled-config | multiplierMapModTier	C3 mode	F10	
 config	multiplierMinionSoulEater	unmodelled-config | multiplierMinionSoulEater	C2 effect	F10	

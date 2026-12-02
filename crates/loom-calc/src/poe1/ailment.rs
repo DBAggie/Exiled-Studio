@@ -875,6 +875,56 @@ pub const IMPALE_STORED_DAMAGE_BASE: f64 = 0.1;
 /// `CalcSetup.lua` 48).
 pub const IMPALE_STACKS_STAT: &str = "impaled_debuff_number_of_reflected_hits";
 
+/// The config's number of impales on the enemy (`ConfigOptions.lua` 1681).
+pub const IMPALES_ON_ENEMY_INPUT: &str = "multiplierImpalesOnEnemy";
+
+/// The step names of [`impale_stacks_max`] for the skill's maximum.
+const SKILL_TERMS: [&str; 5] = [
+    "impale-stacks-added",
+    "impale-stacks",
+    "impale-additional-duration-chance",
+    "impale-additional-duration",
+    "impale-stacks-lasting",
+];
+
+/// The step names of [`impale_stacks_max`] for the character's maximum.
+const CHARACTER_TERMS: [&str; 5] = [
+    "impale-stacks-added-character",
+    "impale-stacks-character",
+    "impale-additional-duration-chance-character",
+    "impale-additional-duration-character",
+    "impale-stacks-lasting-character",
+];
+
+/// The maximum impales on the enemy in `cx`: the template's `base` plus
+/// `ImpaleStacksMax` BASE, times `1 + ImpaleAdditionalDurationChance / 100`
+/// (the chance since P6-11dp, `CalcOffence.lua` 5477), its steps named by
+/// `terms`.
+fn impale_stacks_max(
+    calc: &mut Calc<'_>,
+    base: Valued,
+    cx: &QueryContext,
+    terms: [&'static str; 5],
+    reasons: &mut Reasons,
+) -> Result<Valued, CalcError> {
+    let more_stacks = hit::sum_of(
+        calc,
+        Quantity::Poe1(Poe1Quantity::ImpaleStacksMax),
+        Op::Base,
+        cx,
+        Term::Step(terms[0]),
+        reasons,
+    )?;
+    let stacks = phases::total(calc, &[base, more_stacks], Term::Step(terms[1]))?;
+    let chance_q = Quantity::Poe1(Poe1Quantity::ImpaleAdditionalDurationChance);
+    if !phases::has(calc, chance_q) {
+        return Ok(stacks);
+    }
+    let chance = hit::sum_of(calc, chance_q, Op::Base, cx, Term::Step(terms[2]), reasons)?;
+    let factor = phases::factor(calc, chance, Term::Step(terms[3]))?;
+    phases::product(calc, &[stacks, factor], Term::Step(terms[4]))
+}
+
 /// The main skill's impale (P6-2d; PoB v2.67.2 `CalcOffence.lua` 5472 to
 /// 5520 and 6027 to 6047): its DPS with the reasons of what it read, or
 /// `None` when the hit cannot impale. Every impale on the enemy (PoB's
@@ -883,9 +933,9 @@ pub const IMPALE_STACKS_STAT: &str = "impaled_debuff_number_of_reflected_hits";
 /// hit's physical average before the enemy, reduced by the enemy's armour
 /// against the stored damage, times the chance to impale and the enemy's
 /// damage taken from hits: `stored hit x ((1 + modifier) - 1) x hit chance
-/// / 100 x rate`. A configured number of impales on the enemy is an
-/// unmodelled config input (a reason); so are the additional duration
-/// chance and the impale's own physical damage reduction stats. This part
+/// / 100 x rate`. A configured number of impales on the enemy takes the
+/// place of the maximum when smaller (full coverage F3); the impale's own
+/// physical damage reduction stats are a reason. This part
 /// is the pass's, before its rate ([`ImpaleParts`]); [`impale`] and the
 /// dual-wield path finish it.
 ///
@@ -981,33 +1031,40 @@ pub(super) fn impale_parts(
         }
     };
     let base_stacks = phases::constant(calc, "impale-stacks-base", base_stacks)?;
-    let more_stacks = hit::sum_of(
-        calc,
-        Quantity::Poe1(Poe1Quantity::ImpaleStacksMax),
-        Op::Base,
-        &hit_cx,
-        Term::Step("impale-stacks-added"),
-        &mut reasons,
-    )?;
-    let stacks = phases::total(
-        calc,
-        &[base_stacks, more_stacks],
-        Term::Step("impale-stacks"),
-    )?;
-    let chance_q = Quantity::Poe1(Poe1Quantity::ImpaleAdditionalDurationChance);
-    let stacks = if phases::has(calc, chance_q) {
-        let chance = hit::sum_of(
-            calc,
-            chance_q,
-            Op::Base,
-            &hit_cx,
-            Term::Step("impale-additional-duration-chance"),
-            &mut reasons,
-        )?;
-        let factor = phases::factor(calc, chance, Term::Step("impale-additional-duration"))?;
-        phases::product(calc, &[stacks, factor], Term::Step("impale-stacks-lasting"))?
-    } else {
-        stacks
+    let stacks = impale_stacks_max(calc, base_stacks, &hit_cx, SKILL_TERMS, &mut reasons)?;
+    // A configured number of impales on the enemy (full coverage F3;
+    // `ConfigOptions.lua` 1681, a `countAllowZero`): PoB caps it at the
+    // character's maximum (`CalcPerform.lua` 3485 to 3491) and takes the
+    // smaller of it and the skill's (`CalcOffence.lua` 5653,
+    // `impaleStacks = min(maxStacks, configStacks)`).
+    let set = super::collect::active_config(calc.input().build);
+    let stacks = match super::stacks::count(set, IMPALES_ON_ENEMY_INPUT, true) {
+        Err(()) => {
+            reasons.partial.insert(UnsupportedReason::UnmodelledConfig {
+                input: IMPALES_ON_ENEMY_INPUT.to_owned(),
+            });
+            stacks
+        }
+        Ok(None) => stacks,
+        Ok(Some(n)) => {
+            let character_cx = calc.context(Flags::NONE);
+            let character = impale_stacks_max(
+                calc,
+                base_stacks,
+                &character_cx,
+                CHARACTER_TERMS,
+                &mut reasons,
+            )?;
+            let n = phases::constant(calc, "impale-stacks-configured", n)?;
+            let n = phases::pair(
+                calc,
+                n,
+                character,
+                Term::Step("impale-stacks-on-enemy"),
+                true,
+            )?;
+            phases::pair(calc, stacks, n, Term::Step("impale-stacks-used"), true)?
+        }
     };
     let stored_hit = stored_from(calc, stored_hit, stored_crit, crit, non_crit)?;
     // `storedExpectedDamageModifier = (1 + inc / 100) x round(more, 2)`.

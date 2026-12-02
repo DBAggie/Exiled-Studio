@@ -33,7 +33,6 @@ C1 condition-only	multiplierBleedsOnEnemy	count	When In Combat	# of Bleeds on en
 C1 condition-only	multiplierCurseDurationExpiredOnEnemy	count	For Effective DPS	Curse Duration Expired on enemy	Multiplier:CurseDurationExpired (enemy)	
 C1 condition-only	multiplierCurseExpiredOnEnemy	count	For Effective DPS	#% of Curse Expired on enemy	Multiplier:CurseExpired (enemy)	
 C1 condition-only	multiplierFrozenByYouSeconds	count	For Effective DPS	Seconds of freeze on enemy?	Condition:FrozenByYou,Multiplier:FrozenByYouSeconds (enemy)	
-C1 condition-only	multiplierImpalesOnEnemy	countAllowZero	When In Combat	# of Impales on enemy (if not maximum)	Multiplier:ImpaleStacks (enemy)	
 C1 condition-only	multiplierNonVaalSummonedMinion	count	When In Combat	# of non-vaal skill Summoned Minions	Multiplier:NonVaalSummonedMinion	
 C1 condition-only	multiplierPermanentMinion	count	When In Combat	# of Permanent Minions (if not maximum)	Multiplier:PermanentMinion	
 C1 condition-only	multiplierPoisonOnEnemy	count	For Effective DPS	# of Poison on enemy	Multiplier:PoisonStack (enemy)	CalcOffence.lua
