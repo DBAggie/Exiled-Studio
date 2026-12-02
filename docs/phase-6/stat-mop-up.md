@@ -6100,3 +6100,15 @@ Every query context a phase builds held a copy of the settled conditions (`Calc:
 - **The counts:** a channelling count above 0 sets `Channelling`, and a count of skills or warcries used recently sets `UsedSkillRecently` (`conditions::or_count`). In PoB the main skill never sets `UsedSkillRecently`.
 - No engine row reads these conditions yet, so no value moves. The rows F5 adds will read them.
 - **Evidence:** public (759 builds) and corpus 0 unexpected, field counts unchanged; the allowlist 14,993 to 14,981 (the config probe's 12 inputs).
+
+## Full coverage F3, batch 5 (2026-12-02): Chaotic Might and Rampage
+- **Chaotic Might** (`buffs::CHAOTIC_MIGHT_INPUT`): the check gives 30% of physical damage as extra chaos damage (`CalcPerform.lua` 779 to 782, `floor(30 x (1 + BuffEffectOnSelf / 100))`). Its effect stat stays a reason (`buffs::DEPENDS_ON`), and so do its other sources (on kill, on crit), which are unmapped stats.
+- **Rampage** (`stacks::RAMPAGE_INPUT`): the count gives increased damage and increased movement speed, 2% and 1% per 20 stacks, at most 50 steps (`CalcSetup.lua` 637 and 638; the character constants `damage_+%_per_10_rampage_stacks`, `movement_velocity_+%_per_10_rampage_stacks`, `max_rampage_stacks`). PoB applies it whatever the build, as here.
+- **Not done, each a design of its own:**
+  - **Blind on you** (`conditionBlinded`): 20% less accuracy and evasion. PoB tests a `CannotBeBlinded` flag that no modifier sets, so "Cannot be Blinded" never stops it there. The immunity also comes from a pantheon soul, which `states::build_has_stat` does not see.
+  - **Wild Savagery:** it needs a node stat that is not on the 3.30 tree.
+- **Fixtures:**
+  - `chaotic-might-smite-templar.xml`: average damage 85.46 to 98.23, equal to PoB's.
+  - `rampage-smite-templar.xml` (530 stacks): average damage and movement speed equal to PoB's.
+  - Their Q11 attack-rate entries are DIV-1301 to DIV-1311.
+- **Evidence:** public (761 builds) and corpus 0 unexpected; the allowlist 14,981 to 14,979.

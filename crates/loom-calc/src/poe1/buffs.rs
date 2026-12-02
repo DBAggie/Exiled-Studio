@@ -65,6 +65,12 @@
 //! sources of Unholy Might ("Unholy Might during Flask effect", on block)
 //! are unmapped stats, reasons.
 //!
+//! **Chaotic Might** (full coverage F3). `buffChaoticMight`
+//! (`ConfigOptions.lua` 1050) sets `Condition:ChaoticMight` in combat;
+//! `CalcSetup.lua` (99) makes it the `ChaoticMight` flag, and
+//! `CalcPerform.lua` (779 to 782) gives `PhysicalDamageGainAsChaos` BASE
+//! `floor(30 x (1 + BuffEffectOnSelf / 100))`, here 30.
+//!
 //! "Gain Adrenaline for # seconds on Kill" grants Adrenaline while killed
 //! recently is settled true (P6-11ih).
 //!
@@ -127,6 +133,15 @@ pub const CONVERGENCE_INPUT: &str = "conditionConvergence";
 
 /// Convergence's more elemental damage (`CalcPerform.lua` 756).
 pub const CONVERGENCE_MORE: f64 = 30.0;
+
+/// The check that grants Chaotic Might (`ConfigOptions.lua` 1050; full
+/// coverage F3).
+pub const CHAOTIC_MIGHT_INPUT: &str = "buffChaoticMight";
+
+/// Chaotic Might's physical damage gained as extra chaos damage
+/// (`CalcPerform.lua` 779 to 782: `floor(30 x (1 + BuffEffectOnSelf /
+/// 100))`, here 30, its effect stat in [`DEPENDS_ON`]).
+pub const CHAOTIC_MIGHT_GAIN: f64 = 30.0;
 
 /// The check that grants Tailwind.
 pub const TAILWIND_INPUT: &str = "buffTailwind";
@@ -724,6 +739,7 @@ pub fn is_buff_input(input: &str) -> bool {
         CONVERGENCE_INPUT,
         TAILWIND_INPUT,
         ADRENALINE_INPUT,
+        CHAOTIC_MIGHT_INPUT,
         CONSECRATED_INPUT,
         STATIONARY_INPUT,
         UNHOLY_MIGHT_INPUT,
@@ -1184,6 +1200,23 @@ pub fn buffs(
 ) {
     arcane_surge(set, settled, ingest);
     convergence(set, ingest);
+    // Full coverage F3: Chaotic Might. Its other sources (on kill, on crit)
+    // are unmapped stats, so reasons.
+    constant_buff(
+        set,
+        ingest,
+        CHAOTIC_MIGHT_INPUT,
+        None,
+        &[(
+            Quantity::Poe1(Poe1Quantity::GainAs(
+                DamageType::Physical,
+                DamageType::Chaos,
+            )),
+            Op::Base,
+            CHAOTIC_MIGHT_GAIN,
+            Flags::NONE,
+        )],
+    );
     // Full coverage F3: the map shrines.
     for &(input, effects) in SHRINES {
         let replaced = LESSER_SHRINES

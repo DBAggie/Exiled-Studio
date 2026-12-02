@@ -7,7 +7,6 @@ C1 condition-only	bladestormInBloodstorm	check	Skill Options	Are you in a Bloods
 C1 condition-only	bloodsoakedBannerStages	count	Skill Options	# of Bloodsoaked Banner stacks on enemy	Multiplier:BloodsoakedBannerStageAfterFirst	
 C1 condition-only	buffBloodShrineOfBats	check	When In Combat	Have Blood Shrine of Bats?	Condition:BloodShrineOfBats	
 C1 condition-only	buffBloodShrineOfToads	check	When In Combat	Have Blood Shrine of Toads?	Condition:BloodShrineOfToads	
-C1 condition-only	buffChaoticMight	check	When In Combat	Do you have Chaotic Might?	Condition:ChaoticMight	
 C1 condition-only	buffConflux	list	When In Combat	Conflux Buff	Condition:ChillingConflux,Condition:IgnitingConflux,Condition:ShockingConflux	
 C1 condition-only	buffFanaticism	check	When In Combat	Do you have Fanaticism?	Condition:Fanaticism	
 C1 condition-only	buffHeartstopper	list	When In Combat	Heartstopper Mode	Condition:HeartstopperAVERAGE,Condition:HeartstopperDOT,Condition:HeartstopperHIT	
@@ -80,7 +79,6 @@ C1 condition-only	multiplierNonVaalSummonedMinion	count	When In Combat	# of non-
 C1 condition-only	multiplierPermanentMinion	count	When In Combat	# of Permanent Minions (if not maximum)	Multiplier:PermanentMinion	
 C1 condition-only	multiplierPoisonOnEnemy	count	For Effective DPS	# of Poison on enemy	Multiplier:PoisonStack (enemy)	CalcOffence.lua
 C1 condition-only	multiplierPoisonOnSelf	count	When In Combat	# of Poison on You	Multiplier:PoisonStack	
-C1 condition-only	multiplierRampage	count	When In Combat	# of Rampage Kills	Multiplier:Rampage	
 C1 condition-only	multiplierRuptureStacks	count	For Effective DPS	# of Rupture stacks?	Multiplier:RuptureStack (enemy)	
 C1 condition-only	multiplierSextant	count	Map Modifiers and Player Debuffs	# of Sextants affecting the area	Multiplier:Sextant	
 C1 condition-only	multiplierSkillUsedRecently	count	When In Combat	# of Skills Used Recently	Condition:UsedSkillRecently,Multiplier:SkillUsedRecently	

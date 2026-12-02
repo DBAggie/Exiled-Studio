@@ -43,7 +43,6 @@ config	bladestormInBloodstorm	unmodelled-config | bladestormInBloodstorm	C1 cond
 config	bloodsoakedBannerStages	unmodelled-config | bloodsoakedBannerStages	C1 condition-only	F3	
 config	buffBloodShrineOfBats	unmodelled-config | buffBloodShrineOfBats	C1 condition-only	F3	
 config	buffBloodShrineOfToads	unmodelled-config | buffBloodShrineOfToads	C1 condition-only	F3	
-config	buffChaoticMight	unmodelled-config | buffChaoticMight	C1 condition-only	F3	
 config	buffConflux	unmodelled-config | buffConflux	C1 condition-only	F3	
 config	buffFanaticism	unmodelled-config | buffFanaticism	C1 condition-only	F3	
 config	buffHeartstopper	unmodelled-config | buffHeartstopper	C1 condition-only	F3	
@@ -174,7 +173,6 @@ config	multiplierPoisonOnEnemy	unmodelled-config | multiplierPoisonOnEnemy	C1 co
 config	multiplierPoisonOnSelf	unmodelled-config | multiplierPoisonOnSelf	C1 condition-only	F3	
 config	multiplierPvpDamage	unmodelled-config | multiplierPvpDamage	C2 effect	F10	
 config	multiplierPvpTvalueOverride	unmodelled-config | multiplierPvpTvalueOverride	C2 effect	F10	
-config	multiplierRampage	unmodelled-config | multiplierRampage	C1 condition-only	F3	
 config	multiplierRuptureStacks	unmodelled-config | multiplierRuptureStacks	C1 condition-only	F3	
 config	multiplierSextant	unmodelled-config | multiplierSextant	C1 condition-only	F3	
 config	multiplierSkillUsedRecently	unmodelled-config | multiplierSkillUsedRecently	C1 condition-only	F3	

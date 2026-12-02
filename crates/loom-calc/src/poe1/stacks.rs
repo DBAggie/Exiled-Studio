@@ -973,8 +973,17 @@ pub const DEFIANCE_INPUT: &str = "multiplierDefiance";
 /// The most Defiance the config counts (`ConfigOptions.lua` 1060).
 const DEFIANCE_MAX: f64 = 10.0;
 
+/// The config's count of Rampage kills (`ConfigOptions.lua` 1017; full
+/// coverage F3).
+pub const RAMPAGE_INPUT: &str = "multiplierRampage";
+
+/// Rampage's stacks per step of its damage and movement speed (PoB's `div
+/// = 20`, `CalcSetup.lua` 637 and 638).
+pub const RAMPAGE_STACKS_PER_STEP: f64 = 20.0;
+
 /// The inputs this module reads.
-pub const INPUTS: [&str; 16] = [
+pub const INPUTS: [&str; 17] = [
+    RAMPAGE_INPUT,
     DEFIANCE_INPUT,
     RAGE_INPUT,
     INSPIRATION_INPUT,
@@ -1307,6 +1316,38 @@ pub fn stacks(set: Option<&ConfigSet>, data: &dyn CalcData, ingest: &mut Ingest<
             Err(()) => ingest.reason(reason(SPELLS_INPUT)),
             Ok(None) => {}
             Ok(Some(n)) => apply(ingest, &effects, multiplier(n), None),
+        }
+    }
+
+    // Rampage (full coverage F3; `CalcSetup.lua` 637 and 638): `Damage` INC
+    // and `MovementSpeed` INC, each its character constant per 20 stacks,
+    // at most `max_rampage_stacks / 20` steps.
+    match count(set, RAMPAGE_INPUT, false) {
+        Err(()) => ingest.reason(reason(RAMPAGE_INPUT)),
+        Ok(None) => {}
+        Ok(Some(n)) => {
+            let max = constant(ingest, "max_rampage_stacks");
+            let damage = constant(ingest, "damage_+%_per_10_rampage_stacks");
+            let speed = constant(ingest, "movement_velocity_+%_per_10_rampage_stacks");
+            if let (Some(max), Some(damage), Some(speed)) = (max, damage, speed) {
+                let steps = multiplier(n / RAMPAGE_STACKS_PER_STEP)
+                    .min(max / RAMPAGE_STACKS_PER_STEP)
+                    .max(0.0);
+                for (quantity, per) in [
+                    (Quantity::Damage, damage),
+                    (Quantity::Poe1(Poe1Quantity::MovementSpeed), speed),
+                ] {
+                    if per * steps != 0.0 {
+                        ingest.effect(Effect {
+                            quantity,
+                            op: Op::Increased,
+                            value: per * steps,
+                            conditions: Conditions::none(),
+                            source: config(RAMPAGE_INPUT),
+                        });
+                    }
+                }
+            }
         }
     }
 

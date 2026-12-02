@@ -66,7 +66,8 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
     - The crit chance `Override` is now read (`hit::crit_chance`, `CalcOffence.lua` 3109 to 3130): 100 is final, another value is the base.
     - Fixtures `shrines-defence-smite-templar.xml` and `shrines-offence-smite-templar.xml`, equal to PoB (Q11 entries registered). Public 759 builds, 0 unexpected.
   - [x] Batch 4 (2026-12-02): 12 checks whose conditions the main skill also sets (skills used recently, channelling, totems, traps) in `conditions::CHECKS`, or-ed with `MainSkillRecently` (`CalcPerform.lua` 359 to 400); the channelling and skills-used counts or-ed in. No row reads them yet; no value moves. Public and corpus 0 unexpected; allowlist 14,993 to 14,981.
-  - [ ] Next: the other C1 inputs PoB's calc modules read (about 36: ailments on you and the enemy, ground effects, the counted-once minion skills, flask- and tincture-set conditions, the modes), the counts with caps, then the 7 enemy conditions.
+  - [x] Batch 5 (2026-12-02): Chaotic Might (`buffs::CHAOTIC_MIGHT_INPUT`) and Rampage (`stacks::RAMPAGE_INPUT`), each with a fixture equal to PoB (DIV-1301 to DIV-1311). Blind on you and Wild Savagery held (`docs/phase-6/stat-mop-up.md`, "batch 5").
+  - [ ] Next: the other C1 inputs PoB's calc modules read (about 34: ailments on you and the enemy, ground effects, the counted-once minion skills, flask- and tincture-set conditions, the modes), the counts with caps, then the 7 enemy conditions.
 - [ ] F16: the per-calculation cache and the full DPS pass (RV-23).
 - [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.
 - [ ] F5: W3 rows, by state.
