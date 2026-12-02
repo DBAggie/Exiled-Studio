@@ -26,7 +26,6 @@ config	VaalMoltenShellDamageMitigated	unmodelled-config | VaalMoltenShellDamageM
 config	VigilantStrikeBypassCD	unmodelled-config | VigilantStrikeBypassCD	C2 effect	F10	
 config	absolutionSkillDamageCountedOnce	unmodelled-config | absolutionSkillDamageCountedOnce	C1 condition-only	F3	
 config	ailmentMode	unmodelled-config | ailmentMode	C3 mode	F10	
-config	armourCalculationMode	unmodelled-config | armourCalculationMode	C1 condition-only	F3	
 config	aspectOfTheSpiderWebStacks	unmodelled-config | aspectOfTheSpiderWebStacks	C2 effect	F10	
 config	balanceOfTerrorSelfCastConductivity	unmodelled-config | balanceOfTerrorSelfCastConductivity	C3 mode	F10	
 config	balanceOfTerrorSelfCastDespair	unmodelled-config | balanceOfTerrorSelfCastDespair	C3 mode	F10	
@@ -195,7 +194,6 @@ config	useSiphoningCharges	unmodelled-config | useSiphoningCharges	C2 effect	F10
 config	voltaxicBurstSpellsQueued	unmodelled-config | voltaxicBurstSpellsQueued	C1 condition-only	F3	
 config	vortexCastOnFrostbolt	unmodelled-config | vortexCastOnFrostbolt	C1 condition-only	F3	
 config	waitForMaxSeals	unmodelled-config | waitForMaxSeals	C2 effect	F10	
-config	warcryMode	unmodelled-config | warcryMode	C1 condition-only	F3	
 gem	Absolution	unmodelled-skill | full-dps-skill		F7	
 gem	Absolution	unmodelled-skill | minion-modifier		F7	
 gem	AbsolutionAltX	unmodelled-skill | full-dps-skill		F7	
@@ -1523,7 +1521,7 @@ mod	ModDelve:DelveArmourArmour1	unmapped-stat | local_physical_damage_reduction_
 mod	ModDelve:DelveArmourArmourAndEnergyShield1__	unmapped-stat | local_armour_and_energy_shield_+%	W2 row	F4	
 mod	ModDelve:DelveArmourArmourAndEvasion1_	unmapped-stat | local_armour_and_evasion_+%	W2 row	F4	
 mod	ModDelve:DelveArmourDefences1	unmapped-stat | local_armour_and_evasion_and_energy_shield_+%	W2 row	F4	
-mod	ModDelve:DelveArmourDoubleArmourEffectOnHit	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+mod	ModDelve:DelveArmourDoubleArmourEffectOnHit	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 mod	ModDelve:DelveArmourElementalAilmentDuration1___	unmapped-stat | self_elemental_status_duration_-%	W2 row	F4	
 mod	ModDelve:DelveArmourEnergyShield1	unmapped-stat | local_energy_shield_+%	W2 row	F4	
 mod	ModDelve:DelveArmourEnergyShieldRegen	unsettled-value | base_energy_shield_regeneration_rate_per_minute_%		F11	
@@ -1564,7 +1562,7 @@ mod	ModDelve:DelveJewelChanceToGainOnslaughtOnFlaskUse1	unmapped-stat | chance_t
 mod	ModDelve:DelveJewelEnergyShieldRegenIfYouHitRecently1_	unmapped-stat | energy_shield_regeneration_rate_per_minute_%_if_you_have_hit_an_enemy_recently	W3 row+state	F5	
 mod	ModDelve:DelveJewelEvasionIfYouHitRecently1	unmapped-stat | evasion_rating_+_if_you_have_hit_an_enemy_recently	W7 pob-partial	GC:evasion_rating_+_if_you_have_hit_an_enemy_recently	
 mod	ModDelve:DelveJewelVaalSoulsOnKill1	unmapped-stat | chance_to_gain_vaal_soul_on_kill_%	W6 pob-none	GC:chance_to_gain_vaal_soul_on_kill_%	
-mod	ModDelve:DelveJewelryChanceWhenHitForArmourToBeDoubled1	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+mod	ModDelve:DelveJewelryChanceWhenHitForArmourToBeDoubled1	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 mod	ModDelve:DelveJewelryIncreasedEnergyShieldFromBodyArmour1	unmapped-stat | maximum_energy_shield_from_body_armour_+%	W3 row+state	F5	
 mod	ModDelve:DelveJewelryVaalSkillDamage1	unmapped-stat | vaal_skill_damage_+%	W2 row	F4	
 mod	ModDelve:DelveMapMonsterPacksVaalMapWorlds1	unmapped-stat | map_items_drop_corrupted_%	W6 pob-none	GC:map_items_drop_corrupted_%	
@@ -5602,8 +5600,8 @@ mod	ModExplicit:AreaOfEffectSupportedUber2	unmapped-stat | local_display_sockete
 mod	ModExplicit:AreaOfEffectSupportedUber3	unmapped-stat | local_display_socketed_gems_get_increased_area_level	W4 system	F9	
 mod	ModExplicit:AreaOfEffectSupportedUberMaven	unmapped-stat | local_display_socketed_gems_get_increased_area_level	W4 system	F9	
 mod	ModExplicit:ArmourAppliesElementalHitsIfBlockedRecentlyEssence1	unmapped-stat | armour_%_applies_to_fire_cold_lightning_damage_if_have_blocked_recently	W2 row	F4	
-mod	ModExplicit:ArmourDoubleArmourEffectUber1	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
-mod	ModExplicit:ArmourDoubleArmourEffectUber2	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+mod	ModExplicit:ArmourDoubleArmourEffectUber1	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
+mod	ModExplicit:ArmourDoubleArmourEffectUber2	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 mod	ModExplicit:ArmourPenetrationTwoHandWeaponInfluence1_	unmapped-stat | local_hits_ignore_enemy_monster_physical_damage_reduction_%_chance	W3 row+state	F5	
 mod	ModExplicit:ArmourPenetrationTwoHandWeaponInfluence2_	unmapped-stat | local_hits_ignore_enemy_monster_physical_damage_reduction_%_chance	W3 row+state	F5	
 mod	ModExplicit:ArmourPenetrationWeaponInfluence1	unmapped-stat | local_hits_ignore_enemy_monster_physical_damage_reduction_%_chance	W3 row+state	F5	
@@ -7941,7 +7939,7 @@ mod	ModJewel:DelveArmourArmour1	unmapped-stat | local_physical_damage_reduction_
 mod	ModJewel:DelveArmourArmourAndEnergyShield1__	unmapped-stat | local_armour_and_energy_shield_+%	W2 row	F4	
 mod	ModJewel:DelveArmourArmourAndEvasion1_	unmapped-stat | local_armour_and_evasion_+%	W2 row	F4	
 mod	ModJewel:DelveArmourDefences1	unmapped-stat | local_armour_and_evasion_and_energy_shield_+%	W2 row	F4	
-mod	ModJewel:DelveArmourDoubleArmourEffectOnHit	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+mod	ModJewel:DelveArmourDoubleArmourEffectOnHit	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 mod	ModJewel:DelveArmourElementalAilmentDuration1___	unmapped-stat | self_elemental_status_duration_-%	W2 row	F4	
 mod	ModJewel:DelveArmourEnergyShield1	unmapped-stat | local_energy_shield_+%	W2 row	F4	
 mod	ModJewel:DelveArmourEnergyShieldRegen	unsettled-value | base_energy_shield_regeneration_rate_per_minute_%		F11	
@@ -7982,7 +7980,7 @@ mod	ModJewel:DelveJewelChanceToGainOnslaughtOnFlaskUse1	unmapped-stat | chance_t
 mod	ModJewel:DelveJewelEnergyShieldRegenIfYouHitRecently1_	unmapped-stat | energy_shield_regeneration_rate_per_minute_%_if_you_have_hit_an_enemy_recently	W3 row+state	F5	
 mod	ModJewel:DelveJewelEvasionIfYouHitRecently1	unmapped-stat | evasion_rating_+_if_you_have_hit_an_enemy_recently	W7 pob-partial	GC:evasion_rating_+_if_you_have_hit_an_enemy_recently	
 mod	ModJewel:DelveJewelVaalSoulsOnKill1	unmapped-stat | chance_to_gain_vaal_soul_on_kill_%	W6 pob-none	GC:chance_to_gain_vaal_soul_on_kill_%	
-mod	ModJewel:DelveJewelryChanceWhenHitForArmourToBeDoubled1	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+mod	ModJewel:DelveJewelryChanceWhenHitForArmourToBeDoubled1	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 mod	ModJewel:DelveJewelryIncreasedEnergyShieldFromBodyArmour1	unmapped-stat | maximum_energy_shield_from_body_armour_+%	W3 row+state	F5	
 mod	ModJewel:DelveJewelryVaalSkillDamage1	unmapped-stat | vaal_skill_damage_+%	W2 row	F4	
 mod	ModJewel:DelveRingCannotBeShockedWhileMoving1	unmapped-stat | cannot_be_shocked_or_ignited_while_moving	W6 pob-none	GC:cannot_be_shocked_or_ignited_while_moving	
@@ -8093,7 +8091,7 @@ mod	ModJewelAbyss:DelveArmourArmour1	unmapped-stat | local_physical_damage_reduc
 mod	ModJewelAbyss:DelveArmourArmourAndEnergyShield1__	unmapped-stat | local_armour_and_energy_shield_+%	W2 row	F4	
 mod	ModJewelAbyss:DelveArmourArmourAndEvasion1_	unmapped-stat | local_armour_and_evasion_+%	W2 row	F4	
 mod	ModJewelAbyss:DelveArmourDefences1	unmapped-stat | local_armour_and_evasion_and_energy_shield_+%	W2 row	F4	
-mod	ModJewelAbyss:DelveArmourDoubleArmourEffectOnHit	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+mod	ModJewelAbyss:DelveArmourDoubleArmourEffectOnHit	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 mod	ModJewelAbyss:DelveArmourElementalAilmentDuration1___	unmapped-stat | self_elemental_status_duration_-%	W2 row	F4	
 mod	ModJewelAbyss:DelveArmourEnergyShield1	unmapped-stat | local_energy_shield_+%	W2 row	F4	
 mod	ModJewelAbyss:DelveArmourEnergyShieldRegen	unsettled-value | base_energy_shield_regeneration_rate_per_minute_%		F11	
@@ -8134,7 +8132,7 @@ mod	ModJewelAbyss:DelveJewelChanceToGainOnslaughtOnFlaskUse1	unmapped-stat | cha
 mod	ModJewelAbyss:DelveJewelEnergyShieldRegenIfYouHitRecently1_	unmapped-stat | energy_shield_regeneration_rate_per_minute_%_if_you_have_hit_an_enemy_recently	W3 row+state	F5	
 mod	ModJewelAbyss:DelveJewelEvasionIfYouHitRecently1	unmapped-stat | evasion_rating_+_if_you_have_hit_an_enemy_recently	W7 pob-partial	GC:evasion_rating_+_if_you_have_hit_an_enemy_recently	
 mod	ModJewelAbyss:DelveJewelVaalSoulsOnKill1	unmapped-stat | chance_to_gain_vaal_soul_on_kill_%	W6 pob-none	GC:chance_to_gain_vaal_soul_on_kill_%	
-mod	ModJewelAbyss:DelveJewelryChanceWhenHitForArmourToBeDoubled1	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+mod	ModJewelAbyss:DelveJewelryChanceWhenHitForArmourToBeDoubled1	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 mod	ModJewelAbyss:DelveJewelryIncreasedEnergyShieldFromBodyArmour1	unmapped-stat | maximum_energy_shield_from_body_armour_+%	W3 row+state	F5	
 mod	ModJewelAbyss:DelveJewelryVaalSkillDamage1	unmapped-stat | vaal_skill_damage_+%	W2 row	F4	
 mod	ModJewelAbyss:DelveRingCannotBeShockedWhileMoving1	unmapped-stat | cannot_be_shocked_or_ignited_while_moving	W6 pob-none	GC:cannot_be_shocked_or_ignited_while_moving	
@@ -9068,7 +9066,7 @@ mod	ModSynthesis:SynthesisImplicitCastSpeedWithShieldJewel1_	unmapped-stat | cas
 mod	ModSynthesis:SynthesisImplicitCastSpeedWithShieldJewel2_	unmapped-stat | cast_speed_+%_while_holding_shield	W2 row	F4	
 mod	ModSynthesis:SynthesisImplicitCastSpeedWithStaffJewel1_	unmapped-stat | cast_speed_+%_while_holding_staff	W2 row	F4	
 mod	ModSynthesis:SynthesisImplicitCastSpeedWithStaffJewel2	unmapped-stat | cast_speed_+%_while_holding_staff	W2 row	F4	
-mod	ModSynthesis:SynthesisImplicitChanceForDoubleArmour1	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+mod	ModSynthesis:SynthesisImplicitChanceForDoubleArmour1	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 mod	ModSynthesis:SynthesisImplicitChaosGemLevel1	unmapped-stat | local_socketed_chaos_gem_level_+	W4 system	F9	
 mod	ModSynthesis:SynthesisImplicitChaosGemQuality1	unmapped-stat | local_socketed_chaos_gem_quality_+	W4 system	F9	
 mod	ModSynthesis:SynthesisImplicitChaosGemQuality2_	unmapped-stat | local_socketed_chaos_gem_quality_+	W4 system	F9	
@@ -10855,7 +10853,7 @@ tree	node 45350	unmapped-stat | accuracy_rating_+%_with_ally_nearby	W3 row+state
 tree	node 45350	unmapped-stat | attack_area_of_effect_+%_with_ally_nearby	W3 row+state	F5	
 tree	node 45358	unmapped-stat | X_to_armour_per_2_strength	W3 row+state	F5	
 tree	node 45358	unmapped-stat | armour_from_gloves_and_boots_+%	W3 row+state	F5	
-tree	node 45358	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+tree	node 45358	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 tree	node 45372	unmapped-stat | remove_damaging_ailments_on_swapping_stance	W6 pob-none	GC:remove_damaging_ailments_on_swapping_stance	
 tree	node 45372	unmapped-stat | stance_swap_cooldown_modifier_ms	W2 row	F4	
 tree	node 4546	unmapped-stat | mine_detonation_speed_+%	W6 pob-none	GC:mine_detonation_speed_+%	
@@ -10973,7 +10971,7 @@ tree	node 48660	unmapped-stat | exposure_you_inflict_has_minimum_resistance_%	W2
 tree	node 48698	unmapped-stat | spell_suppression_chance_%_while_on_full_energy_shield	W2 row	F4	
 tree	node 48717	unmapped-stat | X_to_armour_per_2_strength	W3 row+state	F5	
 tree	node 48717	unmapped-stat | armour_from_gloves_and_boots_+%	W3 row+state	F5	
-tree	node 48717	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+tree	node 48717	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 tree	node 48982	unmapped-stat | consume_all_impales_remaining_hits_on_hit_%_chance	W7 pob-partial	GC:consume_all_impales_remaining_hits_on_hit_%_chance	
 tree	node 48982	unmapped-stat | impale_effect_+%_for_impales_inflicted_on_non_impaled_enemies	W7 pob-partial	GC:impale_effect_+%_for_impales_inflicted_on_non_impaled_enemies	
 tree	node 48982	unmapped-stat | impale_hits_ignore_enemy_monster_physical_damage_reduction_%_chance	W2 row	F4	
@@ -11111,7 +11109,7 @@ tree	node 5230	unmapped-stat | maximum_life_and_mana_+%_if_red_and_blue_socket_o
 tree	node 52417	unmapped-stat | local_display_grants_skill_minion_sacrifice	W4 system	F9	
 tree	node 52462	unmapped-stat | X_to_armour_per_2_strength	W3 row+state	F5	
 tree	node 52462	unmapped-stat | armour_from_gloves_and_boots_+%	W3 row+state	F5	
-tree	node 52462	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+tree	node 52462	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 tree	node 52575	unmapped-stat | gladiator_accuracy_rating_+%_final_while_wielding_sword	W3 row+state	F5	
 tree	node 52575	unmapped-stat | gladiator_area_of_effect_+%_final_while_wielding_mace	W3 row+state	F5	
 tree	node 52575	unmapped-stat | gladiator_critical_strike_chance_+%_final_while_wielding_dagger	W3 row+state	F5	
@@ -11173,7 +11171,7 @@ tree	node 54268	unmapped-stat | attack_skills_damage_+%_while_dual_wielding	W2 r
 tree	node 54268	unmapped-stat | block_while_dual_wielding_%	W2 row	F4	
 tree	node 54340	unmapped-stat | X_to_armour_per_2_strength	W3 row+state	F5	
 tree	node 54340	unmapped-stat | armour_from_gloves_and_boots_+%	W3 row+state	F5	
-tree	node 54340	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+tree	node 54340	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 tree	node 54354	unmapped-stat | sword_hit_and_ailment_damage_+%	W2 row	F4	
 tree	node 54413	unmapped-stat | gain_phasing_if_suppressed_spell_recently	W2 row	F4	
 tree	node 54413	unmapped-stat | inflict_all_exposure_on_enemies_when_suppressing_their_spell	W4 system	F9	
@@ -11536,7 +11534,7 @@ tree	node 64401	unmapped-stat | recover_%_maximum_life_on_killing_cursed_enemy	W
 tree	node 64401	unmapped-stat | recover_%_maximum_mana_on_killing_cursed_enemy	W3 row+state	F5	
 tree	node 64406	unmapped-stat | X_to_armour_per_2_strength	W3 row+state	F5	
 tree	node 64406	unmapped-stat | armour_from_gloves_and_boots_+%	W3 row+state	F5	
-tree	node 64406	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W3 row+state	F5	
+tree	node 64406	unmapped-stat | chance_to_double_armour_effect_on_hit_%	W2 row	F4	
 tree	node 64509	unmapped-stat | dagger_ailment_damage_+%	W2 row	F4	
 tree	node 64612	unmapped-stat | wand_physical_damage_%_to_add_as_lightning	W2 row	F4	
 tree	node 64695	unmapped-stat | attack_ignite_chance_%	W2 row	F4	

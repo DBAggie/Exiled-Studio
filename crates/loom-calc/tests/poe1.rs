@@ -2810,3 +2810,29 @@ fn movement_speed_should_follow_pob() {
     let r = witch_with(&[("action_speed_-%", 150)]);
     assert_eq!(value_of(&r, effective), 0.0);
 }
+
+#[test]
+fn the_calculation_modes_should_change_nothing_without_their_skills() {
+    // Full coverage F3: the armour mode sets only the conditions of
+    // unmapped stats; the warcry mode is a reason only with a warcry.
+    let bare = run(&witch(1));
+    let text = |v: &str| ConfigValue::String(v.to_owned());
+    for (name, v) in [
+        ("armourCalculationMode", "MIN"),
+        ("armourCalculationMode", "AVERAGE"),
+        ("armourCalculationMode", "MAX"),
+        ("warcryMode", "AVERAGE"),
+        ("warcryMode", "MAX"),
+    ] {
+        let r = run(&with_inputs(witch(1), &[(name, text(v))]));
+        assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name} {v}");
+        assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
+    }
+    // A value of another type: the armour mode is a reason; the warcry
+    // mode still needs a warcry.
+    let r = run(&with_inputs(
+        witch(1),
+        &[("armourCalculationMode", ConfigValue::Boolean(true))],
+    ));
+    assert_eq!(partial_reasons(&r, Field::Life), ["unmodelled-config"]);
+}

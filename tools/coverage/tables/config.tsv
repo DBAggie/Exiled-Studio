@@ -1,6 +1,5 @@
 class	input	type	section	label	PoB apply mods	PoB modules reading it
 C1 condition-only	absolutionSkillDamageCountedOnce	check	Skill Options	Absolution: Count skill damage once	Condition:AbsolutionSkillDamageCountedOnce	
-C1 condition-only	armourCalculationMode	list	General	Armour calculation mode	Condition:ArmourAvg,Condition:ArmourMax	
 C1 condition-only	bannerValour	count	Skill Options	Banner Valour	Multiplier:ValourStacks	
 C1 condition-only	barkskinStacks	count	Skill Options	# of Barkskin Stacks	Multiplier:BarkskinStacks,Multiplier:MissingBarkskinStacks	
 C1 condition-only	bladestormInBloodstorm	check	Skill Options	Are you in a Bloodstorm?	Condition:BladestormInBloodstorm	
@@ -49,7 +48,6 @@ C1 condition-only	pactMode	list	General	Pact calc mode	Condition:PactMaxHit
 C1 condition-only	targetBrandedEnemy	check	Skill Options	Skill is targeting the Branded enemy	Condition:TargetingBrandedEnemy	
 C1 condition-only	voltaxicBurstSpellsQueued	count	Skill Options	# of Casts currently waiting	Multiplier:VoltaxicWaitingStages	
 C1 condition-only	vortexCastOnFrostbolt	check	Skill Options	Cast on Frostbolt?	Condition:CastOnFrostbolt	
-C1 condition-only	warcryMode	list	General	Exerted/Boosted calc mode	Condition:WarcryMaxHit	
 C2 effect	ColdSnapBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
 C2 effect	ConcPathBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
 C2 effect	EverlastingSacrifice	check	When In Combat	Do you have Everlasting Sacrifice?	ChaosResistMax,ElementalResistMax	

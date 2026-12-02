@@ -466,6 +466,15 @@ pub type ListOption = (
 /// and each value with the condition it sets; sorted by input (a test).
 /// Only parsed lines and skill data read the conditions.
 pub const LISTS: &[ListOption] = &[
+    // The armour calculation mode (`ConfigOptions.lua` 233; no default, so
+    // unsaved it sets nothing). Only PoB's `ArmourDefense` rows read its
+    // conditions (`ModParser.lua` 2493 to 2520, `CalcDefence.lua` 1632 to
+    // 1634), whose stats are all unmapped (reasons of their own).
+    (
+        "armourCalculationMode",
+        "MIN",
+        &[("AVERAGE", "ArmourAvg"), ("MAX", "ArmourMax")],
+    ),
     (
         "buffConflux",
         "0",

@@ -5419,6 +5419,13 @@ pub fn herald_and_aura_counts(input: &CalcInput<'_>) -> (usize, usize) {
 /// included) hold `SummonsTotem`.
 #[must_use]
 pub fn any_totem_skill(input: &CalcInput<'_>) -> bool {
+    any_skill_of_type(input, skill::TOTEM_TYPE)
+}
+
+/// Whether any active skill has the skill type `ty` (full coverage F3), over
+/// the skills [`any_totem_skill`] reads, the supports' added types included.
+#[must_use]
+pub fn any_skill_of_type(input: &CalcInput<'_>, ty: &str) -> bool {
     let build = input.build;
     let levels = GemLevels::none();
     let Ok(groups) = skill::active_groups(build) else {
@@ -5436,7 +5443,7 @@ pub fn any_totem_skill(input: &CalcInput<'_>) -> bool {
         let group_matches = matches.get(g).map_or(&[][..], Vec::as_slice);
         skill::group_skills(group, group_matches, input.data, &levels)
             .iter()
-            .any(|s| s.types.contains(skill::TOTEM_TYPE))
+            .any(|s| s.types.contains(ty))
     })
 }
 

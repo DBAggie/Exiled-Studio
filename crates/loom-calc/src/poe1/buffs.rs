@@ -1390,6 +1390,37 @@ pub fn buffs(
     });
 }
 
+/// PoB's warcry calculation mode (`ConfigOptions.lua` 240; full coverage
+/// F3): "Average" (unsaved, the engine's way) or "Max Hit", which sets
+/// `Condition:WarcryMaxHit`. Max Hit gives every warcry full uptime
+/// (`CalcPerform.lua` 2486, `CalcOffence.lua` 1230), exerted attacks their
+/// whole effect (2862 to 2900), Intimidating Cry's double damage (3329),
+/// and shows average hits (2864); the engine models none of it.
+pub const WARCRY_MODE_INPUT: &str = "warcryMode";
+
+/// The warcry mode's value that is the engine's way.
+const WARCRY_MODE_AVERAGE: &str = "AVERAGE";
+
+/// The warcry mode (full coverage F3, [`WARCRY_MODE_INPUT`]): any value but
+/// "Average" is a reason while an active skill is a warcry, and changes
+/// nothing otherwise (only warcries read `WarcryMaxHit`; Fist of War, which
+/// also does, is an `unmodelled-gem`).
+pub fn warcry_mode(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>) {
+    let set = super::collect::active_config(input.build);
+    let average = match set
+        .and_then(|s| super::config::last_input(s, WARCRY_MODE_INPUT, ConfigInputKind::Input))
+    {
+        None => true,
+        Some(ConfigValue::String(v)) => v == WARCRY_MODE_AVERAGE,
+        Some(_) => false,
+    };
+    if !average && super::gems::any_skill_of_type(input, "Warcry") {
+        ingest.reason(UnsupportedReason::UnmodelledConfig {
+            input: WARCRY_MODE_INPUT.to_owned(),
+        });
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

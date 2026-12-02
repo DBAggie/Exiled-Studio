@@ -151,6 +151,8 @@ pub fn collect(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) {
     // Elusive (the agent list): after the charges (its effect per power
     // charge).
     super::buffs::elusive(input, ingest);
+    // The warcry mode (full coverage F3): a reason with a warcry.
+    super::buffs::warcry_mode(input, ingest);
     // Chill and Freeze on you (full coverage F3): after every
     // stat line, flasks included, whose `NoEffect` stats make them reasons.
     super::ailments_on_you::ailments_on_you(active_config(build), ingest);
@@ -2985,6 +2987,8 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         || super::degen::handles(&input.name, &input.value)
         // Chill and Freeze on you (full coverage F3).
         || super::ailments_on_you::handles(&input.name, &input.value)
+        // The warcry mode: its step gives the reason (full coverage F3).
+        || input.name == super::buffs::WARCRY_MODE_INPUT
         || super::buffs::is_buff_input(&input.name)
         || input.name == BANDIT_INPUT
         || super::pantheon::is_input(&input.name)
