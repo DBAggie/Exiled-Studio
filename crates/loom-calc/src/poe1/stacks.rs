@@ -1044,14 +1044,61 @@ pub const TOTEMS_INPUT: &str = "TotemsSummoned";
 /// Whether `input` is one this module reads.
 #[must_use]
 pub fn is_input(input: &str) -> bool {
-    INPUTS.contains(&input) || NAMED_COUNTS.iter().any(|(i, _)| *i == input)
+    INPUTS.contains(&input)
+        || NAMED_COUNTS.iter().any(|(i, _)| *i == input)
+        || CAPPED_COUNTS.iter().any(|(i, ..)| *i == input)
 }
+
+/// The counts PoB caps or offsets before they set `Multiplier:<name>`
+/// (full coverage F3 batch 7; `ConfigOptions.lua` 676, 736, 769, 773, 855,
+/// 1691): the input, the name, the offset, and the least and most value,
+/// sorted by input (a test). Only parsed lines and skill data read them.
+pub const CAPPED_COUNTS: &[(&str, &str, f64, f64, f64)] = &[
+    (
+        "configUnholyResonanceCount",
+        "UnholyResonanceCount",
+        0.0,
+        0.0,
+        50.0,
+    ),
+    (
+        "multiplierFragileRegrowth",
+        "FragileRegrowthCount",
+        0.0,
+        f64::NEG_INFINITY,
+        10.0,
+    ),
+    ("multiplierSextant", "Sextant", 0.0, f64::NEG_INFINITY, 5.0),
+    (
+        "multiplierWoCExpiredDuration",
+        "WoCDurationExpired",
+        0.0,
+        f64::NEG_INFINITY,
+        100.0,
+    ),
+    (
+        "shardsConsumed",
+        "SteelShardConsumed",
+        0.0,
+        f64::NEG_INFINITY,
+        12.0,
+    ),
+    (
+        "witchhuntersPyreBurningDebuffs",
+        "WitchhuntersPyreAdditionalBurningDebuff",
+        -1.0,
+        0.0,
+        f64::INFINITY,
+    ),
+];
 
 /// Config counts whose PoB `apply` only sets `Multiplier:<name>` BASE to the
 /// count (tagged at most `Combat` or `Effective`, both on in PoB's main
 /// view), read only by parsed lines and skill data (full coverage F3), sorted
 /// by input: `(input, name)`. A row per stack of [`StackKind::Named`]
-/// takes the count; a value that is not a number is a reason.
+/// takes the count; a value that is not a number is a reason. Five also
+/// set a condition (`conditions::COUNTS_SETTING`) and Siphoning Trap's
+/// its own (batch 7).
 pub const NAMED_COUNTS: &[(&str, &str)] = &[
     ("BlockedPast10Sec", "BlockedPast10Sec"),
     ("cinderflameStacks", "CinderflameStacks"),
@@ -1066,6 +1113,11 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
         "AppliedAilmentsRecently",
     ),
     ("multiplierCastLast8Seconds", "CastLast8Seconds"),
+    ("multiplierCritRecently", "CritRecently"),
+    (
+        "multiplierEnduranceChargesLostRecently",
+        "EnduranceChargesLostRecently",
+    ),
     (
         "multiplierEnemyAffectedByGraspingVines",
         "GraspingVinesAffectingEnemy",
@@ -1074,9 +1126,14 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
         "multiplierFreezeShockIgniteOnEnemy",
         "FreezeShockIgniteOnEnemy",
     ),
+    ("multiplierHitsSuppressedRecently", "HitsSuppressedRecently"),
     ("multiplierIgniteAppliedRecently", "IgniteAppliedRecently"),
     ("multiplierLifeSpentRecently", "LifeSpentRecently"),
     ("multiplierLinkedTargets", "LinkedTargets"),
+    (
+        "multiplierMinionsKilledRecently",
+        "EnemyKilledByMinionsRecently",
+    ),
     ("multiplierPoisonAppliedRecently", "PoisonAppliedRecently"),
     (
         "multiplierShockedEnemyKilledRecently",
@@ -1086,6 +1143,11 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
         "multiplierShockedNonShockedEnemyRecently",
         "ShockedNonShockedEnemyRecently",
     ),
+    ("multiplierSkillUsedRecently", "SkillUsedRecently"),
+    (
+        "multiplierTotemsKilledRecently",
+        "EnemyKilledByTotemsRecently",
+    ),
     ("multiplierTrapTriggeredRecently", "TrapTriggeredRecently"),
     ("nearbyBleedingEnemies", "NearbyBleedingEnemies"),
     (
@@ -1093,6 +1155,10 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
         "KaomFireBeamTotemStage",
     ),
     ("sacrificedRageCount", "RageSacrificedStacks"),
+    (
+        "siphoningTrapAffectedEnemies",
+        "EnemyAffectedBySiphoningTrap",
+    ),
     ("steelWards", "SteelWardCount"),
     ("weepingBlackStacks", "WeepingBlackStacks"),
 ];
@@ -1348,6 +1414,24 @@ pub fn stacks(set: Option<&ConfigSet>, data: &dyn CalcData, ingest: &mut Ingest<
                     }
                 }
             }
+        }
+    }
+
+    // Full coverage F3 batch 7: the capped and offset counts, the same.
+    for &(input, name, offset, least, most) in CAPPED_COUNTS {
+        let effects = per(ingest, StackKind::Named(name));
+        if effects.is_empty() {
+            continue;
+        }
+        match count(set, input, false) {
+            Err(()) => ingest.reason(reason(input)),
+            Ok(None) => {}
+            Ok(Some(n)) => apply(
+                ingest,
+                &effects,
+                multiplier((n + offset).clamp(least, most)),
+                Some(&config(input)),
+            ),
         }
     }
 
@@ -2083,6 +2167,13 @@ mod tests {
     #[test]
     fn the_named_counts_should_be_sorted_read_and_apart() {
         assert!(NAMED_COUNTS.windows(2).all(|w| w[0].0 < w[1].0));
+        assert!(CAPPED_COUNTS.windows(2).all(|w| w[0].0 < w[1].0));
+        for (input, name, ..) in CAPPED_COUNTS {
+            assert!(!NAMED_COUNTS.iter().any(|(i, _)| i == input), "{input}");
+            assert!(!INPUTS.contains(input), "{input}");
+            assert!(!super::super::config::named_only(input), "{input}");
+            assert_eq!(StackKind::Named(name).name(), *name);
+        }
         for (input, name) in NAMED_COUNTS {
             assert!(is_input(input), "{input}");
             assert!(!INPUTS.contains(input), "{input}");
