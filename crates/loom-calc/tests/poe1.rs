@@ -2836,3 +2836,23 @@ fn the_calculation_modes_should_change_nothing_without_their_skills() {
     ));
     assert_eq!(partial_reasons(&r, Field::Life), ["unmodelled-config"]);
 }
+
+#[test]
+fn the_skill_counts_on_you_should_change_nothing_without_their_lines() {
+    // Full coverage F3, batch 10: each only sets a named multiplier.
+    let bare = run(&witch(1));
+    let n = |v: f64| ConfigValue::Number(Sourced::new(loom_domain::Number(v)));
+    for name in [
+        "bannerValour",
+        "configSnipeStages",
+        "curseOverlaps",
+        "minionPactLife",
+        "multiplierHexDoom",
+        "multiplierUsedVaalSkillInPast8Seconds",
+        "voltaxicBurstSpellsQueued",
+    ] {
+        let r = run(&with_inputs(witch(1), &[(name, n(3.0))]));
+        assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name}");
+        assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
+    }
+}

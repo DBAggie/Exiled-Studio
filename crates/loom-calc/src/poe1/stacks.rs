@@ -1101,9 +1101,17 @@ pub const CAPPED_COUNTS: &[(&str, &str, f64, f64, f64)] = &[
 /// its own (batch 7).
 pub const NAMED_COUNTS: &[(&str, &str)] = &[
     ("BlockedPast10Sec", "BlockedPast10Sec"),
+    // Full coverage F3, batch 10: a banner's valour (`ConfigOptions.lua`
+    // 306; tagged `IgnoreCond` and `Combat`).
+    ("bannerValour", "ValourStacks"),
     ("cinderflameStacks", "CinderflameStacks"),
+    // Batch 10: Snipe's stages (653) and Doom Blast's curse overlaps (425).
+    ("configSnipeStages", "SnipeStage"),
+    ("curseOverlaps", "CurseOverlaps"),
     ("heraldOfAgonyVirulenceStack", "VirulenceStack"),
     ("inventionMineTrapPlacedDuration", "PlacedDuration"),
+    // Batch 10: the damageable minion's life for the pacts (544).
+    ("minionPactLife", "MinionLife"),
     (
         "multiplierAffectedByWarcryBuffDuration",
         "AffectedByWarcryBuffDuration",
@@ -1126,6 +1134,8 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
         "multiplierFreezeShockIgniteOnEnemy",
         "FreezeShockIgniteOnEnemy",
     ),
+    // Batch 10: doom on a hex (491).
+    ("multiplierHexDoom", "HexDoomStack"),
     ("multiplierHitsSuppressedRecently", "HitsSuppressedRecently"),
     ("multiplierIgniteAppliedRecently", "IgniteAppliedRecently"),
     ("multiplierLifeSpentRecently", "LifeSpentRecently"),
@@ -1151,6 +1161,11 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
         "EnemyKilledByTotemsRecently",
     ),
     ("multiplierTrapTriggeredRecently", "TrapTriggeredRecently"),
+    // Batch 10: Vaal skills used in the past 8 seconds (1590).
+    (
+        "multiplierUsedVaalSkillInPast8Seconds",
+        "VaalSkillsUsedInPast8Seconds",
+    ),
     ("nearbyBleedingEnemies", "NearbyBleedingEnemies"),
     (
         "raiseSpectreKaomFireBeamTotemStage",
@@ -1162,6 +1177,8 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
         "EnemyAffectedBySiphoningTrap",
     ),
     ("steelWards", "SteelWardCount"),
+    // Batch 10: Voltaxic Burst's waiting casts (748).
+    ("voltaxicBurstSpellsQueued", "VoltaxicWaitingStages"),
     ("weepingBlackStacks", "WeepingBlackStacks"),
 ];
 

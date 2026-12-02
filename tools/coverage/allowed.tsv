@@ -36,7 +36,6 @@ config	balanceOfTerrorSelfCastFrostbite	unmodelled-config | balanceOfTerrorSelfC
 config	balanceOfTerrorSelfCastPunishment	unmodelled-config | balanceOfTerrorSelfCastPunishment	C3 mode	F10	
 config	balanceOfTerrorSelfCastTemporalChains	unmodelled-config | balanceOfTerrorSelfCastTemporalChains	C3 mode	F10	
 config	balanceOfTerrorSelfCastVulnerability	unmodelled-config | balanceOfTerrorSelfCastVulnerability	C3 mode	F10	
-config	bannerValour	unmodelled-config | bannerValour	C1 condition-only	F3	
 config	barkskinStacks	unmodelled-config | barkskinStacks	C1 condition-only	F3	
 config	bladestormInBloodstorm	unmodelled-config | bladestormInBloodstorm	C1 condition-only	F3	
 config	bloodsoakedBannerStages	unmodelled-config | bloodsoakedBannerStages	C1 condition-only	F3	
@@ -75,9 +74,7 @@ config	conditionUsedAmethystFlaskRecently	unmodelled-config | conditionUsedAmeth
 config	conditionUsedRubyFlaskRecently	unmodelled-config | conditionUsedRubyFlaskRecently	C1 condition-only	F3	
 config	conditionUsedSapphireFlaskRecently	unmodelled-config | conditionUsedSapphireFlaskRecently	C1 condition-only	F3	
 config	conditionUsedTopazFlaskRecently	unmodelled-config | conditionUsedTopazFlaskRecently	C1 condition-only	F3	
-config	configSnipeStages	unmodelled-config | configSnipeStages	C1 condition-only	F3	
 config	configSpectralWolfCount	unmodelled-config | configSpectralWolfCount	C1 condition-only	F3	
-config	curseOverlaps	unmodelled-config | curseOverlaps	C1 condition-only	F3	
 config	darkPactSkeletonLife	unmodelled-config | darkPactSkeletonLife	C2 effect	F10	
 config	divineSentinelChaosResistance	unmodelled-config | divineSentinelChaosResistance	C2 effect	F10	
 config	divineSentinelPhysAsFire	unmodelled-config | divineSentinelPhysAsFire	C2 effect	F10	
@@ -106,7 +103,6 @@ config	maniaDebuffsCount	unmodelled-config | maniaDebuffsCount	C2 effect	F10
 config	minionBuffOnslaught	unmodelled-config | minionBuffOnslaught	C2 effect	F10	
 config	minionConditionOnBrineGround	unmodelled-config | minionConditionOnBrineGround	C2 effect	F10	
 config	minionConditionOnProfaneGround	unmodelled-config | minionConditionOnProfaneGround	C2 effect	F10	
-config	minionPactLife	unmodelled-config | minionPactLife	C1 condition-only	F3	
 config	minionbuffChaoticMight	unmodelled-config | minionbuffChaoticMight	C2 effect	F10	
 config	minionbuffUnholyMight	unmodelled-config | minionbuffUnholyMight	C2 effect	F10	
 config	minionsConditionFullEnergyShield	unmodelled-config | minionsConditionFullEnergyShield	C2 effect	F10	
@@ -125,7 +121,6 @@ config	multiplierCorrosionStackCount	unmodelled-config | multiplierCorrosionStac
 config	multiplierCurseDurationExpiredOnEnemy	unmodelled-config | multiplierCurseDurationExpiredOnEnemy	C1 condition-only	F3	
 config	multiplierCurseExpiredOnEnemy	unmodelled-config | multiplierCurseExpiredOnEnemy	C1 condition-only	F3	
 config	multiplierFrozenByYouSeconds	unmodelled-config | multiplierFrozenByYouSeconds	C1 condition-only	F3	
-config	multiplierHexDoom	unmodelled-config | multiplierHexDoom	C1 condition-only	F3	
 config	multiplierImpalesOnEnemy	unmodelled-config | multiplierImpalesOnEnemy	C1 condition-only	F3	
 config	multiplierMapModEffect	unmodelled-config | multiplierMapModEffect	C3 mode	F10	
 config	multiplierMapModTier	unmodelled-config | multiplierMapModTier	C3 mode	F10	
@@ -136,7 +131,6 @@ config	multiplierPoisonOnEnemy	unmodelled-config | multiplierPoisonOnEnemy	C1 co
 config	multiplierPvpDamage	unmodelled-config | multiplierPvpDamage	C2 effect	F10	
 config	multiplierPvpTvalueOverride	unmodelled-config | multiplierPvpTvalueOverride	C2 effect	F10	
 config	multiplierRuptureStacks	unmodelled-config | multiplierRuptureStacks	C1 condition-only	F3	
-config	multiplierUsedVaalSkillInPast8Seconds	unmodelled-config | multiplierUsedVaalSkillInPast8Seconds	C1 condition-only	F3	
 config	overrideBleedStackPotential	unmodelled-config | overrideBleedStackPotential	C2 effect	F10	
 config	overrideBlitzCharges	unmodelled-config | overrideBlitzCharges	C2 effect	F10	
 config	overrideBloodCharges	unmodelled-config | overrideBloodCharges	C2 effect	F10	
@@ -191,7 +185,6 @@ config	useBrineCharges	unmodelled-config | useBrineCharges	C2 effect	F10
 config	useChallengerCharges	unmodelled-config | useChallengerCharges	C2 effect	F10	
 config	useGhostShrouds	unmodelled-config | useGhostShrouds	C2 effect	F10	
 config	useSiphoningCharges	unmodelled-config | useSiphoningCharges	C2 effect	F10	
-config	voltaxicBurstSpellsQueued	unmodelled-config | voltaxicBurstSpellsQueued	C1 condition-only	F3	
 config	vortexCastOnFrostbolt	unmodelled-config | vortexCastOnFrostbolt	C1 condition-only	F3	
 config	waitForMaxSeals	unmodelled-config | waitForMaxSeals	C2 effect	F10	
 gem	Absolution	unmodelled-skill | full-dps-skill		F7	
