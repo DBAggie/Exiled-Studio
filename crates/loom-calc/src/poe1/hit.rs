@@ -4316,22 +4316,49 @@ fn crit_chance(
     if let Some(flag) = flag_on(calc, never, cx, &mut reasons)? {
         return Ok((by_flag(calc, flag, "never-crit", 0.0)?, reasons));
     }
-    let added = sum_in(
-        calc,
-        Quantity::CritChance,
-        Op::Base,
-        cx,
-        Term::Step("crit-base-effects"),
-        &mut reasons,
-    )?;
-    let added = match per_shield_energy_shield(calc, false, cx, &mut reasons)? {
-        Some(extra) => phases::total(calc, &[added, extra], Term::Step("crit-base-with-shield"))?,
-        None => added,
+    // An override (`CalcOffence.lua` 3109 to 3130; Diamond Shrine, full
+    // coverage F3): 100 is the chance outright, not scaled by the hit chance;
+    // another value is the base, with no base, increase, or more added.
+    let over = {
+        let (store, graph) = calc.parts();
+        store.override_value(graph, Quantity::CritChance, cx)?
     };
-    // `(baseCrit + base)`.
-    let base = phases::total(calc, &[skill_base, added], Term::Base)?;
-    let (inc, more) = modifiers(calc, Quantity::CritChance, cx, &mut reasons)?;
-    let raw = phases::product(calc, &[base, inc, more], Term::Step("unrounded"))?;
+    if let Some(q) = &over {
+        reasons.extend(&q.reasons);
+        if q.value == 100.0 {
+            let full = Valued {
+                node: q.node,
+                value: q.value,
+            };
+            return Ok((full, reasons));
+        }
+    }
+    let raw = if let Some(q) = over {
+        Valued {
+            node: q.node,
+            value: q.value,
+        }
+    } else {
+        let added = sum_in(
+            calc,
+            Quantity::CritChance,
+            Op::Base,
+            cx,
+            Term::Step("crit-base-effects"),
+            &mut reasons,
+        )?;
+        let added = match per_shield_energy_shield(calc, false, cx, &mut reasons)? {
+            Some(extra) => {
+                phases::total(calc, &[added, extra], Term::Step("crit-base-with-shield"))?
+            }
+            None => added,
+        };
+        // `(baseCrit + base)`.
+        let base = phases::total(calc, &[skill_base, added], Term::Base)?;
+        let (inc, more) = modifiers(calc, Quantity::CritChance, cx, &mut reasons)?;
+        phases::product(calc, &[base, inc, more], Term::Step("unrounded"))?
+    };
+    let base = raw;
     // The game rolls each critical strike against an integer permyriad
     // chance: `round(x * 100) / 100` (PoB v2.69.0, `CalcOffence.lua` 3138
     // to 3140; v2.67.2 kept the product).

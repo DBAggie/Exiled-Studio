@@ -6073,3 +6073,16 @@ Every query context a phase builds held a copy of the settled conditions (`Calc:
 
 - **Public calc-run** (757 builds, the 3.30 evidence bundle): 3.3 s with F3's conditions, 2.65 s before them, 1.9 s now.
 - **Output:** every calc result document is byte-identical.
+
+## Full coverage F3, batch 3 (2026-12-01): map shrines, and the crit chance override
+- **What changed:** 22 of PoB's 24 shrine options are `buffs::SHRINES`, each a config check through `constant_buff` (`CalcPerform.lua` 138 to 260, `doActorShrineBuffs`).
+  - Each value is `floor(base x effect)`, the effect `1 + (BuffEffectOnSelf + ShrineBuffEffect) / 100`, here 1: its stats stay reasons (`SHRINE_DEPENDS_ON`, a test).
+  - A lesser shrine applies only without its greater one (`CalcSetup.lua` 116 to 121).
+  - What reaches no slice field is left out (area, stun duration, knockback).
+  - Blood Shrine of Toads (its exploding toads) and of Bats (an extra Enfeeble curse) stay `unmodelled-config`.
+- **The crit chance override:** Diamond Shrine sets `CritChance` OVERRIDE 100, which the hit did not read. `hit::crit_chance` now does, as PoB (`CalcOffence.lua` 3109 to 3130). An override of 100 is the chance outright, not scaled by hit chance; another value is the base, with no base, increase, or more added, then rounded, capped, and scaled.
+- **Fixtures:**
+  - `shrines-defence-smite-templar.xml` (Resistance, Impenetrable, Massive): resistances, evasion, and life equal PoB's.
+  - `shrines-offence-smite-templar.xml` (Brutal, Greater Shocking, Diamond): crit chance 100 and average damage equal PoB's.
+  - Their only differences are the Q11 attack rate, registered as for every Smite fixture.
+- **Evidence:** public (759 builds) and corpus 0 unexpected.

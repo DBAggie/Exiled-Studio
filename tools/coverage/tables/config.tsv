@@ -6,36 +6,13 @@ C1 condition-only	bannerValour	count	Skill Options	Banner Valour	Multiplier:Valo
 C1 condition-only	barkskinStacks	count	Skill Options	# of Barkskin Stacks	Multiplier:BarkskinStacks,Multiplier:MissingBarkskinStacks	
 C1 condition-only	bladestormInBloodstorm	check	Skill Options	Are you in a Bloodstorm?	Condition:BladestormInBloodstorm	
 C1 condition-only	bloodsoakedBannerStages	count	Skill Options	# of Bloodsoaked Banner stacks on enemy	Multiplier:BloodsoakedBannerStageAfterFirst	
-C1 condition-only	buffAccelerationShrine	check	When In Combat	Have Acceleration Shrine?	Condition:AccelerationShrine	
 C1 condition-only	buffBloodShrineOfBats	check	When In Combat	Have Blood Shrine of Bats?	Condition:BloodShrineOfBats	
-C1 condition-only	buffBloodShrineOfCrows	check	When In Combat	Have Blood Shrine of Crows?	Condition:BloodShrineOfCrows	
-C1 condition-only	buffBloodShrineOfLocusts	check	When In Combat	Have Blood Shrine of Locusts?	Condition:BloodShrineOfLocusts	
-C1 condition-only	buffBloodShrineOfRats	check	When In Combat	Have Blood Shrine of Rats?	Condition:BloodShrineOfRats	
 C1 condition-only	buffBloodShrineOfToads	check	When In Combat	Have Blood Shrine of Toads?	Condition:BloodShrineOfToads	
-C1 condition-only	buffBrutalShrine	check	When In Combat	Have Brutal Shrine?	Condition:BrutalShrine	
 C1 condition-only	buffChaoticMight	check	When In Combat	Do you have Chaotic Might?	Condition:ChaoticMight	
 C1 condition-only	buffConflux	list	When In Combat	Conflux Buff	Condition:ChillingConflux,Condition:IgnitingConflux,Condition:ShockingConflux	
-C1 condition-only	buffDiamondShrine	check	When In Combat	Have Diamond Shrine?	Condition:DiamondShrine	
-C1 condition-only	buffDivineShrine	check	When In Combat	Have Divine Shrine?	Condition:DivineShrine	
-C1 condition-only	buffEchoingShrine	check	When In Combat	Have Echoing Shrine?	Condition:EchoingShrine	
 C1 condition-only	buffFanaticism	check	When In Combat	Do you have Fanaticism?	Condition:Fanaticism	
-C1 condition-only	buffGloomShrine	check	When In Combat	Have Gloom Shrine?	Condition:GloomShrine	
-C1 condition-only	buffGreaterFreezingShrine	check	When In Combat	Have Greater Freezing Shrine?	Condition:GreaterFreezingShrine	
-C1 condition-only	buffGreaterShockingShrine	check	When In Combat	Have Greater Shocking Shrine?	Condition:GreaterShockingShrine	
-C1 condition-only	buffGreaterSkeletalShrine	check	When In Combat	Have Greater Skeletal Shrine?	Condition:GreaterSkeletalShrine	
 C1 condition-only	buffHeartstopper	list	When In Combat	Heartstopper Mode	Condition:HeartstopperAVERAGE,Condition:HeartstopperDOT,Condition:HeartstopperHIT	
-C1 condition-only	buffImpenetrableShrine	check	When In Combat	Have Impenetrable Shrine?	Condition:ImpenetrableShrine	
-C1 condition-only	buffLesserAccelerationShrine	check	When In Combat	Have Lesser Acceleration Shrine?	Condition:LesserAccelerationShrine	
-C1 condition-only	buffLesserBrutalShrine	check	When In Combat	Have Lesser Brutal Shrine?	Condition:LesserBrutalShrine	
-C1 condition-only	buffLesserImpenetrableShrine	check	When In Combat	Have Lesser Impenetrable Shrine?	Condition:LesserImpenetrableShrine	
-C1 condition-only	buffLesserMassiveShrine	check	When In Combat	Have Lesser Massive Shrine?	Condition:LesserMassiveShrine	
-C1 condition-only	buffLesserReplenishingShrine	check	When In Combat	Have Lesser Replenishing Shrine?	Condition:LesserReplenishingShrine	
-C1 condition-only	buffLesserResistanceShrine	check	When In Combat	Have Lesser Resistance Shrine?	Condition:LesserResistanceShrine	
-C1 condition-only	buffMassiveShrine	check	When In Combat	Have Massive Shrine?	Condition:MassiveShrine	
 C1 condition-only	buffPendulum	list	When In Combat	Is Pendulum of Destruction active?	Condition:PendulumOfDestructionAreaOfEffect,Condition:PendulumOfDestructionElementalDamage	
-C1 condition-only	buffReplenishingShrine	check	When In Combat	Have Replenishing Shrine?	Condition:ReplenishingShrine	
-C1 condition-only	buffResistanceShrine	check	When In Combat	Have Resistance Shrine?	Condition:ResistanceShrine	
-C1 condition-only	buffResonatingShrine	check	When In Combat	Have Resonating Shrine?	Condition:ResonatingShrine	
 C1 condition-only	buffSacrificialZeal	check	When In Combat	Do you have Sacrificial Zeal?	Condition:SacrificialZeal	
 C1 condition-only	buffWildSavagery	check	When In Combat	Do you have Wild Savagery?	Condition:WildSavagery	
 C1 condition-only	conditionBeenSavageHitRecently	check	When In Combat	Have you taken a Savage Hit Recently?	Condition:BeenHitRecently,Condition:BeenSavageHitRecently	

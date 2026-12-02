@@ -60,7 +60,12 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
     - Left for later: 7 with a skill-name or flask gate; 7 setting the enemy's condition; 1 on by default; 4 that also set `UsedSkillRecently` (`NAMED_ONLY`'s); `conditionBleeding` (`NO_EFFECT_DEPENDS_ON_INPUTS`).
   - [x] Batch 2 (2026-12-01): 21 C1 count inputs that only set `Multiplier:<name>` BASE to the count, now `stacks::NAMED_COUNTS` with the new `StackKind::Named(name)`. A row per stack of it takes the count; a value that is not a number is a reason. No row reads them yet, so no value moves. Left: counts with a cap or offset (`m_min(val, 10)`, `val - 1`), skill-gated, mixed condition and multiplier, and the enemy's.
   - [x] Performance (2026-12-01): each query context copied the settled states. With F3's conditions that took a quarter of the calculation. `QueryContext` and the actor's states now share one `Rc` map. Public calc-run 3.3 to 1.9 s (2.65 s before F3), documents byte-identical.
-  - [ ] Next: the C1 inputs PoB's calc modules read (77, each a model), the counts with caps, then the 7 enemy conditions.
+  - [x] Batch 3 (2026-12-01): the map shrines.
+    - 22 of PoB's 24 shrine options are `buffs::SHRINES`, each through `constant_buff` at effect 1, their effect stats in `SHRINE_DEPENDS_ON`. A lesser shrine applies only without its greater one (`CalcPerform.lua` 138 to 260, `CalcSetup.lua` 102 to 127).
+    - Toads and Bats stay `unmodelled-config`.
+    - The crit chance `Override` is now read (`hit::crit_chance`, `CalcOffence.lua` 3109 to 3130): 100 is final, another value is the base.
+    - Fixtures `shrines-defence-smite-templar.xml` and `shrines-offence-smite-templar.xml`, equal to PoB (Q11 entries registered). Public 759 builds, 0 unexpected.
+  - [ ] Next: the other C1 inputs PoB's calc modules read (about 51: ailments on you and the enemy, ground effects, recently-used skills, totems, Vaal skills, the counted-once minion skills), the counts with caps, then the 7 enemy conditions.
 - [ ] F16: the per-calculation cache and the full DPS pass (RV-23).
 - [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.
 - [ ] F5: W3 rows, by state.
