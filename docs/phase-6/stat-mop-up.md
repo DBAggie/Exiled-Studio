@@ -6086,3 +6086,17 @@ Every query context a phase builds held a copy of the settled conditions (`Calc:
   - `shrines-offence-smite-templar.xml` (Brutal, Greater Shocking, Diamond): crit chance 100 and average damage equal PoB's.
   - Their only differences are the Q11 attack rate, registered as for every Smite fixture.
 - **Evidence:** public (759 builds) and corpus 0 unexpected.
+
+## Full coverage F3, batch 4 (2026-12-02): skills used recently, channelling, totems, traps
+- **What changed:** 12 C1 check inputs whose conditions PoB's calc modules also set from the main skill are now `conditions::CHECKS`, each with every condition its `apply` adds (`ConfigOptions.lua` 1140, 1294, 1326, 1450, 1519, 1559 to 1589, 1619):
+  - cold, fire, movement, travel, Dash, Vaal, retaliation, and any skill used recently. Dash sets travel and movement too, and each but the plain one sets `UsedSkillRecently`;
+  - channelling, having a totem, totems' hits, a trap triggered.
+- **The main skill's share** (`CalcPerform.lua` 359 to 400, `conditions::MainSkillRecently`):
+  - a movement, Vaal, or channelled main skill that is not triggered or placed;
+  - a totem, and one that hits for `TotemsHitRecently`;
+  - a trap.
+
+  Each is or-ed with its check, as `AttackedRecently` already was.
+- **The counts:** a channelling count above 0 sets `Channelling`, and a count of skills or warcries used recently sets `UsedSkillRecently` (`conditions::or_count`). In PoB the main skill never sets `UsedSkillRecently`.
+- No engine row reads these conditions yet, so no value moves. The rows F5 adds will read them.
+- **Evidence:** public (759 builds) and corpus 0 unexpected, field counts unchanged; the allowlist 14,993 to 14,981 (the config probe's 12 inputs).

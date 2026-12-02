@@ -416,7 +416,9 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
     ),
     (
         "multiplierChannelling",
-        &["Multiplier:ChannellingTime", "Condition:Channelling"],
+        // Its `Channelling` is settled with the check's (full coverage F3,
+        // `poe1::conditions`).
+        &["Multiplier:ChannellingTime"],
     ),
     (
         "multiplierCorpseConsumedRecently",
@@ -456,11 +458,9 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
         "multiplierWarcryUsedRecently",
         // Its `UsedWarcryRecently` is settled with the check's (P6-11ev,
         // `poe1::conditions`), and with it `UsedWarcryInPast8Seconds`
-        // (P6-11hz); the others are no row's.
-        &[
-            "Multiplier:WarcryUsedRecently",
-            "Condition:UsedSkillRecently",
-        ],
+        // (P6-11hz), and `UsedSkillRecently` too (full coverage F3); the
+        // multiplier is no row's.
+        &["Multiplier:WarcryUsedRecently"],
     ),
     (
         "multiplierWitheredStackCountSelf",

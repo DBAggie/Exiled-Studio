@@ -9,7 +9,7 @@
   "unique": 1787
  },
  "config": {
-  "C1 condition-only": 109,
+  "C1 condition-only": 97,
   "C2 effect": 119,
   "C3 mode": 28
  },
@@ -33,7 +33,7 @@
    "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
    "steam_build": 26856720
   },
-  "commit": "220518c969c9299970365354b2206e402b9a2b61",
+  "commit": "1335e691867f07c6d2b76bfcd01d573641490867",
   "pob": "v2.69.0",
   "tree": "3_30"
  },
@@ -50,8 +50,8 @@
  "outputs_to_add_distinct": 606,
  "stats": {
   "by_class": {
-   "W2 row": 1008,
-   "W3 row+state": 766,
+   "W2 row": 1027,
+   "W3 row+state": 747,
    "W4 system": 675,
    "W5 skill-data": 569,
    "W6 pob-none": 553,

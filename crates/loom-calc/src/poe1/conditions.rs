@@ -406,6 +406,36 @@ pub const CHANNELLING_CYCLONE: &str = "ChannellingCyclone";
 /// (`ConfigOptions.lua` 1025; open items S3, part 8: The Hidden Blade).
 pub const PHASING: &str = "Phasing";
 
+/// "while Channelling" (PoB's `Channelling`; full coverage F3): its check
+/// (`ConfigOptions.lua` 1294), a channelling count above 0 (1297), or a
+/// channelled main skill (`CalcPerform.lua` 376).
+pub const CHANNELLING: &str = "Channelling";
+/// "while you have a Totem" (PoB's `HaveTotem`; F3): its check (1140) or a
+/// totem main skill (`CalcPerform.lua` 386).
+pub const HAVE_TOTEM: &str = "HaveTotem";
+/// "if your Totems have Hit Recently" (PoB's `TotemsHitRecently`; F3): its
+/// check (1326) or a totem main skill that hits (`CalcPerform.lua` 389).
+pub const TOTEMS_HIT_RECENTLY: &str = "TotemsHitRecently";
+/// "if you've Triggered a Trap Recently" (PoB's `TriggeredTrapsRecently`;
+/// F3): its check (1619) or a trap main skill (`CalcPerform.lua` 399).
+pub const TRIGGERED_TRAPS_RECENTLY: &str = "TriggeredTrapsRecently";
+/// "if you've used a Movement Skill Recently" (PoB's
+/// `UsedMovementSkillRecently`; F3): its check (1582), the travel and Dash
+/// checks (1571, 1576), or a movement main skill (`CalcPerform.lua` 367).
+pub const USED_MOVEMENT_SKILL_RECENTLY: &str = "UsedMovementSkillRecently";
+/// "if you've used a Vaal Skill Recently" (PoB's `UsedVaalSkillRecently`;
+/// F3): its check (1586) or a Vaal main skill (`CalcPerform.lua` 373).
+pub const USED_VAAL_SKILL_RECENTLY: &str = "UsedVaalSkillRecently";
+/// "if you've used a Skill Recently" (PoB's `UsedSkillRecently`; F3): its
+/// check (1519), the checks whose `apply` also adds it (cold, fire,
+/// movement, travel, Dash, Vaal, retaliation), or a count of skills or
+/// warcries used recently above 0 (1522, 1612). The main skill does not
+/// set it in PoB.
+pub const USED_SKILL_RECENTLY: &str = "UsedSkillRecently";
+/// The count of skills used recently, which sets [`USED_SKILL_RECENTLY`]
+/// above 0 (`ConfigOptions.lua` 1522).
+pub const SKILLS_USED_RECENTLY_INPUT: &str = "multiplierSkillUsedRecently";
+
 /// The check inputs and the condition each sets (module docs), sorted by
 /// input (a test checks); an input may set several, and several inputs
 /// one: the condition holds when any of its inputs is on (P6-11g).
@@ -427,6 +457,8 @@ pub const CHECKS: &[(&str, &str)] = &[
     // Full coverage F3: PoB's check sets `Condition:LostNonVaalBuffRecently` alone; only parsed lines
     // and skill data read it.
     ("LostNonVaalBuffRecently", "LostNonVaalBuffRecently"),
+    // Full coverage F3: its check, or the main skill (`settle`).
+    ("TriggeredTrapsRecently", TRIGGERED_TRAPS_RECENTLY),
     // Full coverage F3: PoB's check sets `Condition:Unbound` alone; only parsed lines
     // and skill data read it.
     ("Unbound", "Unbound"),
@@ -511,6 +543,8 @@ pub const CHECKS: &[(&str, &str)] = &[
     // Full coverage F3: PoB's check sets `Condition:StanceChangeLastSecond` alone; only parsed lines
     // and skill data read it.
     ("conditionChangedStanceLastSecond", "StanceChangeLastSecond"),
+    // Full coverage F3: its check, or the main skill (`settle`).
+    ("conditionChannelling", CHANNELLING),
     // Full coverage F3: PoB's check sets `Condition:Consumed12SteelShardsRecently` alone; only parsed lines
     // and skill data read it.
     (
@@ -606,6 +640,8 @@ pub const CHECKS: &[(&str, &str)] = &[
     // Full coverage F3: PoB's check sets `Condition:SacrificeManaForLightning` alone; only parsed lines
     // and skill data read it.
     ("conditionHaveManaStorm", "SacrificeManaForLightning"),
+    // Full coverage F3: its check, or the main skill (`settle`).
+    ("conditionHaveTotem", HAVE_TOTEM),
     // Full coverage F3: PoB's check sets `Condition:HitRecentlyWithWeapon` alone; only parsed lines
     // and skill data read it.
     ("conditionHitRecentlyWithWeapon", "HitRecentlyWithWeapon"),
@@ -753,6 +789,8 @@ pub const CHECKS: &[(&str, &str)] = &[
         "conditionThrownTrapOrMineRecently",
         "TrapOrMineThrownRecently",
     ),
+    // Full coverage F3: its check, or the main skill (`settle`).
+    ("conditionTotemsHitRecently", TOTEMS_HIT_RECENTLY),
     // Close-out M1: your totems hit with a spell recently.
     ("conditionTotemsHitSpellRecently", TOTEMS_HIT_SPELL_RECENTLY),
     // Full coverage F3: PoB's check sets `Condition:TotemsKilledRecently` alone; only parsed lines
@@ -767,7 +805,40 @@ pub const CHECKS: &[(&str, &str)] = &[
     // Full coverage F3: PoB's check sets `Condition:UsedBrandRecently` alone; only parsed lines
     // and skill data read it.
     ("conditionUsedBrandRecently", "UsedBrandRecently"),
+    // Full coverage F3: the skills used recently, each condition PoB's
+    // `apply` adds (`ConfigOptions.lua` 1450, 1519, 1559 to 1589); the main
+    // skill's movement and Vaal share is `settle`'s, the counts' too.
+    ("conditionUsedColdSkillRecently", "UsedColdSkillRecently"),
+    ("conditionUsedColdSkillRecently", USED_SKILL_RECENTLY),
+    ("conditionUsedDashRecently", "CastDashRecently"),
+    ("conditionUsedDashRecently", USED_MOVEMENT_SKILL_RECENTLY),
+    ("conditionUsedDashRecently", USED_SKILL_RECENTLY),
+    ("conditionUsedDashRecently", "UsedTravelSkillRecently"),
+    ("conditionUsedFireSkillRecently", "UsedFireSkillRecently"),
+    ("conditionUsedFireSkillRecently", USED_SKILL_RECENTLY),
     (USED_MINION_SKILL_INPUT, USED_MINION_SKILL_RECENTLY),
+    (
+        "conditionUsedMovementSkillRecently",
+        USED_MOVEMENT_SKILL_RECENTLY,
+    ),
+    ("conditionUsedMovementSkillRecently", USED_SKILL_RECENTLY),
+    (
+        "conditionUsedRetaliationRecently",
+        "UsedRetaliationRecently",
+    ),
+    ("conditionUsedRetaliationRecently", USED_SKILL_RECENTLY),
+    ("conditionUsedSkillRecently", USED_SKILL_RECENTLY),
+    (
+        "conditionUsedTravelSkillRecently",
+        USED_MOVEMENT_SKILL_RECENTLY,
+    ),
+    ("conditionUsedTravelSkillRecently", USED_SKILL_RECENTLY),
+    (
+        "conditionUsedTravelSkillRecently",
+        "UsedTravelSkillRecently",
+    ),
+    ("conditionUsedVaalSkillRecently", USED_SKILL_RECENTLY),
+    ("conditionUsedVaalSkillRecently", USED_VAAL_SKILL_RECENTLY),
     // P6-11hz: warcried in the past 8 seconds; implied too (`settle`).
     (
         "conditionUsedWarcryInPast8Seconds",
@@ -841,6 +912,18 @@ pub struct MainSkillRecently {
     /// `HitSpellRecently` (close-out M1): a hit that is a spell, for a
     /// skill not placed (PoB does not exclude a triggered one here).
     pub hit_spell: bool,
+    /// `UsedMovementSkillRecently` (F3): a `Movement` skill.
+    pub movement: bool,
+    /// `UsedVaalSkillRecently` (F3): a `Vaal` skill.
+    pub vaal: bool,
+    /// `Channelling` (F3): a `Channel` skill.
+    pub channelling: bool,
+    /// `HaveTotem` (F3): a totem, triggered or not.
+    pub have_totem: bool,
+    /// `TotemsHitRecently` (F3): a totem that hits.
+    pub totems_hit: bool,
+    /// `TriggeredTrapsRecently` (F3): a trap.
+    pub triggered_traps: bool,
 }
 
 /// Whether the main skill is a totem (P6-11hu; PoB's `skillFlags.totem`,
@@ -902,20 +985,28 @@ pub fn main_skill_recently(input: &CalcInput<'_>) -> Option<MainSkillRecently> {
         super::triggers::kind(&skill),
         super::triggers::Kind::NotTriggered
     );
-    if placed {
-        return Some(MainSkillRecently::default());
-    }
     // PoB's `skillFlags.hit` (`CalcActiveSkill.lua` 104): the flag, or an
     // attack, damage, or projectile skill type.
     let hit = pob.flag("hit")
         || ["Attack", "Damage", "Projectile"]
             .iter()
             .any(|t| skill.types.contains(*t));
+    // A totem or a trap, placed or triggered (`CalcPerform.lua` 385 to 400).
+    let totem = skill.types.contains(skill::TOTEM_TYPE);
+    let placed_by = MainSkillRecently {
+        have_totem: totem,
+        totems_hit: totem && hit,
+        triggered_traps: skill.types.contains(skill::TRAP_TYPE),
+        ..MainSkillRecently::default()
+    };
+    if placed {
+        return Some(placed_by);
+    }
     let hit_spell = hit && pob.flag("spell");
     if triggered {
         return Some(MainSkillRecently {
             hit_spell,
-            ..MainSkillRecently::default()
+            ..placed_by
         });
     }
     let attacked = pob.flag("attack");
@@ -924,6 +1015,10 @@ pub fn main_skill_recently(input: &CalcInput<'_>) -> Option<MainSkillRecently> {
         cast_spell: !attacked && pob.flag("spell"),
         minion: pob.flag("minion") && !pob.flag("permanentMinion"),
         hit_spell,
+        movement: skill.types.contains("Movement"),
+        vaal: skill.types.contains("Vaal"),
+        channelling: skill.types.contains("Channel"),
+        ..placed_by
     })
 }
 
@@ -1074,6 +1169,16 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
         (CAST_SPELL_RECENTLY, recently.map(|r| r.cast_spell)),
         // Close-out M1: hit with a spell recently.
         (HIT_SPELL_RECENTLY, recently.map(|r| r.hit_spell)),
+        // Full coverage F3: the main skill's other conditions.
+        (USED_MOVEMENT_SKILL_RECENTLY, recently.map(|r| r.movement)),
+        (USED_VAAL_SKILL_RECENTLY, recently.map(|r| r.vaal)),
+        (CHANNELLING, recently.map(|r| r.channelling)),
+        (HAVE_TOTEM, recently.map(|r| r.have_totem)),
+        (TOTEMS_HIT_RECENTLY, recently.map(|r| r.totems_hit)),
+        (
+            TRIGGERED_TRAPS_RECENTLY,
+            recently.map(|r| r.triggered_traps),
+        ),
     ] {
         let key = ConditionKey::new(name);
         if out.get(&key).copied() == Some(false) {
@@ -1226,6 +1331,11 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
     for (name, condition) in AFFECTED_BY {
         out.insert(ConditionKey::new(condition), auras.contains(name));
     }
+    // Channelling, and a skill used recently (F3): a count above 0 sets
+    // them too.
+    or_count(set, out, CHANNELLING, super::hit::CHANNELLING_INPUT);
+    or_count(set, out, USED_SKILL_RECENTLY, SKILLS_USED_RECENTLY_INPUT);
+    or_count(set, out, USED_SKILL_RECENTLY, WARCRY_RECENTLY_COUNT_INPUT);
     // Killed recently: a kill count above 0 sets it too (PoB's
     // `multiplierKilledRecently`, `ConfigOptions.lua`; P6-11p).
     let key = ConditionKey::new(KILLED_RECENTLY);
@@ -1326,6 +1436,31 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
     ] {
         if let Some(v) = out.get(&ConditionKey::new(key)).copied() {
             out.insert(ConditionKey::new(not), !v);
+        }
+    }
+}
+
+/// A count above 0 sets `condition` too: a value of another type leaves
+/// it unsettled unless it already holds.
+fn or_count(
+    set: Option<&ConfigSet>,
+    out: &mut BTreeMap<ConditionKey, bool>,
+    condition: &str,
+    input: &str,
+) {
+    let key = ConditionKey::new(condition);
+    let count = match set.and_then(|s| last(s, input, ConfigInputKind::Input)) {
+        None => Some(false),
+        Some(ConfigValue::Number(n)) => Some(n.value().0 > 0.0),
+        Some(_) => None,
+    };
+    match (out.get(&key).copied(), count) {
+        (Some(true), _) | (_, Some(true)) => {
+            out.insert(key, true);
+        }
+        (Some(false), Some(false)) => {}
+        _ => {
+            out.remove(&key);
         }
     }
 }
