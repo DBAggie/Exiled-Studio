@@ -743,6 +743,15 @@ fn using_slots(input: &CalcInput<'_>, low_life: Option<bool>) -> Option<Vec<(Ite
     Some(out)
 }
 
+/// Whether any flask or tincture is active, or which ones are is not known
+/// (Mageblood's count; full coverage F3: what leaves `UnbrokenWard` and
+/// `UsingTincture` unsettled).
+#[must_use]
+pub fn any_active(input: &CalcInput<'_>) -> bool {
+    let active = active_flasks(input);
+    active.unsettled.is_some() || !active.slots.is_empty()
+}
+
 /// Whether the character is using a flask (PoB's `UsingFlask`; P6-11dz,
 /// `CalcPerform.lua` 1735): an active flask whose recovery is not all
 /// instant ([`INSTANT_STAT`], P6-11gw; [`LOW_LIFE_INSTANT_STAT`] by

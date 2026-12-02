@@ -12,27 +12,19 @@ C1 condition-only	buffSacrificialZeal	check	When In Combat	Do you have Sacrifici
 C1 condition-only	buffWildSavagery	check	When In Combat	Do you have Wild Savagery?	Condition:WildSavagery	
 C1 condition-only	conditionBleeding	check	When In Combat	Are you Bleeding?	Condition:Bleeding	
 C1 condition-only	conditionBlinded	check	When In Combat	Are you Blinded?	Condition:Blinded	
-C1 condition-only	conditionBrittle	check	When In Combat	Are you Brittle?	Condition:Brittle	
-C1 condition-only	conditionBurning	check	When In Combat	Are you Burning?	Condition:Burning	
 C1 condition-only	conditionCorruptingCryStages	count	Skill Options	# of Corrupting Cry stacks on enemy	Multiplier:CorruptingCryStageAfterFirst	
 C1 condition-only	conditionEnemyChilledByYourHits	check	For Effective DPS	Is the enemy Chilled by your Hits?	Condition:Chilled,Condition:ChilledByYourHits (enemy)	
 C1 condition-only	conditionEnemyExcommunicated	check	For Effective DPS	Is the enemy Excommunicated?	Condition:Excommunicated (enemy)	
 C1 condition-only	conditionEnemyHallowingFlame	check	For Effective DPS	Is enemy affected by Hallowing Flame?	Condition:HallowingFlame (enemy)	
 C1 condition-only	conditionEnemyOnShockedGround	check	For Effective DPS	Is the enemy on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked (enemy)	
-C1 condition-only	conditionEnemyStunned	check	For Effective DPS	Is the enemy Stunned?	Condition:Stunned (enemy)	
 C1 condition-only	conditionNonPoisonedOnly	check	For Effective DPS	Is the enemy non-Poisoned?	Condition:NonPoisonedOnly	
 C1 condition-only	conditionOnShockedGround	check	When In Combat	Are you on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked	
-C1 condition-only	conditionPoisoned	check	When In Combat	Are you Poisoned?	Condition:Poisoned	
-C1 condition-only	conditionSapped	check	When In Combat	Are you Sapped?	Condition:Sapped	
-C1 condition-only	conditionScorched	check	When In Combat	Are you Scorched?	Condition:Scorched	
 C1 condition-only	conditionShocked	check	When In Combat	Are you Shocked?	Condition:Shocked	
 C1 condition-only	conditionSingleBleed	check	For Effective DPS	Cap to Single Bleed on enemy?	Condition:SingleBleed	
-C1 condition-only	conditionUnbrokenWard	check	General	Do you have unbroken Ward?	Condition:UnbrokenWard	
 C1 condition-only	conditionUsedAmethystFlaskRecently	check	When In Combat	Used an Amethyst Flask recently?	Condition:UsedAmethystFlaskRecently	
 C1 condition-only	conditionUsedRubyFlaskRecently	check	When In Combat	Used a Ruby Flask recently?	Condition:UsedRubyFlaskRecently	
 C1 condition-only	conditionUsedSapphireFlaskRecently	check	When In Combat	Used a Sapphire Flask recently?	Condition:UsedSapphireFlaskRecently	
 C1 condition-only	conditionUsedTopazFlaskRecently	check	When In Combat	Used a Topaz Flask recently?	Condition:UsedTopazFlaskRecently	
-C1 condition-only	conditionUsingTincture	check	When In Combat	Do you have a Tincture active?	Condition:UsingTincture	
 C1 condition-only	configSnipeStages	count	Skill Options	# of Snipe stages	Multiplier:SnipeStage	
 C1 condition-only	configSpectralWolfCount	count	Skill Options	# of Active Spectral Wolves	Multiplier:SpectralWolfConfig,Multiplier:SpectralWolfCount	
 C1 condition-only	curseOverlaps	count	Skill Options	Curse overlaps	Multiplier:CurseOverlaps	
@@ -51,7 +43,6 @@ C1 condition-only	multiplierImpalesOnEnemy	countAllowZero	When In Combat	# of Im
 C1 condition-only	multiplierNonVaalSummonedMinion	count	When In Combat	# of non-vaal skill Summoned Minions	Multiplier:NonVaalSummonedMinion	
 C1 condition-only	multiplierPermanentMinion	count	When In Combat	# of Permanent Minions (if not maximum)	Multiplier:PermanentMinion	
 C1 condition-only	multiplierPoisonOnEnemy	count	For Effective DPS	# of Poison on enemy	Multiplier:PoisonStack (enemy)	CalcOffence.lua
-C1 condition-only	multiplierPoisonOnSelf	count	When In Combat	# of Poison on You	Multiplier:PoisonStack	
 C1 condition-only	multiplierRuptureStacks	count	For Effective DPS	# of Rupture stacks?	Multiplier:RuptureStack (enemy)	
 C1 condition-only	multiplierUsedVaalSkillInPast8Seconds	count	When In Combat	# of Vaal Skills used in the past 8 Seconds	Multiplier:VaalSkillsUsedInPast8Seconds	
 C1 condition-only	pactMode	list	General	Pact calc mode	Condition:PactMaxHit	

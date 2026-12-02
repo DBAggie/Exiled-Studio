@@ -355,8 +355,24 @@ pub const LOW_LIFE: &str = "LowLife";
 /// Blood's life cost, PoB's `Condition` `LowLife` with `neg`).
 pub const NOT_LOW_LIFE: &str = "NotLowLife";
 /// "while Ignited" (PoB's `Ignited`, from `conditionIgnited`,
-/// `ConfigOptions.lua` 1181; P6-11ei). Its implied `Burning` is the UI's.
+/// `ConfigOptions.lua` 1181; P6-11ei). It implies `Burning`
+/// (`CalcSetup.lua` 88; full coverage F3).
 pub const IGNITED: &str = "Ignited";
+/// "while Poisoned" on you (PoB's `Poisoned`; full coverage F3): its check
+/// `conditionPoisoned`, or a count of poisons on you of at least 1
+/// (`CalcSetup.lua` 89, `PoisonStack`), [`COUNTS_SETTING`].
+pub const POISONED: &str = "Poisoned";
+/// "while you have unbroken Ward" (PoB's `UnbrokenWard`; full coverage F3):
+/// its check, which PoB also sets from an active Iron Flask that refills
+/// on Ward break (`CalcPerform.lua` 1852 to 1860) and from "Ward does not
+/// break during Flask effect" (`ModParser.lua` 5137). The engine models
+/// neither, so an active flask leaves it unsettled ([`settle`]).
+pub const UNBROKEN_WARD: &str = "UnbrokenWard";
+/// "while using a Tincture" (PoB's `UsingTincture`; full coverage F3): its
+/// check, which PoB also sets from an active tincture (`CalcPerform.lua`
+/// 1983). The engine models no tincture, so an active one leaves it
+/// unsettled ([`settle`]).
+pub const USING_TINCTURE: &str = "UsingTincture";
 /// The count of hits taken recently, which sets [`BEEN_HIT_RECENTLY`]
 /// above 0 (`ConfigOptions.lua`).
 pub const HIT_RECENTLY_COUNT_INPUT: &str = "multiplierBeenHitRecently";
@@ -519,6 +535,7 @@ pub const COUNTS_SETTING: &[(&str, &str, f64)] = &[
         "MinionsKilledRecently",
         f64::MIN_POSITIVE,
     ),
+    ("multiplierPoisonOnSelf", POISONED, 1.0),
     (
         "multiplierTotemsKilledRecently",
         "TotemsKilledRecently",
@@ -636,6 +653,12 @@ pub const CHECKS: &[(&str, &str)] = &[
     ("conditionBlockedRecently", BLOCKED_RECENTLY),
     ("conditionBlockedSpellRecently", BLOCKED_RECENTLY),
     ("conditionBlockedSpellRecently", "BlockedSpellRecently"),
+    // Full coverage F3: PoB's check sets its condition alone (`ConfigOptions.lua` 1209 to 1250);
+    // only parsed lines read it.
+    ("conditionBrittle", "Brittle"),
+    // Full coverage F3: PoB's check sets its condition alone (`ConfigOptions.lua` 1209 to 1250);
+    // only parsed lines read it.
+    ("conditionBurning", "Burning"),
     // Full coverage F3: PoB's check sets `Condition:CastLast1Seconds` alone; only parsed lines
     // and skill data read it.
     ("conditionCastLast1Seconds", "CastLast1Seconds"),
@@ -723,6 +746,9 @@ pub const CHECKS: &[(&str, &str)] = &[
     ("conditionEnemyPoisoned", ENEMY_POISONED),
     ("conditionEnemyRareOrUnique", ENEMY_RARE_OR_UNIQUE),
     ("conditionEnemyShocked", ENEMY_SHOCKED),
+    // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
+    // lines and skill data read it.
+    ("conditionEnemyStunned", "Enemy:Stunned"),
     ("conditionEnemyTaunted", ENEMY_TAUNTED),
     // Full coverage F3: PoB's check sets `Condition:EnergyShieldRechargePastTwoSec` alone; only parsed lines
     // and skill data read it.
@@ -794,6 +820,8 @@ pub const CHECKS: &[(&str, &str)] = &[
     // Close-out M1: hit with a spell recently; the main skill too
     // (`settle`).
     ("conditionHitSpellRecently", HIT_SPELL_RECENTLY),
+    // Full coverage F3: ignited implies burning (`CalcSetup.lua` 88).
+    ("conditionIgnited", "Burning"),
     // P6-11ei: being ignited.
     ("conditionIgnited", IGNITED),
     // Full coverage F3: PoB's check sets `Condition:IgnitedEnemyRecently` alone; only parsed lines
@@ -870,12 +898,21 @@ pub const CHECKS: &[(&str, &str)] = &[
     // Full coverage F3: PoB's check sets `Condition:OnProfaneGround` alone; only parsed lines
     // and skill data read it.
     ("conditionOnProfaneGround", "OnProfaneGround"),
+    // Full coverage F3: PoB's check sets its condition alone (`ConfigOptions.lua` 1209 to 1250);
+    // only parsed lines read it.
+    ("conditionPoisoned", POISONED),
     // Full coverage F3: PoB's check sets `Condition:PoisonedEnemyRecently` alone; only parsed lines
     // and skill data read it.
     ("conditionPoisonedEnemyRecently", "PoisonedEnemyRecently"),
     // Full coverage F3: PoB's check sets `Condition:RavenousCorpseConsumed` alone; only parsed lines
     // and skill data read it.
     ("conditionRavenousCorpseConsumed", "RavenousCorpseConsumed"),
+    // Full coverage F3: PoB's check sets its condition alone (`ConfigOptions.lua` 1209 to 1250);
+    // only parsed lines read it.
+    ("conditionSapped", "Sapped"),
+    // Full coverage F3: PoB's check sets its condition alone (`ConfigOptions.lua` 1209 to 1250);
+    // only parsed lines read it.
+    ("conditionScorched", "Scorched"),
     ("conditionShatteredEnemyRecently", SHATTERED_ENEMY_RECENTLY),
     ("conditionShockedEnemyRecently", SHOCKED_ENEMY_RECENTLY),
     // Full coverage F3: PoB's check sets `Condition:SkillCritRecently` alone; only parsed lines
@@ -960,6 +997,8 @@ pub const CHECKS: &[(&str, &str)] = &[
         "conditionTotemsNotSummonedInPastTwoSeconds",
         "NoSummonedTotemsInPastTwoSeconds",
     ),
+    // Full coverage F3: the check; an active flask or tincture leaves it unsettled ([`settle`]).
+    ("conditionUnbrokenWard", UNBROKEN_WARD),
     // Full coverage F3: PoB's check sets `Condition:UsedBrandRecently` alone; only parsed lines
     // and skill data read it.
     ("conditionUsedBrandRecently", "UsedBrandRecently"),
@@ -1005,6 +1044,8 @@ pub const CHECKS: &[(&str, &str)] = &[
     // P6-11ev: used a warcry recently; a warcry count too (`settle`).
     ("conditionUsedWarcryRecently", USED_WARCRY_RECENTLY),
     ("conditionUsingFlask", USING_FLASK),
+    // Full coverage F3: the check; an active flask or tincture leaves it unsettled ([`settle`]).
+    ("conditionUsingTincture", USING_TINCTURE),
     // Full coverage F3: PoB's check sets `Condition:WardBrokenPast2Seconds` alone; only parsed lines
     // and skill data read it.
     ("conditionWardBrokenPast2Seconds", "WardBrokenPast2Seconds"),
@@ -1449,6 +1490,17 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
             }
             Some(false) => {}
             None => {
+                out.remove(&key);
+            }
+        }
+    }
+    // Unbroken Ward and a tincture (full coverage F3): PoB also sets them
+    // from active flasks and tinctures the engine does not model, so an
+    // active one leaves an unchecked condition unsettled.
+    if super::flasks::any_active(input) {
+        for name in [UNBROKEN_WARD, USING_TINCTURE] {
+            let key = ConditionKey::new(name);
+            if out.get(&key).copied() == Some(false) {
                 out.remove(&key);
             }
         }

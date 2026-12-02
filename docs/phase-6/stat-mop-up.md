@@ -6135,3 +6135,12 @@ Options PoB's calc modules do not read, only parsed lines and skill data, which 
 - **Left:** checks gated to a skill or a flask (`SkillName` tags, `HaveAmethystFlask`), Barkskin's negative missing stacks, Goreblossom's override, Spectral Wolf's limit, the two banner and Corrupting Cry counts that default to 1, Fleshrend (read by Pact of Ghorr's buff but not counted as read), the enemy's multipliers, and `targetBrandedEnemy` (on by default).
 - No engine row reads these names yet, so no value moves.
 - **Evidence:** public (763 builds) and corpus 0 unexpected, field counts unchanged; the allowlist 14,975 to 14,943, and 17 stats move from F5 to F4 (their condition now exists, so they need only a row).
+
+## Full coverage F3, batch 8 (2026-12-02): states on you, the enemy stunned
+Options whose conditions PoB's calc modules set or read only through parsed lines:
+- **Ailments on you** (`conditions::CHECKS`): Burning, Scorched, Brittle, Sapped, Poisoned (`ConfigOptions.lua` 1209 to 1250). PoB's ailment step (`CalcPerform.lua` 3608 to 3700) puts Scorch, Brittle, and Sap on the enemy only; on you each is a condition alone. Ignited now also sets `Burning` (`CalcSetup.lua` 88).
+- **Poisons on you** (`multiplierPoisonOnSelf`): the multiplier `PoisonStack`, and `Poisoned` from 1 (`CalcSetup.lua` 89).
+- **Unbroken Ward and a tincture**: their checks. PoB also sets `UnbrokenWard` from an active Iron Flask that refills on Ward break and from "Ward does not break during Flask effect", and `UsingTincture` from an active tincture (`CalcPerform.lua` 1852 to 1860, 1983); the engine models neither, so with an active flask or tincture an unchecked condition is unsettled (`flasks::any_active`).
+- **The enemy stunned**: `Enemy:Stunned` alone.
+- **Left for their calc-module effects:** Shock and shocked ground on you (the in-game check), Bleeding and Blinded on you (their `NoEffect` rows), the enemy on shocked ground and chilled by your hits (they reach the enemy's shock and chill), Excommunicated and Hallowing Flame (gated by a flag), the poison and bleed caps.
+- No engine row reads these names yet, so no value moves. Public (763 builds) and corpus 0 unexpected, field counts unchanged; the allowlist 14,943 to 14,934.

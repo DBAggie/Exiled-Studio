@@ -1135,6 +1135,8 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
         "EnemyKilledByMinionsRecently",
     ),
     ("multiplierPoisonAppliedRecently", "PoisonAppliedRecently"),
+    // Full coverage F3: poisons on you (`ConfigOptions.lua` 1252).
+    ("multiplierPoisonOnSelf", "PoisonStack"),
     (
         "multiplierShockedEnemyKilledRecently",
         "ShockedEnemyKilledRecently",
