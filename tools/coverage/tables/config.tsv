@@ -19,7 +19,6 @@ C1 condition-only	conditionBleeding	check	When In Combat	Are you Bleeding?	Condi
 C1 condition-only	conditionBlinded	check	When In Combat	Are you Blinded?	Condition:Blinded	
 C1 condition-only	conditionBrittle	check	When In Combat	Are you Brittle?	Condition:Brittle	
 C1 condition-only	conditionBurning	check	When In Combat	Are you Burning?	Condition:Burning	
-C1 condition-only	conditionChilled	check	When In Combat	Are you Chilled?	Condition:Chilled	
 C1 condition-only	conditionCorruptingCryStages	count	Skill Options	# of Corrupting Cry stacks on enemy	Multiplier:CorruptingCryStageAfterFirst	
 C1 condition-only	conditionEnemyChilledByYourHits	check	For Effective DPS	Is the enemy Chilled by your Hits?	Condition:Chilled,Condition:ChilledByYourHits (enemy)	
 C1 condition-only	conditionEnemyExcommunicated	check	For Effective DPS	Is the enemy Excommunicated?	Condition:Excommunicated (enemy)	
@@ -31,14 +30,12 @@ C1 condition-only	conditionEnemyOnFungalGround	check	For Effective DPS	Is the en
 C1 condition-only	conditionEnemyOnShockedGround	check	For Effective DPS	Is the enemy on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked (enemy)	
 C1 condition-only	conditionEnemyPacified	check	For Effective DPS	Is the enemy Pacified?	Condition:Pacified (enemy)	
 C1 condition-only	conditionEnemyStunned	check	For Effective DPS	Is the enemy Stunned?	Condition:Stunned (enemy)	
-C1 condition-only	conditionFrozen	check	When In Combat	Are you Frozen?	Condition:Frozen	
 C1 condition-only	conditionHitByColdDamageRecently	check	When In Combat	Have you been hit by Cold Recently?	Condition:BeenHitRecently,Condition:HitByColdDamageRecently	
 C1 condition-only	conditionHitByFireDamageRecently	check	When In Combat	Have you been hit by Fire Recently?	Condition:BeenHitRecently,Condition:HitByFireDamageRecently	
 C1 condition-only	conditionHitByLightningDamageRecently	check	When In Combat	Have you been hit by Light. Recently?	Condition:BeenHitRecently,Condition:HitByLightningDamageRecently	
 C1 condition-only	conditionHitBySpellDamageRecently	check	When In Combat	Have you taken Spell Damage Recently?	Condition:BeenHitRecently,Condition:HitBySpellDamageRecently	
 C1 condition-only	conditionNearLinkedTarget	check	For Effective DPS	Is the enemy near you Linked target?	Condition:NearLinkedTarget (enemy)	
 C1 condition-only	conditionNonPoisonedOnly	check	For Effective DPS	Is the enemy non-Poisoned?	Condition:NonPoisonedOnly	
-C1 condition-only	conditionOnChilledGround	check	When In Combat	Are you on Chilled Ground?	Condition:Chilled,Condition:OnChilledGround	
 C1 condition-only	conditionOnShockedGround	check	When In Combat	Are you on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked	
 C1 condition-only	conditionPoisoned	check	When In Combat	Are you Poisoned?	Condition:Poisoned	
 C1 condition-only	conditionSapped	check	When In Combat	Are you Sapped?	Condition:Sapped	
@@ -114,7 +111,6 @@ C2 effect	aspectOfTheSpiderWebStacks	countAllowZero	Skill Options	# of Spider's 
 C2 effect	buffHerEmbrace	check	When In Combat	Are you in Her Embrace?	HerEmbrace	
 C2 effect	buffVaalArcLuckyHits	check	When In Combat	Do you have Vaal Arc's Lucky Buff?	LuckyHits	
 C2 effect	conditionCanBeCurseImmune	check	When In Combat	Are you Immune to Curses?	AvoidCurse	
-C2 effect	conditionChilledEffect	count	When In Combat	Effect of Chill	ChillVal	
 C2 effect	conditionEnemyColdResZero	check	For Effective DPS	Enemy hit you with Cold Damage?	ColdResist (enemy)	
 C2 effect	conditionEnemyFireResZero	check	For Effective DPS	Enemy hit you with Fire Damage?	FireResist (enemy)	
 C2 effect	conditionEnemyLightningResZero	check	For Effective DPS	Enemy hit you with Light. Damage?	LightningResist (enemy)	

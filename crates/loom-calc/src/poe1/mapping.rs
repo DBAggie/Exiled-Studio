@@ -10521,7 +10521,8 @@ pub struct Poe1Mapping;
 ///   (`ConfigOptions.lua` 846 to 885, `CalcPerform.lua` 3114);
 /// - "#% reduced Effect of Chill on you": only chill on you
 ///   (`conditionChilled`, `conditionChilledEffect`), which slows action
-///   speed.
+///   speed; since full coverage F3 `poe1::ailments_on_you` applies it,
+///   a reason while the build has this stat (`CHILL_DEPENDS_ON`).
 ///
 /// "+#% Chaos Resistance against Damage Over Time" is `ChaosResist` BASE
 /// with `ModFlag.Dot` (`ModParser.lua` 1001): PoB's shown resistance
@@ -11051,8 +11052,8 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     ("chill_duration_+%", "no-slice"),
     // Close-out M1: "The Effect of Chill on you is reversed"
     // (`SelfChillEffectIsReversed` FLAG): a chill on you, which only the
-    // config's checks give (`conditionChilled` guards
-    // `chill_effectiveness_on_self_+%`, so stays a reason).
+    // config's checks give (`poe1::ailments_on_you::CHILL_DEPENDS_ON`
+    // makes the chill a reason with it).
     ("chill_effect_is_reversed", "ailment-on-self"),
     ("chill_effectiveness_on_self_+%", "ailment-on-self"),
     // Close-out M1: "You are Chilled while you are Bleeding"
@@ -12682,8 +12683,9 @@ pub const NO_EFFECT_DEPENDS_ON: &[(&str, &str)] = &[
 pub const NO_EFFECT_DEPENDS_ON_INPUTS: &[(&str, &str)] = &[
     ("conditionBleeding", "chilled_while_bleeding"),
     ("conditionBlinded", "cannot_be_blinded"),
-    ("conditionChilled", "chill_effectiveness_on_self_+%"),
-    ("conditionChilledEffect", "chill_effectiveness_on_self_+%"),
+    // Full coverage F3: the chill inputs left this list; their rows are
+    // `poe1::ailments_on_you::CHILL_DEPENDS_ON`, reasons while the build
+    // has one.
     (
         "conditionOnShockedGround",
         "unaffected_by_shock_if_cast_conductivity_in_past_10_seconds",

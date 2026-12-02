@@ -6112,3 +6112,15 @@ Every query context a phase builds held a copy of the settled conditions (`Calc:
   - `rampage-smite-templar.xml` (530 stacks): average damage and movement speed equal to PoB's.
   - Their Q11 attack-rate entries are DIV-1301 to DIV-1311.
 - **Evidence:** public (761 builds) and corpus 0 unexpected; the allowlist 14,981 to 14,979.
+
+## Full coverage F3, batch 6 (2026-12-02): Chill and Freeze on you
+- **What changed:** `poe1::ailments_on_you`, as PoB's `doActorMisc` (`CalcPerform.lua` 884 to 932):
+  - **Chill:** `conditionChilled` or `conditionOnChilledGround` with `conditionChilledEffect` gives action speed INC `-min(max(floor(effect), 0), 30)`. With the check alone PoB applies nothing, since the chill's value has no other source; checked against PoB (action speed 1 alone, 0.8 at 20).
+  - **Freeze:** `conditionFrozen` gives action speed INC -70.
+- **The stats that would change them:** PoB's `SelfChillEffect`, chill and elemental ailment avoidance and immunity, the reversed chill, and the rest. The survey ran PoB's parser over every `NoEffect` row's game text (`tools/oracle/data/pob_parse_lines.lua`), and found 11 for chill and 4 for freeze (`CHILL_DEPENDS_ON`, `FREEZE_DEPENDS_ON`; a test checks each is a `NoEffect` row).
+  - While the build has one, the inputs are reasons. `Ingest::has_no_effect_stat` (new) records each `NoEffect` stat ingested with a value other than 0: items, the tree, the pantheon, active flasks, and custom lines alike.
+  - PoB's freeze ignores the immunities; the game would not, so they make it a reason rather than a divergence.
+  - The chill inputs leave `mapping::NO_EFFECT_DEPENDS_ON_INPUTS`.
+- **Shock on you is not modelled.** PoB's check sets `Condition:Shocked`, but only Summon Skitterbots' "Auras affect you as well as Enemies" line sets the `Shock` flag its damage taken reads (`CalcPerform.lua` 1443). PoB therefore applies no shock to you from the config, whatever its effect input says (checked against PoB). The game would. The two checks stay reasons until an in-game check (`dev/active/open-items/maintainer-follow-ups.md`).
+- **Fixtures:** `chill-on-you-smite-templar.xml` (20%) and `frozen-on-you-smite-templar.xml`: speed equal to PoB's but for the Q11 rate, registered as DIV-1312 to DIV-1322.
+- **Evidence:** public (763 builds) and corpus 0 unexpected; the allowlist 14,979 to 14,975.

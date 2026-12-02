@@ -14,6 +14,7 @@
 //! another kind of skill, are `Unsupported` with `NotComputed`.
 
 pub mod ailment;
+pub mod ailments_on_you;
 pub mod buffs;
 pub mod charges;
 pub mod collect;

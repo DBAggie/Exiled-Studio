@@ -58,8 +58,6 @@ config	conditionBlinded	unmodelled-config | conditionBlinded	C1 condition-only	F
 config	conditionBrittle	unmodelled-config | conditionBrittle	C1 condition-only	F3	
 config	conditionBurning	unmodelled-config | conditionBurning	C1 condition-only	F3	
 config	conditionCanBeCurseImmune	unmodelled-config | conditionCanBeCurseImmune	C2 effect	F10	
-config	conditionChilled	unmodelled-config | conditionChilled	C1 condition-only	F3	
-config	conditionChilledEffect	unmodelled-config | conditionChilledEffect	C2 effect	F10	
 config	conditionCorruptingCryStages	unmodelled-config | conditionCorruptingCryStages	C1 condition-only	F3	
 config	conditionEnemyChilledByYourHits	unmodelled-config | conditionEnemyChilledByYourHits	C1 condition-only	F3	
 config	conditionEnemyColdResZero	unmodelled-config | conditionEnemyColdResZero	C2 effect	F10	
@@ -76,7 +74,6 @@ config	conditionEnemyOnProfaneGround	unmodelled-config | conditionEnemyOnProfane
 config	conditionEnemyOnShockedGround	unmodelled-config | conditionEnemyOnShockedGround	C1 condition-only	F3	
 config	conditionEnemyPacified	unmodelled-config | conditionEnemyPacified	C1 condition-only	F3	
 config	conditionEnemyStunned	unmodelled-config | conditionEnemyStunned	C1 condition-only	F3	
-config	conditionFrozen	unmodelled-config | conditionFrozen	C1 condition-only	F3	
 config	conditionHallowingFlameMagnitude	unmodelled-config | conditionHallowingFlameMagnitude	C2 effect	F10	
 config	conditionHaveArborix	unmodelled-config | conditionHaveArborix	C2 effect	F10	
 config	conditionHaveAugyre	unmodelled-config | conditionHaveAugyre	C2 effect	F10	
@@ -89,7 +86,6 @@ config	conditionHitsAlwaysStun	unmodelled-config | conditionHitsAlwaysStun	C2 ef
 config	conditionNearLinkedTarget	unmodelled-config | conditionNearLinkedTarget	C1 condition-only	F3	
 config	conditionNonPoisonedOnly	unmodelled-config | conditionNonPoisonedOnly	C1 condition-only	F3	
 config	conditionOnBrineGround	unmodelled-config | conditionOnBrineGround	C2 effect	F10	
-config	conditionOnChilledGround	unmodelled-config | conditionOnChilledGround	C1 condition-only	F3	
 config	conditionOnShockedGround	unmodelled-config | conditionOnShockedGround	C1 condition-only	F3	
 config	conditionPlayerShockEffect	unmodelled-config | conditionPlayerShockEffect	C2 effect	F10	
 config	conditionPoisoned	unmodelled-config | conditionPoisoned	C1 condition-only	F3	

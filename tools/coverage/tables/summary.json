@@ -9,8 +9,8 @@
   "unique": 1787
  },
  "config": {
-  "C1 condition-only": 95,
-  "C2 effect": 119,
+  "C1 condition-only": 92,
+  "C2 effect": 118,
   "C3 mode": 28
  },
  "gems": {
@@ -33,7 +33,7 @@
    "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
    "steam_build": 26856720
   },
-  "commit": "f1889492bc3facb61db7ed2658c280bbe81f6730",
+  "commit": "4b86e57546cd76cb88fff5d0e96878fdc03d104f",
   "pob": "v2.69.0",
   "tree": "3_30"
  },

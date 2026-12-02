@@ -151,6 +151,9 @@ pub fn collect(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) {
     // Elusive (the agent list): after the charges (its effect per power
     // charge).
     super::buffs::elusive(input, ingest);
+    // Chill and Freeze on you (full coverage F3): after every
+    // stat line, flasks included, whose `NoEffect` stats make them reasons.
+    super::ailments_on_you::ailments_on_you(active_config(build), ingest);
     // After every source of minion modifiers (P3-8j).
     super::minions::minions(ingest);
     // After every source of exposure chances and extras, and of the shock
@@ -2980,6 +2983,8 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         || super::exposure::handles(&input.name)
         // Mana Burn on you (the agent list, 2026-11-27).
         || super::degen::handles(&input.name, &input.value)
+        // Chill and Freeze on you (full coverage F3).
+        || super::ailments_on_you::handles(&input.name, &input.value)
         || super::buffs::is_buff_input(&input.name)
         || input.name == BANDIT_INPUT
         || super::pantheon::is_input(&input.name)
