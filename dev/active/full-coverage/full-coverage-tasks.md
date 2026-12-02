@@ -90,9 +90,11 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
 - [ ] F15: the application: item making, slots, uniques, new fields (mockups approved first).
 - [ ] F19: derived configuration (ADR-019, proposed 2026-12-01; the maintainer: in 1.0, applied to every build, imports included, written to PoB exports; enemy config always the user's).
   - [ ] ADR-019 accepted by the maintainer.
-  - [ ] Part 1: the rule table (charges from their generators, Onslaught and other buffs from flasks and skills, conditions their sources guarantee), each with evidence and a test.
-  - [ ] Part 2: the effective config in `loom-pipeline` (user value over derived); derivation off in `calc-run` and the probes.
-  - [ ] Part 3: app API and calc result v1 additions; PoB export with effective values.
+  - [ ] Part 1: `loom_calc::poe1::derive`, the rule table (charges from their generators, buffs from skills, conditions their sources guarantee; flask activation, an equipped flask in use), each rule with its class (`guaranteed` or `sustained`), evidence, and test; the table tests (modelled character targets only, never an enemy input or a condition the engine settles, trigger stats in the bundle).
+  - [ ] Part 2: the effective config in `loom-pipeline` (user input, then derived, then placeholder) through the explicit `CalcOptions::derive_config`; off in `calc-run` and the probes, checked; the per-build switch (build v1, additive).
+  - [ ] Part 2b: the import review lists what derivation fills, with "keep the file's values"; a round-trip test through export.
+  - [ ] Part 2c: the oracle mode through the export (derivation on, PoB on the exported file), a fixture per rule; a corpus run with derivation on showing 0 new reasons.
+  - [ ] Part 3: app API, MCP (`get_build`), and calc result v1 additions (`derived-config` with rule and trigger); explicit off and "Reset to automatic" in the app, MCP, and the assistant; PoB export with effective values.
   - [ ] Part 4: the Configuration page (mockups approved first).
 - [ ] F18: the final data run and oracle re-pin (Q9); probes and allowlist re-baselined.
 - [ ] F17: the report and the gate.

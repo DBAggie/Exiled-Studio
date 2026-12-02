@@ -94,6 +94,7 @@ PoE1 mechanics expansion (each promoted through corpus and oracle gates); timele
    - **Gate:** the plan's gate, with no allowlist entry left that PoB calculates.
    - **Order:** 1.0 is released after it. The maintainer's steps that need the final calculation and data (the signed bundle, the release run, the tree and Phase 6 gates) run after it (the plan, "Sequence with the 1.0 steps").
    - **Gate rule:** this is the maintainer's exception to the rule that work waits for the earlier gate.
+   - **Derived configuration** (maintainer 2026-12-01): character config set from the build. ADR-019 is proposed; plan step F19.
 
 **1.x:** lines PoB does not model, which need game evidence (the game-truth list; the plan's W6 and the unparsed rest of W7), unless a game check answers them before 1.0; legacy unique variants and PvP (confirmed 2026-12-01; loot and the main and off hand splits are in 1.0); PoE2. 1.0 works on 3.30.0.1 and PoB v2.69.0, with one final data run and re-pin before the final signed bundle; an interim signed 3.30 bundle goes out now (the plan's Q9 and Q10, 2026-12-01).
 
