@@ -1160,7 +1160,7 @@ pub struct MainSkillRecently {
 pub fn summoned_totem(input: &CalcInput<'_>) -> Option<bool> {
     use super::skill::{self, SkillProblem};
     let levels = super::gem_levels::GemLevels::none();
-    match skill::main_skill(input.build, input.data, &levels) {
+    match skill::main_skill_of(input, &levels) {
         Ok(s) => Some(s.types.contains(skill::TOTEM_TYPE)),
         Err(SkillProblem::NoActiveSkill) => Some(false),
         Err(_) => None,
@@ -1178,7 +1178,7 @@ pub fn skill_used_by_you(input: &CalcInput<'_>) -> Option<bool> {
         return Some(false);
     }
     let levels = super::gem_levels::GemLevels::none();
-    match skill::main_skill(input.build, input.data, &levels) {
+    match skill::main_skill_of(input, &levels) {
         Ok(s) => Some(
             ![skill::TOTEM_TYPE, skill::MINE_TYPE, skill::TRAP_TYPE]
                 .iter()
@@ -1195,7 +1195,7 @@ pub fn main_skill_recently(input: &CalcInput<'_>) -> Option<MainSkillRecently> {
     use super::skill::{self, SkillProblem};
     // Gem levels do not decide the skill's types or supports.
     let levels = super::gem_levels::GemLevels::none();
-    let skill = match skill::main_skill(input.build, input.data, &levels) {
+    let skill = match skill::main_skill_of(input, &levels) {
         Ok(s) => s,
         Err(SkillProblem::NoActiveSkill) => return Some(MainSkillRecently::default()),
         Err(_) => return None,

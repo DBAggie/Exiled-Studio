@@ -1406,7 +1406,7 @@ fn ramp(distance: f64) -> f64 {
 /// without a main skill, or with a distance of another type (a reason).
 fn skill_distance(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) -> Option<f64> {
     let build = input.build;
-    let main = skill::main_skill(build, input.data, &GemLevels::none()).ok()?;
+    let main = skill::main_skill_of(input, &GemLevels::none()).ok()?;
     let (name, default) = if main.types.contains("Melee") {
         DISTANCES[0]
     } else {
@@ -2736,12 +2736,12 @@ fn gems(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) {
     // the build picks it.
     let main = hit::hit_skill(input, &levels)
         .map(|h| (h.group(), h.skill().clone()))
-        .or_else(|| super::dot::dot_skill(input.build, input.data, &levels))
+        .or_else(|| super::dot::dot_skill(input, &levels))
         .or_else(|| {
             input
                 .options
                 .own_skill_context
-                .then(|| skill::main_skill(input.build, input.data, &levels).ok())
+                .then(|| skill::main_skill_of(input, &levels).ok())
                 .flatten()
                 .and_then(|m| m.group.checked_sub(1).map(|g| (g, m)))
         });
@@ -2776,7 +2776,7 @@ fn gems(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) {
     let (group, main, mapping): (usize, skill::MainSkill<'_>, &dyn StatMapping) = match main {
         Some((g, m)) => (g, m, &SkillMapping),
         None => {
-            let Some((g, m)) = skill::main_skill(input.build, input.data, &levels)
+            let Some((g, m)) = skill::main_skill_of(input, &levels)
                 .ok()
                 .and_then(|m| m.group.checked_sub(1).map(|g| (g, m)))
             else {

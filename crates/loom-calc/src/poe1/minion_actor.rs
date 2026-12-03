@@ -108,6 +108,8 @@
 //! (`CalcDefence.lua` 648) come from stats the engine does not map: each is
 //! already an `unmapped-stat` reason of the character.
 
+use std::collections::BTreeMap;
+
 use loom_data::bundle::poe1::{LifeScaling, MinionType, MinionVariety};
 use loom_domain::{StatId, StatLine, StatValue};
 
@@ -208,6 +210,7 @@ pub fn lua_number(x: f64) -> f64 {
 pub fn minion(
     input: &CalcInput<'_>,
     player: &ModStore,
+    settled: &BTreeMap<ConditionKey, bool>,
 ) -> Option<Result<ActorState, UnsupportedReason>> {
     let build = input.build;
     // A build without any minion skill gem pays no more than this scan.
@@ -230,7 +233,7 @@ pub fn minion(
         return None;
     }
     let levels = GemLevels::from_effects(player.effects());
-    let skill = skill::main_skill(build, input.data, &levels).ok()?;
+    let skill = skill::main_skill_of(input, &levels).ok()?;
     let group_index = skill.group.checked_sub(1)?;
     let group = skill::active_groups(build)
         .ok()?
@@ -273,7 +276,7 @@ pub fn minion(
     let name = chosen.filter(|c| list.contains(c)).unwrap_or(first);
     Some(collect(
         input,
-        player,
+        (player, settled),
         &skill,
         pob,
         &source,
@@ -382,7 +385,7 @@ pub fn spectre_library(build: &loom_domain::Build) -> Vec<&str> {
 /// The minion `name`'s state (module docs).
 fn collect(
     input: &CalcInput<'_>,
-    player: &ModStore,
+    (player, settled): (&ModStore, &BTreeMap<ConditionKey, bool>),
     skill: &skill::MainSkill<'_>,
     pob: Option<&PobSkill>,
     source: &Source,
@@ -438,7 +441,7 @@ fn collect(
 
     let mapping = MinionMapping;
     let mut ingest = Ingest::new(&mapping);
-    minion_modifiers(input, player, skill, &mut ingest);
+    minion_modifiers(settled, player, skill, &mut ingest);
     let totals = super::skill_modifiers::Totals::from_effects(player.effects());
     // A buff or aura effect modifier the totals do not read scales the
     // minion's buffs as the character's (P6-7b3b review).
@@ -479,9 +482,9 @@ fn collect(
     enemy_effects(input, player, &mut ingest);
     // Every enemy state the rules settle (P6-7c review), not only the
     // config's checks.
-    for (key, value) in states::states(input) {
+    for (key, value) in settled {
         if key.as_str().starts_with(ENEMY_STATE) {
-            states.insert(key, value);
+            states.insert(key.clone(), *value);
         }
     }
     // "Are your Minions always on Full Life?" (`ConfigOptions.lua` 198:
@@ -1610,7 +1613,7 @@ pub const FIELDS: [MinionField; 9] = [
 /// conditional one is a `minion-modifier` reason (its condition would be
 /// the character's, or the minion's, as PoB's tags say: not modelled).
 fn minion_modifiers(
-    input: &CalcInput<'_>,
+    settled: &BTreeMap<ConditionKey, bool>,
     player: &ModStore,
     skill: &skill::MainSkill<'_>,
     ingest: &mut Ingest<'_>,
@@ -1621,7 +1624,6 @@ fn minion_modifiers(
     // conditions too: Summon Raging Spirit without the check gets "if
     // you've used a Minion Skill Recently" (fixture
     // `minion-summon-raging-spirit-used-minion-skill-witch.xml`).
-    let settled = states::states(input);
     // An unsettled minion modifier of the character is the minion's reason
     // when the minion reads it.
     // Every one reaches the minion's reasons, those of kinds no minion field

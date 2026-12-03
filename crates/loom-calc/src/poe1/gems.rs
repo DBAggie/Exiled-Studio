@@ -5227,7 +5227,7 @@ pub fn arcane_surge_support(input: &CalcInput<'_>, levels: &GemLevels) -> bool {
     let Ok(groups) = skill::active_groups(build) else {
         return false;
     };
-    let main_group = skill::main_skill(build, input.data, levels)
+    let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -5287,7 +5287,7 @@ fn applied_curses(input: &CalcInput<'_>, levels: &GemLevels) -> Vec<bool> {
     let Ok(groups) = skill::active_groups(build) else {
         return Vec::new();
     };
-    let main_group = skill::main_skill(build, input.data, levels)
+    let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -5320,7 +5320,7 @@ pub fn self_cast_curses(input: &CalcInput<'_>) -> Option<BTreeSet<&'static str>>
     let build = input.build;
     let levels = GemLevels::none();
     let groups = skill::active_groups(build).ok()?;
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -5368,7 +5368,7 @@ pub fn affected_by(input: &CalcInput<'_>, levels: &GemLevels) -> BTreeSet<&'stat
     let Ok(groups) = skill::active_groups(build) else {
         return out;
     };
-    let main_group = skill::main_skill(build, input.data, levels)
+    let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -5418,7 +5418,7 @@ pub fn herald_and_aura_counts(input: &CalcInput<'_>) -> (usize, usize) {
     let Ok(groups) = skill::active_groups(build) else {
         return (0, 0);
     };
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -5466,7 +5466,7 @@ pub fn any_skill_of_type(input: &CalcInput<'_>, ty: &str) -> bool {
     let Ok(groups) = skill::active_groups(build) else {
         return false;
     };
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -5492,7 +5492,7 @@ pub fn any_effect(input: &CalcInput<'_>, ids: &[&str]) -> bool {
     let Ok(groups) = skill::active_groups(build) else {
         return false;
     };
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -5524,7 +5524,7 @@ pub fn brand_attach_limit(input: &CalcInput<'_>) -> Option<f64> {
     let build = input.build;
     let levels = GemLevels::none();
     let groups = skill::active_groups(build).ok()?;
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -5584,7 +5584,7 @@ pub fn minion_limit(input: &CalcInput<'_>, limit: &str, stat: &str, extra: f64) 
     let Ok(groups) = skill::active_groups(build) else {
         return 0.0;
     };
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -5708,7 +5708,7 @@ pub fn can_wither(input: &CalcInput<'_>, everyone: bool) -> Option<(bool, bool)>
     let build = input.build;
     let levels = GemLevels::none();
     let groups = skill::active_groups(build).ok()?;
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -6019,7 +6019,7 @@ pub fn gems(
         return;
     };
     let config = super::collect::active_config(build);
-    let main_group = skill::main_skill(build, input.data, levels)
+    let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -6357,8 +6357,8 @@ fn apply(
         merged.retain(|(name, ..), _| *name != SMITE_AURA);
         // Smite as the main skill gives its aura through the hit's mapping
         // (P3-8l), which that condition would turn off: not modelled.
-        let main_is_smite = skill::main_skill(input.build, input.data, &GemLevels::none())
-            .is_ok_and(|m| m.effect().id == "Smite");
+        let main_is_smite =
+            skill::main_skill_of(input, &GemLevels::none()).is_ok_and(|m| m.effect().id == "Smite");
         if main_is_smite {
             ingest.reason(UnsupportedReason::UnmodelledSkill {
                 source: vaal,
@@ -6633,7 +6633,7 @@ pub fn minion_buffs(
         return;
     };
     let config = super::collect::active_config(build);
-    let main_group = skill::main_skill(build, input.data, levels)
+    let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
     let matches = sockets::socket_matches(build, &groups, input.data);
@@ -7926,7 +7926,7 @@ fn skitterbots(input: &CalcInput<'_>, s: &GroupSkill<'_>, source: Source, ingest
 pub fn skitterbots_shock(input: &CalcInput<'_>) -> Option<bool> {
     let levels = super::gem_levels::GemLevels::none();
     let groups = skill::active_groups(input.build).ok()?;
-    let main_group = skill::main_skill(input.build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
     Some(groups.iter().enumerate().any(|(g, group)| {

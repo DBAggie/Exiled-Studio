@@ -217,6 +217,24 @@ The hover numbers on the passive tree are one calculation of the build, so the c
 
 On the test laptop the hover's numbers took 369 to 494 ms, about 3.5 times this workstation's calculation; the same ratio puts them near 150 ms, the budget. Measuring it there is the maintainer's (with RV-09's run).
 
+### The full DPS pass and the nested calculations (full coverage F16, 2026-12-03)
+
+Before the skill ports grow the full DPS pass (F7, F8), the calculation was profiled again: the same method (temporary timers in a local build, never committed), the 3.30 evidence bundle `local/dr30/r4-3_25`, and the largest public fixture, `forged-frostbearer-spectre-necromancer.xml` (`loom-bench wall`, release build, this workstation). It took 54.6 ms; with its "Include in Full DPS" groups turned off, 17.4 ms. The full DPS pass ran three nested calculations, and each cost more than its phases:
+
+- **Each nested calculation copied the build** (`with_main_skill`, about 2 ms a copy on this build), only to change its main group and active skill. The engine now picks the skill in the options: `CalcOptions::skill` (it existed, read by nothing) is honoured by `poe1::skill::main_skill_of` and `states::main_skill_slot`, and every main-skill question in the engine goes through them. The full DPS pass, the triggers, and the enemy's hit calculate the build itself with `skill::nested_options`. A test holds each pick equal to the copy's main skill.
+- **The minion settled the character's conditions twice more** (`minion_actor`), although the engine had settled them before collecting: `Ruleset::minion` now receives them.
+- **"No Life Modifiers on Equipped Body Armour" cloned every life-tagged mod** (2,215 of 41,336) and scanned every mod on each settle, four times per calculation. The bundle answers a question about a few stats with only the tagged mods that have one of them (no other answers it), and finds the mods by an index by stat (`Bundle::mods_with_any_stat`, built on first use like the key indexes; a table that grew since is scanned; a test holds it equal to the scan).
+
+**No result changes:** every public calc-run document (781) and corpus document (22) is byte-identical to batch 21's (`local/dr30/ev/f3b21` against `local/dr30/ev/f16a`); the coverage probe is unchanged.
+
+| | Before | After |
+|---|---|---|
+| `calculate`, the largest fixture (median of 30) | 54.6 ms | 25.5 ms |
+| The same build without its full DPS groups | 17.4 ms | 14.1 ms |
+| Each nested full DPS calculation | about 12 ms | about 3.8 ms |
+
+**Next lever** (F16's second step): settling the conditions still resolves the skills again in several helpers (`gems::self_cast_curses`, `skitterbots_shock`, `arcane_surge_support`, `conditions::main_skill_recently`), about 1 ms a settle; a per-calculation cache of the resolved skills would cut it, and each nested calculation still collects the build again.
+
 ## Accessibility (WCAG 2.2 AA)
 - **axe** (`expectAccessible`, `ui/src/test/render.tsx`) runs the WCAG 2.0, 2.1, and 2.2 A and AA rules.
   - `a11y.test.tsx` checks every screen; eight other test files check their own dialogs and panels.

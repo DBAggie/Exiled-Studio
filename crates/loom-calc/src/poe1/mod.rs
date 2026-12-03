@@ -2615,8 +2615,9 @@ impl Ruleset for Poe1Rules {
         &self,
         input: &CalcInput<'_>,
         player: &crate::store::ModStore,
+        states: &std::collections::BTreeMap<crate::condition::ConditionKey, bool>,
     ) -> Option<Result<crate::engine::ActorState, crate::state::UnsupportedReason>> {
-        minion_actor::minion(input, player)
+        minion_actor::minion(input, player, states)
     }
 
     fn states(

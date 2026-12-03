@@ -979,7 +979,7 @@ pub fn rate(calc: &Calc<'_>, skill: &MainSkill<'_>, source: &Source, flags: Flag
         );
     }
     // The source (`findTriggerSkill`).
-    let player_main = skill::main_skill(input.build, input.data, &levels).ok();
+    let player_main = skill::main_skill_of(&input, &levels).ok();
     let is_player_main = |g: usize, s: &MainSkill<'_>| {
         player_main.as_ref().is_some_and(|m| {
             m.group == g && m.active_gem.gem == s.active_gem.gem && m.effect().id == s.effect().id
@@ -1071,11 +1071,9 @@ pub fn rate(calc: &Calc<'_>, skill: &MainSkill<'_>, source: &Source, flags: Flag
         if !candidate || s.disabled_by_hands(&hands) != Ok(false) {
             continue;
         }
-        let b = skill::with_main_skill(input.build, *g, *a);
-        let mut options = input.options.clone();
-        options.nested = true;
+        let options = skill::nested_options(input.options, *g, *a);
         let sub = crate::input::CalcInput {
-            build: &b,
+            build: input.build,
             data: input.data,
             options: &options,
         };
@@ -1335,12 +1333,10 @@ fn arcanist_rate(
             .sum()
     };
     let repeat = gem_stat(REPEAT_STAT) / 1000.0;
-    let b = skill::with_main_skill(input.build, *g, *a);
-    let mut options = input.options.clone();
-    options.nested = true;
+    let mut options = skill::nested_options(input.options, *g, *a);
     options.own_skill_context = true;
     let sub = crate::input::CalcInput {
-        build: &b,
+        build: input.build,
         data: input.data,
         options: &options,
     };
@@ -1446,12 +1442,10 @@ fn source_mana_cost_raw(
 ) -> Option<f64> {
     let input = *calc.input();
     let (_, _, source) = skills.iter().find(|(g, a, _)| (*g, *a) == at)?;
-    let b = skill::with_main_skill(input.build, at.0, at.1);
-    let mut options = input.options.clone();
-    options.nested = true;
+    let mut options = skill::nested_options(input.options, at.0, at.1);
     options.own_skill_context = true;
     let sub = crate::input::CalcInput {
-        build: &b,
+        build: input.build,
         data: input.data,
         options: &options,
     };
@@ -1533,12 +1527,10 @@ fn source_has_repeats(
 ) -> Option<bool> {
     let input = *calc.input();
     skills.iter().find(|(g, a, _)| (*g, *a) == at)?;
-    let b = skill::with_main_skill(input.build, at.0, at.1);
-    let mut options = input.options.clone();
-    options.nested = true;
+    let mut options = skill::nested_options(input.options, at.0, at.1);
     options.own_skill_context = true;
     let sub = crate::input::CalcInput {
-        build: &b,
+        build: input.build,
         data: input.data,
         options: &options,
     };

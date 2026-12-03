@@ -29,8 +29,6 @@
 //! ([`NOT_COMPUTED_KINDS`]: triggered, traps, mines, minions, brands).
 //! Totems' DoT is `Partial` through [`super::hit::TOTEM_REASON`].
 
-use loom_domain::Build;
-
 use super::gem_levels::GemLevels;
 use super::hit;
 use super::phases::{self, Valued};
@@ -41,6 +39,7 @@ use crate::engine::Calc;
 use crate::error::CalcError;
 use crate::graph::Term;
 use crate::input::CalcData;
+use crate::input::CalcInput;
 use crate::quantity::{DamageType, Op, Quantity};
 use crate::result::Field;
 use crate::source::Source;
@@ -234,12 +233,9 @@ pub fn vaal_righteous_fire(stats: &[(String, i64)]) -> Option<(f64, f64)> {
 /// with its group (0-based); `None` otherwise. A skill whose hit the engine
 /// computes is the hit's main skill too.
 #[must_use]
-pub fn dot_skill<'d>(
-    build: &Build,
-    data: &'d dyn CalcData,
-    levels: &GemLevels,
-) -> Option<(usize, MainSkill<'d>)> {
-    let skill = skill::main_skill(build, data, levels).ok()?;
+pub fn dot_skill<'d>(input: &CalcInput<'d>, levels: &GemLevels) -> Option<(usize, MainSkill<'d>)> {
+    let (build, data) = (input.build, input.data);
+    let skill = skill::main_skill_of(input, levels).ok()?;
     let group = skill.group.checked_sub(1)?;
     if !skill::active_groups(build).ok()?.get(group)?.enabled {
         return None;
@@ -399,7 +395,7 @@ fn main_hand_dot_flags(
 pub fn dot(calc: &mut Calc<'_>) -> Result<(), CalcError> {
     let input = *calc.input();
     let levels = GemLevels::from_effects(calc.store().effects());
-    let Some((group, skill)) = dot_skill(input.build, input.data, &levels) else {
+    let Some((group, skill)) = dot_skill(&input, &levels) else {
         return Ok(());
     };
     let source = Source::Gem {

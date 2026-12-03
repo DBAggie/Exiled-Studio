@@ -127,7 +127,7 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
             calc.set_unsupported(r.field(), reason.clone());
         }
     };
-    let Ok(skill) = super::skill::main_skill(input.build, input.data, &levels) else {
+    let Ok(skill) = super::skill::main_skill_of(&input, &levels) else {
         unsupported(calc, UnsupportedReason::NotComputed);
         return Ok(());
     };
@@ -327,7 +327,7 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
 pub fn per_second_phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
     let input = *calc.input();
     let levels = super::gem_levels::GemLevels::from_effects(calc.store().effects());
-    let Ok(skill) = super::skill::main_skill(input.build, input.data, &levels) else {
+    let Ok(skill) = super::skill::main_skill_of(&input, &levels) else {
         return Ok(());
     };
     let source = Source::Gem {

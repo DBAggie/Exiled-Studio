@@ -150,10 +150,11 @@ pub trait CalcData {
     }
 
     /// [`Self::mods_by_tag`] for a question about `stats` alone: the mods
-    /// that carry the tag, and of the stats of the other mods only those
-    /// among `stats` (the full set is every stat of tens of thousands of
-    /// mods, and one item's lines ask about a handful). The default asks
-    /// for the full set.
+    /// that carry the tag and have a stat among `stats`, and of the stats
+    /// of the other mods only those among `stats` (the full set is every
+    /// stat of tens of thousands of mods, and one item's lines ask about a
+    /// handful; full coverage F16: a tagged mod without one of them answers
+    /// nothing about the item). The default asks for the full set.
     fn mods_by_tag_among(
         &self,
         tag: &str,
@@ -610,10 +611,9 @@ impl CalcData for Bundle {
             return None;
         }
         let mut out = ModsByTag::default();
-        for m in &self.mods {
-            if m.stats.is_empty() {
-                continue;
-            }
+        // A mod without an asked stat answers nothing (full coverage F16:
+        // the bundle's index by stat gives the few that have one).
+        for m in self.mods_with_any_stat(stats) {
             if m.implicit_tags.iter().any(|t| t == tag) {
                 out.tagged.push(TaggedMod {
                     id: m.id.clone(),
@@ -659,10 +659,9 @@ impl CalcData for Bundle {
             .flat_map(|b| b.implicits.iter().map(String::as_str))
             .collect();
         let mut out = ModsByTag::default();
-        for m in &self.mods {
-            if m.stats.is_empty() {
-                continue;
-            }
+        // A mod without an asked stat answers nothing (full coverage F16:
+        // the bundle's index by stat gives the few that have one).
+        for m in self.mods_with_any_stat(stats) {
             if m.implicit_tags.iter().any(|t| t == tag) {
                 out.tagged.push(TaggedMod {
                     id: m.id.clone(),
@@ -709,19 +708,22 @@ fn template_stat(bundle: &Bundle, template: &str, stat: &str) -> Option<i64> {
         .map(|s| s.value)
 }
 
-/// A skill picked by position.
+/// A skill picked by position, as PoB's `mainSocketGroup` and
+/// `mainActiveSkill` pick it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SkillChoice {
-    /// The socket group's index.
+    /// The socket group's index in the active skill set, 1-based.
     pub group: usize,
-    /// The active skill's index within the group.
+    /// The active skill's index within the group, 1-based.
     pub active: usize,
 }
 
 /// What to calculate. `None` takes the build's own choice.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct CalcOptions {
-    /// The skill (else the build's main skill).
+    /// The skill (else the build's main skill): the engine's nested
+    /// calculations pick theirs here (full coverage F16:
+    /// `poe1::skill::nested_options`, on the build itself, not a copy).
     pub skill: Option<SkillChoice>,
     /// The passive spec (else the active one).
     pub spec: Option<SpecId>,

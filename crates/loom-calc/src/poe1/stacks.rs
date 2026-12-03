@@ -1814,7 +1814,7 @@ pub fn totems(
             #[expect(clippy::cast_precision_loss, reason = "a small integer, exact as f64")]
             let mut limit = base as f64 + sum(ingest, StackKind::Totems, StackValue::Maximum).0;
             let levels = super::gem_levels::GemLevels::none();
-            if let Ok(main) = super::skill::main_skill(input.build, input.data, &levels)
+            if let Ok(main) = super::skill::main_skill_of(input, &levels)
                 && main.types.contains("TotemsAreBallistae")
                 && main.types.contains("Attack")
             {

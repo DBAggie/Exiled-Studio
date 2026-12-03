@@ -57,5 +57,5 @@ Fixture budget: the oracle job now runs only a pull request's own fixtures (`.gi
 - [x] **S4:** Blood and Sand, and PoB's full DPS pass (an instrumented PoB copy). Done 2026-11-26 on PR #188 (`docs/phase-6/full-dps-levels.md`: PoB's ModDB levels' rounding, `pob-bug` DIV-0712 and DIV-0718).
 
 ## Performance (from the profile, `docs/phase-5/performance.md`)
-- [ ] A per-calculation cache of the resolved main skill and active skills.
-- [ ] The full DPS pass without recollecting the whole build per included skill.
+- [ ] A per-calculation cache of the resolved main skill and active skills (full coverage F16, step 2).
+- [ ] The full DPS pass without recollecting the whole build per included skill. Part done in full coverage F16, step 1 (2026-12-03): no copy of the build per skill, the minion's settled conditions shared, the body armour check indexed (54.6 to 25.5 ms on the largest fixture); each skill is still collected again.

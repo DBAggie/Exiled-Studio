@@ -18,11 +18,11 @@
 //!   at most the cap) + damage over time, DotDpsCap)`; `FullDPS = hits + impale + TotalDotDPS`,
 //!   times the largest cull multiplier.
 //!
-//! The engine computes each such skill with [`crate::calculate`] on a copy
-//! of the build with that skill as the main one
-//! ([`super::skill::with_main_skill`]), marked
-//! [`crate::input::CalcOptions::nested`] so it computes no full DPS of its
-//! own. Each field it reads carries its reasons; a skill's hit not computed
+//! The engine computes each such skill with [`crate::calculate`] on the
+//! build with that skill picked as the main one
+//! ([`super::skill::nested_options`]; full coverage F16: no copy of the
+//! build), marked [`crate::input::CalcOptions::nested`] so it computes no
+//! full DPS of its own. Each field it reads carries its reasons; a skill's hit not computed
 //! is a reason (`full-dps-skill`), counted as nothing. Not modelled, each a
 //! reason: a skill's mirage (PoB adds the mirage's own output), damage over
 //! time of a skill with a count above 1 (`DotCanStack` is not known), a
@@ -168,11 +168,9 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
                 count
             }
         };
-        let b = super::skill::with_main_skill(input.build, g, a);
-        let mut options = input.options.clone();
-        options.nested = true;
+        let options = super::skill::nested_options(input.options, g, a);
         let sub = crate::input::CalcInput {
-            build: &b,
+            build: input.build,
             data: input.data,
             options: &options,
         };

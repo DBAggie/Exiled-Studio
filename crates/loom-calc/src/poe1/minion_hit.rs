@@ -160,17 +160,16 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
             )
         })
         .unwrap_or_default();
-    let sources: std::collections::BTreeSet<Source> =
-        skill::main_skill(input.build, input.data, &levels)
-            .map(|s| {
-                let group = s.group.saturating_sub(1);
-                s.supports
-                    .iter()
-                    .map(|r| Source::Gem { group, gem: r.gem })
-                    .chain(std::iter::once(Source::Rule(SKILL_RULE)))
-                    .collect()
-            })
-            .unwrap_or_default();
+    let sources: std::collections::BTreeSet<Source> = skill::main_skill_of(&input, &levels)
+        .map(|s| {
+            let group = s.group.saturating_sub(1);
+            s.supports
+                .iter()
+                .map(|r| Source::Gem { group, gem: r.gem })
+                .chain(std::iter::once(Source::Rule(SKILL_RULE)))
+                .collect()
+        })
+        .unwrap_or_default();
     match minion_skill(&input, &levels, skill_id.as_deref(), weapon.as_deref()) {
         Ok(skill) => calc
             .with_actor(Actor::Minion, |c| {
@@ -235,8 +234,7 @@ fn minion_skill<'d>(
     weapon: Option<&str>,
 ) -> Result<MinionSkill<'d>, UnsupportedReason> {
     let data = input.data;
-    let summon =
-        skill::main_skill(input.build, data, levels).map_err(|_| UnsupportedReason::NotComputed)?;
+    let summon = skill::main_skill_of(input, levels).map_err(|_| UnsupportedReason::NotComputed)?;
     let source = Source::Gem {
         group: summon.group.saturating_sub(1),
         gem: summon.active_gem.gem,

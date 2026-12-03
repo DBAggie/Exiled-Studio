@@ -63,7 +63,7 @@ use super::gem_levels::GemLevels;
 use super::sockets::{SocketMatch, socket_matches};
 use crate::condition::Flags;
 use crate::input::{
-    ActiveSkill, CalcData, EffectLevel, GemEffect, GrantedEffect, StatSet, StatSetLevel,
+    ActiveSkill, CalcData, CalcInput, EffectLevel, GemEffect, GrantedEffect, StatSet, StatSetLevel,
 };
 use crate::quantity::DamageType;
 
@@ -932,6 +932,60 @@ pub fn main_skill<'d>(
     skill_at(build, data, levels, &groups, &all, None)
 }
 
+/// The calculation's main skill: the one [`CalcOptions::skill`] picks
+/// (a nested calculation's, full coverage F16: the full damage per
+/// second, a trigger's source, the enemy's hit), else the build's own
+/// ([`main_skill`]). The engine asks for it here, never for the build's
+/// own choice.
+///
+/// # Errors
+/// As [`main_skill`].
+///
+/// [`CalcOptions::skill`]: crate::input::CalcOptions::skill
+pub fn main_skill_of<'d>(
+    input: &CalcInput<'d>,
+    levels: &GemLevels,
+) -> Result<MainSkill<'d>, SkillProblem> {
+    let groups = active_groups(input.build)?;
+    let all = socket_matches(input.build, &groups, input.data);
+    let pick = input.options.skill.map(|c| (c.group, c.active));
+    skill_at(input.build, input.data, levels, &groups, &all, pick)
+}
+
+/// The 1-based index of the calculation's main socket group as the build
+/// or [`crate::input::CalcOptions::skill`] names it, before clamping to
+/// the groups there are (PoB's `mainSocketGroup`).
+#[must_use]
+pub fn main_group_wanted(input: &CalcInput<'_>) -> usize {
+    input.options.skill.map_or_else(
+        || {
+            input
+                .build
+                .character
+                .main_socket_group
+                .as_ref()
+                .map_or(1, |s| *s.value() as usize)
+        },
+        |c| c.group,
+    )
+}
+
+/// `options` for a nested calculation of the active skill `active` of the
+/// group `group` (both 1-based) as the main skill, on the same build
+/// (full coverage F16: [`with_main_skill`] without the copy of the build).
+#[must_use]
+pub fn nested_options(
+    options: &crate::input::CalcOptions,
+    group: usize,
+    active: usize,
+) -> crate::input::CalcOptions {
+    crate::input::CalcOptions {
+        skill: Some(crate::input::SkillChoice { group, active }),
+        nested: true,
+        ..options.clone()
+    }
+}
+
 /// [`main_skill`] over the active set's `groups` with their socket
 /// matches `all`, for the build's own choice (`pick` `None`) or for the
 /// active skill `pick` (group and active skill, both 1-based) as if the
@@ -1020,6 +1074,9 @@ fn skill_at<'d>(
 /// group `group` (both 1-based, as PoB's `mainSocketGroup` and
 /// `mainActiveSkill`), in the active skill set (P6-8a: a trigger's source
 /// skill, which PoB computes as its own skill, `calcs.buildActiveSkill`).
+/// The engine's nested calculations pick the skill with
+/// [`nested_options`] instead, without the copy (full coverage F16); the
+/// tests hold the two equal.
 #[must_use]
 pub fn with_main_skill(build: &Build, group: usize, active: usize) -> Build {
     let mut b = build.clone();

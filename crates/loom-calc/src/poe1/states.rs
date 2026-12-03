@@ -187,11 +187,7 @@ pub fn states(input: &CalcInput<'_>) -> BTreeMap<ConditionKey, bool> {
     // The main skill by name (the agent list): each named skill's state,
     // true when the main skill is it or a transfigured one; unsettled
     // when the main skill is not known.
-    if let Ok(main) = super::skill::main_skill(
-        input.build,
-        input.data,
-        &super::gem_levels::GemLevels::default(),
-    ) {
+    if let Ok(main) = super::skill::main_skill_of(input, &super::gem_levels::GemLevels::default()) {
         let active = main.active.map(|a| a.id.as_str());
         for (id, key) in NAMED_MAIN_SKILLS {
             out.insert(
@@ -235,11 +231,7 @@ fn main_skill_slot(input: &CalcInput<'_>) -> Option<Option<super::gem_levels::Ge
     if groups.is_empty() {
         return Some(None);
     }
-    let wanted = build
-        .character
-        .main_socket_group
-        .as_ref()
-        .map_or(1, |s| *s.value() as usize);
+    let wanted = super::skill::main_group_wanted(input);
     let group = groups[wanted.clamp(1, groups.len()) - 1];
     Some(
         group

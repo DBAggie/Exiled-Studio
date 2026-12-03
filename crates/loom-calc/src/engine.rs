@@ -64,15 +64,17 @@ pub trait Ruleset {
     fn phases(&self) -> &[Phase];
 
     /// The main skill's minion (Phase 6 P6-7b3a), built after `collect`
-    /// from the input and the character's store: its collected state, or
-    /// why it is not computed (its fields then carry the reason). The
-    /// default: no minion.
+    /// from the input, the character's store, and the character's settled
+    /// conditions ([`Ruleset::states`], settled once: full coverage F16):
+    /// its collected state, or why it is not computed (its fields then
+    /// carry the reason). The default: no minion.
     fn minion(
         &self,
         input: &CalcInput<'_>,
         player: &ModStore,
+        states: &BTreeMap<ConditionKey, bool>,
     ) -> Option<Result<ActorState, UnsupportedReason>> {
-        let _ = (input, player);
+        let _ = (input, player, states);
         None
     }
 
@@ -417,7 +419,7 @@ pub(crate) fn collected<'a>(
         .with_states(states.clone());
     rules.collect(input, &mut ingest)?;
     let (store, global) = ingest.finish();
-    let (minion, minion_problem) = match rules.minion(input, &store) {
+    let (minion, minion_problem) = match rules.minion(input, &store, &states) {
         Some(Ok(m)) => (Some(m), None),
         Some(Err(reason)) => (None, Some(reason)),
         None => (None, None),

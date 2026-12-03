@@ -711,12 +711,18 @@ fn a_spells_cooldown_should_cap_its_rate() {
 
 #[test]
 fn only_a_self_cast_spell_should_be_computed() {
+    let (data, options) = (Data::new(), CalcOptions::default());
+    let not_cast = |b: &Build| {
+        let input = CalcInput {
+            build: b,
+            data: &data,
+            options: &options,
+        };
+        spell_skill(&input, &GemLevels::none()).is_none()
+    };
     for main in ["TestStrike"] {
         let b = build(vec![group(&[main])]);
-        assert!(
-            spell_skill(&b, &Data::new(), &GemLevels::none()).is_none(),
-            "{main}"
-        );
+        assert!(not_cast(&b), "{main}");
         let r = run(&b);
         for f in HIT {
             assert_eq!(
@@ -731,7 +737,7 @@ fn only_a_self_cast_spell_should_be_computed() {
     // A disabled main group is not cast.
     let mut g = group(&["IceNova"]);
     g.enabled = false;
-    assert!(spell_skill(&build(vec![g]), &Data::new(), &GemLevels::none()).is_none());
+    assert!(not_cast(&build(vec![g])));
 }
 
 #[test]

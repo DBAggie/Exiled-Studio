@@ -211,11 +211,9 @@ fn stone_golem_life(
         reasons.partial.insert(unmodelled);
         return None;
     }
-    let b = super::skill::with_main_skill(input.build, g, a);
-    let mut options = input.options.clone();
-    options.nested = true;
+    let options = super::skill::nested_options(input.options, g, a);
     let sub = crate::input::CalcInput {
-        build: &b,
+        build: input.build,
         data: input.data,
         options: &options,
     };

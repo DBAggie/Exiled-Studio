@@ -118,7 +118,7 @@
 
 use std::collections::BTreeMap;
 
-use loom_domain::{Build, ItemId, SocketGroup};
+use loom_domain::{ItemId, SocketGroup};
 
 use super::collect;
 use super::enemy::{self, Enemy, EnemyProblem};
@@ -1040,12 +1040,9 @@ impl<'d> HitSkill<'d> {
 /// The build's main skill when the engine computes its hit as a self-cast
 /// spell (module docs), else `None`.
 #[must_use]
-pub fn spell_skill<'d>(
-    build: &Build,
-    data: &'d dyn CalcData,
-    levels: &GemLevels,
-) -> Option<SpellSkill<'d>> {
-    let skill = skill::main_skill(build, data, levels).ok()?;
+pub fn spell_skill<'d>(input: &CalcInput<'d>, levels: &GemLevels) -> Option<SpellSkill<'d>> {
+    let (build, data) = (input.build, input.data);
+    let skill = skill::main_skill_of(input, levels).ok()?;
     let group = skill.group.checked_sub(1)?;
     if !skill::active_groups(build).ok()?.get(group)?.enabled {
         return None;
@@ -1134,7 +1131,7 @@ fn is_area_damage(skill: &MainSkill<'_>, data: &dyn CalcData) -> bool {
 #[must_use]
 pub fn attack_skill<'d>(input: &CalcInput<'d>, levels: &GemLevels) -> Option<AttackSkill<'d>> {
     let (build, data) = (input.build, input.data);
-    let skill = skill::main_skill(build, data, levels).ok()?;
+    let skill = skill::main_skill_of(input, levels).ok()?;
     let group = skill.group.checked_sub(1)?;
     let groups = skill::active_groups(build).ok()?;
     let main_group = groups.get(group)?;
@@ -1291,7 +1288,7 @@ fn attack_part(
 /// (P3-8i).
 #[must_use]
 pub fn hit_skill<'d>(input: &CalcInput<'d>, levels: &GemLevels) -> Option<HitSkill<'d>> {
-    spell_skill(input.build, input.data, levels)
+    spell_skill(input, levels)
         .map(HitSkill::Spell)
         .or_else(|| attack_skill(input, levels).map(HitSkill::Attack))
 }
