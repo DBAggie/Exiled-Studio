@@ -2858,8 +2858,28 @@ fn the_skill_counts_on_you_should_change_nothing_without_their_lines() {
         "multiplierCurseExpiredOnEnemy",
         "multiplierFrozenByYouSeconds",
         "multiplierRuptureStacks",
+        // Batch 14: the counts PoB gives named skills.
+        "barkskinStacks",
+        "bloodsoakedBannerStages",
+        "conditionCorruptingCryStages",
     ] {
         let r = run(&with_inputs(witch(1), &[(name, n(3.0))]));
+        assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name}");
+        assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
+    }
+    // Batch 14: the checks PoB gives named skills, and Fanaticism and Wild
+    // Savagery without the lines that grant them.
+    for name in [
+        "bladestormInBloodstorm",
+        "buffFanaticism",
+        "buffWildSavagery",
+        "iceNovaCastOnFrostbolt",
+        "vortexCastOnFrostbolt",
+    ] {
+        let r = run(&with_inputs(
+            witch(1),
+            &[(name, ConfigValue::Boolean(true))],
+        ));
         assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name}");
         assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
     }

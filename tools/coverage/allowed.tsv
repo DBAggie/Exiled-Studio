@@ -36,20 +36,14 @@ config	balanceOfTerrorSelfCastFrostbite	unmodelled-config | balanceOfTerrorSelfC
 config	balanceOfTerrorSelfCastPunishment	unmodelled-config | balanceOfTerrorSelfCastPunishment	C3 mode	F10	
 config	balanceOfTerrorSelfCastTemporalChains	unmodelled-config | balanceOfTerrorSelfCastTemporalChains	C3 mode	F10	
 config	balanceOfTerrorSelfCastVulnerability	unmodelled-config | balanceOfTerrorSelfCastVulnerability	C3 mode	F10	
-config	barkskinStacks	unmodelled-config | barkskinStacks	C1 condition-only	F3	
-config	bladestormInBloodstorm	unmodelled-config | bladestormInBloodstorm	C1 condition-only	F3	
-config	bloodsoakedBannerStages	unmodelled-config | bloodsoakedBannerStages	C1 condition-only	F3	
 config	buffBloodShrineOfBats	unmodelled-config | buffBloodShrineOfBats	C1 condition-only	F3	
 config	buffBloodShrineOfToads	unmodelled-config | buffBloodShrineOfToads	C1 condition-only	F3	
-config	buffFanaticism	unmodelled-config | buffFanaticism	C1 condition-only	F3	
 config	buffHerEmbrace	unmodelled-config | buffHerEmbrace	C2 effect	F10	
 config	buffSacrificialZeal	unmodelled-config | buffSacrificialZeal	C1 condition-only	F3	
 config	buffVaalArcLuckyHits	unmodelled-config | buffVaalArcLuckyHits	C2 effect	F10	
-config	buffWildSavagery	unmodelled-config | buffWildSavagery	C1 condition-only	F3	
 config	conditionBleeding	unmodelled-config | conditionBleeding	C1 condition-only	F3	
 config	conditionBlinded	unmodelled-config | conditionBlinded	C1 condition-only	F3	
 config	conditionCanBeCurseImmune	unmodelled-config | conditionCanBeCurseImmune	C2 effect	F10	
-config	conditionCorruptingCryStages	unmodelled-config | conditionCorruptingCryStages	C1 condition-only	F3	
 config	conditionEnemyChilledByYourHits	unmodelled-config | conditionEnemyChilledByYourHits	C1 condition-only	F3	
 config	conditionEnemyColdResZero	unmodelled-config | conditionEnemyColdResZero	C2 effect	F10	
 config	conditionEnemyExcommunicated	unmodelled-config | conditionEnemyExcommunicated	C1 condition-only	F3	
@@ -95,7 +89,6 @@ config	goreblossomBlooms	unmodelled-config | goreblossomBlooms	C1 condition-only
 config	highestDamageType	unmodelled-config | highestDamageType	C2 effect	F10	
 config	hoaOverkill	unmodelled-config | hoaOverkill	C2 effect	F10	
 config	holyStrikeSkillDamageCountedOnce	unmodelled-config | holyStrikeSkillDamageCountedOnce	C1 condition-only	F3	
-config	iceNovaCastOnFrostbolt	unmodelled-config | iceNovaCastOnFrostbolt	C1 condition-only	F3	
 config	ignoreJewelLimits	unmodelled-config | ignoreJewelLimits	C3 mode	F10	
 config	linkedSourceRate	unmodelled-config | linkedSourceRate	C2 effect	F10	
 config	manabondMissingUnreservedManaPercentage	unmodelled-config | manabondMissingUnreservedManaPercentage	C2 effect	F10	
@@ -178,7 +171,6 @@ config	useBrineCharges	unmodelled-config | useBrineCharges	C2 effect	F10
 config	useChallengerCharges	unmodelled-config | useChallengerCharges	C2 effect	F10	
 config	useGhostShrouds	unmodelled-config | useGhostShrouds	C2 effect	F10	
 config	useSiphoningCharges	unmodelled-config | useSiphoningCharges	C2 effect	F10	
-config	vortexCastOnFrostbolt	unmodelled-config | vortexCastOnFrostbolt	C1 condition-only	F3	
 config	waitForMaxSeals	unmodelled-config | waitForMaxSeals	C2 effect	F10	
 gem	Absolution	unmodelled-skill | full-dps-skill		F7	
 gem	Absolution	unmodelled-skill | minion-modifier		F7	

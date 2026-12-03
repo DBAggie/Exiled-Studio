@@ -5447,6 +5447,36 @@ pub fn any_skill_of_type(input: &CalcInput<'_>, ty: &str) -> bool {
     })
 }
 
+/// Whether any active skill, or a support that applies to one, is one of
+/// the granted effects `ids` (full coverage F3, batch 14), over the skills
+/// [`any_skill_of_type`] reads.
+#[must_use]
+pub fn any_effect(input: &CalcInput<'_>, ids: &[&str]) -> bool {
+    let build = input.build;
+    let levels = GemLevels::none();
+    let Ok(groups) = skill::active_groups(build) else {
+        return false;
+    };
+    let main_group = skill::main_skill(build, input.data, &levels)
+        .ok()
+        .map(|m| m.group - 1);
+    let matches = sockets::socket_matches(build, &groups, input.data);
+    groups.iter().enumerate().any(|(g, group)| {
+        let slot = group.slot.as_ref().map(|s| s.as_str());
+        if main_group != Some(g) && !(group.enabled && slot_enabled(build, slot)) {
+            return false;
+        }
+        let group_matches = matches.get(g).map_or(&[][..], Vec::as_slice);
+        skill::group_skills(group, group_matches, input.data, &levels)
+            .iter()
+            .any(|s| {
+                std::iter::once(&s.active_gem)
+                    .chain(&s.supports)
+                    .any(|r| ids.contains(&r.effect.id.as_str()))
+            })
+    })
+}
+
 /// The largest attach limit of the active brand skills (P6-11ew; PoB's
 /// `BrandsAttachedLimit` on each skill's list, `CalcPerform.lua` 1322):
 /// over the skills of the main group and the enabled groups in an enabled

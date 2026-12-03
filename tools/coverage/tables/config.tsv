@@ -1,16 +1,10 @@
 class	input	type	section	label	PoB apply mods	PoB modules reading it
 C1 condition-only	absolutionSkillDamageCountedOnce	check	Skill Options	Absolution: Count skill damage once	Condition:AbsolutionSkillDamageCountedOnce	
-C1 condition-only	barkskinStacks	count	Skill Options	# of Barkskin Stacks	Multiplier:BarkskinStacks,Multiplier:MissingBarkskinStacks	
-C1 condition-only	bladestormInBloodstorm	check	Skill Options	Are you in a Bloodstorm?	Condition:BladestormInBloodstorm	
-C1 condition-only	bloodsoakedBannerStages	count	Skill Options	# of Bloodsoaked Banner stacks on enemy	Multiplier:BloodsoakedBannerStageAfterFirst	
 C1 condition-only	buffBloodShrineOfBats	check	When In Combat	Have Blood Shrine of Bats?	Condition:BloodShrineOfBats	
 C1 condition-only	buffBloodShrineOfToads	check	When In Combat	Have Blood Shrine of Toads?	Condition:BloodShrineOfToads	
-C1 condition-only	buffFanaticism	check	When In Combat	Do you have Fanaticism?	Condition:Fanaticism	
 C1 condition-only	buffSacrificialZeal	check	When In Combat	Do you have Sacrificial Zeal?	Condition:SacrificialZeal	
-C1 condition-only	buffWildSavagery	check	When In Combat	Do you have Wild Savagery?	Condition:WildSavagery	
 C1 condition-only	conditionBleeding	check	When In Combat	Are you Bleeding?	Condition:Bleeding	
 C1 condition-only	conditionBlinded	check	When In Combat	Are you Blinded?	Condition:Blinded	
-C1 condition-only	conditionCorruptingCryStages	count	Skill Options	# of Corrupting Cry stacks on enemy	Multiplier:CorruptingCryStageAfterFirst	
 C1 condition-only	conditionEnemyChilledByYourHits	check	For Effective DPS	Is the enemy Chilled by your Hits?	Condition:Chilled,Condition:ChilledByYourHits (enemy)	
 C1 condition-only	conditionEnemyExcommunicated	check	For Effective DPS	Is the enemy Excommunicated?	Condition:Excommunicated (enemy)	
 C1 condition-only	conditionEnemyHallowingFlame	check	For Effective DPS	Is enemy affected by Hallowing Flame?	Condition:HallowingFlame (enemy)	
@@ -28,12 +22,10 @@ C1 condition-only	dominatingBlowSkillDamageCountedOnce	check	Skill Options	Dom. 
 C1 condition-only	fleshrendStacks	count	Skill Options	# of Fleshrend stacks on enemy	Multiplier:FleshrendCount	
 C1 condition-only	goreblossomBlooms	count	Skill Options	# of Blooms nearby (if not maximum)	Multiplier:GoreblossomBloom	
 C1 condition-only	holyStrikeSkillDamageCountedOnce	check	Skill Options	Holy Strike: Count skill damage once	Condition:HolyStrikeSkillDamageCountedOnce	
-C1 condition-only	iceNovaCastOnFrostbolt	check	Skill Options	Cast on Frostbolt?	Condition:CastOnFrostbolt	
 C1 condition-only	multiplierNonVaalSummonedMinion	count	When In Combat	# of non-vaal skill Summoned Minions	Multiplier:NonVaalSummonedMinion	
 C1 condition-only	multiplierPermanentMinion	count	When In Combat	# of Permanent Minions (if not maximum)	Multiplier:PermanentMinion	
 C1 condition-only	pactMode	list	General	Pact calc mode	Condition:PactMaxHit	
 C1 condition-only	targetBrandedEnemy	check	Skill Options	Skill is targeting the Branded enemy	Condition:TargetingBrandedEnemy	
-C1 condition-only	vortexCastOnFrostbolt	check	Skill Options	Cast on Frostbolt?	Condition:CastOnFrostbolt	
 C2 effect	ColdSnapBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
 C2 effect	ConcPathBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
 C2 effect	EverlastingSacrifice	check	When In Combat	Do you have Everlasting Sacrifice?	ChaosResistMax,ElementalResistMax	

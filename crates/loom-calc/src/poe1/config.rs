@@ -289,6 +289,25 @@ use loom_domain::{ConfigInputKind, ConfigSet, ConfigValue};
 ///   `damage_removed_from_spectres_before_life_or_es_%`, is unmapped and in
 ///   [`DEPENDS_ON`].
 ///
+/// Added in full coverage F3, batch 14:
+///
+/// - `buffFanaticism`: `Condition:Fanaticism`, only while
+///   `Condition:CanGainFanaticism` (`ConfigOptions.lua` 1721 to 1723).
+///   `CalcSetup.lua` (96) makes it the `Fanaticism` flag and
+///   `CalcPerform.lua` (751 to 756) gives a self-cast main skill more cast
+///   speed, less cost, and area; but only a modifier sets
+///   `CanGainFanaticism` ("Gain Fanaticism for # seconds on reaching
+///   Maximum Fanatic Charges", `ModParser.lua` 2959 to 2961: the stat
+///   `gain_fanaticism_for_4_seconds_on_reaching_maximum_fanatic_charges`,
+///   in [`DEPENDS_ON`]). Without it the input does nothing.
+/// - `buffWildSavagery`: `Condition:WildSavagery` in combat (1099 to
+///   1101), read only with the `WildSavagery` flag (`CalcPerform.lua` 799
+///   to 804), which only "Lose all Rage on reaching Maximum Rage and gain
+///   Wild Savagery for 1 second per 10 Rage lost this way" sets
+///   (`ModParser.lua` 3173). No stat of the 3.30 bundle has that text (no
+///   stat ID names Wild Savagery), so such a line is unresolved, a reason
+///   of its own.
+///
 /// `conditionChampionIntimidate` and `conditionSacrificeMinion` are
 /// `defaultState = true` options: PoB saves such an input only when it
 /// differs from the default (`ConfigTab.lua` 895, 919), so an absent one
@@ -333,9 +352,14 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
         &["Condition:AlchemistsGenius if Condition:CanHaveAlchemistGenius"],
     ),
     (
+        "buffFanaticism",
+        &["Condition:Fanaticism if Condition:CanGainFanaticism"],
+    ),
+    (
         "buffFortification",
         &["Condition:Fortified", "Fortified", "FortificationStacks"],
     ),
+    ("buffWildSavagery", &["Condition:WildSavagery"]),
     (
         "carrionGolemNearbyMinion",
         &["Multiplier:NearbyNonGolemMinion"],
@@ -594,7 +618,9 @@ pub const ENEMY_DAMAGE: &[&str] = &[
 /// `guardian_with_nearby_ally_damage_+%_final_for_you_and_allies`), and
 /// Rallying Cry's `rallying_cry_damage_+%_final_from_osm_per_nearby_ally`;
 /// `damage_removed_from_spectres_before_life_or_es_%`, the only source of
-/// the spectres' redirect (`TotalSpectreLife`).
+/// the spectres' redirect (`TotalSpectreLife`). In full coverage F3, batch
+/// 14: `gain_fanaticism_for_4_seconds_on_reaching_maximum_fanatic_charges`,
+/// the only source of `CanGainFanaticism`.
 ///
 /// Each is a stat of the real bundle (a maintainer-run test,
 /// `tests/enemy.rs`), so a misspelt ID cannot pass as `Unmapped`.
@@ -619,6 +645,7 @@ pub const DEPENDS_ON: &[&str] = &[
     "enemy_rage_regeneration_on_stun",
     "gain_1_rage_on_use_%_chance",
     "gain_alchemists_genius_on_flask_use_%",
+    "gain_fanaticism_for_4_seconds_on_reaching_maximum_fanatic_charges",
     "gain_player_far_shot_while_do_not_have_iron_reflexes",
     "gain_rage_on_hit",
     "gain_rage_on_hit_%_chance",

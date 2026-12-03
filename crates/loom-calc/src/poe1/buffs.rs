@@ -1421,6 +1421,82 @@ pub fn warcry_mode(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>)
     }
 }
 
+/// Config checks and counts PoB gives only named skills (a `SkillName`
+/// tag), or that only named skills' and supports' own stats read, with
+/// those granted effects' IDs, sorted by input (full coverage F3, batch
+/// 14). PoB v2.69.0 (`ConfigOptions.lua`):
+/// - `barkskinStacks` (310 to 313): `Multiplier:BarkskinStacks` and
+///   `Multiplier:MissingBarkskinStacks`, read by Barkskin's buff
+///   (`other.lua` 174, 177; an item-granted skill the engine does not
+///   model) and by the "per Bark" lines ([`SKILL_CHECK_DEPENDS_ON`]);
+/// - `bladestormInBloodstorm` (319 to 321): `Condition:BladestormInBloodstorm`
+///   for Bladestorm and its transfigured gem, read only by their more
+///   attack speed in a Bloodstorm (`act_str.lua` 1034, 1142);
+/// - `bloodsoakedBannerStages` (326 to 330) and
+///   `conditionCorruptingCryStages` (381 to 385): the stages after the
+///   first, read only by those supports' more physical damage over time
+///   (`sup_str.lua` 585, 1462);
+/// - `iceNovaCastOnFrostbolt` (511 to 513) and `vortexCastOnFrostbolt` (752
+///   to 754): `Condition:CastOnFrostbolt` for Ice Nova of Frostbolts and
+///   Vortex of Projection, read by their own stats (`act_int.lua` 9649,
+///   20717; `SkillStatMap.lua` 582, 900) and, negated, by Spell Echo's
+///   repeats (`sup_int.lua` 6333, 6336, 6390), which the engine maps.
+///
+/// With the input on and one of its effects among the active skills or
+/// their supports ([`super::gems::any_effect`]) it is a reason; otherwise it
+/// changes nothing.
+pub const SKILL_CHECKS: &[(&str, &[&str])] = &[
+    ("barkskinStacks", &["Barkskin"]),
+    ("bladestormInBloodstorm", &["Bladestorm", "BladestormAltX"]),
+    ("bloodsoakedBannerStages", &["SupportBloodsoakedBanner"]),
+    ("conditionCorruptingCryStages", &["SupportCorruptingCry"]),
+    ("iceNovaCastOnFrostbolt", &["IceNovaAltX"]),
+    ("vortexCastOnFrostbolt", &["VortexAltX"]),
+];
+
+/// The stats that read Barkskin's multipliers outside its skill ("per
+/// Bark", "per Bark below maximum": `ModParser.lua` 1470, 1471, 3083),
+/// found by "bark" in the bundle's stat IDs, sorted: they must stay
+/// reasons while [`SKILL_CHECKS`] gives `barkskinStacks` no effect without
+/// Barkskin.
+pub const SKILL_CHECK_DEPENDS_ON: &[&str] = &[
+    "armour_+%_per_barkskin_stack",
+    "avoid_non_damaging_ailments_%_per_missing_barkskin_stack",
+    "chance_to_evade_attacks_+%_final_per_missing_barkskin_stack",
+    "physical_attack_damage_taken_+_per_barkskin_stack",
+    "self_damaging_ailment_duration_+%_per_barkskin_stack",
+    "spell_damage_%_suppressed_per_bark_below_max",
+    "spell_damage_taken_+_per_barkskin_stack",
+];
+
+/// Whether `input` is one of [`SKILL_CHECKS`].
+#[must_use]
+pub fn is_skill_check(input: &str) -> bool {
+    SKILL_CHECKS
+        .binary_search_by(|(name, _)| (*name).cmp(input))
+        .is_ok()
+}
+
+/// The skill checks ([`SKILL_CHECKS`]): a reason for each input that is
+/// set (any value but `false`) while one of its skills or supports is
+/// active.
+pub fn skill_checks(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>) {
+    let Some(set) = super::collect::active_config(input.build) else {
+        return;
+    };
+    for &(name, ids) in SKILL_CHECKS {
+        let on = !matches!(
+            super::config::last_input(set, name, ConfigInputKind::Input),
+            None | Some(ConfigValue::Boolean(false))
+        );
+        if on && super::gems::any_effect(input, ids) {
+            ingest.reason(UnsupportedReason::UnmodelledConfig {
+                input: name.to_owned(),
+            });
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1476,6 +1552,7 @@ mod tests {
             .iter()
             .chain(ARCANE_SURGE_DEPENDS_ON)
             .chain(SHRINE_DEPENDS_ON)
+            .chain(SKILL_CHECK_DEPENDS_ON)
         {
             for m in mappings {
                 assert_eq!(m.map(&StatId::new(*stat)), StatMap::Unmapped, "{stat}");
@@ -1501,6 +1578,20 @@ mod tests {
         assert!(!super::super::config::named_only(UNHOLY_MIGHT_INPUT));
         assert!(is_buff_input(UNHOLY_MIGHT_INPUT));
         assert!(!super::super::charges::is_charge_input(ONSLAUGHT_INPUT));
+        // Full coverage F3, batch 14: the skill checks, each skill in PoB's
+        // data.
+        assert!(SKILL_CHECKS.windows(2).all(|w| w[0].0 < w[1].0));
+        assert!(SKILL_CHECK_DEPENDS_ON.windows(2).all(|w| w[0] < w[1]));
+        for (input, ids) in SKILL_CHECKS {
+            assert!(is_skill_check(input), "{input}");
+            assert!(!is_buff_input(input), "{input}");
+            assert!(!super::super::config::named_only(input), "{input}");
+            assert!(!super::super::config::skill_data_only(input), "{input}");
+            assert!(!super::super::gems::is_input(input), "{input}");
+            for id in *ids {
+                assert!(super::super::pob_skill::skill(id).is_some(), "{id}");
+            }
+        }
     }
 
     fn set(inputs: &[(&str, ConfigValue)]) -> ConfigSet {

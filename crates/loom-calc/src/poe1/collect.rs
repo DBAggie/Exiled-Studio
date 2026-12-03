@@ -153,6 +153,8 @@ pub fn collect(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) {
     super::buffs::elusive(input, ingest);
     // The warcry mode (full coverage F3): a reason with a warcry.
     super::buffs::warcry_mode(input, ingest);
+    // Full coverage F3, batch 14: the checks PoB gives named skills.
+    super::buffs::skill_checks(input, ingest);
     // Chill and Freeze on you (full coverage F3): after every
     // stat line, flasks included, whose `NoEffect` stats make them reasons.
     super::ailments_on_you::ailments_on_you(active_config(build), ingest);
@@ -2989,6 +2991,9 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         || super::ailments_on_you::handles(&input.name, &input.value)
         // The warcry mode: its step gives the reason (full coverage F3).
         || input.name == super::buffs::WARCRY_MODE_INPUT
+        // The checks PoB gives named skills: their step gives the reason
+        // (full coverage F3, batch 14).
+        || super::buffs::is_skill_check(&input.name)
         // The impales on the enemy: the impale step reads it (full coverage
         // F3).
         || input.name == super::ailment::IMPALES_ON_ENEMY_INPUT
