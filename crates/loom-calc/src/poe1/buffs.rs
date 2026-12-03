@@ -1469,6 +1469,13 @@ pub const SKILL_CHECKS: &[(&str, &[&str])] = &[
         &["BloodShrineUniqueTriggeredExplodingToad"],
     ),
     ("conditionCorruptingCryStages", &["SupportCorruptingCry"]),
+    // Full coverage F3: on shocked ground, Vaal Lightning Trap's and Shock
+    // Ground's `ShockOverride` (`CalcPerform.lua` 1428 to 1432), not
+    // modelled.
+    (
+        "conditionEnemyOnShockedGround",
+        &["TriggeredShockedGround", "VaalLightningTrap"],
+    ),
     ("configSpectralWolfCount", &["SummonSpectralWolf"]),
     ("fleshrendStacks", &["PactOfGhorr", "TriggeredBloodrend"]),
     ("goreblossomBlooms", &["BloodFlower"]),

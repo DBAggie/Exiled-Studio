@@ -2101,22 +2101,11 @@ pub fn enemy_elemental_ailments(
             }
         }
     }
-    // Chilled: the config's check (even at no configured effect, PoB's
-    // condition), else a guaranteed chill.
-    let chill_checked = set.is_some_and(|s| {
-        matches!(
-            last(
-                s,
-                super::damage_taken::CHILLED_INPUT,
-                ConfigInputKind::Input
-            ),
-            Some(ConfigValue::Boolean(true))
-        )
-    });
-    match super::damage_taken::chill(set, ingest) {
-        Ok(Some(_)) => n += 1.0,
-        Ok(None) if chill_checked => n += 1.0,
-        Ok(None) => {}
+    // Chilled: PoB's condition (the config's checks, even at no configured
+    // effect, or a guaranteed chill).
+    match super::damage_taken::chilled(set, ingest) {
+        Ok(true) => n += 1.0,
+        Ok(false) => {}
         Err(input) => {
             ingest.reason(reason(input));
             return;

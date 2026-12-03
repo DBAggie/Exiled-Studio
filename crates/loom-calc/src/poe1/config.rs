@@ -699,7 +699,10 @@ pub const ENEMY_DAMAGE: &[&str] = &[
 /// the only lines that read the gem flasks' checks. In batch 18: the
 /// sources of `CanExcommunicate` and `CanInflictHallowingFlame`, and the
 /// lines against Excommunicated enemies. In batch 19: the lines that read
-/// the non-Vaal and permanent minion counts.
+/// the non-Vaal and permanent minion counts. In batch 20: "Enemies Chilled
+/// by your Hits are Shocked" and the boots that drop shocked ground, which
+/// read the enemy's `ChilledByYourHits` and `OnShockedGround`
+/// (`super::conditions`).
 ///
 /// Each is a stat of the real bundle (a maintainer-run test,
 /// `tests/enemy.rs`), so a misspelt ID cannot pass as `Unmapped`.
@@ -721,6 +724,7 @@ pub const DEPENDS_ON: &[&str] = &[
     "critical_strike_chance_+%_per_brand",
     "damage_+%_final_with_at_least_1_nearby_ally",
     "damage_removed_from_spectres_before_life_or_es_%",
+    "enemies_chilled_by_your_hits_are_shocked",
     "enemy_grant_X_rage_on_stun",
     "enemy_rage_regeneration_on_stun",
     "gain_1_rage_on_use_%_chance",
@@ -777,6 +781,7 @@ pub const DEPENDS_ON: &[&str] = &[
     "support_hallow_inflict_hallowing_flame_on_melee_hit",
     "support_rage_gain_rage_on_melee_hit_cooldown_ms",
     "virtual_life_leech_does_not_stop_at_full_life",
+    "wake_of_destruction_ground_lightning_duration_ms",
     "warcries_inflict_hallowing_flame",
     "warcry_grant_X_rage_per_5_power",
     "you_and_nearby_party_members_gain_x_rage_when_you_warcry",

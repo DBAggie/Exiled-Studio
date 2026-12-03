@@ -81,6 +81,7 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
   - [x] Batch 17 (2026-12-03): Blood Shrine of Bats (Enfeeble at level 1 and a curse slot) and of Toads (a skill check); Enfeeble's damage on the enemy's hit modelled (it was dropped before), four mechanic fixtures matching PoB.
   - [x] Batch 18 (2026-12-03): Bleeding on you (a reason only with "You are Chilled while you are Bleeding"); the enemy Excommunicated and affected by Hallowing Flame named only. No value moves.
   - [x] Batch 19 (2026-12-03): the counted-once checks in the full DPS (Absolution, Dominating Blow, Holy Strike); the non-Vaal and permanent minion counts named only. Four full DPS fixtures matching PoB.
+  - [x] Batch 20 (2026-12-03): the enemy on shocked ground (shocked, only a guaranteed shock's effect; a reason with Vaal Lightning Trap or Shock Ground) and chilled by your hits (chilled, only a guaranteed chill's effect). Three fixtures matching PoB.
   - [ ] Next: the other C1 inputs PoB's calc modules read (about 30: ailments on you and the enemy, ground effects, the counted-once minion skills, flask- and tincture-set conditions, the modes), the counts with caps, then the 7 enemy conditions.
 - [ ] F16: the per-calculation cache and the full DPS pass (RV-23).
 - [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.

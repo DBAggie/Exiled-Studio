@@ -39,13 +39,11 @@ config	buffHerEmbrace	unmodelled-config | buffHerEmbrace	C2 effect	F10
 config	buffVaalArcLuckyHits	unmodelled-config | buffVaalArcLuckyHits	C2 effect	F10	
 config	conditionBlinded	unmodelled-config | conditionBlinded	C1 condition-only	F3	
 config	conditionCanBeCurseImmune	unmodelled-config | conditionCanBeCurseImmune	C2 effect	F10	
-config	conditionEnemyChilledByYourHits	unmodelled-config | conditionEnemyChilledByYourHits	C1 condition-only	F3	
 config	conditionEnemyColdResZero	unmodelled-config | conditionEnemyColdResZero	C2 effect	F10	
 config	conditionEnemyFireResZero	unmodelled-config | conditionEnemyFireResZero	C2 effect	F10	
 config	conditionEnemyLightningResZero	unmodelled-config | conditionEnemyLightningResZero	C2 effect	F10	
 config	conditionEnemyOnBrineGround	unmodelled-config | conditionEnemyOnBrineGround	C2 effect	F10	
 config	conditionEnemyOnProfaneGround	unmodelled-config | conditionEnemyOnProfaneGround	C2 effect	F10	
-config	conditionEnemyOnShockedGround	unmodelled-config | conditionEnemyOnShockedGround	C1 condition-only	F3	
 config	conditionHallowingFlameMagnitude	unmodelled-config | conditionHallowingFlameMagnitude	C2 effect	F10	
 config	conditionHaveArborix	unmodelled-config | conditionHaveArborix	C2 effect	F10	
 config	conditionHaveAugyre	unmodelled-config | conditionHaveAugyre	C2 effect	F10	

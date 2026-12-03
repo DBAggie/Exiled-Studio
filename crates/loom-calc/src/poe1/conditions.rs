@@ -722,6 +722,10 @@ pub const CHECKS: &[(&str, &str)] = &[
     // less evasion is `damage_taken`'s).
     ("conditionEnemyBlinded", ENEMY_BLINDED),
     ("conditionEnemyBurning", ENEMY_BURNING),
+    // Full coverage F3: chilled by your hits sets the enemy's chill
+    // (`super::damage_taken::chilled`) and `ChilledByYourHits`, which
+    // only parsed lines read.
+    ("conditionEnemyChilledByYourHits", "Enemy:ChilledByYourHits"),
     ("conditionEnemyCursed", ENEMY_CURSED),
     // Close-out M1: the enemy frozen.
     ("conditionEnemyFrozen", ENEMY_FROZEN),
@@ -753,6 +757,12 @@ pub const CHECKS: &[(&str, &str)] = &[
     // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
     // lines and skill data read it.
     ("conditionEnemyOnFungalGround", "Enemy:OnFungalGround"),
+    // Full coverage F3: on shocked ground the enemy is shocked
+    // (`implyCond`; its effect `super::damage_taken::shock`'s) and
+    // `OnShockedGround`, which only parsed lines and Shock Ground's skills
+    // read (`super::buffs::SKILL_CHECKS`).
+    ("conditionEnemyOnShockedGround", "Enemy:OnShockedGround"),
+    ("conditionEnemyOnShockedGround", ENEMY_SHOCKED),
     // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
     // lines and skill data read it.
     ("conditionEnemyPacified", "Enemy:Pacified"),
