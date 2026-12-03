@@ -413,6 +413,18 @@ pub enum BuffStat {
         /// The rows.
         rows: &'static [HitEffect],
     },
+    /// Applies while a named condition does not hold (PoB's `Condition`
+    /// tag with `neg = true`; Enfeeble's damage against an enemy that is
+    /// not rare or unique, full coverage F3, batch 17): the rows carry the
+    /// state `state` false.
+    UnlessState {
+        /// The state's key.
+        state: &'static str,
+        /// PoB's condition name (`var`).
+        var: &'static str,
+        /// The rows.
+        rows: &'static [HitEffect],
+    },
     /// Applies only when the config list `input` is `value` (`equal`) or
     /// is not (PoB's `modCond`, a condition the config alone sets: Pride's
     /// `PrideMaxEffect` from `prideEffect`, `ConfigOptions.lua` 566, and
@@ -1439,13 +1451,36 @@ pub const SKILLS: &[(&str, Kind)] = &[
                         NONE,
                     )]),
                 ),
+                // Full coverage F3, batch 17: its damage on the enemy's hit
+                // (`act_int.lua` 5181 to 5186, `Damage` MORE by the enemy's
+                // `RareOrUnique`), which [`super::enemy_hit`] reads.
                 (
                     "enfeeble_damage_+%_final",
-                    BuffStat::Defence("enemy-offence"),
+                    BuffStat::UnlessState {
+                        state: super::conditions::ENEMY_RARE_OR_UNIQUE,
+                        var: "RareOrUnique",
+                        rows: &[(
+                            Quantity::Poe1(Poe1Quantity::EnemyDamage),
+                            Op::More,
+                            1.0,
+                            NONE,
+                            NONE,
+                        )],
+                    },
                 ),
                 (
                     "enfeeble_damage_+%_vs_rare_or_unique_final",
-                    BuffStat::Defence("enemy-offence"),
+                    BuffStat::WhenState {
+                        state: super::conditions::ENEMY_RARE_OR_UNIQUE,
+                        var: "RareOrUnique",
+                        rows: &[(
+                            Quantity::Poe1(Poe1Quantity::EnemyDamage),
+                            Op::More,
+                            1.0,
+                            NONE,
+                            NONE,
+                        )],
+                    },
                 ),
             ],
         },
@@ -5738,17 +5773,114 @@ type MergedRow = (f64, Source, HitEffect, Option<(&'static str, bool)>);
 
 type Merged = BTreeMap<(&'static str, &'static str, usize), MergedRow>;
 
+/// A curse's scaled row: its value, row, and the state it needs with its
+/// polarity (P6-9e; negated in full coverage F3, batch 17).
+type CurseRow = (f64, HitEffect, Option<(&'static str, bool)>);
+
 /// One curse of the skill list: its name, its source, and its scaled rows.
 struct CurseApplied {
     name: &'static str,
     source: Source,
     /// Each row's value, row, and the state it needs (P6-9e).
-    rows: Vec<(f64, HitEffect, Option<&'static str>)>,
+    rows: Vec<CurseRow>,
     /// PoB's `determineCursePriority` ([`curse_priority`]).
     priority: i64,
     /// PoB's `isMark`: the skill is typed `Mark` (P6-9e).
     mark: bool,
+    /// The curse's stats that change the enemy's hit on you
+    /// ([`BuffStat::Defence`], Enfeeble's damage): while the curse holds a
+    /// slot, each is a [`Poe1Quantity::EnemyHitReason`] (full coverage F3,
+    /// batch 17; before, a held Enfeeble's damage was dropped).
+    hit_reasons: Vec<&'static str>,
 }
+
+/// A curse's rows from its instance's stats, each scaled by `scale`, into
+/// `rows`; returns the stats that change the enemy's hit
+/// ([`CurseApplied::hit_reasons`]). Other kinds of buff stat reach no
+/// slice field through a curse.
+fn curse_stat_rows(
+    stats: &'static [(&'static str, BuffStat)],
+    instance: &[(String, i64)],
+    scale: f64,
+    rows: &mut Vec<CurseRow>,
+) -> Vec<&'static str> {
+    let mut hit = Vec::new();
+    for (stat, value) in instance {
+        let (effects, state) = match stats.iter().find(|(id, _)| id == stat) {
+            Some(&(_, BuffStat::Rows(effects))) => (effects, None),
+            Some(&(_, BuffStat::WhenState { state, rows, .. })) => (rows, Some((state, true))),
+            Some(&(_, BuffStat::UnlessState { state, rows, .. })) => (rows, Some((state, false))),
+            Some(&(id, BuffStat::Defence(_))) => {
+                if *value != 0 {
+                    hit.push(id);
+                }
+                continue;
+            }
+            _ => continue,
+        };
+        #[expect(
+            clippy::cast_precision_loss,
+            reason = "stat values are small integers, exact as f64"
+        )]
+        let value = *value as f64;
+        for &row in effects {
+            let (quantity, op, divisor, ..) = row;
+            rows.push((
+                skill_modifiers::scale(quantity, op, value / divisor, scale),
+                row,
+                state,
+            ));
+        }
+    }
+    hit
+}
+
+/// The config's Blood Shrine of Bats (full coverage F3, batch 17).
+pub const BATS_INPUT: &str = "buffBloodShrineOfBats";
+
+/// Blood Shrine of Bats' extra curse (`CalcPerform.lua` 244 to 247, 3247
+/// to 3287): Enfeeble at level 1 and one more curse slot, each `floor(1 x
+/// shrine effect)` with the effect 1 here (its stats are reasons,
+/// [`super::buffs::SHRINE_DEPENDS_ON`]). PoB's `ExtraCurse` scales the
+/// curse by the enemy's `CurseEffectOnSelf` alone, which nothing the
+/// engine reads gives, and adds it after the skills' curses with its base
+/// priority. `None` with the check off; `Some(None)` when Enfeeble's data
+/// is missing or a problem (the caller's reason).
+fn bats_curse(input: &CalcInput<'_>, config: Option<&ConfigSet>) -> Option<Option<CurseApplied>> {
+    match config.and_then(|set| last_input(set, BATS_INPUT, ConfigInputKind::Input)) {
+        Some(ConfigValue::Boolean(true)) => {}
+        None | Some(ConfigValue::Boolean(false)) => return None,
+        Some(_) => return Some(None),
+    }
+    let Some((name, Kind::Curse { name: cname, stats })) =
+        SKILLS.iter().find(|(id, _)| *id == BATS_CURSE)
+    else {
+        return Some(None);
+    };
+    let Some(effect) = input.data.granted_effect(name) else {
+        return Some(None);
+    };
+    let instance = skill::instance(effect, 1, 0, input.data);
+    if !instance.problems.is_empty() {
+        return Some(None);
+    }
+    let mut rows = Vec::new();
+    let hit_reasons = curse_stat_rows(stats, &instance.stats, 1.0, &mut rows);
+    Some(Some(CurseApplied {
+        name: cname,
+        source: Source::Config {
+            input: BATS_INPUT.to_owned(),
+        },
+        rows,
+        // PoB's socket 1 with no group (`CalcPerform.lua` 605).
+        priority: curse_priority(cname, 0, None, false),
+        mark: false,
+        hit_reasons,
+    }))
+}
+
+/// The curse Blood Shrine of Bats applies.
+const BATS_CURSE: &str = "Enfeeble";
 
 /// PoB's base curse priorities (`Modules/Data.lua` 322 to 335,
 /// `data.cursePriority`), by curse name: a later hex replaces an earlier
@@ -6261,6 +6393,19 @@ fn apply(
     // Curses: PoB's slots (module docs). The limit is 1 and the character's
     // unconditional `CurseLimit` effects; a conditional one is a reason.
     let mut limit = 1.0;
+    // Blood Shrine of Bats (full coverage F3, batch 17): its Enfeeble after
+    // the skills' curses, and one more slot.
+    let mut curses = curses;
+    match bats_curse(input, config) {
+        None => {}
+        Some(Some(c)) => {
+            curses.push(c);
+            limit += 1.0;
+        }
+        Some(None) => ingest.reason(UnsupportedReason::UnmodelledConfig {
+            input: BATS_INPUT.to_owned(),
+        }),
+    }
     // Close-out M1: "while affected by Malevolence", settled from the
     // auras affecting the character.
     let malevolence = Conditions::none().with_state(
@@ -6318,10 +6463,19 @@ fn apply(
             if !held.contains(&i) {
                 continue;
             }
+            for id in c.hit_reasons {
+                ingest.effect(Effect {
+                    quantity: Quantity::Poe1(Poe1Quantity::EnemyHitReason(id)),
+                    op: Op::Flag,
+                    value: 1.0,
+                    conditions: Conditions::none(),
+                    source: c.source.clone(),
+                });
+            }
             for (value, (quantity, op, _, all, any), state) in c.rows {
                 let mut conditions = Conditions::none().with_all(all).with_any(any);
-                if let Some(key) = state {
-                    conditions = conditions.with_state(ConditionKey::new(key), true);
+                if let Some((key, on)) = state {
+                    conditions = conditions.with_state(ConditionKey::new(key), on);
                 }
                 ingest.effect(Effect {
                     quantity,
@@ -7056,30 +7210,12 @@ fn one_skill(
                         }
                     }
                 }
-                for (stat, value) in &instance.stats {
-                    let (effects, state) = match stats.iter().find(|(id, _)| id == stat) {
-                        Some(&(_, BuffStat::Rows(effects))) => (effects, None),
-                        Some(&(_, BuffStat::WhenState { state, rows, .. })) => (rows, Some(state)),
-                        _ => continue,
-                    };
-                    #[expect(
-                        clippy::cast_precision_loss,
-                        reason = "stat values are small integers, exact as f64"
-                    )]
-                    let value = *value as f64;
-                    for &row in effects {
-                        let (quantity, op, divisor, ..) = row;
-                        rows.push((
-                            skill_modifiers::scale(quantity, op, value / divisor, scale),
-                            row,
-                            state,
-                        ));
-                    }
-                }
+                let hit_reasons = curse_stat_rows(stats, &instance.stats, scale, &mut rows);
                 collected.curses.push(CurseApplied {
                     name,
                     source: active_source.clone(),
                     rows,
+                    hit_reasons,
                     priority: curse_priority(
                         name,
                         s.active_gem.gem,
@@ -7436,6 +7572,7 @@ fn add_rows(
                 }
                 (rows, Some((state, true)))
             }
+            BuffStat::UnlessState { state, rows, .. } => (rows, Some((state, false))),
             BuffStat::MinionOnly(rows) => {
                 if !for_minion && !minion_only_on_you {
                     continue;
@@ -8284,6 +8421,7 @@ mod tests {
                 | BuffStat::Threshold(e)
                 | BuffStat::LifeThreshold(e)
                 | BuffStat::WhenState { rows: e, .. }
+                | BuffStat::UnlessState { rows: e, .. }
                 | BuffStat::MinionOnly(e)
                 | BuffStat::PerPower { rows: e, .. }
                 | BuffStat::EnemyCheck { rows: e, .. }
@@ -8526,6 +8664,7 @@ mod tests {
             rows: Vec::new(),
             priority,
             mark,
+            hit_reasons: Vec::new(),
         }
     }
 

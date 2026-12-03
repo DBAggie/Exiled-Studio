@@ -3001,6 +3001,9 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         // reads it; another type is the state row's reason (full coverage
         // F3, batch 16).
         || input.name == super::triggers::TARGET_BRANDED_INPUT
+        // Blood Shrine of Bats: its Enfeeble and curse slot (full coverage
+        // F3, batch 17).
+        || input.name == super::gems::BATS_INPUT
         // The impales on the enemy: the impale step reads it (full coverage
         // F3).
         || input.name == super::ailment::IMPALES_ON_ENEMY_INPUT

@@ -1383,6 +1383,15 @@ fn variant_form(b: &BuffStat, enemy: bool) -> Vec<String> {
                 }
             ),
         ),
+        // Full coverage F3, batch 17: PoB's condition negated (Enfeeble's
+        // damage against an enemy that is not rare or unique).
+        BuffStat::UnlessState { var, rows, .. } => (
+            rows,
+            format!(
+                " tags {}",
+                json!({ "neg": true, "type": "Condition", "var": var })
+            ),
+        ),
         BuffStat::ConfigIs {
             condition, rows, ..
         }
@@ -1794,6 +1803,7 @@ fn check_one(
             | BuffStat::Threshold(_)
             | BuffStat::LifeThreshold(_)
             | BuffStat::WhenState { .. }
+            | BuffStat::UnlessState { .. }
             | BuffStat::MinionOnly(_)
             | BuffStat::PerPower { .. }
             | BuffStat::EnemyCheck { .. }

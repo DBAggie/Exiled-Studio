@@ -319,9 +319,9 @@ pub type BuffRow = (Quantity, Op, f64, Flags);
 /// ShrineBuffEffect) / 100`, here 1: the effect stats are reasons
 /// ([`SHRINE_DEPENDS_ON`]). What reaches no slice field is left out (area,
 /// stun duration, knockback). A lesser shrine applies only without its
-/// greater one ([`LESSER_SHRINES`]). Blood Shrine of Toads (its exploding toads)
-/// and of Bats (an extra Enfeeble curse) are not here: their inputs stay
-/// `unmodelled-config`.
+/// greater one ([`LESSER_SHRINES`]). Blood Shrine of Toads (its exploding
+/// toads' trigger chance) is a [`SKILL_CHECKS`] row; Blood Shrine of Bats
+/// (an extra Enfeeble curse and slot) is [`super::gems`]' (batch 17).
 pub const SHRINES: &[(&str, &[BuffRow])] = &[
     (
         "buffAccelerationShrine",
@@ -1453,6 +1453,10 @@ pub fn warcry_mode(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>)
 ///   only by Goreblossom's physical damage over time multiplier
 ///   (`other.lua` 6542).
 ///
+/// Added in batch 17: `buffBloodShrineOfToads` (1799 to 1801), read only by
+/// the item-granted exploding toad's trigger chance (`CalcPerform.lua`
+/// 236 to 238, `CalcTriggers.lua` 1576).
+///
 /// With the input on and one of its effects among the active skills or
 /// their supports ([`super::gems::any_effect`]) it is a reason; otherwise it
 /// changes nothing.
@@ -1460,6 +1464,10 @@ pub const SKILL_CHECKS: &[(&str, &[&str])] = &[
     ("barkskinStacks", &["Barkskin"]),
     ("bladestormInBloodstorm", &["Bladestorm", "BladestormAltX"]),
     ("bloodsoakedBannerStages", &["SupportBloodsoakedBanner"]),
+    (
+        "buffBloodShrineOfToads",
+        &["BloodShrineUniqueTriggeredExplodingToad"],
+    ),
     ("conditionCorruptingCryStages", &["SupportCorruptingCry"]),
     ("configSpectralWolfCount", &["SummonSpectralWolf"]),
     ("fleshrendStacks", &["PactOfGhorr", "TriggeredBloodrend"]),

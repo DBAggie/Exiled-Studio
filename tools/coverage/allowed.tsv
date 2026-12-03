@@ -36,8 +36,6 @@ config	balanceOfTerrorSelfCastFrostbite	unmodelled-config | balanceOfTerrorSelfC
 config	balanceOfTerrorSelfCastPunishment	unmodelled-config | balanceOfTerrorSelfCastPunishment	C3 mode	F10	
 config	balanceOfTerrorSelfCastTemporalChains	unmodelled-config | balanceOfTerrorSelfCastTemporalChains	C3 mode	F10	
 config	balanceOfTerrorSelfCastVulnerability	unmodelled-config | balanceOfTerrorSelfCastVulnerability	C3 mode	F10	
-config	buffBloodShrineOfBats	unmodelled-config | buffBloodShrineOfBats	C1 condition-only	F3	
-config	buffBloodShrineOfToads	unmodelled-config | buffBloodShrineOfToads	C1 condition-only	F3	
 config	buffHerEmbrace	unmodelled-config | buffHerEmbrace	C2 effect	F10	
 config	buffVaalArcLuckyHits	unmodelled-config | buffVaalArcLuckyHits	C2 effect	F10	
 config	conditionBleeding	unmodelled-config | conditionBleeding	C1 condition-only	F3	
@@ -10210,7 +10208,7 @@ tree	node 25775	unmapped-stat | claw_hit_and_ailment_damage_+%	W2 row	F4
 tree	node 25795	unmapped-stat | can_apply_additional_tincture	W2 row	F4	
 tree	node 25795	unmapped-stat | chance_to_remove_1_tincture_toxicity_on_kill_%	W7 pob-partial	GC:chance_to_remove_1_tincture_toxicity_on_kill_%	
 tree	node 25934	unmapped-stat | armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	W7 pob-partial	GC:armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	
-tree	node 25934	unmapped-stat | damage_+%_to_rare_and_unique_enemies	W3 row+state	F5	
+tree	node 25934	unmapped-stat | damage_+%_to_rare_and_unique_enemies	W2 row	F4	
 tree	node 25934	unmapped-stat | ruthless_hits_intimidate_enemies_for_4_seconds	W6 pob-none	GC:ruthless_hits_intimidate_enemies_for_4_seconds	
 tree	node 25934	unmapped-stat | two_handed_weapon_hit_and_ailment_damage_+%	W2 row	F4	
 tree	node 25944	unmapped-stat | mercenary_can_use_unique_weapons_shields_and_quivers	W6 pob-none	GC:mercenary_can_use_unique_weapons_shields_and_quivers	
@@ -10227,7 +10225,7 @@ tree	node 26055	unmapped-stat | count_as_blocking_attack_from_shield_attack_firs
 tree	node 26096	unmapped-stat | axe_hit_and_ailment_damage_+%	W2 row	F4	
 tree	node 26096	unmapped-stat | chance_to_gain_onslaught_on_kill_for_4_seconds_%	W2 row	F4	
 tree	node 26148	unmapped-stat | accuracy_rating_+%_final_vs_enemies_in_close_range_from_mastery	W2 row	F4	
-tree	node 26148	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W3 row+state	F5	
+tree	node 26148	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W2 row	F4	
 tree	node 26148	unmapped-stat | dexterity_accuracy_bonus_grants_accuracy_rating_+3_per_dexterity_instead	W2 row	F4	
 tree	node 26148	unmapped-stat | gain_accuracy_rating_equal_to_intelligence	W3 row+state	F5	
 tree	node 26154	unmapped-stat | chance_to_gain_3_additional_exerted_attacks_%	W2 row	F4	
@@ -10253,7 +10251,7 @@ tree	node 26763	unmapped-stat | chance_to_not_gain_tincture_toxicity_%	W2 row	F4
 tree	node 26763	unmapped-stat | tincture_toxicity_rate_+%	W2 row	F4	
 tree	node 27134	unmapped-stat | mace_hit_and_ailment_damage_+%	W2 row	F4	
 tree	node 27157	unmapped-stat | accuracy_rating_+%_final_vs_enemies_in_close_range_from_mastery	W2 row	F4	
-tree	node 27157	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W3 row+state	F5	
+tree	node 27157	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W2 row	F4	
 tree	node 27157	unmapped-stat | dexterity_accuracy_bonus_grants_accuracy_rating_+3_per_dexterity_instead	W2 row	F4	
 tree	node 27157	unmapped-stat | gain_accuracy_rating_equal_to_intelligence	W3 row+state	F5	
 tree	node 27190	unmapped-stat | trap_skill_added_cooldown_count	W2 row	F4	
@@ -10497,13 +10495,13 @@ tree	node 35085	unmapped-stat | non_damaging_ailment_effect_+%_with_critical_str
 tree	node 35085	unmapped-stat | stun_duration_on_critical_strike_+%	W2 row	F4	
 tree	node 35086	unmapped-stat | base_attack_skill_cost_efficiency_+%	W2 row	F4	
 tree	node 35118	unmapped-stat | armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	W7 pob-partial	GC:armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	
-tree	node 35118	unmapped-stat | damage_+%_to_rare_and_unique_enemies	W3 row+state	F5	
+tree	node 35118	unmapped-stat | damage_+%_to_rare_and_unique_enemies	W2 row	F4	
 tree	node 35118	unmapped-stat | ruthless_hits_intimidate_enemies_for_4_seconds	W6 pob-none	GC:ruthless_hits_intimidate_enemies_for_4_seconds	
 tree	node 35118	unmapped-stat | two_handed_weapon_hit_and_ailment_damage_+%	W2 row	F4	
 tree	node 35185	unmapped-stat | attack_damage_+%_while_you_have_fortify	W2 row	F4	
 tree	node 35190	unmapped-stat | curse_aura_skills_mana_reservation_efficiency_+%	W2 row	F4	
 tree	node 35221	unmapped-stat | accuracy_rating_+%_final_vs_enemies_in_close_range_from_mastery	W2 row	F4	
-tree	node 35221	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W3 row+state	F5	
+tree	node 35221	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W2 row	F4	
 tree	node 35221	unmapped-stat | dexterity_accuracy_bonus_grants_accuracy_rating_+3_per_dexterity_instead	W2 row	F4	
 tree	node 35221	unmapped-stat | gain_accuracy_rating_equal_to_intelligence	W3 row+state	F5	
 tree	node 35237	unmapped-stat | banner_resource_maximum_+	W2 row	F4	
@@ -10603,7 +10601,7 @@ tree	node 38579	unmapped-stat | enemies_poisoned_by_you_cannot_deal_critical_str
 tree	node 38579	unmapped-stat | poison_on_non_poisoned_enemies_damage_+%	W3 row+state	F5	
 tree	node 38579	unmapped-stat | recover_%_maximum_life_on_killing_poisoned_enemy	W3 row+state	F5	
 tree	node 38595	unmapped-stat | accuracy_rating_+%_final_vs_enemies_in_close_range_from_mastery	W2 row	F4	
-tree	node 38595	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W3 row+state	F5	
+tree	node 38595	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W2 row	F4	
 tree	node 38595	unmapped-stat | dexterity_accuracy_bonus_grants_accuracy_rating_+3_per_dexterity_instead	W2 row	F4	
 tree	node 38595	unmapped-stat | gain_accuracy_rating_equal_to_intelligence	W3 row+state	F5	
 tree	node 38622	unmapped-stat | evasion_rating_+%_while_tincture_active	W2 row	F4	
@@ -10628,7 +10626,7 @@ tree	node 39332	unmapped-stat | chance_to_gain_unholy_might_on_block_ms	W2 row	F
 tree	node 39332	unmapped-stat | critical_strike_multiplier_+_if_have_not_dealt_critical_strike_recently	W2 row	F4	
 tree	node 39332	unmapped-stat | maximum_life_and_mana_+%_if_red_and_blue_socket_on_staff	W3 row+state	F5	
 tree	node 39338	unmapped-stat | armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	W7 pob-partial	GC:armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	
-tree	node 39338	unmapped-stat | damage_+%_to_rare_and_unique_enemies	W3 row+state	F5	
+tree	node 39338	unmapped-stat | damage_+%_to_rare_and_unique_enemies	W2 row	F4	
 tree	node 39338	unmapped-stat | ruthless_hits_intimidate_enemies_for_4_seconds	W6 pob-none	GC:ruthless_hits_intimidate_enemies_for_4_seconds	
 tree	node 39338	unmapped-stat | two_handed_weapon_hit_and_ailment_damage_+%	W2 row	F4	
 tree	node 39416	unmapped-stat | minion_chance_to_gain_unholy_might_on_kill_for_4_seconds_%	W4 system	F9	
@@ -10728,7 +10726,7 @@ tree	node 4245	unmapped-stat | azmeri_primalist_wisps_found_+%	W6 pob-none	GC:az
 tree	node 42461	unmodelled-passive | unconnected-node		F12	
 tree	node 42495	unmapped-stat | counterattacks_cooldown_recovery_+%	W2 row	F4	
 tree	node 42533	unmapped-stat | accuracy_rating_+%_final_vs_enemies_in_close_range_from_mastery	W2 row	F4	
-tree	node 42533	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W3 row+state	F5	
+tree	node 42533	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W2 row	F4	
 tree	node 42533	unmapped-stat | dexterity_accuracy_bonus_grants_accuracy_rating_+3_per_dexterity_instead	W2 row	F4	
 tree	node 42533	unmapped-stat | gain_accuracy_rating_equal_to_intelligence	W3 row+state	F5	
 tree	node 42623	unmapped-stat | damage_+%_with_one_handed_weapons	W2 row	F4	
@@ -11283,7 +11281,7 @@ tree	node 5826	unmapped-stat | projectile_damage_+%_per_pierced_enemy	W3 row+sta
 tree	node 58281	unmapped-stat | can_see_corpse_types	W6 pob-none	GC:can_see_corpse_types	
 tree	node 58281	unmapped-stat | local_display_grants_skill_corpse_sacrifice	W4 system	F9	
 tree	node 58302	unmapped-stat | accuracy_rating_+%_final_vs_enemies_in_close_range_from_mastery	W2 row	F4	
-tree	node 58302	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W3 row+state	F5	
+tree	node 58302	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W2 row	F4	
 tree	node 58302	unmapped-stat | dexterity_accuracy_bonus_grants_accuracy_rating_+3_per_dexterity_instead	W2 row	F4	
 tree	node 58302	unmapped-stat | gain_accuracy_rating_equal_to_intelligence	W3 row+state	F5	
 tree	node 58336	unmapped-stat | banner_resource_gained_+%	W6 pob-none	GC:banner_resource_gained_+%	
@@ -11541,7 +11539,7 @@ tree	node 6633	unmapped-stat | mace_hit_and_ailment_damage_+%	W2 row	F4
 tree	node 6778	unmapped-stat | spell_damage_%_suppressed_while_on_full_energy_shield	W2 row	F4	
 tree	node 6778	unmapped-stat | trickster_damage_+%_final_per_different_mastery	W3 row+state	F5	
 tree	node 6912	unmapped-stat | armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	W7 pob-partial	GC:armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	
-tree	node 6912	unmapped-stat | damage_+%_to_rare_and_unique_enemies	W3 row+state	F5	
+tree	node 6912	unmapped-stat | damage_+%_to_rare_and_unique_enemies	W2 row	F4	
 tree	node 6912	unmapped-stat | ruthless_hits_intimidate_enemies_for_4_seconds	W6 pob-none	GC:ruthless_hits_intimidate_enemies_for_4_seconds	
 tree	node 6912	unmapped-stat | two_handed_weapon_hit_and_ailment_damage_+%	W2 row	F4	
 tree	node 6968	unmapped-stat | chance_to_block_attack_damage_if_stunned_an_enemy_recently_+%	W2 row	F4	
