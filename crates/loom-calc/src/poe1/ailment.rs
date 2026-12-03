@@ -588,6 +588,25 @@ pub(super) fn damaging(
         &[stacks, duration, hit.rate],
         Term::Step("ailment-stacks"),
     )?;
+    // A configured number of bleeds on the enemy above 0 takes the place of
+    // the bleed's stacks (full coverage F3; `CalcOffence.lua` 4483, 4505,
+    // before the roll, the crit over the stacks, and the active bleeds;
+    // the engine's maximum is PoB's 1 without Crimson Dance).
+    let stacks = if ailment == Ailment::Bleed {
+        let set = super::collect::active_config(calc.input().build);
+        match super::stacks::count(set, super::conditions::BLEEDS_ON_ENEMY_INPUT, false) {
+            Err(()) => {
+                reasons.partial.insert(UnsupportedReason::UnmodelledConfig {
+                    input: super::conditions::BLEEDS_ON_ENEMY_INPUT.to_owned(),
+                });
+                stacks
+            }
+            Ok(Some(n)) if n > 0.0 => phases::constant(calc, "bleeds-on-enemy", n)?,
+            Ok(_) => stacks,
+        }
+    } else {
+        stacks
+    };
     let roll = if spec.roll != Roll::Midpoint && stacks.value > 1.0 {
         // `(stacks - (maxStacks - 1) / 2) / (stacks + 1) x 100`, one stack.
         let plus_one = phases::total(calc, &[stacks, one], Term::Step("ailment-stacks-plus-one"))?;

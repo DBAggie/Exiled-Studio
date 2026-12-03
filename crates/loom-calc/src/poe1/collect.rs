@@ -2992,6 +2992,11 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         // The impales on the enemy: the impale step reads it (full coverage
         // F3).
         || input.name == super::ailment::IMPALES_ON_ENEMY_INPUT
+        // The bleeds on the enemy: the enemy bleeding and the bleed's
+        // stacks; the poisons on the enemy: the enemy poisoned, its only
+        // effect the engine reads (full coverage F3).
+        || input.name == super::conditions::BLEEDS_ON_ENEMY_INPUT
+        || input.name == super::conditions::POISON_ON_ENEMY_INPUT
         || super::buffs::is_buff_input(&input.name)
         || input.name == BANDIT_INPUT
         || super::pantheon::is_input(&input.name)

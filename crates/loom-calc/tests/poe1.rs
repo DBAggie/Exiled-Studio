@@ -2850,6 +2850,9 @@ fn the_skill_counts_on_you_should_change_nothing_without_their_lines() {
         "multiplierHexDoom",
         "multiplierUsedVaalSkillInPast8Seconds",
         "voltaxicBurstSpellsQueued",
+        // Batch 12: the enemy's bleeds and poisons (their ailments only).
+        "multiplierBleedsOnEnemy",
+        "multiplierPoisonOnEnemy",
     ] {
         let r = run(&with_inputs(witch(1), &[(name, n(3.0))]));
         assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name}");

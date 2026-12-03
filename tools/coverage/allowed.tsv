@@ -116,7 +116,6 @@ config	minionsUseFrenzyCharges	unmodelled-config | minionsUseFrenzyCharges	C2 ef
 config	minionsUsePowerCharges	unmodelled-config | minionsUsePowerCharges	C2 effect	F10	
 config	missingUnreservedLifePercent	unmodelled-config | missingUnreservedLifePercent	C2 effect	F10	
 config	multiplierBarnacleStacks	unmodelled-config | multiplierBarnacleStacks	C2 effect	F10	
-config	multiplierBleedsOnEnemy	unmodelled-config | multiplierBleedsOnEnemy	C1 condition-only	F3	
 config	multiplierCorrosionStackCount	unmodelled-config | multiplierCorrosionStackCount	C2 effect	F10	
 config	multiplierCurseDurationExpiredOnEnemy	unmodelled-config | multiplierCurseDurationExpiredOnEnemy	C1 condition-only	F3	
 config	multiplierCurseExpiredOnEnemy	unmodelled-config | multiplierCurseExpiredOnEnemy	C1 condition-only	F3	
@@ -126,7 +125,6 @@ config	multiplierMapModTier	unmodelled-config | multiplierMapModTier	C3 mode	F10
 config	multiplierMinionSoulEater	unmodelled-config | multiplierMinionSoulEater	C2 effect	F10	
 config	multiplierNonVaalSummonedMinion	unmodelled-config | multiplierNonVaalSummonedMinion	C1 condition-only	F3	
 config	multiplierPermanentMinion	unmodelled-config | multiplierPermanentMinion	C1 condition-only	F3	
-config	multiplierPoisonOnEnemy	unmodelled-config | multiplierPoisonOnEnemy	C1 condition-only	F3	
 config	multiplierPvpDamage	unmodelled-config | multiplierPvpDamage	C2 effect	F10	
 config	multiplierPvpTvalueOverride	unmodelled-config | multiplierPvpTvalueOverride	C2 effect	F10	
 config	multiplierRuptureStacks	unmodelled-config | multiplierRuptureStacks	C1 condition-only	F3	

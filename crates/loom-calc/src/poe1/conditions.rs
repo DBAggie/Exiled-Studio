@@ -165,6 +165,10 @@ pub const ENEMY_POISONED: &str = "Enemy:Poisoned";
 /// The count of poisons on the enemy (`ConfigOptions.lua` 1801), which
 /// also poisons it at 1 or more ([`ENEMY_POISONED`]).
 pub const POISON_ON_ENEMY_INPUT: &str = "multiplierPoisonOnEnemy";
+/// The count of bleeds on the enemy (`ConfigOptions.lua` 1687; full
+/// coverage F3), which also makes it bleed ([`ENEMY_BLEEDING`]) and takes
+/// the place of the bleed's stacks (`ailment::damaging`).
+pub const BLEEDS_ON_ENEMY_INPUT: &str = "multiplierBleedsOnEnemy";
 /// See [`ENEMY_POISONED`].
 pub const ENEMY_TAUNTED: &str = "Enemy:Taunted";
 /// "Enemies Taunted by your Warcries" (close-out M5; PoB's enemy
@@ -1432,6 +1436,21 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
                 }
             }
             Some(_) => {
+                out.remove(&key);
+            }
+        }
+    }
+    // The enemy bleeding (full coverage F3): its check, or a bleed count
+    // that applies (any but 0, `ConfigOptions.lua` 1689); a count of
+    // another type leaves it unsettled.
+    let key = ConditionKey::new(ENEMY_BLEEDING);
+    if out.get(&key).copied() == Some(false) {
+        match super::stacks::count(set, BLEEDS_ON_ENEMY_INPUT, false) {
+            Ok(None) => {}
+            Ok(Some(_)) => {
+                out.insert(key, true);
+            }
+            Err(()) => {
                 out.remove(&key);
             }
         }
