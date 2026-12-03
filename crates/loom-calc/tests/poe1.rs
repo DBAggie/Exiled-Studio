@@ -2853,6 +2853,11 @@ fn the_skill_counts_on_you_should_change_nothing_without_their_lines() {
         // Batch 12: the enemy's bleeds and poisons (their ailments only).
         "multiplierBleedsOnEnemy",
         "multiplierPoisonOnEnemy",
+        // Batch 13: four counts on the enemy.
+        "multiplierCurseDurationExpiredOnEnemy",
+        "multiplierCurseExpiredOnEnemy",
+        "multiplierFrozenByYouSeconds",
+        "multiplierRuptureStacks",
     ] {
         let r = run(&with_inputs(witch(1), &[(name, n(3.0))]));
         assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name}");

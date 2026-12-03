@@ -1098,7 +1098,8 @@ pub const CAPPED_COUNTS: &[(&str, &str, f64, f64, f64)] = &[
 /// by input: `(input, name)`. A row per stack of [`StackKind::Named`]
 /// takes the count; a value that is not a number is a reason. Five also
 /// set a condition (`conditions::COUNTS_SETTING`) and Siphoning Trap's
-/// its own (batch 7).
+/// its own (batch 7). A name starting `Enemy:` is the enemy's multiplier
+/// (PoB's `enemyModList`, batch 13).
 pub const NAMED_COUNTS: &[(&str, &str)] = &[
     ("BlockedPast10Sec", "BlockedPast10Sec"),
     // Full coverage F3, batch 10: a banner's valour (`ConfigOptions.lua`
@@ -1122,6 +1123,14 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
     ),
     ("multiplierCastLast8Seconds", "CastLast8Seconds"),
     ("multiplierCritRecently", "CritRecently"),
+    // Batch 13: the share of the curse's duration expired and the curse
+    // duration expired on the enemy (`ConfigOptions.lua` 1863, 1866; read
+    // by hex lines, `ModParser.lua` 2015, 4123 to 4132).
+    (
+        "multiplierCurseDurationExpiredOnEnemy",
+        "Enemy:CurseDurationExpired",
+    ),
+    ("multiplierCurseExpiredOnEnemy", "Enemy:CurseExpired"),
     (
         "multiplierEnduranceChargesLostRecently",
         "EnduranceChargesLostRecently",
@@ -1135,6 +1144,10 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
         "FreezeShockIgniteOnEnemy",
     ),
     // Batch 10: doom on a hex (491).
+    // Batch 13: the seconds the enemy has been frozen by you (1957, which
+    // also sets the enemy's `FrozenByYou`; read only by "for each second
+    // they've ever been Frozen by you", `ModParser.lua` 3930).
+    ("multiplierFrozenByYouSeconds", "Enemy:FrozenByYouSeconds"),
     ("multiplierHexDoom", "HexDoomStack"),
     ("multiplierHitsSuppressedRecently", "HitsSuppressedRecently"),
     ("multiplierIgniteAppliedRecently", "IgniteAppliedRecently"),
@@ -1147,6 +1160,9 @@ pub const NAMED_COUNTS: &[(&str, &str)] = &[
     ("multiplierPoisonAppliedRecently", "PoisonAppliedRecently"),
     // Full coverage F3: poisons on you (`ConfigOptions.lua` 1252).
     ("multiplierPoisonOnSelf", "PoisonStack"),
+    // Batch 13: Rupture's stacks on the enemy (1851; read only by the
+    // Rupture support's stats, `sup_dex.lua` 3586, 3589).
+    ("multiplierRuptureStacks", "Enemy:RuptureStack"),
     (
         "multiplierShockedEnemyKilledRecently",
         "ShockedEnemyKilledRecently",
