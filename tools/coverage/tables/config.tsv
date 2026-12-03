@@ -1,9 +1,7 @@
 class	input	type	section	label	PoB apply mods	PoB modules reading it
 C1 condition-only	conditionBlinded	check	When In Combat	Are you Blinded?	Condition:Blinded	
-C1 condition-only	conditionNonPoisonedOnly	check	For Effective DPS	Is the enemy non-Poisoned?	Condition:NonPoisonedOnly	
 C1 condition-only	conditionOnShockedGround	check	When In Combat	Are you on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked	
 C1 condition-only	conditionShocked	check	When In Combat	Are you Shocked?	Condition:Shocked	
-C1 condition-only	conditionSingleBleed	check	For Effective DPS	Cap to Single Bleed on enemy?	Condition:SingleBleed	
 C1 condition-only	pactMode	list	General	Pact calc mode	Condition:PactMaxHit	
 C2 effect	ColdSnapBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
 C2 effect	ConcPathBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	

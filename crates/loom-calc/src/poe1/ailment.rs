@@ -106,6 +106,13 @@ impl Ailment {
     }
 }
 
+/// "Is the enemy non-Poisoned?" (full coverage F3): the poisons on the
+/// enemy capped at one hit's (step 4 of the ailment's DPS). The lines it
+/// lets apply ("Poisons you inflict on non-Poisoned Enemies deal #%
+/// increased Damage", Low Tolerance's additional poisons) are reasons
+/// (`super::config::DEPENDS_ON`, Low Tolerance an unmodelled support).
+pub const NON_POISONED_ONLY_INPUT: &str = "conditionNonPoisonedOnly";
+
 /// PoB's `data.misc.IgnitePercentBase` (`Modules/Data.lua` 260): an ignite
 /// deals 90% of its source damage per second.
 pub const IGNITE_PERCENT_BASE: f64 = 0.9;
@@ -557,6 +564,7 @@ pub(super) fn damaging(
     // `CalcOffence.lua` 4596 to 4599): `1 + min(AdditionalPoisonChance /
     // 100, 1)` poisons per poisoning hit.
     let additional = Quantity::Poe1(Poe1Quantity::AdditionalPoisonChance);
+    let mut per_hit = one;
     let stacks = if ailment == Ailment::Poison && phases::has(calc, additional) {
         let chance = hit::sum_of(
             calc,
@@ -575,6 +583,7 @@ pub(super) fn damaging(
             true,
         )?;
         let poisons = phases::total(calc, &[one, share], Term::Step("poisons-per-hit"))?;
+        per_hit = poisons;
         phases::product(
             calc,
             &[stacks, poisons],
@@ -603,6 +612,33 @@ pub(super) fn damaging(
             }
             Ok(Some(n)) if n > 0.0 => phases::constant(calc, "bleeds-on-enemy", n)?,
             Ok(_) => stacks,
+        }
+    } else {
+        stacks
+    };
+    // "Is the enemy non-Poisoned?" (full coverage F3; `ConfigOptions.lua`
+    // 1860, `CalcOffence.lua` 4911): the poisons on the enemy at most one
+    // hit's, `min(poisonsPerHit, stacks)`. Nothing between reads the stacks
+    // (the poison's roll is the midpoint, its crit not over the stacks).
+    let stacks = if ailment == Ailment::Poison {
+        let set = super::collect::active_config(calc.input().build);
+        match set.and_then(|s| {
+            super::config::last_input(
+                s,
+                NON_POISONED_ONLY_INPUT,
+                loom_domain::ConfigInputKind::Input,
+            )
+        }) {
+            None | Some(loom_domain::ConfigValue::Boolean(false)) => stacks,
+            Some(loom_domain::ConfigValue::Boolean(true)) => {
+                phases::pair(calc, stacks, per_hit, Term::Step("non-poisoned-only"), true)?
+            }
+            Some(_) => {
+                reasons.partial.insert(UnsupportedReason::UnmodelledConfig {
+                    input: NON_POISONED_ONLY_INPUT.to_owned(),
+                });
+                stacks
+            }
         }
     } else {
         stacks

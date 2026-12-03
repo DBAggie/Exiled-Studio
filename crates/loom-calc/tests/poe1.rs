@@ -2907,6 +2907,10 @@ fn the_skill_counts_on_you_should_change_nothing_without_their_lines() {
         "conditionBleeding",
         "conditionEnemyExcommunicated",
         "conditionEnemyHallowingFlame",
+        // Batch 21: the single bleed check without Blood Sap Tincture's
+        // line, and the non-poisoned check without a poison.
+        "conditionNonPoisonedOnly",
+        "conditionSingleBleed",
     ] {
         let r = run(&with_inputs(
             witch(1),

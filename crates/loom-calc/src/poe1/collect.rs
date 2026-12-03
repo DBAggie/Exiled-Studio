@@ -3014,6 +3014,7 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         // stacks; the poisons on the enemy: the enemy poisoned, its only
         // effect the engine reads (full coverage F3).
         || input.name == super::conditions::BLEEDS_ON_ENEMY_INPUT
+        || input.name == super::ailment::NON_POISONED_ONLY_INPUT
         || input.name == super::conditions::POISON_ON_ENEMY_INPUT
         || super::buffs::is_buff_input(&input.name)
         || input.name == BANDIT_INPUT

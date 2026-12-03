@@ -308,6 +308,14 @@ use loom_domain::{ConfigInputKind, ConfigSet, ConfigValue};
 ///   stat ID names Wild Savagery), so such a line is unresolved, a reason
 ///   of its own.
 ///
+/// Added in full coverage F3, batch 21:
+///
+/// - `conditionSingleBleed` (`ConfigOptions.lua` 1848 to 1850): read only
+///   by Blood Sap Tincture's "Bleeding you inflict on non-Bleeding Enemies
+///   deals #% more Damage" (`ModParser.lua` 3960 to 3962; the stat in
+///   [`DEPENDS_ON`]). PoB's bleed reads no other `SingleBleed`; it sets
+///   the condition itself below one bleed (`CalcOffence.lua` 4509).
+///
 /// Added in full coverage F3, batch 19:
 ///
 /// - `multiplierNonVaalSummonedMinion`, `multiplierPermanentMinion`
@@ -453,6 +461,7 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
         "conditionSacrificeMinion",
         &["Condition:SacrificeMinionOnAttack"],
     ),
+    ("conditionSingleBleed", &["Condition:SingleBleed"]),
     (
         "conditionSpawnedCorpseRecently",
         &["Condition:SpawnedCorpseRecently"],
@@ -702,12 +711,15 @@ pub const ENEMY_DAMAGE: &[&str] = &[
 /// the non-Vaal and permanent minion counts. In batch 20: "Enemies Chilled
 /// by your Hits are Shocked" and the boots that drop shocked ground, which
 /// read the enemy's `ChilledByYourHits` and `OnShockedGround`
-/// (`super::conditions`).
+/// (`super::conditions`). In batch 21: Blood Sap Tincture's line, and the
+/// lines and supports that read the non-poisoned check
+/// (`super::ailment::NON_POISONED_ONLY_INPUT`).
 ///
 /// Each is a stat of the real bundle (a maintainer-run test,
 /// `tests/enemy.rs`), so a misspelt ID cannot pass as `Unmapped`.
 pub const DEPENDS_ON: &[&str] = &[
     "accuracy_rating_+%_with_ally_nearby",
+    "additional_poisons_+_to_apply_vs_non_poisoned_enemies",
     "additional_spell_block_%_if_havent_blocked_recently",
     "all_resistances_%_per_active_minion_not_from_vaal_skills",
     "ancestral_buff_base_rage_regeneration_per_minute",
@@ -717,6 +729,7 @@ pub const DEPENDS_ON: &[&str] = &[
     "berserker_gain_rage_on_attack_hit_cooldown_ms",
     "berserker_warcry_grant_X_rage_per_5_power_while_less_than_25_rage",
     "can_apply_additional_scorch",
+    "cannot_poison_poisoned_enemies",
     "chain_hook_attachment_rage_to_gain_per_hit",
     "chain_strike_gain_x_rage_if_attack_hits",
     "chance_to_block_attack_damage_if_not_blocked_recently_%",
@@ -743,6 +756,7 @@ pub const DEPENDS_ON: &[&str] = &[
     "gain_x_rage_on_melee_crit",
     "global_defences_+%_per_active_minion_not_from_vaal_skills",
     "glove_implicit_gain_rage_on_attack_hit_cooldown_ms",
+    "ground_slam_and_sunder_poison_on_non_poisoned_enemies_damage_+%",
     "guardian_damage_+%_final_to_you_and_nearby_allies_per_nearby_ally_up_to_15%",
     "guardian_with_5_nearby_allies_you_and_allies_have_onslaught",
     "guardian_with_nearby_ally_damage_+%_final_for_you_and_allies",
@@ -764,6 +778,7 @@ pub const DEPENDS_ON: &[&str] = &[
     "physical_damage_%_to_add_as_fire_if_have_used_ruby_flask_recently",
     "physical_damage_%_to_add_as_lightning_damage_per_hallowing_flame_consumed_by_ally_up_to_80%",
     "physical_damage_%_to_add_as_lightning_if_have_used_topaz_flask_recently",
+    "poison_on_non_poisoned_enemies_damage_+%",
     "projectile_damage_+%_max_before_distance_increase",
     "rage_warcry_gain_X_rage_per_minute_per_5_monster_power_max_25_power",
     "rage_warcry_maximum_rage_+",
@@ -780,6 +795,8 @@ pub const DEPENDS_ON: &[&str] = &[
     "support_excommunicate_on_melee_attack_hit_for_duration_ms",
     "support_hallow_inflict_hallowing_flame_on_melee_hit",
     "support_rage_gain_rage_on_melee_hit_cooldown_ms",
+    "tincture_bleeding_damage_+%_final_vs_non_bleeding_enemies",
+    "tinctured_weapon_attack_poison_on_non_poisoned_enemies_damage_+%",
     "virtual_life_leech_does_not_stop_at_full_life",
     "wake_of_destruction_ground_lightning_duration_ms",
     "warcries_inflict_hallowing_flame",

@@ -49,12 +49,10 @@ config	conditionHaveArborix	unmodelled-config | conditionHaveArborix	C2 effect	F
 config	conditionHaveAugyre	unmodelled-config | conditionHaveAugyre	C2 effect	F10	
 config	conditionHaveVulconus	unmodelled-config | conditionHaveVulconus	C2 effect	F10	
 config	conditionHitsAlwaysStun	unmodelled-config | conditionHitsAlwaysStun	C2 effect	F10	
-config	conditionNonPoisonedOnly	unmodelled-config | conditionNonPoisonedOnly	C1 condition-only	F3	
 config	conditionOnBrineGround	unmodelled-config | conditionOnBrineGround	C2 effect	F10	
 config	conditionOnShockedGround	unmodelled-config | conditionOnShockedGround	C1 condition-only	F3	
 config	conditionPlayerShockEffect	unmodelled-config | conditionPlayerShockEffect	C2 effect	F10	
 config	conditionShocked	unmodelled-config | conditionShocked	C1 condition-only	F3	
-config	conditionSingleBleed	unmodelled-config | conditionSingleBleed	C1 condition-only	F3	
 config	darkPactSkeletonLife	unmodelled-config | darkPactSkeletonLife	C2 effect	F10	
 config	divineSentinelChaosResistance	unmodelled-config | divineSentinelChaosResistance	C2 effect	F10	
 config	divineSentinelPhysAsFire	unmodelled-config | divineSentinelPhysAsFire	C2 effect	F10	
