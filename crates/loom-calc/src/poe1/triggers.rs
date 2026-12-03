@@ -423,7 +423,7 @@ pub const TRIGGERED_DAMAGE_BRANDED: &str = "TriggeredDamage:TargetingBrandedEnem
 
 /// The config check that the skill targets the branded enemy, on by
 /// default ([`TRIGGERED_DAMAGE_BRANDED`]).
-const TARGET_BRANDED_INPUT: &str = "targetBrandedEnemy";
+pub const TARGET_BRANDED_INPUT: &str = "targetBrandedEnemy";
 
 /// Whether the config has the skill target the branded enemy: PoB's
 /// `defaultState = true` check, saved only when off; `None` for a value of

@@ -2997,6 +2997,10 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         // Sacrificial Zeal: the spell hit reads it (full coverage F3,
         // batch 15).
         || input.name == super::hit::SACRIFICIAL_ZEAL_INPUT
+        // Targeting the branded enemy: Arcanist Brand's triggered damage
+        // reads it; another type is the state row's reason (full coverage
+        // F3, batch 16).
+        || input.name == super::triggers::TARGET_BRANDED_INPUT
         // The impales on the enemy: the impale step reads it (full coverage
         // F3).
         || input.name == super::ailment::IMPALES_ON_ENEMY_INPUT

@@ -308,6 +308,20 @@ use loom_domain::{ConfigInputKind, ConfigSet, ConfigValue};
 ///   stat ID names Wild Savagery), so such a line is unresolved, a reason
 ///   of its own.
 ///
+/// Added in full coverage F3, batch 16:
+///
+/// - `conditionUsedAmethystFlaskRecently`, `conditionUsedRubyFlaskRecently`,
+///   `conditionUsedSapphireFlaskRecently`, `conditionUsedTopazFlaskRecently`:
+///   `Condition:Used<Gem>FlaskRecently` in combat, while a flask of that
+///   base is equipped (`ConfigOptions.lua` 1124 to 1135, `CalcSetup.lua`
+///   1062). PoB's calc modules do not read them; only the tag "if you've
+///   used a <gem> Flask recently" does (`ModParser.lua` 1912 to 1915),
+///   and the game's only lines with it are the four "Gain #% of Physical
+///   Damage as Extra <type> Damage if you've used a <gem> Flask Recently"
+///   (the Chalices), whose stats are unmapped and in [`DEPENDS_ON`].
+///   Flask Throw's own damage reads its parts, not these names
+///   (`act_dex.lua` 6925 to 6939).
+///
 /// `conditionChampionIntimidate` and `conditionSacrificeMinion` are
 /// `defaultState = true` options: PoB saves such an input only when it
 /// differs from the default (`ConfigTab.lua` 895, 919), so an absent one
@@ -403,6 +417,22 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
     (
         "conditionSpawnedCorpseRecently",
         &["Condition:SpawnedCorpseRecently"],
+    ),
+    (
+        "conditionUsedAmethystFlaskRecently",
+        &["Condition:UsedAmethystFlaskRecently if Condition:HaveAmethystFlask"],
+    ),
+    (
+        "conditionUsedRubyFlaskRecently",
+        &["Condition:UsedRubyFlaskRecently if Condition:HaveRubyFlask"],
+    ),
+    (
+        "conditionUsedSapphireFlaskRecently",
+        &["Condition:UsedSapphireFlaskRecently if Condition:HaveSapphireFlask"],
+    ),
+    (
+        "conditionUsedTopazFlaskRecently",
+        &["Condition:UsedTopazFlaskRecently if Condition:HaveTopazFlask"],
     ),
     (
         "configSpectralTigerCount",
@@ -620,7 +650,9 @@ pub const ENEMY_DAMAGE: &[&str] = &[
 /// `damage_removed_from_spectres_before_life_or_es_%`, the only source of
 /// the spectres' redirect (`TotalSpectreLife`). In full coverage F3, batch
 /// 14: `gain_fanaticism_for_4_seconds_on_reaching_maximum_fanatic_charges`,
-/// the only source of `CanGainFanaticism`.
+/// the only source of `CanGainFanaticism`. In batch 16: the four
+/// `physical_damage_%_to_add_as_<type>_if_have_used_<gem>_flask_recently`,
+/// the only lines that read the gem flasks' checks.
 ///
 /// Each is a stat of the real bundle (a maintainer-run test,
 /// `tests/enemy.rs`), so a misspelt ID cannot pass as `Unmapped`.
@@ -668,7 +700,11 @@ pub const DEPENDS_ON: &[&str] = &[
     "local_display_tattoo_trigger_level_x_akoya",
     "local_gain_X_rage_on_attack_hit_with_melee_abyss_jewel_socketed",
     "max_chance_to_block_attacks_if_not_blocked_recently",
+    "physical_damage_%_to_add_as_chaos_if_have_used_amethyst_flask_recently",
+    "physical_damage_%_to_add_as_cold_if_have_used_sapphire_flask_recently",
+    "physical_damage_%_to_add_as_fire_if_have_used_ruby_flask_recently",
     "physical_damage_%_to_add_as_lightning_damage_per_hallowing_flame_consumed_by_ally_up_to_80%",
+    "physical_damage_%_to_add_as_lightning_if_have_used_topaz_flask_recently",
     "projectile_damage_+%_max_before_distance_increase",
     "rage_warcry_gain_X_rage_per_minute_per_5_monster_power_max_25_power",
     "rage_warcry_maximum_rage_+",

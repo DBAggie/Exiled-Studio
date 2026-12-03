@@ -1442,6 +1442,17 @@ pub fn warcry_mode(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>)
 ///   20717; `SkillStatMap.lua` 582, 900) and, negated, by Spell Echo's
 ///   repeats (`sup_int.lua` 6333, 6336, 6390), which the engine maps.
 ///
+/// Added in batch 16, each read only by its item-granted or secondary
+/// skill's own buff or debuff:
+/// - `configSpectralWolfCount` (662 to 665): the wolves' count, read only
+///   by Summon Spectral Wolf's added attack damage (`other.lua` 5227, 5230);
+/// - `fleshrendStacks` (575 to 577): `Multiplier:FleshrendCount`, read only
+///   by Fleshrend's damage taken over time (`other.lua` 3388), the secondary
+///   skill of Pact of Ghorr (`Gems.lua` 16379);
+/// - `goreblossomBlooms` (479 to 481): `Multiplier:GoreblossomBloom`, read
+///   only by Goreblossom's physical damage over time multiplier
+///   (`other.lua` 6542).
+///
 /// With the input on and one of its effects among the active skills or
 /// their supports ([`super::gems::any_effect`]) it is a reason; otherwise it
 /// changes nothing.
@@ -1450,6 +1461,9 @@ pub const SKILL_CHECKS: &[(&str, &[&str])] = &[
     ("bladestormInBloodstorm", &["Bladestorm", "BladestormAltX"]),
     ("bloodsoakedBannerStages", &["SupportBloodsoakedBanner"]),
     ("conditionCorruptingCryStages", &["SupportCorruptingCry"]),
+    ("configSpectralWolfCount", &["SummonSpectralWolf"]),
+    ("fleshrendStacks", &["PactOfGhorr", "TriggeredBloodrend"]),
+    ("goreblossomBlooms", &["BloodFlower"]),
     ("iceNovaCastOnFrostbolt", &["IceNovaAltX"]),
     ("vortexCastOnFrostbolt", &["VortexAltX"]),
 ];

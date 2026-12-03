@@ -12,19 +12,11 @@ C1 condition-only	conditionNonPoisonedOnly	check	For Effective DPS	Is the enemy 
 C1 condition-only	conditionOnShockedGround	check	When In Combat	Are you on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked	
 C1 condition-only	conditionShocked	check	When In Combat	Are you Shocked?	Condition:Shocked	
 C1 condition-only	conditionSingleBleed	check	For Effective DPS	Cap to Single Bleed on enemy?	Condition:SingleBleed	
-C1 condition-only	conditionUsedAmethystFlaskRecently	check	When In Combat	Used an Amethyst Flask recently?	Condition:UsedAmethystFlaskRecently	
-C1 condition-only	conditionUsedRubyFlaskRecently	check	When In Combat	Used a Ruby Flask recently?	Condition:UsedRubyFlaskRecently	
-C1 condition-only	conditionUsedSapphireFlaskRecently	check	When In Combat	Used a Sapphire Flask recently?	Condition:UsedSapphireFlaskRecently	
-C1 condition-only	conditionUsedTopazFlaskRecently	check	When In Combat	Used a Topaz Flask recently?	Condition:UsedTopazFlaskRecently	
-C1 condition-only	configSpectralWolfCount	count	Skill Options	# of Active Spectral Wolves	Multiplier:SpectralWolfConfig,Multiplier:SpectralWolfCount	
 C1 condition-only	dominatingBlowSkillDamageCountedOnce	check	Skill Options	Dom. Blow: Count skill damage once	Condition:DominatingBlowSkillDamageCountedOnce	
-C1 condition-only	fleshrendStacks	count	Skill Options	# of Fleshrend stacks on enemy	Multiplier:FleshrendCount	
-C1 condition-only	goreblossomBlooms	count	Skill Options	# of Blooms nearby (if not maximum)	Multiplier:GoreblossomBloom	
 C1 condition-only	holyStrikeSkillDamageCountedOnce	check	Skill Options	Holy Strike: Count skill damage once	Condition:HolyStrikeSkillDamageCountedOnce	
 C1 condition-only	multiplierNonVaalSummonedMinion	count	When In Combat	# of non-vaal skill Summoned Minions	Multiplier:NonVaalSummonedMinion	
 C1 condition-only	multiplierPermanentMinion	count	When In Combat	# of Permanent Minions (if not maximum)	Multiplier:PermanentMinion	
 C1 condition-only	pactMode	list	General	Pact calc mode	Condition:PactMaxHit	
-C1 condition-only	targetBrandedEnemy	check	Skill Options	Skill is targeting the Branded enemy	Condition:TargetingBrandedEnemy	
 C2 effect	ColdSnapBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
 C2 effect	ConcPathBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
 C2 effect	EverlastingSacrifice	check	When In Combat	Do you have Everlasting Sacrifice?	ChaosResistMax,ElementalResistMax	

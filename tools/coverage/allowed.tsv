@@ -63,11 +63,6 @@ config	conditionOnShockedGround	unmodelled-config | conditionOnShockedGround	C1 
 config	conditionPlayerShockEffect	unmodelled-config | conditionPlayerShockEffect	C2 effect	F10	
 config	conditionShocked	unmodelled-config | conditionShocked	C1 condition-only	F3	
 config	conditionSingleBleed	unmodelled-config | conditionSingleBleed	C1 condition-only	F3	
-config	conditionUsedAmethystFlaskRecently	unmodelled-config | conditionUsedAmethystFlaskRecently	C1 condition-only	F3	
-config	conditionUsedRubyFlaskRecently	unmodelled-config | conditionUsedRubyFlaskRecently	C1 condition-only	F3	
-config	conditionUsedSapphireFlaskRecently	unmodelled-config | conditionUsedSapphireFlaskRecently	C1 condition-only	F3	
-config	conditionUsedTopazFlaskRecently	unmodelled-config | conditionUsedTopazFlaskRecently	C1 condition-only	F3	
-config	configSpectralWolfCount	unmodelled-config | configSpectralWolfCount	C1 condition-only	F3	
 config	darkPactSkeletonLife	unmodelled-config | darkPactSkeletonLife	C2 effect	F10	
 config	divineSentinelChaosResistance	unmodelled-config | divineSentinelChaosResistance	C2 effect	F10	
 config	divineSentinelPhysAsFire	unmodelled-config | divineSentinelPhysAsFire	C2 effect	F10	
@@ -83,8 +78,6 @@ config	enemyMultiplierPvpDamage	unmodelled-config | enemyMultiplierPvpDamage	C2 
 config	enemyPhysicalReduction	unmodelled-config | enemyPhysicalReduction	C2 effect	F10	
 config	enemyRadius	unmodelled-config | enemyRadius	C2 effect	F10	
 config	enemySizePreset	unmodelled-config | enemySizePreset	C2 effect	F10	
-config	fleshrendStacks	unmodelled-config | fleshrendStacks	C1 condition-only	F3	
-config	goreblossomBlooms	unmodelled-config | goreblossomBlooms	C1 condition-only	F3	
 config	highestDamageType	unmodelled-config | highestDamageType	C2 effect	F10	
 config	hoaOverkill	unmodelled-config | hoaOverkill	C2 effect	F10	
 config	holyStrikeSkillDamageCountedOnce	unmodelled-config | holyStrikeSkillDamageCountedOnce	C1 condition-only	F3	
@@ -162,7 +155,6 @@ config	summonElementalRelicEnableAngerAura	unmodelled-config | summonElementalRe
 config	summonElementalRelicEnableHatredAura	unmodelled-config | summonElementalRelicEnableHatredAura	C2 effect	F10	
 config	summonElementalRelicEnableWrathAura	unmodelled-config | summonElementalRelicEnableWrathAura	C2 effect	F10	
 config	summonReaperConsumeRecently	unmodelled-config | summonReaperConsumeRecently	C2 effect	F10	
-config	targetBrandedEnemy	unmodelled-config | targetBrandedEnemy	C1 condition-only	F3	
 config	tornadoShotSecondaryHitChance	unmodelled-config | tornadoShotSecondaryHitChance	C2 effect	F10	
 config	touchedDebuffsCount	unmodelled-config | touchedDebuffsCount	C2 effect	F10	
 config	useBlitzCharges	unmodelled-config | useBlitzCharges	C2 effect	F10	
