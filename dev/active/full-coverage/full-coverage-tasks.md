@@ -76,6 +76,7 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
   - [x] Batch 12 (2026-12-02): the bleeds on the enemy (the enemy bleeding, the bleed's stacks above 0, as PoB) and the poisons on the enemy (handled: its only read effect, the enemy poisoned, was settled); fixture `smite-bleeds-on-enemy-templar.xml`, Q11 DIV-1329 to DIV-1333.
   - [x] Batch 13 (2026-12-02): four counts on the enemy as `Enemy:` named multipliers (curse expired, curse duration expired, seconds frozen by you, Rupture's stacks). No value moves.
   - [x] Batch 14 (2026-12-02): the checks PoB gives named skills (Barkskin, Bladestorm in a Bloodstorm, Bloodsoaked Banner's and Corrupting Cry's stages, cast on Frostbolt twice) as reasons only with their skill or support; Fanaticism and Wild Savagery named only. No value moves.
+  - [x] Batch 15 (2026-12-03): Sacrificial Zeal's added spell physical damage from the mana cost, with a mechanic fixture matching PoB.
   - [ ] Next: the other C1 inputs PoB's calc modules read (about 30: ailments on you and the enemy, ground effects, the counted-once minion skills, flask- and tincture-set conditions, the modes), the counts with caps, then the 7 enemy conditions.
 - [ ] F16: the per-calculation cache and the full DPS pass (RV-23).
 - [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.

@@ -2883,4 +2883,12 @@ fn the_skill_counts_on_you_should_change_nothing_without_their_lines() {
         assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name}");
         assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
     }
+    // Batch 15: Sacrificial Zeal reaches only a spell's hit (its fixture);
+    // the character's own fields stay complete.
+    let r = run(&with_inputs(
+        witch(1),
+        &[("buffSacrificialZeal", ConfigValue::Boolean(true))],
+    ));
+    assert_eq!(state(&r, Field::Life), StateKind::Complete);
+    assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
 }

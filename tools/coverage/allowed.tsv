@@ -39,7 +39,6 @@ config	balanceOfTerrorSelfCastVulnerability	unmodelled-config | balanceOfTerrorS
 config	buffBloodShrineOfBats	unmodelled-config | buffBloodShrineOfBats	C1 condition-only	F3	
 config	buffBloodShrineOfToads	unmodelled-config | buffBloodShrineOfToads	C1 condition-only	F3	
 config	buffHerEmbrace	unmodelled-config | buffHerEmbrace	C2 effect	F10	
-config	buffSacrificialZeal	unmodelled-config | buffSacrificialZeal	C1 condition-only	F3	
 config	buffVaalArcLuckyHits	unmodelled-config | buffVaalArcLuckyHits	C2 effect	F10	
 config	conditionBleeding	unmodelled-config | conditionBleeding	C1 condition-only	F3	
 config	conditionBlinded	unmodelled-config | conditionBlinded	C1 condition-only	F3	

@@ -2994,6 +2994,9 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         // The checks PoB gives named skills: their step gives the reason
         // (full coverage F3, batch 14).
         || super::buffs::is_skill_check(&input.name)
+        // Sacrificial Zeal: the spell hit reads it (full coverage F3,
+        // batch 15).
+        || input.name == super::hit::SACRIFICIAL_ZEAL_INPUT
         // The impales on the enemy: the impale step reads it (full coverage
         // F3).
         || input.name == super::ailment::IMPALES_ON_ENEMY_INPUT

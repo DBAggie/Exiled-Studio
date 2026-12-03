@@ -2,7 +2,6 @@ class	input	type	section	label	PoB apply mods	PoB modules reading it
 C1 condition-only	absolutionSkillDamageCountedOnce	check	Skill Options	Absolution: Count skill damage once	Condition:AbsolutionSkillDamageCountedOnce	
 C1 condition-only	buffBloodShrineOfBats	check	When In Combat	Have Blood Shrine of Bats?	Condition:BloodShrineOfBats	
 C1 condition-only	buffBloodShrineOfToads	check	When In Combat	Have Blood Shrine of Toads?	Condition:BloodShrineOfToads	
-C1 condition-only	buffSacrificialZeal	check	When In Combat	Do you have Sacrificial Zeal?	Condition:SacrificialZeal	
 C1 condition-only	conditionBleeding	check	When In Combat	Are you Bleeding?	Condition:Bleeding	
 C1 condition-only	conditionBlinded	check	When In Combat	Are you Blinded?	Condition:Blinded	
 C1 condition-only	conditionEnemyChilledByYourHits	check	For Effective DPS	Is the enemy Chilled by your Hits?	Condition:Chilled,Condition:ChilledByYourHits (enemy)	

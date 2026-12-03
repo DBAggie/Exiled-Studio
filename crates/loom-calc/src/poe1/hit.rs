@@ -1716,6 +1716,8 @@ pub(super) fn spell_hit(calc: &mut Calc<'_>, spell: &SpellSkill<'_>) -> Result<(
     let mut unvetted = wand_reasons;
     // The repeats, before the damage and the rate (P6-11aj).
     super::repeats::apply(calc, &spell.skill.types, &cx, &mut unvetted);
+    // Sacrificial Zeal's added damage, after the cost (full coverage F3).
+    sacrificial_zeal(calc, &mut unvetted);
     // A trigger's rate clears the skill's own `showAverage` (open items,
     // S1); Cast on Death's keeps it.
     let read = spell.vetted
@@ -3753,6 +3755,69 @@ fn shield_weapon_data(
 /// list, 2026-11-27; PoB's `PercentStat` `Mana`, `ModStore.lua` 487 to
 /// 530: each mod `ceil(value x mana x percent / 100)`), both ends; `None`
 /// when no effect gives any.
+/// The config's Sacrificial Zeal check (full coverage F3).
+pub const SACRIFICIAL_ZEAL_INPUT: &str = "buffSacrificialZeal";
+
+/// Sacrificial Zeal's added spell physical damage (full coverage F3; PoB's
+/// `CalcOffence.lua` 1910 to 1916): with the config's check, the
+/// character's skill with a mana cost gains `floor(0.25 * ManaCost)` as
+/// both bounds of added physical damage to spells. PoB reads the check
+/// alone (`ConfigOptions.lua` 1053, its `ifFlag` only shows it), so the
+/// line that grants the buff is not needed. A minion's skill reads its own
+/// modifiers, which the config does not reach. A cost the engine cannot
+/// compute, or a check of another type, is a reason.
+fn sacrificial_zeal(calc: &mut Calc<'_>, reasons: &mut Reasons) {
+    if calc.actor() != crate::engine::Actor::Player {
+        return;
+    }
+    let input = *calc.input();
+    let set = collect::active_config(input.build);
+    let value = set.and_then(|s| {
+        super::config::last_input(
+            s,
+            SACRIFICIAL_ZEAL_INPUT,
+            loom_domain::ConfigInputKind::Input,
+        )
+    });
+    let reason = || UnsupportedReason::UnmodelledConfig {
+        input: SACRIFICIAL_ZEAL_INPUT.to_owned(),
+    };
+    match value {
+        None | Some(loom_domain::ConfigValue::Boolean(false)) => return,
+        Some(loom_domain::ConfigValue::Boolean(true)) => {}
+        Some(_) => {
+            reasons.partial.insert(reason());
+            return;
+        }
+    }
+    let cost = calc
+        .field(Field::Poe1(super::Poe1Field::ManaCost))
+        .and_then(|f| f.value.map(|v| (v, f.state.clone())));
+    let added = match cost {
+        Some((cost, state)) if super::triggers::carry(&state, reasons) => {
+            crate::math::floor(cost * 0.25)
+        }
+        _ => {
+            reasons.partial.insert(reason());
+            return;
+        }
+    };
+    if added <= 0.0 {
+        return;
+    }
+    for b in [Bound::Min, Bound::Max] {
+        calc.add_effect(Effect {
+            quantity: Quantity::AddedDamage(DamageType::Physical, b),
+            op: Op::Base,
+            value: added,
+            conditions: crate::condition::Conditions::none().with_all(Flags::SPELL),
+            source: Source::Config {
+                input: SACRIFICIAL_ZEAL_INPUT.to_owned(),
+            },
+        });
+    }
+}
+
 fn mana_added(
     calc: &mut Calc<'_>,
     ty: DamageType,
