@@ -38,14 +38,11 @@ config	balanceOfTerrorSelfCastTemporalChains	unmodelled-config | balanceOfTerror
 config	balanceOfTerrorSelfCastVulnerability	unmodelled-config | balanceOfTerrorSelfCastVulnerability	C3 mode	F10	
 config	buffHerEmbrace	unmodelled-config | buffHerEmbrace	C2 effect	F10	
 config	buffVaalArcLuckyHits	unmodelled-config | buffVaalArcLuckyHits	C2 effect	F10	
-config	conditionBleeding	unmodelled-config | conditionBleeding	C1 condition-only	F3	
 config	conditionBlinded	unmodelled-config | conditionBlinded	C1 condition-only	F3	
 config	conditionCanBeCurseImmune	unmodelled-config | conditionCanBeCurseImmune	C2 effect	F10	
 config	conditionEnemyChilledByYourHits	unmodelled-config | conditionEnemyChilledByYourHits	C1 condition-only	F3	
 config	conditionEnemyColdResZero	unmodelled-config | conditionEnemyColdResZero	C2 effect	F10	
-config	conditionEnemyExcommunicated	unmodelled-config | conditionEnemyExcommunicated	C1 condition-only	F3	
 config	conditionEnemyFireResZero	unmodelled-config | conditionEnemyFireResZero	C2 effect	F10	
-config	conditionEnemyHallowingFlame	unmodelled-config | conditionEnemyHallowingFlame	C1 condition-only	F3	
 config	conditionEnemyLightningResZero	unmodelled-config | conditionEnemyLightningResZero	C2 effect	F10	
 config	conditionEnemyOnBrineGround	unmodelled-config | conditionEnemyOnBrineGround	C2 effect	F10	
 config	conditionEnemyOnProfaneGround	unmodelled-config | conditionEnemyOnProfaneGround	C2 effect	F10	

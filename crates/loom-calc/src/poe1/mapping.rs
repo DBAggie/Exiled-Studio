@@ -12681,7 +12681,9 @@ pub const NO_EFFECT_DEPENDS_ON: &[(&str, &str)] = &[
 /// while these stay config reasons, so a build that sets one is `Partial`;
 /// modelling one must revisit the row (a test checks no step handles them).
 pub const NO_EFFECT_DEPENDS_ON_INPUTS: &[(&str, &str)] = &[
-    ("conditionBleeding", "chilled_while_bleeding"),
+    // Full coverage F3, batch 18: `conditionBleeding` left this list;
+    // `poe1::ailments_on_you::BLEEDING_DEPENDS_ON` keeps it a reason while
+    // the build has `chilled_while_bleeding`.
     ("conditionBlinded", "cannot_be_blinded"),
     // Full coverage F3: the chill inputs left this list; their rows are
     // `poe1::ailments_on_you::CHILL_DEPENDS_ON`, reasons while the build

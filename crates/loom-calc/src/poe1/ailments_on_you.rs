@@ -22,6 +22,14 @@
 //! - `conditionFrozen` sets `Condition:Frozen`, the `Freeze` flag: action
 //!   speed INC `-floor(70 x SelfChillEffect)`, whatever avoidance or
 //!   immunity.
+//! - `conditionBleeding` (1242; full coverage F3, batch 18) sets
+//!   `Condition:Bleeding` in combat, which no calc module reads; only the
+//!   "while (you are) Bleeding" tag does (`ModParser.lua` 1782, 1784).
+//!   Every such stat is unmapped (a reason of its own) but "You are Chilled
+//!   while you are Bleeding" (`chilled_while_bleeding`, PoB's
+//!   `Condition:Chilled` while `Bleeding`), a `NoEffect` row: with it in
+//!   the build the check is a reason ([`BLEEDING_DEPENDS_ON`]), otherwise
+//!   it changes nothing.
 //!
 //! **The engine.** Each applies at PoB's base (`SelfChillEffect` 1, no
 //! avoidance or immunity, chill's cap 30).
@@ -49,6 +57,11 @@ pub const CHILLED_GROUND_INPUT: &str = "conditionOnChilledGround";
 pub const CHILL_EFFECT_INPUT: &str = "conditionChilledEffect";
 /// "Are you Frozen?" (1227).
 pub const FROZEN_INPUT: &str = "conditionFrozen";
+/// "Are you Bleeding?" (1242).
+pub const BLEEDING_INPUT: &str = "conditionBleeding";
+
+/// The `NoEffect` stats that a bleed on you would change (module docs).
+pub const BLEEDING_DEPENDS_ON: &[&str] = &["chilled_while_bleeding"];
 
 /// Chill's most effect (`data.nonDamagingAilment.Chill.max`).
 pub const CHILL_MAX: f64 = 30.0;
@@ -87,11 +100,12 @@ pub const FREEZE_DEPENDS_ON: &[&str] = &[
 ];
 
 /// The inputs this module reads.
-const INPUTS: [&str; 4] = [
+const INPUTS: [&str; 5] = [
     CHILLED_INPUT,
     CHILLED_GROUND_INPUT,
     CHILL_EFFECT_INPUT,
     FROZEN_INPUT,
+    BLEEDING_INPUT,
 ];
 
 /// Whether this module handles the config input `name` with `value`: a
@@ -140,6 +154,14 @@ pub fn ailments_on_you(set: Option<&ConfigSet>, ingest: &mut Ingest<'_>) {
             source,
         );
     }
+    // A bleed on you gives nothing of its own: only a reason while the
+    // build has a line it would change.
+    let bleeding = Ailment {
+        checks: &[BLEEDING_INPUT],
+        effect_input: None,
+        depends_on: BLEEDING_DEPENDS_ON,
+    };
+    let _ = settle(set, ingest, &bleeding);
 }
 
 /// Whether the ailment applies, with its effect input's value (`None`
@@ -224,7 +246,7 @@ mod tests {
     fn the_lists_should_be_sorted_no_effect_rows() {
         // A flask's own lines go through its mapping (`poe1::flasks`).
         let flask = super::super::flasks::FlaskMapping { recovery: false };
-        for list in [CHILL_DEPENDS_ON, FREEZE_DEPENDS_ON] {
+        for list in [CHILL_DEPENDS_ON, FREEZE_DEPENDS_ON, BLEEDING_DEPENDS_ON] {
             assert!(list.windows(2).all(|w| w[0] < w[1]));
             for stat in list {
                 let id = StatId::new(*stat);

@@ -79,6 +79,7 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
   - [x] Batch 15 (2026-12-03): Sacrificial Zeal's added spell physical damage from the mana cost, with a mechanic fixture matching PoB.
   - [x] Batch 16 (2026-12-03): the gem flasks' checks named only; Spectral Wolf, Fleshrend, and Goreblossom as skill checks; targeting the branded enemy applied, with a mechanic fixture matching PoB.
   - [x] Batch 17 (2026-12-03): Blood Shrine of Bats (Enfeeble at level 1 and a curse slot) and of Toads (a skill check); Enfeeble's damage on the enemy's hit modelled (it was dropped before), four mechanic fixtures matching PoB.
+  - [x] Batch 18 (2026-12-03): Bleeding on you (a reason only with "You are Chilled while you are Bleeding"); the enemy Excommunicated and affected by Hallowing Flame named only. No value moves.
   - [ ] Next: the other C1 inputs PoB's calc modules read (about 30: ailments on you and the enemy, ground effects, the counted-once minion skills, flask- and tincture-set conditions, the modes), the counts with caps, then the 7 enemy conditions.
 - [ ] F16: the per-calculation cache and the full DPS pass (RV-23).
 - [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.

@@ -9,7 +9,7 @@
   "unique": 1787
  },
  "config": {
-  "C1 condition-only": 16,
+  "C1 condition-only": 13,
   "C2 effect": 118,
   "C3 mode": 28
  },
@@ -33,7 +33,7 @@
    "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
    "steam_build": 26856720
   },
-  "commit": "156ebf749e2cea1a32c164a67ed2af9e138b37dc",
+  "commit": "a66ac183300f2b7cd5f80d775f753cf9df7c2c0c",
   "pob": "v2.69.0",
   "tree": "3_30"
  },

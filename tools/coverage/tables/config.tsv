@@ -1,10 +1,7 @@
 class	input	type	section	label	PoB apply mods	PoB modules reading it
 C1 condition-only	absolutionSkillDamageCountedOnce	check	Skill Options	Absolution: Count skill damage once	Condition:AbsolutionSkillDamageCountedOnce	
-C1 condition-only	conditionBleeding	check	When In Combat	Are you Bleeding?	Condition:Bleeding	
 C1 condition-only	conditionBlinded	check	When In Combat	Are you Blinded?	Condition:Blinded	
 C1 condition-only	conditionEnemyChilledByYourHits	check	For Effective DPS	Is the enemy Chilled by your Hits?	Condition:Chilled,Condition:ChilledByYourHits (enemy)	
-C1 condition-only	conditionEnemyExcommunicated	check	For Effective DPS	Is the enemy Excommunicated?	Condition:Excommunicated (enemy)	
-C1 condition-only	conditionEnemyHallowingFlame	check	For Effective DPS	Is enemy affected by Hallowing Flame?	Condition:HallowingFlame (enemy)	
 C1 condition-only	conditionEnemyOnShockedGround	check	For Effective DPS	Is the enemy on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked (enemy)	
 C1 condition-only	conditionNonPoisonedOnly	check	For Effective DPS	Is the enemy non-Poisoned?	Condition:NonPoisonedOnly	
 C1 condition-only	conditionOnShockedGround	check	When In Combat	Are you on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked	

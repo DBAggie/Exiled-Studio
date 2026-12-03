@@ -308,6 +308,26 @@ use loom_domain::{ConfigInputKind, ConfigSet, ConfigValue};
 ///   stat ID names Wild Savagery), so such a line is unresolved, a reason
 ///   of its own.
 ///
+/// Added in full coverage F3, batch 18:
+///
+/// - `conditionEnemyExcommunicated`: the enemy's `Condition:Excommunicated`,
+///   only while you have `Condition:CanExcommunicate` (`ConfigOptions.lua`
+///   1887 to 1889); `CalcSetup.lua` (95) makes it the enemy's
+///   `Excommunicated` flag, whose `ChaosDamage` MORE -100
+///   (`CalcPerform.lua` 870 to 872) would reach the enemy's hit. Only
+///   Excommunicate's support (`sup_str.lua` 2146, not modelled: an applied
+///   support is its own reason) and "Excommunicate enemies on Melee Hit"
+///   (`ModParser.lua` 4134) set `CanExcommunicate`, and only "against
+///   Excommunicated Enemies" (1989) reads the name: those stats are in
+///   [`DEPENDS_ON`].
+/// - `conditionEnemyHallowingFlame`: the enemy's `Condition:HallowingFlame`
+///   (2018 to 2020), read by the Hallowing Flame aura PoB adds only with
+///   `Condition:CanInflictHallowingFlame` (`CalcPerform.lua` 3509 to 3514)
+///   and by "for each of your Hallowing Flames removed by an allied Hit"
+///   (`ModParser.lua` 2935). Only Hallow's support (`sup_str.lua` 2959) and
+///   the "inflict Hallowing Flame" lines (4474 to 4477) set the flag: those
+///   stats are in [`DEPENDS_ON`].
+///
 /// Added in full coverage F3, batch 16:
 ///
 /// - `conditionUsedAmethystFlaskRecently`, `conditionUsedRubyFlaskRecently`,
@@ -389,6 +409,14 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
     (
         "conditionChilledEnemyRecently",
         &["Condition:ChilledEnemyRecently"],
+    ),
+    (
+        "conditionEnemyExcommunicated",
+        &["enemy Condition:Excommunicated if Condition:CanExcommunicate"],
+    ),
+    (
+        "conditionEnemyHallowingFlame",
+        &["enemy Condition:HallowingFlame"],
     ),
     ("conditionEnemyHindered", &["enemy Condition:Hindered"]),
     (
@@ -652,7 +680,9 @@ pub const ENEMY_DAMAGE: &[&str] = &[
 /// 14: `gain_fanaticism_for_4_seconds_on_reaching_maximum_fanatic_charges`,
 /// the only source of `CanGainFanaticism`. In batch 16: the four
 /// `physical_damage_%_to_add_as_<type>_if_have_used_<gem>_flask_recently`,
-/// the only lines that read the gem flasks' checks.
+/// the only lines that read the gem flasks' checks. In batch 18: the
+/// sources of `CanExcommunicate` and `CanInflictHallowingFlame`, and the
+/// lines against Excommunicated enemies.
 ///
 /// Each is a stat of the real bundle (a maintainer-run test,
 /// `tests/enemy.rs`), so a misspelt ID cannot pass as `Unmapped`.
@@ -694,12 +724,18 @@ pub const DEPENDS_ON: &[&str] = &[
     "guardian_with_5_nearby_allies_you_and_allies_have_onslaught",
     "guardian_with_nearby_ally_damage_+%_final_for_you_and_allies",
     "impale_effect_+%_max_as_distance_travelled_increases",
+    "inflict_hallowing_flame_on_hit_while_on_consecrated_ground",
+    "inflict_hallowing_flame_on_melee_hit_chance_%",
     "kaoms_primacy_gain_rage_on_attack_crit_cooldown_ms",
     "lancing_steel_damage_+%_at_close_range",
     "local_display_socketed_gems_supported_by_level_x_point_blank",
     "local_display_tattoo_trigger_level_x_akoya",
     "local_gain_X_rage_on_attack_hit_with_melee_abyss_jewel_socketed",
+    "local_inflict_hallowing_flame_on_hit",
+    "main_hand_inflict_hallowing_flame_on_hit",
     "max_chance_to_block_attacks_if_not_blocked_recently",
+    "melee_attack_critical_strike_chance_against_enemies_that_are_excommunicated_%",
+    "off_hand_inflict_hallowing_flame_on_hit",
     "physical_damage_%_to_add_as_chaos_if_have_used_amethyst_flask_recently",
     "physical_damage_%_to_add_as_cold_if_have_used_sapphire_flask_recently",
     "physical_damage_%_to_add_as_fire_if_have_used_ruby_flask_recently",
@@ -716,8 +752,11 @@ pub const DEPENDS_ON: &[&str] = &[
     "shattering_steel_hit_damage_+%_final_scaled_by_projectile_distance_per_ammo_consumed",
     "sigil_recall_cooldown_speed_+%_per_brand_up_to_40%",
     "spell_block_is_maximum_if_not_blocked_recently",
+    "support_excommunicate_on_melee_attack_hit_for_duration_ms",
+    "support_hallow_inflict_hallowing_flame_on_melee_hit",
     "support_rage_gain_rage_on_melee_hit_cooldown_ms",
     "virtual_life_leech_does_not_stop_at_full_life",
+    "warcries_inflict_hallowing_flame",
     "warcry_grant_X_rage_per_5_power",
     "you_and_nearby_party_members_gain_x_rage_when_you_warcry",
     "your_consecrated_ground_grants_accuracy_rating_+%",
