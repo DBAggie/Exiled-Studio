@@ -308,6 +308,17 @@ use loom_domain::{ConfigInputKind, ConfigSet, ConfigValue};
 ///   stat ID names Wild Savagery), so such a line is unresolved, a reason
 ///   of its own.
 ///
+/// Added in full coverage F3, batch 19:
+///
+/// - `multiplierNonVaalSummonedMinion`, `multiplierPermanentMinion`
+///   (`ConfigOptions.lua` 1165 to 1170): OVERRIDEs of the counts PoB sets
+///   from the minion skills (`CalcPerform.lua` 1530 to 1541), read only by
+///   "per Minion from your Non-Vaal Skills" (`ModParser.lua` 1433: the
+///   resistance and defence lines) and by Minion Pact's added spell damage
+///   per permanent minion (`sup_int.lua` 4995 to 5000; the support is
+///   inert here, its two stats unmapped reasons on the skill it supports).
+///   Those four stats are in [`DEPENDS_ON`].
+///
 /// Added in full coverage F3, batch 18:
 ///
 /// - `conditionEnemyExcommunicated`: the enemy's `Condition:Excommunicated`,
@@ -535,6 +546,11 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
             "enemy Condition:NearbyRareOrUniqueEnemy",
         ],
     ),
+    (
+        "multiplierNonVaalSummonedMinion",
+        &["Multiplier:NonVaalSummonedMinion"],
+    ),
+    ("multiplierPermanentMinion", &["Multiplier:PermanentMinion"]),
     ("multiplierSummonedMinion", &["Multiplier:SummonedMinion"]),
     (
         "multiplierWarcryUsedRecently",
@@ -682,13 +698,15 @@ pub const ENEMY_DAMAGE: &[&str] = &[
 /// `physical_damage_%_to_add_as_<type>_if_have_used_<gem>_flask_recently`,
 /// the only lines that read the gem flasks' checks. In batch 18: the
 /// sources of `CanExcommunicate` and `CanInflictHallowingFlame`, and the
-/// lines against Excommunicated enemies.
+/// lines against Excommunicated enemies. In batch 19: the lines that read
+/// the non-Vaal and permanent minion counts.
 ///
 /// Each is a stat of the real bundle (a maintainer-run test,
 /// `tests/enemy.rs`), so a misspelt ID cannot pass as `Unmapped`.
 pub const DEPENDS_ON: &[&str] = &[
     "accuracy_rating_+%_with_ally_nearby",
     "additional_spell_block_%_if_havent_blocked_recently",
+    "all_resistances_%_per_active_minion_not_from_vaal_skills",
     "ancestral_buff_base_rage_regeneration_per_minute",
     "arrow_critical_strike_chance_+%_max_as_distance_travelled_increases",
     "arrow_damage_+%_max_as_distance_travelled_increases",
@@ -719,6 +737,7 @@ pub const DEPENDS_ON: &[&str] = &[
     "gain_x_rage_on_bow_hit",
     "gain_x_rage_on_hit_with_axes_swords_1s_cooldown",
     "gain_x_rage_on_melee_crit",
+    "global_defences_+%_per_active_minion_not_from_vaal_skills",
     "glove_implicit_gain_rage_on_attack_hit_cooldown_ms",
     "guardian_damage_+%_final_to_you_and_nearby_allies_per_nearby_ally_up_to_15%",
     "guardian_with_5_nearby_allies_you_and_allies_have_onslaught",
@@ -752,6 +771,8 @@ pub const DEPENDS_ON: &[&str] = &[
     "shattering_steel_hit_damage_+%_final_scaled_by_projectile_distance_per_ammo_consumed",
     "sigil_recall_cooldown_speed_+%_per_brand_up_to_40%",
     "spell_block_is_maximum_if_not_blocked_recently",
+    "spell_maximum_added_physical_damage_per_active_permanent_minion",
+    "spell_minimum_added_physical_damage_per_active_permanent_minion",
     "support_excommunicate_on_melee_attack_hit_for_duration_ms",
     "support_hallow_inflict_hallowing_flame_on_melee_hit",
     "support_rage_gain_rage_on_melee_hit_cooldown_ms",

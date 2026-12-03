@@ -24,7 +24,6 @@ config	TotalVaalRejuvenationTotemLife	unmodelled-config | TotalVaalRejuvenationT
 config	TotalVoidSpawnLife	unmodelled-config | TotalVoidSpawnLife	C2 effect	F10	
 config	VaalMoltenShellDamageMitigated	unmodelled-config | VaalMoltenShellDamageMitigated	C2 effect	F10	
 config	VigilantStrikeBypassCD	unmodelled-config | VigilantStrikeBypassCD	C2 effect	F10	
-config	absolutionSkillDamageCountedOnce	unmodelled-config | absolutionSkillDamageCountedOnce	C1 condition-only	F3	
 config	ailmentMode	unmodelled-config | ailmentMode	C3 mode	F10	
 config	aspectOfTheSpiderWebStacks	unmodelled-config | aspectOfTheSpiderWebStacks	C2 effect	F10	
 config	balanceOfTerrorSelfCastConductivity	unmodelled-config | balanceOfTerrorSelfCastConductivity	C3 mode	F10	
@@ -65,7 +64,6 @@ config	divineSentinelPhysAsLightning	unmodelled-config | divineSentinelPhysAsLig
 config	divineSentinelRegenLife	unmodelled-config | divineSentinelRegenLife	C2 effect	F10	
 config	divineSentinelRegenMana	unmodelled-config | divineSentinelRegenMana	C2 effect	F10	
 config	divineSentinelSelfCurseEffect	unmodelled-config | divineSentinelSelfCurseEffect	C2 effect	F10	
-config	dominatingBlowSkillDamageCountedOnce	unmodelled-config | dominatingBlowSkillDamageCountedOnce	C1 condition-only	F3	
 config	doomBlastSource	unmodelled-config | doomBlastSource	C3 mode	F10	
 config	enemyBlockChance	unmodelled-config | enemyBlockChance	C2 effect	F10	
 config	enemyMaxResist	unmodelled-config | enemyMaxResist	C2 effect	F10	
@@ -75,7 +73,6 @@ config	enemyRadius	unmodelled-config | enemyRadius	C2 effect	F10
 config	enemySizePreset	unmodelled-config | enemySizePreset	C2 effect	F10	
 config	highestDamageType	unmodelled-config | highestDamageType	C2 effect	F10	
 config	hoaOverkill	unmodelled-config | hoaOverkill	C2 effect	F10	
-config	holyStrikeSkillDamageCountedOnce	unmodelled-config | holyStrikeSkillDamageCountedOnce	C1 condition-only	F3	
 config	ignoreJewelLimits	unmodelled-config | ignoreJewelLimits	C3 mode	F10	
 config	linkedSourceRate	unmodelled-config | linkedSourceRate	C2 effect	F10	
 config	manabondMissingUnreservedManaPercentage	unmodelled-config | manabondMissingUnreservedManaPercentage	C2 effect	F10	
@@ -100,8 +97,6 @@ config	multiplierCorrosionStackCount	unmodelled-config | multiplierCorrosionStac
 config	multiplierMapModEffect	unmodelled-config | multiplierMapModEffect	C3 mode	F10	
 config	multiplierMapModTier	unmodelled-config | multiplierMapModTier	C3 mode	F10	
 config	multiplierMinionSoulEater	unmodelled-config | multiplierMinionSoulEater	C2 effect	F10	
-config	multiplierNonVaalSummonedMinion	unmodelled-config | multiplierNonVaalSummonedMinion	C1 condition-only	F3	
-config	multiplierPermanentMinion	unmodelled-config | multiplierPermanentMinion	C1 condition-only	F3	
 config	multiplierPvpDamage	unmodelled-config | multiplierPvpDamage	C2 effect	F10	
 config	multiplierPvpTvalueOverride	unmodelled-config | multiplierPvpTvalueOverride	C2 effect	F10	
 config	overrideBleedStackPotential	unmodelled-config | overrideBleedStackPotential	C2 effect	F10	

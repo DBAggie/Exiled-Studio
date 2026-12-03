@@ -2858,6 +2858,9 @@ fn the_skill_counts_on_you_should_change_nothing_without_their_lines() {
         "multiplierCurseExpiredOnEnemy",
         "multiplierFrozenByYouSeconds",
         "multiplierRuptureStacks",
+        // Batch 19: the non-Vaal and permanent minion counts.
+        "multiplierNonVaalSummonedMinion",
+        "multiplierPermanentMinion",
         // Batch 14: the counts PoB gives named skills.
         "barkskinStacks",
         "bloodsoakedBannerStages",

@@ -1,5 +1,4 @@
 class	input	type	section	label	PoB apply mods	PoB modules reading it
-C1 condition-only	absolutionSkillDamageCountedOnce	check	Skill Options	Absolution: Count skill damage once	Condition:AbsolutionSkillDamageCountedOnce	
 C1 condition-only	conditionBlinded	check	When In Combat	Are you Blinded?	Condition:Blinded	
 C1 condition-only	conditionEnemyChilledByYourHits	check	For Effective DPS	Is the enemy Chilled by your Hits?	Condition:Chilled,Condition:ChilledByYourHits (enemy)	
 C1 condition-only	conditionEnemyOnShockedGround	check	For Effective DPS	Is the enemy on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked (enemy)	
@@ -7,10 +6,6 @@ C1 condition-only	conditionNonPoisonedOnly	check	For Effective DPS	Is the enemy 
 C1 condition-only	conditionOnShockedGround	check	When In Combat	Are you on Shocked Ground?	Condition:OnShockedGround,Condition:Shocked	
 C1 condition-only	conditionShocked	check	When In Combat	Are you Shocked?	Condition:Shocked	
 C1 condition-only	conditionSingleBleed	check	For Effective DPS	Cap to Single Bleed on enemy?	Condition:SingleBleed	
-C1 condition-only	dominatingBlowSkillDamageCountedOnce	check	Skill Options	Dom. Blow: Count skill damage once	Condition:DominatingBlowSkillDamageCountedOnce	
-C1 condition-only	holyStrikeSkillDamageCountedOnce	check	Skill Options	Holy Strike: Count skill damage once	Condition:HolyStrikeSkillDamageCountedOnce	
-C1 condition-only	multiplierNonVaalSummonedMinion	count	When In Combat	# of non-vaal skill Summoned Minions	Multiplier:NonVaalSummonedMinion	
-C1 condition-only	multiplierPermanentMinion	count	When In Combat	# of Permanent Minions (if not maximum)	Multiplier:PermanentMinion	
 C1 condition-only	pactMode	list	General	Pact calc mode	Condition:PactMaxHit	
 C2 effect	ColdSnapBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	
 C2 effect	ConcPathBypassCD	check	Skill Options	Bypass CD?	CooldownRecovery	

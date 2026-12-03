@@ -3004,6 +3004,9 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         // Blood Shrine of Bats: its Enfeeble and curse slot (full coverage
         // F3, batch 17).
         || input.name == super::gems::BATS_INPUT
+        // The checks that count a skill's own damage once in the full DPS
+        // (full coverage F3, batch 19).
+        || super::full_dps::is_counted_once_input(&input.name)
         // The impales on the enemy: the impale step reads it (full coverage
         // F3).
         || input.name == super::ailment::IMPALES_ON_ENEMY_INPUT
