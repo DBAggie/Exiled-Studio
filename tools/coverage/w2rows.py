@@ -1,0 +1,268 @@
+"""The W2 rows (full coverage F4): a reviewed table of stat mappings proposed from PoB's parse, and the
+Rust table generated from its reviewed rows.
+
+    python tools/coverage/w2rows.py propose <probe-out> --mods Speed,MovementSpeed --batch 1
+        adds a proposed row for each W2 stat (tools/coverage/tables/stats.tsv) whose PoB parse names one of
+        the modifiers, translated from PoB's parse of its sample line (pob-parse.json in a probe's output);
+        a stat already in the table is left as it is.
+    python tools/coverage/w2rows.py gen      writes crates/loom-calc/src/poe1/mapping_w2.rs from the rows
+        whose status is `ok`.
+    python tools/coverage/w2rows.py check    fails when the generated file is not the table's.
+
+The table (tools/coverage/rows/w2.tsv) has one line per effect: stat, batch, status (`proposed`, `ok`
+after review, `skip` with a note), quantity (a `Quantity` or `Poe1Quantity` variant), op, divisor,
+all and any (engine `Flags` names joined with `|`), state (a PoB condition name, `!` for false), the
+PoB modifier as parsed, and a note. A stat's effects are its lines in order. PoB's parse is the
+proposal only; each batch's review and fixtures against PoB decide (plan, F4).
+"""
+import argparse
+import csv
+import json
+import re
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TABLE = os.path.join(ROOT, 'tools', 'coverage', 'rows', 'w2.tsv')
+STATS = os.path.join(ROOT, 'tools', 'coverage', 'tables', 'stats.tsv')
+OUT = os.path.join(ROOT, 'crates', 'loom-calc', 'src', 'poe1', 'mapping_w2.rs')
+HEAD = ['stat', 'batch', 'status', 'quantity', 'op', 'divisor', 'all', 'any', 'state', 'pob', 'note']
+
+# PoB's `ModFlag` bits (`Data/Global.lua` 103 to 134) and the engine's flag for each; a bit without
+# one makes the proposal a skip.
+MOD_FLAGS = {
+    0x1: 'ATTACK', 0x2: 'SPELL', 0x4: 'HIT', 0x8: 'DOT', 0x10: 'CAST', 0x100: 'MELEE', 0x200: 'AREA',
+    0x400: 'PROJECTILE', 0x800: 'AILMENT', 0x1000: 'MELEE_HIT', 0x2000: 'WEAPON', 0x10000: 'AXE',
+    0x20000: 'BOW', 0x40000: 'CLAW', 0x80000: 'DAGGER', 0x100000: 'MACE', 0x200000: 'STAFF',
+    0x400000: 'SWORD', 0x800000: 'WAND', 0x1000000: 'UNARMED', 0x2000000: 'FISHING',
+    0x4000000: 'WEAPON_MELEE', 0x8000000: 'WEAPON_RANGED', 0x10000000: 'WEAPON_1H', 0x20000000: 'WEAPON_2H',
+}
+# `KeywordFlag` bits (136 to 168): any of them matches unless `MatchAll`.
+KEYWORD_FLAGS = {
+    0x2: 'KEYWORD_CURSE', 0x10: 'SKILL_PHYSICAL', 0x20: 'SKILL_FIRE', 0x40: 'SKILL_COLD',
+    0x80: 'SKILL_LIGHTNING', 0x100: 'SKILL_CHAOS', 0x400: 'KEYWORD_BOW', 0x800: 'KEYWORD_ARROW',
+    0x1000: 'KEYWORD_TRAP', 0x2000: 'KEYWORD_MINE', 0x4000: 'KEYWORD_TOTEM', 0x10000: 'ATTACK',
+    0x20000: 'SPELL', 0x40000: 'HIT', 0x80000: 'AILMENT', 0x100000: 'SKILL_BRAND', 0x200000: 'POISON',
+    0x400000: 'BLEED', 0x800000: 'IGNITE', 0x1000000: 'PHYSICAL_DOT', 0x2000000: 'LIGHTNING_DOT',
+    0x4000000: 'COLD_DOT', 0x8000000: 'FIRE_DOT', 0x10000000: 'CHAOS_DOT',
+}
+MATCH_ALL = 0x40000000
+OPS = {'INC': 'Increased', 'MORE': 'More', 'BASE': 'Base', 'FLAG': 'Flag', 'OVERRIDE': 'Override'}
+# PoB modifier names and the engine's quantity for each (extended per batch).
+QUANTITIES = {
+    'Speed': 'Speed',
+    'MovementSpeed': 'Poe1:MovementSpeed',
+}
+
+
+def load_tsv(path):
+    with open(path, encoding='utf-8', newline='') as f:
+        return list(csv.DictReader(f, delimiter='\t'))
+
+
+def write_table(rows):
+    os.makedirs(os.path.dirname(TABLE), exist_ok=True)
+    rows = sorted(rows, key=lambda r: (r['stat'], int(r.get('_i', 0))))
+    with open(TABLE, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\t'.join(HEAD) + '\n')
+        for r in rows:
+            f.write('\t'.join(r.get(k, '') for k in HEAD) + '\n')
+
+
+def flag_names(bits, table):
+    names, left = [], bits
+    for bit, name in sorted(table.items()):
+        if bits & bit:
+            names.append(name)
+            left &= ~bit
+    return names, left
+
+
+def translate(mod):
+    """One PoB modifier as a proposed row, or (None, why)."""
+    q = QUANTITIES.get(mod['name'])
+    if not q:
+        return None, f"no quantity for {mod['name']}"
+    op = OPS.get(mod['type'])
+    if not op:
+        return None, f"type {mod['type']}"
+    all_flags, left = flag_names(mod.get('flags', 0), MOD_FLAGS)
+    if left:
+        return None, f'ModFlag bits {left:#x}'
+    kw = mod.get('keywordFlags', 0)
+    match_all = bool(kw & MATCH_ALL)
+    any_flags, left = flag_names(kw & ~MATCH_ALL, KEYWORD_FLAGS)
+    if left:
+        return None, f'KeywordFlag bits {left:#x}'
+    if match_all:
+        all_flags += any_flags
+        any_flags = []
+    state = ''
+    for tag in mod.get('tags', []):
+        if tag.get('type') == 'Condition' and 'var' in tag and not state:
+            state = ('!' if tag.get('neg') else '') + tag['var']
+        else:
+            return None, f"tag {json.dumps(tag, sort_keys=True)}"
+    # A lone keyword flag is all of one (no `any` to choose from).
+    if len(any_flags) == 1:
+        all_flags += any_flags
+        any_flags = []
+    return {
+        'quantity': q, 'op': op, 'divisor': '1', 'all': '|'.join(dict.fromkeys(all_flags)),
+        'any': '|'.join(any_flags), 'state': state,
+        'pob': f"{mod['name']} {mod['type']} flags={mod.get('flags', 0)} kw={kw} "
+               f"tags={json.dumps(mod.get('tags', []), sort_keys=True, separators=(',', ':'))}",
+    }, ''
+
+
+def own_lines(bundle, parse):
+    """Per stat with a description of its own (one stat, in the bundle's `stat_descriptions.csd.json`):
+    the lines PoB parsed whole that its first positive variant's text matches, for a value."""
+    path = os.path.join(bundle, 'stat_descriptions', 'stat_descriptions.csd.json')
+    whole = [line for line, e in parse.items() if not e.get('extra')]
+    out = {}
+    for d in json.load(open(path, encoding='utf-8'))['descriptions']:
+        if len(d.get('stats') or []) != 1:
+            continue
+        for v in d.get('variants') or []:
+            c = (v.get('conditions') or [{}])[0]
+            if c.get('kind') == 'range' and (c.get('min') or 0) >= 1 and '\n' not in v['text']:
+                pat = re.escape(v['text']).replace(re.escape('{0}'), r'[0-9]+(?:\.[0-9]+)?')
+                pat = re.sub(r'\\\{0:\\\+d\\\}', r'\\+[0-9]+(?:\\.[0-9]+)?', pat)
+                rx = re.compile('^' + pat + '$')
+                out[d['stats'][0]] = [line for line in whole if rx.match(line)]
+                break
+    return out
+
+
+def cmd_propose(a):
+    parse = {}
+    for e in json.load(open(os.path.join(a.out, 'pob-parse.json'), encoding='utf-8')):
+        parse.setdefault(e['line'], e)
+    own = own_lines(a.bundle, parse)
+    mods = set(a.mods.split(','))
+    rows = load_tsv(TABLE) if os.path.exists(TABLE) else []
+    have = {r['stat'] for r in rows}
+    added = skipped = 0
+    for s in load_tsv(STATS):
+        if s['class'] != 'W2 row' or s['stat'] in have:
+            continue
+        if not mods & set(s['PoB mods'].split(',')):
+            continue
+        # The stat's own description's lines first: a sample line can come
+        # from a description of several stats (a hybrid mod's).
+        samples = own.get(s['stat']) or s['sample text'].split(' | ')
+        s = dict(s, **{'sample text': ' | '.join(samples[:4])})
+        line = samples[0]
+        e = parse.get(line)
+        if not e or e.get('extra'):
+            rows.append({'stat': s['stat'], 'batch': a.batch, 'status': 'skip',
+                         'note': 'no full parse of the sample line'})
+            skipped += 1
+            continue
+        out = []
+        for i, mod in enumerate(e['mods']):
+            row, why = translate(mod)
+            if not row:
+                out = [{'stat': s['stat'], 'batch': a.batch, 'status': 'skip', 'note': why}]
+                break
+            row.update({'stat': s['stat'], 'batch': a.batch, 'status': 'proposed',
+                        'note': f'line: {line}', '_i': str(i)})
+            out.append(row)
+        # A sample line can come from another description of the stat (a
+        # hybrid mod's): every sample line must read alike, else review it.
+        if out and out[0]['status'] == 'proposed':
+            shape = lambda rs: [tuple(r.get(k) for k in ('quantity', 'op', 'all', 'any', 'state')) for r in rs]
+            for other in s['sample text'].split(' | ')[1:]:
+                o = parse.get(other)
+                rs = [translate(m)[0] for m in (o['mods'] if o and not o.get('extra') else [])]
+                if not o or o.get('extra') or None in rs or shape(rs) != shape(out):
+                    for r in out:
+                        r['status'] = 'review'
+                        r['note'] += f' (differs: {other})'
+                    break
+        if out and out[0]['status'] == 'skip':
+            skipped += 1
+        else:
+            added += 1
+        rows.extend(out)
+    write_table(rows)
+    print(f'proposed {added}, skipped {skipped}')
+
+
+def rust_quantity(q):
+    if q.startswith('Poe1:'):
+        return f'Quantity::Poe1(Poe1Quantity::{q[5:]})'
+    return f'Quantity::{q}'
+
+
+def rust_flags(names):
+    if not names:
+        return 'Flags::NONE'
+    parts = [f'Flags::{n}' for n in names.split('|')]
+    return parts[0] + ''.join(f'.union({p})' for p in parts[1:])
+
+
+def generate():
+    rows = [r for r in load_tsv(TABLE) if r['status'] == 'ok']
+    by = {}
+    for r in rows:
+        by.setdefault(r['stat'], []).append(r)
+    lines = [
+        '//! Generated by `tools/coverage/w2rows.py gen` from the reviewed table',
+        '//! `tools/coverage/rows/w2.tsv` (full coverage F4: the W2 rows, read as',
+        "//! PoB's `ModParser.lua` reads their text). Do not edit; edit the table.",
+        '',
+        'use super::mapping::W2Row;',
+        'use crate::condition::Flags;',
+        'use crate::poe1::Poe1Quantity;',
+        'use crate::quantity::{Op, Quantity};',
+        '',
+        '/// The reviewed W2 rows, sorted by stat ID.',
+        '#[rustfmt::skip]',
+        'pub const ROWS: &[W2Row] = &[',
+    ]
+    for stat in sorted(by):
+        lines.append(f'    // {by[stat][0]["note"].replace("line: ", "")}')
+        lines.append(f'    ("{stat}", &[')
+        for r in by[stat]:
+            state = r['state']
+            st = 'None' if not state else f'Some(("{state.lstrip("!")}", {"false" if state.startswith("!") else "true"}))'
+            div = r['divisor'] if '.' in r['divisor'] else r['divisor'] + '.0'
+            lines.append(f'        ({rust_quantity(r["quantity"])}, Op::{r["op"]}, {div}, '
+                         f'{rust_flags(r["all"])}, {rust_flags(r["any"])}, {st}),')
+        lines.append('    ]),')
+    lines.append('];')
+    return '\n'.join(lines) + '\n'
+
+
+def cmd_gen(_a):
+    open(OUT, 'w', encoding='utf-8', newline='\n').write(generate())
+    print('wrote', OUT)
+
+
+def cmd_check(_a):
+    now = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
+    if now != generate():
+        print(f'{OUT} is not the table\'s: run `python tools/coverage/w2rows.py gen` (then cargo fmt)')
+        return 1
+    print('mapping_w2.rs is the table\'s')
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest='command', required=True)
+    p = sub.add_parser('propose')
+    p.add_argument('out')
+    p.add_argument('--mods', required=True)
+    p.add_argument('--batch', required=True)
+    p.add_argument('--bundle', default='local/dr30/r4-3_25')
+    sub.add_parser('gen')
+    sub.add_parser('check')
+    a = ap.parse_args()
+    return {'propose': cmd_propose, 'gen': cmd_gen, 'check': cmd_check}[a.command](a) or 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

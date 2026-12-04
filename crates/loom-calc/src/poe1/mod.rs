@@ -41,6 +41,7 @@ pub mod item_values;
 pub mod keystones;
 pub mod leech;
 pub mod mapping;
+pub mod mapping_w2;
 pub mod minion_actor;
 pub mod minion_hit;
 pub mod minions;

@@ -89,6 +89,8 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
   - [x] Step 1 (2026-12-03): the nested calculations pick their skill by `CalcOptions::skill` on the build itself (no copy); the minion takes the settled conditions; the bundle's index by stat for the body armour's life check. Largest fixture 54.6 to 25.5 ms, every document byte-identical (`docs/phase-5/performance.md`, "The full DPS pass and the nested calculations").
   - [x] Step 2 (2026-12-03): the engine's per-calculation cache (`CalcCache`, shared by the nested calculations; `CalcInput::new`) holds the active skill set's socket matches; the config's checks read one map. Largest fixture 25.5 to 23.1 ms, every document byte-identical. Left for later (the agent list): the nested calculations' collecting and their defence phases.
 - [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.
+  - [x] Batch 1 (2026-12-03): the table and its generator (`tools/coverage/rows/w2.tsv`, `tools/coverage/w2rows.py`, `poe1/mapping_w2.rs`, checked in CI), and speed: 42 of 58 stats applied, three fixtures matching PoB (`docs/phase-6/stat-mop-up.md`, "Full coverage F4, batch 1").
+  - [ ] Next batches, by PoB modifier (each: `w2rows.py propose <probe> --mods ... --batch N`, review, `gen`, fixtures): Damage, CritChance and CritMultiplier, the damage types' Min and Max, Evasion and Armour and EnergyShield, AreaOfEffect and Duration, regeneration and leech, the rest. Real-build stats first: about 25 W2 stats have public or corpus use, most of them behaviours rather than rows.
 - [ ] F5: W3 rows, by state.
 
 ## M3: systems and gems

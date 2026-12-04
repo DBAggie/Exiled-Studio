@@ -120,6 +120,11 @@ jobs:
       - name: Divergence register
         if: runner.os == 'Linux'
         run: cargo run --locked -p loom-parity-cli -- divergence-check docs/parity/divergence-register.json
+      # Full coverage F4: the generated W2 rows (crates/loom-calc/src/poe1/
+      # mapping_w2.rs) are the reviewed table's (tools/coverage/rows/w2.tsv).
+      - name: W2 rows
+        if: runner.os == 'Linux'
+        run: python3 tools/coverage/w2rows.py check
       # Phase 2 step 7: the v1 build document of every public fixture, for
       # dto-compare (Windows against Linux). The command also fails when a
       # second run differs or a document does not read back.

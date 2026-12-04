@@ -8534,6 +8534,7 @@ mod tests {
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
             .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0))
             .chain(NO_EFFECT.iter().map(|r| r.0));
         // Checked rows: curses on you (`curse_effect_on_self_+%`, P3-8n) are
         // not the curses this module casts.

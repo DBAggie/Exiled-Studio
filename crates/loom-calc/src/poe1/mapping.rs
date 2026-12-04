@@ -35,6 +35,22 @@ pub type HitEffect = (Quantity, Op, f64, Flags, Flags);
 /// One mapped hit stat.
 type HitRow = (&'static str, &'static [HitEffect]);
 
+/// A generated W2 effect (full coverage F4, `super::mapping_w2`): what,
+/// how, the divisor of the stat's value, the flags it needs (all of the
+/// first, one of the second when not empty), and the state it needs
+/// (PoB's condition name and its value).
+pub type W2Effect = (
+    Quantity,
+    Op,
+    f64,
+    Flags,
+    Flags,
+    Option<(&'static str, bool)>,
+);
+
+/// One generated W2 stat.
+pub type W2Row = (&'static str, &'static [W2Effect]);
+
 const NONE: Flags = Flags::NONE;
 const fn skill_base(t: DamageType, b: Bound) -> Quantity {
     Quantity::Poe1(Poe1Quantity::SkillBaseDamage(t, b))
@@ -13144,6 +13160,32 @@ impl StatMapping for Poe1Mapping {
                 conditions: Conditions::none(),
             }]);
         }
+        // Full coverage F4: the reviewed W2 rows, generated from
+        // `tools/coverage/rows/w2.tsv`; no stat is in both tables (tests).
+        if let Ok(i) = super::mapping_w2::ROWS.binary_search_by(|(id, _)| (*id).cmp(stat.as_str()))
+        {
+            return StatMap::Effects(
+                super::mapping_w2::ROWS[i]
+                    .1
+                    .iter()
+                    .map(|&(quantity, op, divisor, all, any, state)| {
+                        let conditions = Conditions::none().with_all(all).with_any(any);
+                        EffectTemplate {
+                            quantity,
+                            op,
+                            scale: 1.0,
+                            divisor,
+                            conditions: match state {
+                                Some((name, value)) => {
+                                    conditions.with_state(ConditionKey::new(name), value)
+                                }
+                                None => conditions,
+                            },
+                        }
+                    })
+                    .collect(),
+            );
+        }
         ROWS.binary_search_by(|(id, _)| (*id).cmp(stat.as_str()))
             .map_or(StatMap::Unmapped, |i| {
                 StatMap::Effects(
@@ -13630,6 +13672,46 @@ mod tests {
             );
             assert!(ROWS.iter().all(|r| r.0 != *stat), "{stat}");
             assert!(NO_EFFECT.iter().all(|r| r.0 != *stat), "{stat}");
+        }
+    }
+
+    /// Full coverage F4: the generated W2 rows are sorted, in no other
+    /// table, and each maps to exactly its effects (no earlier rule in
+    /// `map` shadows it).
+    #[test]
+    fn w2_rows_should_be_their_own_and_map_whole() {
+        use super::super::mapping_w2::ROWS as W2;
+        assert!(W2.windows(2).all(|w| w[0].0 < w[1].0));
+        for (stat, effects) in W2 {
+            let elsewhere = HIT_ROWS.iter().any(|r| r.0 == *stat)
+                || ROWS.iter().any(|r| r.0 == *stat)
+                || STATE_ROWS.iter().any(|r| r.0 == *stat)
+                || STATE_ANY_ROWS.iter().any(|r| r.0 == *stat)
+                || STATE_DIVIDED_ROWS.iter().any(|r| r.0 == *stat)
+                || LOCAL_ROWS.iter().any(|r| r.0 == *stat)
+                || WEAPON_ROWS.iter().any(|r| r.0 == *stat)
+                || NO_EFFECT.iter().any(|r| r.0 == *stat);
+            assert!(!elsewhere, "{stat}: in a hand-written table too");
+            match Poe1Mapping.map(&StatId::new(*stat)) {
+                StatMap::Effects(e) => {
+                    assert_eq!(e.len(), effects.len(), "{stat}");
+                    for (t, &(quantity, op, divisor, _, _, state)) in e.iter().zip(*effects) {
+                        assert_eq!(
+                            (t.quantity, t.op, t.divisor),
+                            (quantity, op, divisor),
+                            "{stat}"
+                        );
+                        let states: Vec<_> = t
+                            .conditions
+                            .states
+                            .iter()
+                            .map(|(k, v)| (k.as_str(), *v))
+                            .collect();
+                        assert_eq!(states, state.into_iter().collect::<Vec<_>>(), "{stat}");
+                    }
+                }
+                other => panic!("{stat}: {other:?}"),
+            }
         }
     }
 

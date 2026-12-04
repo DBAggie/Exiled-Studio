@@ -1156,10 +1156,17 @@ mod tests {
             .map(|r| r.0)
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
-            .chain(WEAPON_ROWS.iter().map(|r| r.0));
+            .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0));
         // P6-11gr: the curse limit from the maximum power charges, which
         // `power_maximum` gives `poe1::gems`; it changes no charge count.
-        let reads_maximum = ["has_curse_limit_equal_to_maximum_power_charges"];
+        // Full coverage F4: attack speed if you have not gained a frenzy
+        // charge recently, the config's check
+        // (`GainedFrenzyChargeRecently`); it reads no charge count.
+        let reads_maximum = [
+            "has_curse_limit_equal_to_maximum_power_charges",
+            "attack_speed_+%_if_not_gained_frenzy_charge_recently",
+        ];
         for id in ids {
             assert!(
                 !names_a_charge(id) || reads_maximum.contains(&id),

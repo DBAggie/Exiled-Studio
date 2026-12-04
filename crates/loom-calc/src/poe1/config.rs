@@ -1066,7 +1066,8 @@ mod tests {
             .map(|r| r.0)
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
-            .chain(WEAPON_ROWS.iter().map(|r| r.0));
+            .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0));
         // P6-10b part 12: the maximum, which the enemy's hit reads while
         // Fortified (`poe1::enemy_hit`, reading the check itself); P6-11bu:
         // life regeneration per stack, which `poe1::regen` reads with the
@@ -1117,7 +1118,8 @@ mod tests {
             .map(|r| r.0)
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
-            .chain(WEAPON_ROWS.iter().map(|r| r.0));
+            .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0));
         for id in ids {
             assert!(!names(id), "{id}: revisit NAMED_ONLY");
         }

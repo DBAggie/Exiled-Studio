@@ -1569,6 +1569,7 @@ mod tests {
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
             .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0))
             .chain(NO_EFFECT.iter().map(|r| r.0));
         for id in ids {
             assert!(!names(id), "{id}: revisit poe1::buffs");

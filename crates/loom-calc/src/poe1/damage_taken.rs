@@ -1613,7 +1613,8 @@ mod tests {
             .map(|r| r.0)
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
-            .chain(WEAPON_ROWS.iter().map(|r| r.0));
+            .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0));
         // The rows this module reads (P3-8n): consecrated ground's damage
         // taken, applied with the enemy on it (`enemy_states`).
         // P6-2b: "#% chance to Freeze, Shock and Ignite" sets only the
@@ -1628,6 +1629,10 @@ mod tests {
             // damage taken from traps and mines that a trap's or a mine's
             // hit reads (`hit`, as another group's Bear Trap in `poe1::gems`).
             "bear_trap_damage_taken_+%_from_traps_and_mines",
+            // Full coverage F4: attack speed if you have taken a savage hit
+            // recently, the config's check (`BeenSavageHitRecently`); "taken"
+            // names the hit you took, not the enemy's damage taken.
+            "gain_attack_speed_+%_for_4_seconds_if_taken_savage_hit",
             // P6-11as: damage you take recouped as mana (`poe1::enemy_hit`).
             "damage_taken_goes_to_mana_%",
             // P6-10a: and as life, the same way.
@@ -1745,7 +1750,8 @@ mod tests {
             .map(|r| r.0)
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
-            .chain(WEAPON_ROWS.iter().map(|r| r.0));
+            .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0));
         for id in ids {
             // P6-11gq: Blind's effect, which this module reads.
             // Close-out M5: "Nearby Enemies are Intimidated", read here.

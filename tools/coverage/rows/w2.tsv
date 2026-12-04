@@ -1,0 +1,60 @@
+stat	batch	status	quantity	op	divisor	all	any	state	pob	note
+attack_and_cast_speed_+%_during_onslaught	1	skip	Speed	Increased	1			Onslaught	Speed INC flags=0 kw=0 tags=[{"type":"Condition","var":"Onslaught"}]	reads Condition:Onslaught, which the engine does not settle (poe1::buffs applies Onslaught's effects): F5
+attack_and_cast_speed_+%_if_corpse_consumed_recently	1	ok	Speed	Increased	1			ConsumedCorpseRecently	Speed INC flags=0 kw=0 tags=[{"type":"Condition","var":"ConsumedCorpseRecently"}]	line: 20% increased Attack and Cast Speed if you've Consumed a Corpse Recently
+attack_and_cast_speed_+%_if_havent_been_hit_recently	1	ok	Speed	Increased	1			!BeenHitRecently	Speed INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"BeenHitRecently"}]	line: 12% increased Attack and Cast Speed if you haven't been Hit Recently
+attack_and_cast_speed_+%_while_you_have_depleted_physical_aegis	1	ok	Speed	Increased	1			PhysicalAegisDepleted	Speed INC flags=0 kw=0 tags=[{"type":"Condition","var":"PhysicalAegisDepleted"}]	line: 15% increased Attack and Cast Speed while Physical Aegis is depleted
+attack_cast_and_movement_speed_+%_during_onslaught	1	skip	Speed	Increased	1			Onslaught	Speed INC flags=0 kw=0 tags=[{"type":"Condition","var":"Onslaught"}]	reads Condition:Onslaught, which the engine does not settle (poe1::buffs applies Onslaught's effects): F5
+attack_cast_and_movement_speed_+%_during_onslaught	1	skip	Poe1:MovementSpeed	Increased	1			Onslaught	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"Onslaught"}]	reads Condition:Onslaught, which the engine does not settle (poe1::buffs applies Onslaught's effects): F5
+attack_speed_+%_during_flask_effect	1	ok	Speed	Increased	1	ATTACK		UsingFlask	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 10% increased Attack Speed during any Flask Effect
+attack_speed_+%_if_cast_a_mark_spell_recently	1	ok	Speed	Increased	1	ATTACK		CastMarkRecently	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"CastMarkRecently"}]	line: 10% increased Attack Speed if you've cast a Mark Spell Recently
+attack_speed_+%_if_enemy_killed_recently	1	ok	Speed	Increased	1	ATTACK		KilledRecently	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"KilledRecently"}]	line: 16% increased Attack Speed if you've Killed Recently
+attack_speed_+%_if_have_been_hit_recently	1	ok	Speed	Increased	1	ATTACK		BeenHitRecently	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"BeenHitRecently"}]	line: 12% increased Attack Speed if you've been Hit Recently
+attack_speed_+%_if_havent_cast_dash_recently	1	ok	Speed	Increased	1	ATTACK		!CastDashRecently	Speed INC flags=1 kw=0 tags=[{"neg":true,"type":"Condition","var":"CastDashRecently"}]	line: 30% increased Attack Speed if you haven't Cast Dash recently
+attack_speed_+%_if_not_gained_frenzy_charge_recently	1	ok	Speed	Increased	1	ATTACK		!GainedFrenzyChargeRecently	Speed INC flags=1 kw=0 tags=[{"neg":true,"type":"Condition","var":"GainedFrenzyChargeRecently"}]	line: 25% increased Attack Speed if you haven't gained a Frenzy Charge Recently
+attack_speed_+%_if_used_attack_movement_skill_recently	1	ok	Speed	Increased	1	ATTACK		UsedMovementSkillRecently	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"UsedMovementSkillRecently"}]	line: 24% increased Attack Speed if you've used an Attack Movement Skill Recently
+attack_speed_+%_when_on_low_life	1	ok	Speed	Increased	1	ATTACK		LowLife	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: 16% increased Attack Speed when on Low Life
+attack_speed_+%_while_ignited	1	ok	Speed	Increased	1	ATTACK		Ignited	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"Ignited"}]	line: 20% increased Attack Speed while Ignited
+attack_speed_+%_while_in_sand_stance	1	ok	Speed	Increased	1	ATTACK		SandStance	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"SandStance"}]	line: 6% increased Attack Speed while in Sand Stance
+attack_speed_+%_while_not_on_low_mana	1	ok	Speed	Increased	1	ATTACK		!LowMana	Speed INC flags=1 kw=0 tags=[{"neg":true,"type":"Condition","var":"LowMana"}]	line: 20% increased Attack Speed while not on Low Mana
+attack_speed_+%_while_phasing	1	ok	Speed	Increased	1	ATTACK		Phasing	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"Phasing"}]	line: 30% reduced Attack Speed while Phasing
+attack_speed_+%_with_movement_skills	1	skip								KeywordFlag bits 0x8
+attack_speed_while_fortified_+%	1	skip	Speed	Increased	1	ATTACK		Fortified	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"Fortified"}]	reads Condition:Fortified, a named-only input (config::NAMED_ONLY): with fortification, F5
+cast_speed_+%_during_flask_effect	1	ok	Speed	Increased	1	CAST		UsingFlask	Speed INC flags=16 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 12% increased Cast Speed during any Flask Effect
+cast_speed_+%_if_enemy_killed_recently	1	ok	Speed	Increased	1	CAST		KilledRecently	Speed INC flags=16 kw=0 tags=[{"type":"Condition","var":"KilledRecently"}]	line: 16% increased Cast Speed if you've Killed Recently
+cast_speed_+%_if_player_minion_has_been_killed_recently	1	ok	Speed	Increased	1	CAST		MinionsDiedRecently	Speed INC flags=16 kw=0 tags=[{"type":"Condition","var":"MinionsDiedRecently"}]	line: 10% increased Cast Speed if a Minion has been Killed Recently
+cast_speed_+%_per_power_charge	1	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+cast_speed_+%_when_on_low_life	1	ok	Speed	Increased	1	CAST		LowLife	Speed INC flags=16 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: 20% increased Cast Speed when on Low Life
+cast_speed_+%_while_holding_shield	1	skip								tag {"type": "Condition", "varList": ["UsingShield"]}
+cast_speed_+%_while_holding_staff	1	ok	Speed	Increased	1	CAST		UsingStaff	Speed INC flags=16 kw=0 tags=[{"type":"Condition","var":"UsingStaff"}]	line: 2% increased Cast Speed while wielding a Staff
+cast_speed_+%_while_ignited	1	ok	Speed	Increased	1	CAST		Ignited	Speed INC flags=16 kw=0 tags=[{"type":"Condition","var":"Ignited"}]	line: 20% increased Cast Speed while Ignited
+cast_speed_for_minion_skills_+%	1	skip								tag {"skillType": 6, "type": "SkillType"}
+cast_speed_while_dual_wielding_+%	1	ok	Speed	Increased	1	CAST		DualWielding	Speed INC flags=16 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: 10% increased Cast Speed while Dual Wielding
+claw_attack_speed_+%	1	ok	Speed	Increased	1	ATTACK|HIT|CLAW			Speed INC flags=262149 kw=0 tags={}	line: 10% increased Attack Speed with Claws
+dagger_attack_speed_+%	1	ok	Speed	Increased	1	ATTACK|HIT|DAGGER			Speed INC flags=524293 kw=0 tags={}	line: 12% increased Attack Speed with Daggers
+enchantment_boots_movement_speed_+%_when_not_hit_for_4_seconds	1	ok	Poe1:MovementSpeed	Increased	1			!BeenHitRecently	MovementSpeed INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"BeenHitRecently"}]	line: 12% increased Movement Speed if you haven't been Hit Recently
+gain_attack_speed_+%_for_4_seconds_if_taken_savage_hit	1	ok	Speed	Increased	1	ATTACK		BeenSavageHitRecently	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"BeenSavageHitRecently"}]	line: 40% increased Attack Speed if you've taken a Savage Hit Recently
+link_skill_cast_speed_+%	1	skip								tag {"skillType": 107, "type": "SkillType"}
+local_ring_attack_speed_+%_final	1	ok	Speed	More	1	ATTACK			Speed MORE flags=1 kw=0 tags={}	line: 20% less Attack Speed
+movement_speed_+%_if_cast_a_mark_spell_recently	1	ok	Poe1:MovementSpeed	Increased	1			CastMarkRecently	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"CastMarkRecently"}]	line: 10% increased Movement Speed if you've cast a Mark Spell Recently
+movement_speed_+%_if_enemy_killed_recently	1	ok	Poe1:MovementSpeed	Increased	1			KilledRecently	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"KilledRecently"}]	line: 15% increased Movement Speed if you've Killed Recently
+movement_speed_+%_if_have_cast_dash_recently	1	ok	Poe1:MovementSpeed	Increased	1			CastDashRecently	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"CastDashRecently"}]	line: 30% increased Movement Speed if you've Cast Dash recently
+movement_speed_+%_if_have_used_a_vaal_skill_recently	1	ok	Poe1:MovementSpeed	Increased	1			UsedVaalSkillRecently	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"UsedVaalSkillRecently"}]	line: 10% increased Movement Speed if you have used a Vaal Skill Recently
+movement_speed_+%_if_used_a_warcry_recently	1	ok	Poe1:MovementSpeed	Increased	1			UsedWarcryRecently	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"UsedWarcryRecently"}]	line: 15% increased Movement Speed if you've Warcried Recently
+movement_speed_+%_on_throwing_trap	1	ok	Poe1:MovementSpeed	Increased	1			TrapOrMineThrownRecently	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"TrapOrMineThrownRecently"}]	line: 15% increased Movement Speed for 9 seconds on Throwing a Trap
+movement_speed_+%_per_5_rage	1	skip								tag {"div": 5, "type": "Multiplier", "var": "Rage"}
+movement_speed_+%_per_poison_up_to_50%	1	skip								tag {"limit": 50, "limitTotal": true, "type": "Multiplier", "var": "PoisonStack"}
+movement_speed_+%_per_power_charge	1	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+movement_speed_+%_while_dual_wielding	1	ok	Poe1:MovementSpeed	Increased	1			DualWielding	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: 3% increased Movement Speed while Dual Wielding
+movement_speed_bonus_when_throwing_trap_ms	1	skip	Poe1:MovementSpeed	Increased	1			TrapOrMineThrownRecently	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"TrapOrMineThrownRecently"}]	the buff's duration on the line "15% increased Movement Speed for 9 seconds on Throwing a Trap": movement_speed_+%_on_throwing_trap carries the speed
+movement_speed_is_%_of_base	1	skip	Poe1:MovementSpeed	Override	1				MovementSpeed OVERRIDE flags=0 kw=0 tags={}	OVERRIDE of the movement speed: the engine's movement speed has no override yet
+movement_velocity_+%_on_full_energy_shield	1	ok	Poe1:MovementSpeed	Increased	1			FullEnergyShield	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"FullEnergyShield"}]	line: 20% increased Movement Speed while on Full Energy Shield
+movement_velocity_+%_when_on_full_life	1	ok	Poe1:MovementSpeed	Increased	1			FullLife	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"FullLife"}]	line: 10% increased Movement Speed when on Full Life
+movement_velocity_+%_while_phasing	1	ok	Poe1:MovementSpeed	Increased	1			Phasing	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"Phasing"}]	line: 10% increased Movement Speed while Phasing
+movement_velocity_while_not_hit_+%	1	ok	Poe1:MovementSpeed	Increased	1			!BeenHitRecently	MovementSpeed INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"BeenHitRecently"}]	line: 12% increased Movement Speed if you haven't been Hit Recently
+one_handed_attack_speed_+%	1	ok	Speed	Increased	1	ATTACK|HIT|WEAPON_1H			Speed INC flags=268435461 kw=0 tags={}	line: 8% increased Attack Speed with One Handed Weapons
+one_handed_melee_attack_speed_+%	1	ok	Speed	Increased	1	ATTACK|HIT|WEAPON_MELEE|WEAPON_1H			Speed INC flags=335544325 kw=0 tags={}	line: 5% increased Attack Speed with One Handed Melee Weapons
+pact_cast_speed_+%	1	skip								tag {"skillType": 135, "type": "SkillType"}
+retaliation_skill_speed_+%	1	skip								tag {"skillType": 121, "type": "SkillType"}
+staff_attack_speed_+%	1	ok	Speed	Increased	1	ATTACK|HIT|STAFF			Speed INC flags=2097157 kw=0 tags={}	line: 2% increased Attack Speed with Staves
+totem_movement_speed_+%	1	skip	Poe1:MovementSpeed	Increased	1	KEYWORD_TOTEM			MovementSpeed INC flags=0 kw=16384 tags={}	a totem's movement speed, not the character's: no slice field
+unique_body_armour_unarmed_melee_attack_speed_+%_final	1	ok	Speed	More	1	ATTACK|MELEE|UNARMED			Speed MORE flags=16777473 kw=0 tags={}	line: 7% more Attack Speed with Unarmed Melee Attacks
