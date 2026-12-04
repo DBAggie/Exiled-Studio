@@ -1,9 +1,18 @@
 stat	batch	status	quantity	op	divisor	all	any	state	pob	note
 %_chance_to_deal_150%_area_damage_+%_final	2	ok	Damage	More	2	HIT|AREA			Damage MORE flags=516 kw=0 tags={}	line: Hits have 10% chance to deal 50% more Area Damage (the chance of 50% more, PoB's expected value 5 for 10)
+accuracy_rating_+%_if_enemy_not_killed_recently	5	ok	Accuracy	Increased	1			!KilledRecently	Accuracy INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"KilledRecently"}]	line: 30% increased Accuracy Rating if you haven't Killed Recently
+accuracy_rating_+%_if_have_crit_in_past_8_seconds	5	ok	Accuracy	Increased	1			CritInPast8Sec	Accuracy INC flags=0 kw=0 tags=[{"type":"Condition","var":"CritInPast8Sec"}]	line: 13% increased Accuracy Rating if you've dealt a Critical Strike in the past 8 seconds
+accuracy_rating_+%_when_on_low_life	5	ok	Accuracy	Increased	1			LowLife	Accuracy INC flags=0 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: 100% increased Accuracy Rating when on Low Life
+accuracy_rating_while_dual_wielding_+%	5	ok	Accuracy	Increased	1			DualWielding	Accuracy INC flags=0 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: 12% increased Accuracy Rating while Dual Wielding
 additional_critical_strike_chance_per_power_charge_permyriad	2	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
 additional_critical_strike_chance_permyriad_while_affected_by_cat_aspect	2	skip								tag {"type": "Condition", "varList": ["AffectedByCat'sStealth", "AffectedByCat'sAgility"]}
+additional_spell_block_%_per_power_charge	5	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+ailment_bearer_always_freeze_shock_ignite	5	skip								no quantity for EnemyFreezeChance
 ailment_bearer_elemental_damage_+%_final	2	ok	Damage	More	1		FIRE|COLD|LIGHTNING	Unbound	ElementalDamage MORE flags=0 kw=0 tags=[{"type":"Condition","var":"Unbound"}]	line: 100% more Elemental Damage while Unbound
+all_damage_can_poison_while_affected_by_glorious_madness	5	skip								no quantity for FireCanPoison
+all_damage_resistance_+%	5	skip								no quantity for ElementalResist
 always_crit_on_next_non_channelling_attack_within_X_ms_after_being_crit	2	skip								tag {"neg": true, "skillType": 48, "type": "SkillType"}
+always_ignite_while_burning	5	skip	Poe1:AilmentChance(Ailment::Ignite)	Base	1			Burning	EnemyIgniteChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Burning"}]	a stat whose value is a flag: PoB's 100% chance is a constant, which a row scaled by the stat's value cannot give (F5)
 armour_+%_if_enemy_not_killed_recently	4	ok	Armour	Increased	1			!KilledRecently	Armour INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"KilledRecently"}]	line: 30% increased Armour if you haven't Killed Recently
 armour_+%_if_have_been_hit_recently	4	ok	Armour	Increased	1			BeenHitRecently	Armour INC flags=0 kw=0 tags=[{"type":"Condition","var":"BeenHitRecently"}]	line: 30% increased Armour if you have been Hit Recently
 armour_+%_while_stationary	4	ok	Armour	Increased	1			Stationary	Armour INC flags=0 kw=0 tags=[{"type":"Condition","var":"Stationary"}]	line: 50% increased Armour while stationary
@@ -16,11 +25,13 @@ attack_and_cast_speed_+%_during_onslaught	1	skip	Speed	Increased	1			Onslaught	S
 attack_and_cast_speed_+%_if_corpse_consumed_recently	1	ok	Speed	Increased	1			ConsumedCorpseRecently	Speed INC flags=0 kw=0 tags=[{"type":"Condition","var":"ConsumedCorpseRecently"}]	line: 20% increased Attack and Cast Speed if you've Consumed a Corpse Recently
 attack_and_cast_speed_+%_if_havent_been_hit_recently	1	ok	Speed	Increased	1			!BeenHitRecently	Speed INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"BeenHitRecently"}]	line: 12% increased Attack and Cast Speed if you haven't been Hit Recently
 attack_and_cast_speed_+%_while_you_have_depleted_physical_aegis	1	ok	Speed	Increased	1			PhysicalAegisDepleted	Speed INC flags=0 kw=0 tags=[{"type":"Condition","var":"PhysicalAegisDepleted"}]	line: 15% increased Attack and Cast Speed while Physical Aegis is depleted
+attack_block_%_if_blocked_a_spell_recently	5	ok	BlockChance	Base	1			BlockedSpellRecently	BlockChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BlockedSpellRecently"}]	line: +100% Chance to Block Attack Damage if you have Blocked Spell Damage Recently
 attack_cast_and_movement_speed_+%_during_onslaught	1	skip	Speed	Increased	1			Onslaught	Speed INC flags=0 kw=0 tags=[{"type":"Condition","var":"Onslaught"}]	reads Condition:Onslaught, which the engine does not settle (poe1::buffs applies Onslaught's effects): F5
 attack_cast_and_movement_speed_+%_during_onslaught	1	skip	Poe1:MovementSpeed	Increased	1			Onslaught	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"Onslaught"}]	reads Condition:Onslaught, which the engine does not settle (poe1::buffs applies Onslaught's effects): F5
 attack_damage_+%_if_hit_recently	2	ok	Damage	Increased	1	ATTACK		BeenHitRecently	Damage INC flags=1 kw=0 tags=[{"type":"Condition","var":"BeenHitRecently"}]	line: 40% increased Attack Damage if you've been Hit Recently
 attack_damage_+%_while_in_blood_stance	2	ok	Damage	Increased	1	ATTACK		BloodStance	Damage INC flags=1 kw=0 tags=[{"type":"Condition","var":"BloodStance"}]	line: 20% increased Attack Damage while in Blood Stance
 attack_damage_+%_while_you_have_fortify	2	skip	Damage	Increased	1	KEYWORD_ATTACK		Fortified	Damage INC flags=0 kw=65536 tags=[{"type":"Condition","var":"Fortified"}]	reads Condition:Fortified, a named-only input (config::NAMED_ONLY): with fortification, F5
+attack_ignite_chance_%	5	ok	Poe1:AilmentChance(Ailment::Ignite)	Base	1	ATTACK			EnemyIgniteChance BASE flags=1 kw=0 tags={}	line: Attacks have 10% chance to Ignite
 attack_maximum_added_cold_damage_while_unarmed	3	ok	Added:Cold:Max	Base	1	HIT|UNARMED			ColdMax BASE flags=16777220 kw=0 tags={}	line: 205 to 310 Added Cold Damage with Unarmed Attacks
 attack_maximum_added_melee_lightning_damage_while_unarmed	3	ok	Added:Lightning:Max	Base	1	HIT|MELEE|UNARMED			LightningMax BASE flags=16777476 kw=0 tags={}	line: Adds 225 to 600 Lightning Damage to Unarmed Melee Hits
 attack_maximum_added_physical_damage_per_level	3	skip								tag {"type": "Multiplier", "var": "Level"}
@@ -42,6 +53,8 @@ attack_speed_+%_while_not_on_low_mana	1	ok	Speed	Increased	1	ATTACK		!LowMana	Sp
 attack_speed_+%_while_phasing	1	ok	Speed	Increased	1	ATTACK		Phasing	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"Phasing"}]	line: 30% reduced Attack Speed while Phasing
 attack_speed_+%_with_movement_skills	1	skip								KeywordFlag bits 0x8
 attack_speed_while_fortified_+%	1	skip	Speed	Increased	1	ATTACK		Fortified	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"Fortified"}]	reads Condition:Fortified, a named-only input (config::NAMED_ONLY): with fortification, F5
+axe_accuracy_rating	5	ok	Accuracy	Base	1	HIT|AXE			Accuracy BASE flags=65540 kw=0 tags={}	line: +200 to Accuracy Rating with Axes
+axe_accuracy_rating_+%	5	ok	Accuracy	Increased	1	HIT|AXE			Accuracy INC flags=65540 kw=0 tags={}	line: 10% increased Accuracy Rating with Axes
 axe_critical_strike_chance_+%	2	ok	CritChance	Increased	1	HIT|AXE			CritChance INC flags=65540 kw=0 tags={}	line: 16% increased Critical Strike Chance with Axes
 axe_critical_strike_multiplier_+	2	ok	CritMultiplier	Base	1	HIT|AXE			CritMultiplier BASE flags=65540 kw=0 tags={}	line: +10% to Critical Strike Multiplier with Axes
 axe_damage_+%	2	ok	Damage	Increased	1	HIT|AXE			Damage INC flags=65540 kw=0 tags={}	line: 16% increased Damage with Axes
@@ -49,6 +62,11 @@ axe_hit_and_ailment_damage_+%	2	ok	Damage	Increased	1	AXE	HIT|AILMENT		Damage IN
 axe_mastery_hit_and_ailment_damage_+%_final_vs_enemies_on_low_life	2	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "LowLife"}
 base_melee_critical_strike_chance_while_unarmed_%	2	ok	CritChance	Base	100	ATTACK|HIT|MELEE|UNARMED			CritChance BASE flags=16777477 kw=0 tags={}	line: +10% to Unarmed Melee Attack Critical Strike Chance (divide_by_one_hundred)
 base_physical_damage_reduction_and_evasion_rating	4	skip								no quantity for ArmourAndEvasion
+base_spell_suppression_chance_150%_of_value	5	skip	Poe1:SpellSuppressionChance	Base	1				SpellSuppressionChance BASE flags=0 kw=0 tags={}	the description shows the value times 1.5 (times_one_point_five), which a row's divisor gives only inexactly (F5)
+block_%_if_blocked_an_attack_recently	5	ok	BlockChance	Base	1			BlockedAttackRecently	BlockChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BlockedAttackRecently"}]	line: +6% Chance to Block Attack Damage if you have Blocked Attack Damage Recently
+block_chance_%_while_holding_shield	5	skip								tag {"type": "Condition", "varList": ["UsingShield"]}
+block_spells_chance_%_while_holding_shield	5	skip								tag {"type": "Condition", "varList": ["UsingShield"]}
+block_while_dual_wielding_%	5	ok	BlockChance	Base	1			DualWielding	BlockChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: +10% Chance to Block Attack Damage while Dual Wielding
 burning_damage_+%_if_ignited_an_enemy_recently	2	ok	Damage	Increased	1	FIRE|FIRE_DOT		IgnitedEnemyRecently	FireDamage INC flags=0 kw=134217728 tags=[{"type":"Condition","var":"IgnitedEnemyRecently"}]	line: 100% increased Burning Damage if you've Ignited an Enemy Recently
 burning_damage_+%_per_non_shocked_enemy_shocked_recently_up_to_120%	2	skip								tag {"limit": 120, "limitTotal": true, "type": "Multiplier", "var": "ShockedNonShockedEnemyRecently"}
 cast_speed_+%_during_flask_effect	1	ok	Speed	Increased	1	CAST		UsingFlask	Speed INC flags=16 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 12% increased Cast Speed during any Flask Effect
@@ -61,8 +79,21 @@ cast_speed_+%_while_holding_staff	1	ok	Speed	Increased	1	CAST		UsingStaff	Speed 
 cast_speed_+%_while_ignited	1	ok	Speed	Increased	1	CAST		Ignited	Speed INC flags=16 kw=0 tags=[{"type":"Condition","var":"Ignited"}]	line: 20% increased Cast Speed while Ignited
 cast_speed_for_minion_skills_+%	1	skip								tag {"skillType": 6, "type": "SkillType"}
 cast_speed_while_dual_wielding_+%	1	ok	Speed	Increased	1	CAST		DualWielding	Speed INC flags=16 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: 10% increased Cast Speed while Dual Wielding
+chance_to_block_attack_damage_if_not_blocked_recently_%	5	ok	BlockChance	Base	1			!BlockedRecently	BlockChance BASE flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"BlockedRecently"}]	line: +15% Chance to Block Attack Damage if you have not Blocked Recently
+chance_to_block_attack_damage_if_stunned_an_enemy_recently_+%	5	ok	BlockChance	Base	1			StunnedEnemyRecently	BlockChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"StunnedEnemyRecently"}]	line: +8% Chance to Block Attack Damage if you've Stunned an Enemy Recently
+chance_to_block_attack_damage_if_used_retaliation_recently_%	5	ok	BlockChance	Base	1			UsedRetaliationRecently	BlockChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"UsedRetaliationRecently"}]	line: 10% chance to Block Attack Damage if you've used a Retaliation Skill Recently
+chance_to_block_spells_%_if_used_retaliation_recently	5	ok	Poe1:SpellBlockChance	Base	1			UsedRetaliationRecently	SpellBlockChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"UsedRetaliationRecently"}]	line: 10% chance to Block Spell Damage if you've used a Retaliation Skill Recently
+chance_to_ignite_%_while_using_flask	5	ok	Poe1:AilmentChance(Ailment::Ignite)	Base	1			UsingFlask	EnemyIgniteChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 10% chance to Ignite during any Flask Effect
+chance_to_poison_on_hit_%_per_power_charge	5	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+chance_to_poison_on_melee_hit_%	5	ok	Poe1:AilmentChance(Ailment::Poison)	Base	1	MELEE			PoisonChance BASE flags=256 kw=0 tags={}	line: Melee Attacks have 40% chance to Poison on Hit
 channelled_skill_damage_+%	2	skip								tag {"skillType": 48, "type": "SkillType"}
 chaos_damage_+%_per_level	2	skip								tag {"type": "Multiplier", "var": "Level"}
+chaos_damage_resistance_%_per_poison_stack	5	skip								tag {"type": "Multiplier", "var": "PoisonStack"}
+chaos_damage_resistance_%_when_on_low_life	5	ok	Resistance(DamageType::Chaos)	Base	1			LowLife	ChaosResist BASE flags=0 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: +25% to Chaos Resistance when on Low Life
+chaos_damage_resistance_%_when_stationary	5	ok	Resistance(DamageType::Chaos)	Base	1			Stationary	ChaosResist BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Stationary"}]	line: +30% to Chaos Resistance while stationary
+chaos_resistance_+_while_using_flask	5	ok	Resistance(DamageType::Chaos)	Base	1			UsingFlask	ChaosResist BASE flags=0 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: +50% to Chaos Resistance during any Flask Effect
+chaos_skill_chance_to_ignite_%	5	ok	Poe1:AilmentChance(Ailment::Ignite)	Base	1	SKILL_CHAOS			EnemyIgniteChance BASE flags=0 kw=256 tags={}	line: Chaos Skills have 20% chance to Ignite
+claw_accuracy_rating_+%	5	ok	Accuracy	Increased	1	HIT|CLAW			Accuracy INC flags=262148 kw=0 tags={}	line: 12% increased Accuracy Rating with Claws
 claw_ailment_damage_+%	2	ok	Damage	Increased	1	AILMENT|CLAW			Damage INC flags=264192 kw=0 tags={}	line: Claw Attacks deal 15% increased Damage with Ailments
 claw_attack_speed_+%	1	ok	Speed	Increased	1	ATTACK|HIT|CLAW			Speed INC flags=262149 kw=0 tags={}	line: 10% increased Attack Speed with Claws
 claw_critical_strike_chance_+%	2	ok	CritChance	Increased	1	HIT|CLAW			CritChance INC flags=262148 kw=0 tags={}	line: 16% increased Critical Strike Chance with Claws
@@ -71,6 +102,9 @@ claw_damage_+%	2	ok	Damage	Increased	1	HIT|CLAW			Damage INC flags=262148 kw=0 t
 claw_damage_+%_while_on_low_life	2	ok	Damage	Increased	1	HIT|CLAW		LowLife	Damage INC flags=262148 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: 200% increased Damage with Claws while on Low Life
 claw_damage_against_enemies_on_low_life_+%	2	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "LowLife"}
 claw_hit_and_ailment_damage_+%	2	ok	Damage	Increased	1	CLAW	HIT|AILMENT		Damage INC flags=262144 kw=786432 tags={}	line: Claw Attacks deal 12% increased Damage with Hits and Ailments
+cold_damage_resistance_+%	5	ok	Resistance(DamageType::Cold)	Increased	1				ColdResist INC flags=0 kw=0 tags={}	line: 55% reduced Cold Resistance
+cold_damage_resistance_is_%	5	skip	Resistance(DamageType::Cold)	Override	1				ColdResist OVERRIDE flags=0 kw=0 tags={}	an OVERRIDE of the resistance, which phases::resistance_parts does not read yet
+cold_skills_chance_to_poison_on_hit_%	5	ok	Poe1:AilmentChance(Ailment::Poison)	Base	1	SKILL_COLD			PoisonChance BASE flags=0 kw=64 tags={}	line: Cold Skills have 20% chance to Poison on Hit
 critical_strike_chance_+%_during_any_flask_effect	2	ok	CritChance	Increased	1			UsingFlask	CritChance INC flags=0 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 40% increased Critical Strike Chance during any Flask Effect
 critical_strike_chance_+%_final_while_unhinged	2	ok	CritChance	More	1			Insane	CritChance MORE flags=0 kw=0 tags=[{"type":"Condition","var":"Insane"}]	line: 60% more Critical Strike Chance while Insane
 critical_strike_chance_+%_for_spells_if_you_have_killed_recently	2	ok	CritChance	Increased	1	SPELL		KilledRecently	CritChance INC flags=2 kw=0 tags=[{"type":"Condition","var":"KilledRecently"}]	line: 250% increased Critical Strike Chance for Spells if you've Killed Recently
@@ -92,6 +126,7 @@ critical_strike_multiplier_is_300	2	skip	CritMultiplier	Override	1				CritMultip
 critical_strike_multiplier_vs_enemies_on_full_life_+	2	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "FullLife"}
 critical_strike_multiplier_while_dual_wielding_+	2	ok	CritMultiplier	Base	1	ATTACK		DualWielding	CritMultiplier BASE flags=1 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: +10% to Attack Critical Strike Multiplier while Dual Wielding
 critical_strike_multiplier_with_dagger_+	2	ok	CritMultiplier	Base	1	HIT|DAGGER			CritMultiplier BASE flags=524292 kw=0 tags={}	line: +10% to Critical Strike Multiplier with Daggers
+dagger_accuracy_rating_+%	5	ok	Accuracy	Increased	1	HIT|DAGGER			Accuracy INC flags=524292 kw=0 tags={}	line: 18% increased Accuracy Rating with Daggers
 dagger_ailment_damage_+%	2	ok	Damage	Increased	1	AILMENT|DAGGER			Damage INC flags=526336 kw=0 tags={}	line: Dagger Attacks deal 16% increased Damage with Ailments
 dagger_attack_speed_+%	1	ok	Speed	Increased	1	ATTACK|HIT|DAGGER			Speed INC flags=524293 kw=0 tags={}	line: 12% increased Attack Speed with Daggers
 dagger_critical_strike_chance_+%	2	ok	CritChance	Increased	1	HIT|DAGGER			CritChance INC flags=524292 kw=0 tags={}	line: 16% increased Critical Strike Chance with Daggers
@@ -117,6 +152,7 @@ damage_over_time_+%_with_spells	2	ok	Damage	Increased	1	DOT|KEYWORD_SPELL			Dama
 damage_vs_enemies_on_low_life_+%	2	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "LowLife"}
 damage_while_dual_wielding_+%	2	ok	Damage	Increased	1	ATTACK		DualWielding	Damage INC flags=1 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: 14% increased Attack Damage while Dual Wielding
 defences_are_zero	4	skip								no quantity for Ward
+dexterity_accuracy_bonus_grants_accuracy_rating_+3_per_dexterity_instead	5	skip	Accuracy	Base	1				Accuracy BASE flags=0 kw=0 tags={}	Dexterity's accuracy bonus per point changed, a behaviour; the sample line is another stat's (F5)
 elemental_critical_strike_chance_+%	2	ok	CritChance	Increased	1		SKILL_FIRE|SKILL_COLD|SKILL_LIGHTNING		CritChance INC flags=0 kw=224 tags={}	line: 14% increased Critical Strike Chance with Elemental Skills
 elemental_damage_+%_if_have_crit_recently	2	ok	Damage	Increased	1		FIRE|COLD|LIGHTNING	CritRecently	ElementalDamage INC flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: 150% increased Elemental Damage if you've dealt a Critical Strike Recently
 elemental_damage_+%_if_used_a_warcry_recently	2	ok	Damage	Increased	1		FIRE|COLD|LIGHTNING	UsedWarcryRecently	ElementalDamage INC flags=0 kw=0 tags=[{"type":"Condition","var":"UsedWarcryRecently"}]	line: 150% increased Elemental Damage if you've Warcried Recently
@@ -138,7 +174,12 @@ evasion_rating_+%_while_tincture_active	4	ok	Evasion	Increased	1			UsingTincture
 evasion_rating_+_when_on_full_life	4	ok	Evasion	Base	1			FullLife	Evasion BASE flags=0 kw=0 tags=[{"type":"Condition","var":"FullLife"}]	line: +1000 to Evasion Rating while on Full Life
 evasion_rating_+_when_on_low_life	4	ok	Evasion	Base	1			LowLife	Evasion BASE flags=0 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: +100 to Evasion Rating while on Low Life
 evasion_rating_plus_in_sand_stance	4	ok	Evasion	Base	1			SandStance	Evasion BASE flags=0 kw=0 tags=[{"type":"Condition","var":"SandStance"}]	line: +1000 to Evasion Rating while in Sand Stance
+fire_damage_resistance_%_when_on_low_life	5	ok	Resistance(DamageType::Fire)	Base	1			LowLife	FireResist BASE flags=0 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: +25% to Fire Resistance while on Low Life
+fire_damage_resistance_+%	5	ok	Resistance(DamageType::Fire)	Increased	1				FireResist INC flags=0 kw=0 tags={}	line: 55% reduced Fire Resistance
+fire_damage_resistance_is_%	5	skip	Resistance(DamageType::Fire)	Override	1				FireResist OVERRIDE flags=0 kw=0 tags={}	an OVERRIDE of the resistance, which phases::resistance_parts does not read yet
+fire_skills_chance_to_poison_on_hit_%	5	ok	Poe1:AilmentChance(Ailment::Poison)	Base	1	SKILL_FIRE			PoisonChance BASE flags=0 kw=32 tags={}	line: Fire Skills have 20% chance to Poison on Hit
 gain_attack_speed_+%_for_4_seconds_if_taken_savage_hit	1	ok	Speed	Increased	1	ATTACK		BeenSavageHitRecently	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"BeenSavageHitRecently"}]	line: 40% increased Attack Speed if you've taken a Savage Hit Recently
+gain_chilling_shocking_igniting_conflux_while_affected_by_glorious_madness	5	skip								no quantity for PhysicalCanChill
 gain_divinity_ms_when_reaching_maximum_divine_charges	2	skip								no quantity for ElementalDamageTaken
 ghost_cutlass_melee_damage_+%_final_while_burning	2	ok	Damage	More	1	MELEE		Burning	Damage MORE flags=256 kw=0 tags=[{"type":"Condition","var":"Burning"}]	line: 30% more Melee Damage while Burning
 global_critical_strike_multiplier_while_dual_wielding_+	2	ok	CritMultiplier	Base	1			DualWielding	CritMultiplier BASE flags=0 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: +18% to Critical Strike Multiplier while Dual Wielding
@@ -151,24 +192,51 @@ global_minimum_added_fire_damage	3	skip	Added:Fire:Min	Base	1				FireMin BASE fl
 global_minimum_added_fire_damage_vs_ignited_enemies	3	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Ignited"}
 global_minimum_added_lightning_damage_vs_ignited_enemies	3	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Ignited"}
 global_minimum_added_physical_damage	3	skip	Added:Physical:Min	Base	1				PhysicalMin BASE flags=0 kw=0 tags={}	a gem's stat PoB's SkillStatMap gives no row (mapping test "PoB has no row for these"): the item line's reading needs its source told apart (F5)
+guardian_gain_life_regeneration_per_minute_%_for_1_second_every_10_seconds	5	skip	Poe1:RegenPercent(Pool::Life)	Base	60			LifeRegenBurstFull	LifeRegenPercent BASE flags=0 kw=0 tags=[{"type":"Condition","var":"LifeRegenBurstFull"}]	the Guardian's burst: PoB's two states (LifeRegenBurstFull, LifeRegenBurstAvg) with their own values, a behaviour (F5)
+guardian_gain_life_regeneration_per_minute_%_for_1_second_every_10_seconds	5	skip	Poe1:RegenPercent(Pool::Life)	Base	60			LifeRegenBurstAvg	LifeRegenPercent BASE flags=0 kw=0 tags=[{"type":"Condition","var":"LifeRegenBurstAvg"}]	the Guardian's burst: PoB's two states (LifeRegenBurstFull, LifeRegenBurstAvg) with their own values, a behaviour (F5)
 inquisitor_attack_damage_+%_final_per_non_instant_spell_cast_in_8_seconds_max_30%	2	skip								tag {"limit": "30", "limitTotal": true, "type": "Multiplier", "var": "CastLast8Seconds"}
+life_regeneration_%_per_minute_if_detonated_mine_recently	5	skip	Poe1:RegenPercent(Pool::Life)	Base	60			DetonatedMinesRecently	LifeRegenPercent BASE flags=0 kw=0 tags=[{"type":"Condition","var":"DetonatedMinesRecently"}]	reads Condition:DetonatedMinesRecently, a named-only input (config::NAMED_ONLY): F5
+life_regeneration_%_per_minute_if_stunned_an_enemy_recently	5	ok	Poe1:RegenPercent(Pool::Life)	Base	60			StunnedEnemyRecently	LifeRegenPercent BASE flags=0 kw=0 tags=[{"type":"Condition","var":"StunnedEnemyRecently"}]	line: Regenerate 1% of Life per second if you have Stunned an Enemy Recently (divisor from per_minute_to_per_second)
+life_regeneration_per_minute_in_blood_stance	5	ok	Poe1:Regen(Pool::Life)	Base	60			BloodStance	LifeRegen BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BloodStance"}]	line: Regenerate 200 Life per Second while in Blood Stance (divisor from per_minute_to_per_second)
+life_regeneration_per_minute_while_ignited	5	ok	Poe1:Regen(Pool::Life)	Base	60			Ignited	LifeRegen BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Ignited"}]	line: Regenerate 125 Life per second while Ignited (divisor from per_minute_to_per_second)
+life_regeneration_per_minute_while_moving	5	ok	Poe1:Regen(Pool::Life)	Base	60			Moving	LifeRegen BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Moving"}]	line: Regenerate 100 Life per second while moving (divisor from per_minute_to_per_second)
+life_regeneration_rate_per_minute_%_if_crit_in_past_8_seconds	5	ok	Poe1:RegenPercent(Pool::Life)	Base	60			CritInPast8Sec	LifeRegenPercent BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritInPast8Sec"}]	line: 2.5% of Life Regenerated per Second if you've dealt a Critical Strike in the past 8 seconds (divisor from per_minute_to_per_second)
+life_regeneration_rate_per_minute_%_per_fragile_regrowth	5	skip								tag {"type": "Multiplier", "var": "FragileRegrowthCount"}
+life_regeneration_rate_per_minute_%_per_power_charge	5	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+life_regeneration_rate_per_minute_%_per_trap_triggered_recently_up_to_20%	5	skip								tag {"limit": 10, "limitTotal": true, "type": "Multiplier", "var": "TrapTriggeredRecently"}
+life_regeneration_rate_per_minute_%_when_on_low_life	5	ok	Poe1:RegenPercent(Pool::Life)	Base	60			LowLife	LifeRegenPercent BASE flags=0 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: Regenerate 1% of Life per second while on Low Life (divisor from per_minute_to_per_second)
+life_regeneration_rate_per_minute_%_while_using_flask	5	ok	Poe1:RegenPercent(Pool::Life)	Base	60			UsingFlask	LifeRegenPercent BASE flags=0 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: Regenerate 3% of Life per second during any Flask Effect (divisor from per_minute_to_per_second)
+life_regeneration_rate_per_minute_while_on_low_life	5	ok	Poe1:Regen(Pool::Life)	Base	60			LowLife	LifeRegen BASE flags=0 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: Regenerate 100 Life per Second while on Low Life (divisor from per_minute_to_per_second)
+lightning_damage_resistance_+%	5	ok	Resistance(DamageType::Lightning)	Increased	1				LightningResist INC flags=0 kw=0 tags={}	line: 55% reduced Lightning Resistance
+lightning_damage_resistance_is_%	5	skip	Resistance(DamageType::Lightning)	Override	1				LightningResist OVERRIDE flags=0 kw=0 tags={}	an OVERRIDE of the resistance, which phases::resistance_parts does not read yet
+lightning_skills_chance_to_poison_on_hit_%	5	ok	Poe1:AilmentChance(Ailment::Poison)	Base	1	SKILL_LIGHTNING			PoisonChance BASE flags=0 kw=128 tags={}	line: Lightning Skills have 20% chance to Poison on Hit
 link_skill_cast_speed_+%	1	skip								tag {"skillType": 107, "type": "SkillType"}
+local_additional_block_chance_%	5	skip	BlockChance	Base	1				BlockChance BASE flags=0 kw=0 tags={}	a local shield stat: the item's own values read it (loom_calc::item_values), not the character's
 local_critical_strike_chance_+%	2	skip	CritChance	Increased	1				CritChance INC flags=0 kw=0 tags={}	a local weapon stat: the item's own values read it (loom_calc::item_values), not the character's
 local_energy_shield_+%	4	skip	EnergyShield	Increased	1				EnergyShield INC flags=0 kw=0 tags={}	a local armour stat: the item's own values read it (loom_calc::item_values), not the character's
 local_evasion_rating_+%	4	skip	Evasion	Increased	1				Evasion INC flags=0 kw=0 tags={}	a local armour stat: the item's own values read it (loom_calc::item_values), not the character's
 local_flask_critical_strike_chance_+%_during_flask_effect	2	skip	CritChance	Increased	1			UsingFlask	CritChance INC flags=0 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	a flask's stat: poe1::flasks reads it as critical_strike_chance_+% during the effect
+local_flask_life_regeneration_per_minute_%_during_flask_effect	5	skip	Poe1:RegenPercent(Pool::Life)	Base	60			UsingFlask	LifeRegenPercent BASE flags=0 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	a flask's stat: poe1::flasks reads the flask's lines during its effect
 local_physical_damage_+%	2	skip	Damage	Increased	1	PHYSICAL			PhysicalDamage INC flags=0 kw=0 tags={}	a local weapon stat: the item's own values read it (loom_calc::item_values), not the character's
 local_physical_damage_reduction_rating_+%	4	skip	Armour	Increased	1				Armour INC flags=0 kw=0 tags={}	a local armour stat: the item's own values read it (loom_calc::item_values), not the character's
 local_ring_attack_speed_+%_final	1	ok	Speed	More	1	ATTACK			Speed MORE flags=1 kw=0 tags={}	line: 20% less Attack Speed
 local_ring_burning_damage_+%_final	2	skip	Damage	More	1	FIRE|FIRE_DOT			FireDamage MORE flags=0 kw=134217728 tags={}	a local ring stat (Ming's Heart's kind): the stat's own reading is left for its unique's review
 local_weapon_no_physical_damage	2	skip	Damage	Increased	1	PHYSICAL			PhysicalDamage INC flags=0 kw=0 tags={}	a local weapon stat: the item's own values read it; the sample line is another stat's
 lose_%_of_es_on_crit	4	skip	EnergyShield	Base	1			CritRecently	EnergyShield BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	energy shield lost on a critical strike, a behaviour: PoB's parse reads it as energy shield BASE if you have dealt a critical strike recently, no defence (F5)
+mace_accuracy_rating_+%	5	ok	Accuracy	Increased	1	HIT|MACE			Accuracy INC flags=1048580 kw=0 tags={}	line: 10% increased Accuracy Rating with Maces or Sceptres
 mace_ailment_damage_+%	2	ok	Damage	Increased	1	AILMENT|MACE			Damage INC flags=1050624 kw=0 tags={}	line: Mace or Sceptre Attacks deal 10% increased Damage with Ailments
 mace_critical_strike_chance_+%	2	ok	CritChance	Increased	1	HIT|MACE			CritChance INC flags=1048580 kw=0 tags={}	line: 16% increased Critical Strike Chance with Maces or Sceptres
 mace_critical_strike_multiplier_+	2	ok	CritMultiplier	Base	1	HIT|MACE			CritMultiplier BASE flags=1048580 kw=0 tags={}	line: +10% to Critical Strike Multiplier with Maces or Sceptres
 mace_damage_+%	2	ok	Damage	Increased	1	HIT|MACE			Damage INC flags=1048580 kw=0 tags={}	line: 16% increased Damage with Maces or Sceptres
 mace_elemental_damage_+%	2	ok	Damage	Increased	1	HIT|MACE	FIRE|COLD|LIGHTNING		ElementalDamage INC flags=1048580 kw=0 tags={}	line: 12% increased Elemental Damage with Maces or Sceptres
 mace_hit_and_ailment_damage_+%	2	ok	Damage	Increased	1	MACE	HIT|AILMENT		Damage INC flags=1048576 kw=786432 tags={}	line: Mace or Sceptre Attacks deal 10% increased Damage with Hits and Ailments
+mana_regeneration_+%_for_4_seconds_on_movement_skill_use	5	ok	Poe1:Regen(Pool::Mana)	Increased	1			UsedMovementSkillRecently	ManaRegen INC flags=0 kw=0 tags=[{"type":"Condition","var":"UsedMovementSkillRecently"}]	line: 40% increased Mana Regeneration if you've used a Movement Skill Recently
+mana_regeneration_rate_+%_during_flask_effect	5	ok	Poe1:Regen(Pool::Mana)	Increased	1			UsingFlask	ManaRegen INC flags=0 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 50% increased Mana Regeneration Rate during any Flask Effect
+mana_regeneration_rate_+%_while_stationary	5	ok	Poe1:Regen(Pool::Mana)	Increased	1			Stationary	ManaRegen INC flags=0 kw=0 tags=[{"type":"Condition","var":"Stationary"}]	line: 20% increased Mana Regeneration Rate while stationary
+mana_regeneration_rate_per_minute_per_power_charge	5	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+mana_regeneration_rate_per_minute_while_dual_wielding	5	ok	Poe1:Regen(Pool::Mana)	Base	60			DualWielding	ManaRegen BASE flags=0 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: Regenerate 0.7 Mana per Second while Dual Wielding (divisor from per_minute_to_per_second)
+mana_regeneration_rate_per_minute_while_holding_shield	5	skip								tag {"type": "Condition", "varList": ["UsingShield"]}
+mana_regeneration_rate_per_minute_while_wielding_staff	5	ok	Poe1:Regen(Pool::Mana)	Base	60			UsingStaff	ManaRegen BASE flags=0 kw=0 tags=[{"type":"Condition","var":"UsingStaff"}]	line: Regenerate 0.7 Mana per second while wielding a Staff (divisor from per_minute_to_per_second)
 maximum_added_chaos_damage_if_have_crit_recently	3	ok	Added:Chaos:Max	Base	1			CritRecently	ChaosMax BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 11 to 16 Chaos Damage if you've dealt a Critical Strike Recently
 maximum_added_cold_damage_if_have_crit_recently	3	ok	Added:Cold:Max	Base	1			CritRecently	ColdMax BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 20 to 25 Cold Damage if you've dealt a Critical Strike Recently
 maximum_added_fire_damage_if_blocked_recently	3	ok	Added:Fire:Max	Base	1			BlockedRecently	FireMax BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BlockedRecently"}]	line: Adds 45 to 75 Fire Damage if you've Blocked Recently
@@ -180,6 +248,8 @@ maximum_added_lightning_damage_to_spells_per_power_charge	3	skip								tag {"ty
 maximum_added_physical_damage_if_have_crit_recently	3	ok	Added:Physical:Max	Base	1			CritRecently	PhysicalMax BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 12 to 16 Physical Damage if you've dealt a Critical Strike Recently
 maximum_added_physical_damage_vs_poisoned_enemies	3	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Poisoned"}
 maximum_energy_shield_+%_and_lightning_resistance_-%	4	skip								no quantity for LightningResist
+maximum_life_+%_and_fire_resistance_-%	5	skip								no quantity for Life
+maximum_mana_+%_and_cold_resistance_-%	5	skip								no quantity for Mana
 melee_critical_strike_multiplier_+_while_wielding_shield	2	skip								tag {"type": "Condition", "varList": ["UsingShield"]}
 melee_damage_+%_per_second_of_warcry_affecting_you	2	skip								tag {"limit": 60, "limitTotal": true, "type": "Multiplier", "var": "AffectedByWarcryBuffDuration"}
 melee_damage_+%_when_on_full_life	2	ok	Damage	Increased	1	MELEE		FullLife	Damage INC flags=256 kw=0 tags=[{"type":"Condition","var":"FullLife"}]	line: 60% increased Melee Damage when on Full Life
@@ -238,6 +308,7 @@ poison_damage_+%_per_power_charge	2	skip								tag {"type": "Multiplier", "var"
 projectile_damage_+%_in_blood_stance	2	ok	Damage	Increased	1	PROJECTILE		BloodStance	Damage INC flags=1024 kw=0 tags=[{"type":"Condition","var":"BloodStance"}]	line: 60% increased Projectile Damage while in Blood Stance
 projectile_damage_+%_per_power_charge	2	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
 ranged_weapon_physical_damage_+%	2	ok	Damage	Increased	1	PHYSICAL|HIT|WEAPON_RANGED			PhysicalDamage INC flags=134217732 kw=0 tags={}	line: 150% increased Physical Damage with Ranged Weapons
+regenerate_%_life_over_1_second_when_hit_while_not_unhinged	5	skip								tag {"type": "Condition", "var": "BeenHitRecently"}
 retaliation_skill_damage_+%	2	skip								tag {"skillType": 121, "type": "SkillType"}
 retaliation_skill_speed_+%	1	skip								tag {"skillType": 121, "type": "SkillType"}
 shock_and_freeze_apply_elemental_damage_taken_+%	2	skip	Damage	Increased	1	COLD			ColdDamage INC flags=0 kw=0 tags={}	the sample line is another stat's ("increased Cold Damage"); the stat makes shock and freeze apply elemental damage taken, a behaviour (F5)
@@ -248,6 +319,10 @@ spell_and_attack_maximum_added_chaos_damage_during_flask_effect	3	ok	Added:Chaos
 spell_and_attack_maximum_added_lightning_damage	3	ok	Added:Lightning:Max	Base	1		KEYWORD_ATTACK|KEYWORD_SPELL		LightningMax BASE flags=0 kw=196608 tags={}	line: Adds 1 to 12 Lightning Damage to Spells and Attacks
 spell_and_attack_minimum_added_chaos_damage_during_flask_effect	3	ok	Added:Chaos:Min	Base	1		KEYWORD_ATTACK|KEYWORD_SPELL	UsingFlask	ChaosMin BASE flags=0 kw=196608 tags=[{"type":"Condition","var":"UsingFlask"}]	line: Adds 40 to 60 Chaos Damage to Spells and Attacks during any Flask Effect
 spell_and_attack_minimum_added_lightning_damage	3	ok	Added:Lightning:Min	Base	1		KEYWORD_ATTACK|KEYWORD_SPELL		LightningMin BASE flags=0 kw=196608 tags={}	line: Adds 1 to 12 Lightning Damage to Spells and Attacks
+spell_block_%_if_blocked_a_spell_recently	5	ok	Poe1:SpellBlockChance	Base	1			BlockedSpellRecently	SpellBlockChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BlockedSpellRecently"}]	line: +12% Chance to Block Spell Damage if you have Blocked Spell Damage Recently
+spell_block_%_if_blocked_an_attack_recently	5	ok	Poe1:SpellBlockChance	Base	1			BlockedAttackRecently	SpellBlockChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BlockedAttackRecently"}]	line: +100% chance to Block Spell Damage if you have Blocked Attack Damage Recently
+spell_block_%_while_on_low_life	5	ok	Poe1:SpellBlockChance	Base	1			LowLife	SpellBlockChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: +15% Chance to Block Spell Damage while on Low Life
+spell_block_while_dual_wielding_%	5	ok	Poe1:SpellBlockChance	Base	1			DualWielding	SpellBlockChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: +10% Chance to Block Spell Damage while Dual Wielding
 spell_critical_strike_chance_+%_while_dual_wielding	2	ok	CritChance	Increased	1	SPELL		DualWielding	CritChance INC flags=2 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: 3% increased Critical Strike Chance for Spells while Dual Wielding
 spell_critical_strike_chance_+%_while_holding_shield	2	skip								tag {"type": "Condition", "varList": ["UsingShield"]}
 spell_critical_strike_chance_+%_while_wielding_staff	2	ok	CritChance	Increased	1	SPELL		UsingStaff	CritChance INC flags=2 kw=0 tags=[{"type":"Condition","var":"UsingStaff"}]	line: 3% increased Critical Strike Chance for Spells while wielding a Staff
@@ -263,13 +338,24 @@ spell_maximum_added_physical_damage_per_3_levels	3	skip								tag {"div": 3, "t
 spell_minimum_added_cold_damage_per_power_charge	3	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
 spell_minimum_added_lightning_damage_while_unarmed	3	skip	Added:Lightning:Min	Base	1	KEYWORD_SPELL		Unarmed	LightningMin BASE flags=0 kw=131072 tags=[{"type":"Condition","var":"Unarmed"}]	reads Condition:Unarmed, which the engine does not settle as a state (unarmed is a hit's weapon flag): F5
 spell_minimum_added_physical_damage_per_3_levels	3	skip								tag {"div": 3, "type": "Multiplier", "var": "Level"}
+spell_suppression_chance_%_if_suppressed_spell_recently	5	ok	Poe1:SpellSuppressionChance	Base	1			SuppressedRecently	SpellSuppressionChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"SuppressedRecently"}]	line: +30% chance to Suppress Spell Damage if you've Suppressed Spell Damage Recently
+spell_suppression_chance_%_per_hit_suppressed_recently	5	skip								tag {"type": "Multiplier", "var": "HitsSuppressedRecently"}
+spell_suppression_chance_%_per_power_charge	5	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+spell_suppression_chance_%_while_channelling	5	ok	Poe1:SpellSuppressionChance	Base	1			Channelling	SpellSuppressionChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Channelling"}]	line: +20% chance to Suppress Spell Damage while Channelling
+spell_suppression_chance_%_while_moving	5	ok	Poe1:SpellSuppressionChance	Base	1			Moving	SpellSuppressionChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Moving"}]	line: +10% chance to Suppress Spell Damage while moving
+spell_suppression_chance_%_while_on_full_energy_shield	5	ok	Poe1:SpellSuppressionChance	Base	1			FullEnergyShield	SpellSuppressionChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"FullEnergyShield"}]	line: +10% chance to Suppress Spell Damage while on Full Energy Shield
+spell_suppression_chance_%_while_phasing	5	ok	Poe1:SpellSuppressionChance	Base	1			Phasing	SpellSuppressionChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Phasing"}]	line: +8% chance to Suppress Spell Damage while Phasing
+spells_chance_to_poison_on_hit_%	5	ok	Poe1:AilmentChance(Ailment::Poison)	Base	1	SPELL			PoisonChance BASE flags=2 kw=0 tags={}	line: 10% chance to Poison on Hit with Spell Damage
+staff_accuracy_rating_+%	5	ok	Accuracy	Increased	1	HIT|STAFF			Accuracy INC flags=2097156 kw=0 tags={}	line: 14% increased Accuracy Rating with Staves
 staff_attack_speed_+%	1	ok	Speed	Increased	1	ATTACK|HIT|STAFF			Speed INC flags=2097157 kw=0 tags={}	line: 2% increased Attack Speed with Staves
 staff_critical_strike_multiplier_+	2	ok	CritMultiplier	Base	1	HIT|STAFF			CritMultiplier BASE flags=2097156 kw=0 tags={}	line: +10% to Critical Strike Multiplier with Staves
 staff_damage_+%	2	ok	Damage	Increased	1	HIT|STAFF			Damage INC flags=2097156 kw=0 tags={}	line: 16% increased Damage with Staves
 staff_elemental_damage_+%	2	ok	Damage	Increased	1	HIT|STAFF	FIRE|COLD|LIGHTNING		ElementalDamage INC flags=2097156 kw=0 tags={}	line: 10% increased Elemental Damage with Staves
 sword_hit_and_ailment_damage_+%	2	ok	Damage	Increased	1	SWORD	HIT|AILMENT		Damage INC flags=4194304 kw=786432 tags={}	line: Sword Attacks deal 10% increased Damage with Hits and Ailments
 totem_movement_speed_+%	1	skip	Poe1:MovementSpeed	Increased	1	KEYWORD_TOTEM			MovementSpeed INC flags=0 kw=16384 tags={}	a totem's movement speed, not the character's: no slice field
+traps_and_mines_%_chance_to_poison	5	ok	Poe1:AilmentChance(Ailment::Poison)	Base	1		KEYWORD_TRAP|KEYWORD_MINE		PoisonChance BASE flags=0 kw=12288 tags={}	line: Traps and Mines have a 25% chance to Poison on Hit
 triggerbots_damage_+%_final_with_triggered_spells	2	skip								tag {"skillType": 37, "type": "SkillType"}
+triggered_spells_poison_on_hit	5	skip								tag {"skillType": 37, "type": "SkillType"}
 two_handed_weapon_hit_and_ailment_damage_+%	2	ok	Damage	Increased	1	WEAPON_2H	HIT|AILMENT		Damage INC flags=536870912 kw=786432 tags={}	line: Attacks with Two Handed Weapons deal 60% increased Damage with Hits and Ailments
 unarmed_melee_attack_critical_strike_multiplier_+	2	ok	CritMultiplier	Base	1	MELEE|UNARMED			CritMultiplier BASE flags=16777472 kw=0 tags={}	line: +77% to Critical Strike Multiplier with Unarmed Melee Attacks
 unarmed_melee_physical_damage_+%	2	ok	Damage	Increased	1	PHYSICAL|HIT|MELEE|UNARMED			PhysicalDamage INC flags=16777476 kw=0 tags={}	line: 16% increased Melee Physical Damage with Unarmed Attacks
@@ -283,3 +369,7 @@ vaal_skill_damage_+%	2	skip								KeywordFlag bits 0x200
 wand_ailment_damage_+%	2	ok	Damage	Increased	1	AILMENT|WAND			Damage INC flags=8390656 kw=0 tags={}	line: Wand Attacks deal 12% increased Damage with Ailments
 you_have_no_armour_or_energy_shield	4	skip	Armour	More	1				Armour MORE flags=0 kw=0 tags={}	a stat whose value is a flag: PoB's -100% more is a constant, which a row scaled by the stat's value cannot give (F5)
 you_have_no_armour_or_energy_shield	4	skip	EnergyShield	More	1				EnergyShield MORE flags=0 kw=0 tags={}	a stat whose value is a flag: PoB's -100% more is a constant, which a row scaled by the stat's value cannot give (F5)
+zero_chaos_resistance	5	skip	Resistance(DamageType::Chaos)	Override	1				ChaosResist OVERRIDE flags=0 kw=0 tags={}	a flag stat read as an OVERRIDE of the resistance to 0, which phases::resistance_parts does not read yet and a row scaled by the value cannot give
+zero_elemental_resistance	5	skip	Resistance(DamageType::Fire)	Override	1				FireResist OVERRIDE flags=0 kw=0 tags={}	a flag stat read as an OVERRIDE of the resistances to 0, which phases::resistance_parts does not read yet and a row scaled by the value cannot give
+zero_elemental_resistance	5	skip	Resistance(DamageType::Cold)	Override	1				ColdResist OVERRIDE flags=0 kw=0 tags={}	a flag stat read as an OVERRIDE of the resistances to 0, which phases::resistance_parts does not read yet and a row scaled by the value cannot give
+zero_elemental_resistance	5	skip	Resistance(DamageType::Lightning)	Override	1				LightningResist OVERRIDE flags=0 kw=0 tags={}	a flag stat read as an OVERRIDE of the resistances to 0, which phases::resistance_parts does not read yet and a row scaled by the value cannot give

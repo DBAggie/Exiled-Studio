@@ -49,10 +49,18 @@ unsettled-value | energy_shield_leech_from_any_damage_permyriad	0	0	0	0	2	0	0	0	
 unsettled-value | energy_shield_regeneration_rate_per_minute_if_rare_or_unique_enemy_nearby	0	0	0	1	4	0	0	0	0
 unsettled-value | life_leech_from_physical_attack_damage_permyriad	0	0	0	5	30	0	0	0	0
 unsettled-value | life_regen_per_minute_per_endurance_charge	0	0	0	3	0	0	0	2	0
+unsettled-value | life_regeneration_%_per_minute_if_stunned_an_enemy_recently	0	0	0	0	0	0	0	1	0
+unsettled-value | life_regeneration_per_minute_in_blood_stance	0	0	0	1	0	0	0	1	0
+unsettled-value | life_regeneration_per_minute_while_ignited	0	0	0	1	0	0	0	1	0
+unsettled-value | life_regeneration_per_minute_while_moving	0	0	0	1	1	0	0	1	0
 unsettled-value | life_regeneration_rate_per_minute_%	0	0	0	3	19	0	0	1	0
+unsettled-value | life_regeneration_rate_per_minute_%_if_crit_in_past_8_seconds	0	0	0	1	0	0	0	1	0
 unsettled-value | life_regeneration_rate_per_minute_%_per_endurance_charge	0	0	0	1	19	0	0	5	0
+unsettled-value | life_regeneration_rate_per_minute_%_when_on_low_life	0	0	0	2	0	0	0	1	0
 unsettled-value | life_regeneration_rate_per_minute_%_while_moving	0	0	0	0	1	0	0	0	0
+unsettled-value | life_regeneration_rate_per_minute_%_while_using_flask	0	0	0	0	1	0	0	1	0
 unsettled-value | life_regeneration_rate_per_minute_per_level	0	0	0	1	0	0	0	1	0
+unsettled-value | life_regeneration_rate_per_minute_while_on_low_life	0	0	0	1	0	0	0	1	0
 unsettled-value | local_flask_during_effect_enemy_damage_taken_+%_on_consecrated_ground	0	0	0	0	0	0	0	1	0
 unsettled-value | local_flask_effect_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | local_flask_enemies_ignited_during_flask_effect_damage_taken_+%	0	0	0	0	0	0	0	1	0
@@ -63,6 +71,8 @@ unsettled-value | local_unique_flask_spell_block_%_while_healing	0	0	0	0	0	0	0	2
 unsettled-value | mana_leech_from_physical_attack_damage_permyriad	0	0	0	1	13	0	0	0	0
 unsettled-value | mana_regeneration_rate_per_minute_%	0	0	0	1	12	0	0	0	0
 unsettled-value | mana_regeneration_rate_per_minute_per_10_devotion	0	0	0	0	0	0	0	1	0
+unsettled-value | mana_regeneration_rate_per_minute_while_dual_wielding	0	0	0	0	2	0	0	1	0
+unsettled-value | mana_regeneration_rate_per_minute_while_wielding_staff	0	0	0	0	2	0	0	1	0
 unsettled-value | maximum_energy_shield_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | maximum_life_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | maximum_mana_+%	0	0	0	0	0	0	0	1	0

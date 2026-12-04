@@ -624,10 +624,12 @@ pub const ENEMY_DAMAGE: &[&str] = &[
 /// is a reason. PoB's own text for each (`ModParser.lua`) or skill data:
 ///
 /// - `additional_spell_block_%_if_havent_blocked_recently`,
-///   `chance_to_block_attack_damage_if_not_blocked_recently_%`,
 ///   `max_chance_to_block_attacks_if_not_blocked_recently`,
 ///   `spell_block_is_maximum_if_not_blocked_recently`: block conditioned
 ///   on not `BlockedRecently` (4146, 4147; `CalcDefence.lua` 707, 723).
+///   (`chance_to_block_attack_damage_if_not_blocked_recently_%`, a plain
+///   block chance on the condition, which [`super::conditions`] settles
+///   since P6-11g, is mapped since full coverage F4 batch 5.)
 /// - `your_consecrated_ground_grants_accuracy_rating_+%`:
 ///   `ConsecratedGroundAlsoAccuracy` (4176), read with
 ///   `conditionOnConsecratedGround`. (The enemy's consecrated ground and
@@ -732,7 +734,6 @@ pub const DEPENDS_ON: &[&str] = &[
     "cannot_poison_poisoned_enemies",
     "chain_hook_attachment_rage_to_gain_per_hit",
     "chain_strike_gain_x_rage_if_attack_hits",
-    "chance_to_block_attack_damage_if_not_blocked_recently_%",
     "cooldown_speed_+%_per_brand_up_to_40%",
     "critical_strike_chance_+%_per_brand",
     "damage_+%_final_with_at_least_1_nearby_ally",
