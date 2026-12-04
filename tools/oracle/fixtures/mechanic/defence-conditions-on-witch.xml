@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 4): Ice Nova in a Scale Vest with conditional armour and evasion
+     lines: stationary, been hit recently, full life, focused, soul gain prevention, phasing, Dash cast recently, and
+     energy shield recharge started on; the not hit recently, low life, and Sand Stance lines stay off. Global damage
+     and critical strike chance lines too.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: NORMAL
+Scale Vest
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Body Armour" itemId="1"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionStationary" number="1"/>
+			<Input name="conditionBeenHitRecently" boolean="true"/>
+			<Input name="conditionFullLife" boolean="true"/>
+			<Input name="conditionFocused" boolean="true"/>
+			<Input name="conditionSoulGainPrevention" boolean="true"/>
+			<Input name="buffPhasing" boolean="true"/>
+			<Input name="conditionUsedDashRecently" boolean="true"/>
+			<Input name="conditionEnergyShieldRechargePastTwoSec" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				+138 Armour while stationary
+50% increased Armour while stationary
+30% increased Armour if you have been Hit Recently
+30% increased Armour if you haven't Killed Recently
++1600 to Armour during Soul Gain Prevention
+100% increased Evasion Rating if you have been Hit Recently
+30% increased Evasion Rating if you haven't been Hit Recently
++1000 to Evasion Rating while on Full Life
+50% increased Global Evasion Rating when on Full Life
++100 to Evasion Rating while on Low Life
+18% increased Evasion Rating while Focused
+30% increased Evasion Rating while Phasing
+160% increased Evasion Rating if you've Cast Dash recently
+100% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds
++1000 to Evasion Rating while in Sand Stance
+50% increased Global Damage
+30% increased Global Critical Strike Chance
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

@@ -18,6 +18,22 @@ pub const ROWS: &[W2Row] = &[
     ("ailment_bearer_elemental_damage_+%_final", &[
         (Quantity::Damage, Op::More, 1.0, Flags::NONE, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("Unbound", true))),
     ]),
+    // 30% increased Armour if you haven't Killed Recently
+    ("armour_+%_if_enemy_not_killed_recently", &[
+        (Quantity::Armour, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", false))),
+    ]),
+    // 30% increased Armour if you have been Hit Recently
+    ("armour_+%_if_have_been_hit_recently", &[
+        (Quantity::Armour, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", true))),
+    ]),
+    // 50% increased Armour while stationary
+    ("armour_+%_while_stationary", &[
+        (Quantity::Armour, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Stationary", true))),
+    ]),
+    // +138 Armour while stationary
+    ("armour_while_stationary", &[
+        (Quantity::Armour, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Stationary", true))),
+    ]),
     // Attack Skills deal 10% increased Damage with Ailments while Dual Wielding
     ("attack_ailment_damage_+%_while_dual_wielding", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::KEYWORD_ATTACK), Flags::NONE, Some(("DualWielding", true))),
@@ -342,6 +358,54 @@ pub const ROWS: &[W2Row] = &[
     ("enchantment_boots_movement_speed_+%_when_not_hit_for_4_seconds", &[
         (Quantity::Poe1(Poe1Quantity::MovementSpeed), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
     ]),
+    // 100% increased Evasion Rating if you have been Hit Recently
+    ("evasion_+%_if_hit_recently", &[
+        (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", true))),
+    ]),
+    // 18% increased Evasion Rating while Focused
+    ("evasion_rating_+%_during_focus", &[
+        (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Focused", true))),
+    ]),
+    // 100% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds
+    ("evasion_rating_+%_if_energy_shield_recharge_started_in_past_2_seconds", &[
+        (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("EnergyShieldRechargePastTwoSec", true))),
+    ]),
+    // 160% increased Evasion Rating if you've Cast Dash recently
+    ("evasion_rating_+%_if_have_cast_dash_recently", &[
+        (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("CastDashRecently", true))),
+    ]),
+    // 30% increased Evasion Rating if you haven't been Hit Recently
+    ("evasion_rating_+%_if_have_not_been_hit_recently", &[
+        (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
+    ]),
+    // 50% increased Global Evasion Rating when on Full Life
+    ("evasion_rating_+%_when_on_full_life", &[
+        (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("FullLife", true))),
+    ]),
+    // 150% increased Global Evasion Rating when on Low Life
+    ("evasion_rating_+%_when_on_low_life", &[
+        (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
+    ]),
+    // 30% increased Evasion Rating while Phasing
+    ("evasion_rating_+%_while_phasing", &[
+        (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Phasing", true))),
+    ]),
+    // 30% increased Evasion Rating while you have an active Tincture
+    ("evasion_rating_+%_while_tincture_active", &[
+        (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("UsingTincture", true))),
+    ]),
+    // +1000 to Evasion Rating while on Full Life
+    ("evasion_rating_+_when_on_full_life", &[
+        (Quantity::Evasion, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("FullLife", true))),
+    ]),
+    // +100 to Evasion Rating while on Low Life
+    ("evasion_rating_+_when_on_low_life", &[
+        (Quantity::Evasion, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
+    ]),
+    // +1000 to Evasion Rating while in Sand Stance
+    ("evasion_rating_plus_in_sand_stance", &[
+        (Quantity::Evasion, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("SandStance", true))),
+    ]),
     // 40% increased Attack Speed if you've taken a Savage Hit Recently
     ("gain_attack_speed_+%_for_4_seconds_if_taken_savage_hit", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("BeenSavageHitRecently", true))),
@@ -353,6 +417,10 @@ pub const ROWS: &[W2Row] = &[
     // +18% to Critical Strike Multiplier while Dual Wielding
     ("global_critical_strike_multiplier_while_dual_wielding_+", &[
         (Quantity::CritMultiplier, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("DualWielding", true))),
+    ]),
+    // +138 to Global Evasion Rating while moving
+    ("global_evasion_rating_+_while_moving", &[
+        (Quantity::Evasion, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Moving", true))),
     ]),
     // 20% less Attack Speed
     ("local_ring_attack_speed_+%_final", &[
@@ -482,6 +550,18 @@ pub const ROWS: &[W2Row] = &[
     ("movement_velocity_while_not_hit_+%", &[
         (Quantity::Poe1(Poe1Quantity::MovementSpeed), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
     ]),
+    // 30% increased Global Critical Strike Chance
+    ("old_dagger_implicit_critical_strike_chance_+30%", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 50% increased Global Critical Strike Chance
+    ("old_dagger_implicit_critical_strike_chance_+50%", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 50% increased Global Damage
+    ("on_weapon_global_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // 8% increased Attack Speed with One Handed Weapons
     ("one_handed_attack_speed_+%", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK.union(Flags::HIT).union(Flags::WEAPON_1H), Flags::NONE, None),
@@ -525,6 +605,10 @@ pub const ROWS: &[W2Row] = &[
     // 122% increased Physical Damage over Time
     ("physical_damage_over_time_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::PHYSICAL_DOT), Flags::NONE, None),
+    ]),
+    // +1600 to Armour during Soul Gain Prevention
+    ("physical_damage_reduction_rating_during_soul_gain_prevention", &[
+        (Quantity::Armour, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("SoulGainPrevention", true))),
     ]),
     // 27% increased Physical Attack Damage while Dual Wielding
     ("physical_damage_while_dual_wielding_+%", &[

@@ -63,6 +63,9 @@ QUANTITIES = {
     'ElementalDamage': ('Damage', [], ['FIRE', 'COLD', 'LIGHTNING']),
     'CritChance': ('CritChance', [], []),
     'CritMultiplier': ('CritMultiplier', [], []),
+    'Armour': ('Armour', [], []),
+    'Evasion': ('Evasion', [], []),
+    'EnergyShield': ('EnergyShield', [], []),
 }
 # Added damage ("Adds # to # Fire Damage"): `FireMin` and `FireMax` BASE, the engine's
 # `AddedDamage(Fire, Min)` and `(Fire, Max)`.
@@ -115,6 +118,9 @@ def translate(mod):
         any_flags = []
     state = ''
     for tag in mod.get('tags', []):
+        # `Global` marks an item's line as not local; a stat's mapping is global already.
+        if tag == {'type': 'Global'}:
+            continue
         if tag.get('type') == 'Condition' and 'var' in tag and not state:
             state = ('!' if tag.get('neg') else '') + tag['var']
         else:
