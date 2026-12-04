@@ -91,7 +91,8 @@ Part of 1.0 since 2026-12-01 (`docs/plan/ACTION-PLAN.md`, "Version 1.0", item 5)
 - [ ] F4: W2 rows from a generated table, by PoB modifier, real-build stats first.
   - [x] Batch 1 (2026-12-03): the table and its generator (`tools/coverage/rows/w2.tsv`, `tools/coverage/w2rows.py`, `poe1/mapping_w2.rs`, checked in CI), and speed: 42 of 58 stats applied, three fixtures matching PoB (`docs/phase-6/stat-mop-up.md`, "Full coverage F4, batch 1").
   - [x] Batch 2 (2026-12-04): damage and critical strikes: 100 of 150 stats applied, three fixtures matching PoB, the keyword attack and spell flags fixed (`docs/phase-6/stat-mop-up.md`, "Full coverage F4, batch 2"; the allowlist 14,487 to 14,175 (10 added with the maintainer's approval, 2026-12-04)).
-  - [ ] Next batches, by PoB modifier (each: `w2rows.py propose <probe> --mods ... --batch N`, review the values against the lines and PoB's, `gen`, fixtures): the damage types' Min and Max, Evasion and Armour and EnergyShield, AreaOfEffect and Duration, regeneration and leech, the rest. Real-build stats first: about 25 W2 stats have public or corpus use, most of them behaviours rather than rows.
+  - [x] Batch 3 (2026-12-04): added damage: 20 of 44 stats applied, two fixtures matching PoB exactly (`docs/phase-6/stat-mop-up.md`, "Full coverage F4, batch 3"; the allowlist 14,175 to 14,101).
+  - [ ] Next batches, by PoB modifier (each: `w2rows.py propose <probe> --mods ... --batch N`, review the values against the lines and PoB's, `gen`, fixtures): Evasion and Armour and EnergyShield, AreaOfEffect and Duration, regeneration and leech, the rest. Real-build stats first: about 25 W2 stats have public or corpus use, most of them behaviours rather than rows.
 - [ ] F5: W3 rows, by state.
 
 ## M3: systems and gems

@@ -64,6 +64,11 @@ QUANTITIES = {
     'CritChance': ('CritChance', [], []),
     'CritMultiplier': ('CritMultiplier', [], []),
 }
+# Added damage ("Adds # to # Fire Damage"): `FireMin` and `FireMax` BASE, the engine's
+# `AddedDamage(Fire, Min)` and `(Fire, Max)`.
+for _t in ('Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'):
+    for _b in ('Min', 'Max'):
+        QUANTITIES[f'{_t}{_b}'] = (f'Added:{_t}:{_b}', [], [])
 
 
 def load_tsv(path):
@@ -151,6 +156,15 @@ def own_lines(bundle, parse):
     return out
 
 
+def own_bound(stat, mods):
+    """An "Adds # to #" line is two stats' (a minimum and a maximum) and PoB parses both bounds from it:
+    a stat keeps its own bound's modifiers."""
+    for mine, other in (('minimum', 'Max'), ('maximum', 'Min')):
+        if mine in stat:
+            return [m for m in mods if not (m['name'].endswith(other) and m['name'][:-3] + ('Min' if other == 'Max' else 'Max') in {n['name'] for n in mods})]
+    return mods
+
+
 def cmd_propose(a):
     parse = {}
     for e in json.load(open(os.path.join(a.out, 'pob-parse.json'), encoding='utf-8')):
@@ -177,7 +191,7 @@ def cmd_propose(a):
             skipped += 1
             continue
         out = []
-        for i, mod in enumerate(e['mods']):
+        for i, mod in enumerate(own_bound(s['stat'], e['mods'])):
             row, why = translate(mod)
             if not row:
                 out = [{'stat': s['stat'], 'batch': a.batch, 'status': 'skip', 'note': why}]
@@ -191,7 +205,7 @@ def cmd_propose(a):
             shape = lambda rs: [tuple(r.get(k) for k in ('quantity', 'op', 'all', 'any', 'state')) for r in rs]
             for other in s['sample text'].split(' | ')[1:]:
                 o = parse.get(other)
-                rs = [translate(m)[0] for m in (o['mods'] if o and not o.get('extra') else [])]
+                rs = [translate(m)[0] for m in (own_bound(s['stat'], o['mods']) if o and not o.get('extra') else [])]
                 if not o or o.get('extra') or None in rs or shape(rs) != shape(out):
                     for r in out:
                         r['status'] = 'review'
@@ -209,6 +223,9 @@ def cmd_propose(a):
 def rust_quantity(q):
     if q.startswith('Poe1:'):
         return f'Quantity::Poe1(Poe1Quantity::{q[5:]})'
+    if q.startswith('Added:'):
+        _, t, b = q.split(':')
+        return f'Quantity::AddedDamage(DamageType::{t}, Bound::{b})'
     return f'Quantity::{q}'
 
 
@@ -232,7 +249,8 @@ def generate():
         'use super::mapping::W2Row;',
         'use crate::condition::Flags;',
         'use crate::poe1::Poe1Quantity;',
-        'use crate::quantity::{Op, Quantity};',
+        'use crate::quantity::{Bound, DamageType, Op, Quantity};' if any(
+            r['quantity'].startswith('Added:') for r in rows) else 'use crate::quantity::{Op, Quantity};',
         '',
         '/// The reviewed W2 rows, sorted by stat ID.',
         '#[rustfmt::skip]',

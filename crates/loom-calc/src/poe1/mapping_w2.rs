@@ -5,7 +5,7 @@
 use super::mapping::W2Row;
 use crate::condition::Flags;
 use crate::poe1::Poe1Quantity;
-use crate::quantity::{Op, Quantity};
+use crate::quantity::{Bound, DamageType, Op, Quantity};
 
 /// The reviewed W2 rows, sorted by stat ID.
 #[rustfmt::skip]
@@ -41,6 +41,22 @@ pub const ROWS: &[W2Row] = &[
     // 20% increased Attack Damage while in Blood Stance
     ("attack_damage_+%_while_in_blood_stance", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("BloodStance", true))),
+    ]),
+    // 205 to 310 Added Cold Damage with Unarmed Attacks
+    ("attack_maximum_added_cold_damage_while_unarmed", &[
+        (Quantity::AddedDamage(DamageType::Cold, Bound::Max), Op::Base, 1.0, Flags::HIT.union(Flags::UNARMED), Flags::NONE, None),
+    ]),
+    // Adds 225 to 600 Lightning Damage to Unarmed Melee Hits
+    ("attack_maximum_added_melee_lightning_damage_while_unarmed", &[
+        (Quantity::AddedDamage(DamageType::Lightning, Bound::Max), Op::Base, 1.0, Flags::HIT.union(Flags::MELEE).union(Flags::UNARMED), Flags::NONE, None),
+    ]),
+    // 205 to 310 Added Cold Damage with Unarmed Attacks
+    ("attack_minimum_added_cold_damage_while_unarmed", &[
+        (Quantity::AddedDamage(DamageType::Cold, Bound::Min), Op::Base, 1.0, Flags::HIT.union(Flags::UNARMED), Flags::NONE, None),
+    ]),
+    // Adds 225 to 600 Lightning Damage to Unarmed Melee Hits
+    ("attack_minimum_added_melee_lightning_damage_while_unarmed", &[
+        (Quantity::AddedDamage(DamageType::Lightning, Bound::Min), Op::Base, 1.0, Flags::HIT.union(Flags::MELEE).union(Flags::UNARMED), Flags::NONE, None),
     ]),
     // Attack Skills deal 10% increased Damage while Dual Wielding
     ("attack_skills_damage_+%_while_dual_wielding", &[
@@ -366,6 +382,30 @@ pub const ROWS: &[W2Row] = &[
     ("mace_hit_and_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::MACE, Flags::HIT.union(Flags::AILMENT), None),
     ]),
+    // Adds 11 to 16 Chaos Damage if you've dealt a Critical Strike Recently
+    ("maximum_added_chaos_damage_if_have_crit_recently", &[
+        (Quantity::AddedDamage(DamageType::Chaos, Bound::Max), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
+    ]),
+    // Adds 20 to 25 Cold Damage if you've dealt a Critical Strike Recently
+    ("maximum_added_cold_damage_if_have_crit_recently", &[
+        (Quantity::AddedDamage(DamageType::Cold, Bound::Max), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
+    ]),
+    // Adds 45 to 75 Fire Damage if you've Blocked Recently
+    ("maximum_added_fire_damage_if_blocked_recently", &[
+        (Quantity::AddedDamage(DamageType::Fire, Bound::Max), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+    ]),
+    // Adds 20 to 25 Fire Damage if you've dealt a Critical Strike Recently
+    ("maximum_added_fire_damage_if_have_crit_recently", &[
+        (Quantity::AddedDamage(DamageType::Fire, Bound::Max), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
+    ]),
+    // Adds 1 to 47 Lightning Damage if you've dealt a Critical Strike Recently
+    ("maximum_added_lightning_damage_if_have_crit_recently", &[
+        (Quantity::AddedDamage(DamageType::Lightning, Bound::Max), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
+    ]),
+    // Adds 12 to 16 Physical Damage if you've dealt a Critical Strike Recently
+    ("maximum_added_physical_damage_if_have_crit_recently", &[
+        (Quantity::AddedDamage(DamageType::Physical, Bound::Max), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
+    ]),
     // 60% increased Melee Damage when on Full Life
     ("melee_damage_+%_when_on_full_life", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::MELEE, Flags::NONE, Some(("FullLife", true))),
@@ -373,6 +413,30 @@ pub const ROWS: &[W2Row] = &[
     // 150% increased Melee Fire Damage
     ("melee_fire_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::FIRE.union(Flags::MELEE), Flags::NONE, None),
+    ]),
+    // Adds 11 to 16 Chaos Damage if you've dealt a Critical Strike Recently
+    ("minimum_added_chaos_damage_if_have_crit_recently", &[
+        (Quantity::AddedDamage(DamageType::Chaos, Bound::Min), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
+    ]),
+    // Adds 20 to 25 Cold Damage if you've dealt a Critical Strike Recently
+    ("minimum_added_cold_damage_if_have_crit_recently", &[
+        (Quantity::AddedDamage(DamageType::Cold, Bound::Min), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
+    ]),
+    // Adds 45 to 75 Fire Damage if you've Blocked Recently
+    ("minimum_added_fire_damage_if_blocked_recently", &[
+        (Quantity::AddedDamage(DamageType::Fire, Bound::Min), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+    ]),
+    // Adds 20 to 25 Fire Damage if you've dealt a Critical Strike Recently
+    ("minimum_added_fire_damage_if_have_crit_recently", &[
+        (Quantity::AddedDamage(DamageType::Fire, Bound::Min), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
+    ]),
+    // Adds 1 to 47 Lightning Damage if you've dealt a Critical Strike Recently
+    ("minimum_added_lightning_damage_if_have_crit_recently", &[
+        (Quantity::AddedDamage(DamageType::Lightning, Bound::Min), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
+    ]),
+    // Adds 12 to 16 Physical Damage if you've dealt a Critical Strike Recently
+    ("minimum_added_physical_damage_if_have_crit_recently", &[
+        (Quantity::AddedDamage(DamageType::Physical, Bound::Min), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
     ]),
     // 10% increased Movement Speed if you've cast a Mark Spell Recently
     ("movement_speed_+%_if_cast_a_mark_spell_recently", &[
@@ -493,6 +557,22 @@ pub const ROWS: &[W2Row] = &[
     // +0.8% to Spell Critical Strike Chance (divide_by_one_hundred)
     ("spell_additional_critical_strike_chance_permyriad", &[
         (Quantity::CritChance, Op::Base, 100.0, Flags::SPELL, Flags::NONE, None),
+    ]),
+    // Adds 40 to 60 Chaos Damage to Spells and Attacks during any Flask Effect
+    ("spell_and_attack_maximum_added_chaos_damage_during_flask_effect", &[
+        (Quantity::AddedDamage(DamageType::Chaos, Bound::Max), Op::Base, 1.0, Flags::NONE, Flags::KEYWORD_ATTACK.union(Flags::KEYWORD_SPELL), Some(("UsingFlask", true))),
+    ]),
+    // Adds 1 to 12 Lightning Damage to Spells and Attacks
+    ("spell_and_attack_maximum_added_lightning_damage", &[
+        (Quantity::AddedDamage(DamageType::Lightning, Bound::Max), Op::Base, 1.0, Flags::NONE, Flags::KEYWORD_ATTACK.union(Flags::KEYWORD_SPELL), None),
+    ]),
+    // Adds 40 to 60 Chaos Damage to Spells and Attacks during any Flask Effect
+    ("spell_and_attack_minimum_added_chaos_damage_during_flask_effect", &[
+        (Quantity::AddedDamage(DamageType::Chaos, Bound::Min), Op::Base, 1.0, Flags::NONE, Flags::KEYWORD_ATTACK.union(Flags::KEYWORD_SPELL), Some(("UsingFlask", true))),
+    ]),
+    // Adds 1 to 12 Lightning Damage to Spells and Attacks
+    ("spell_and_attack_minimum_added_lightning_damage", &[
+        (Quantity::AddedDamage(DamageType::Lightning, Bound::Min), Op::Base, 1.0, Flags::NONE, Flags::KEYWORD_ATTACK.union(Flags::KEYWORD_SPELL), None),
     ]),
     // 3% increased Critical Strike Chance for Spells while Dual Wielding
     ("spell_critical_strike_chance_+%_while_dual_wielding", &[

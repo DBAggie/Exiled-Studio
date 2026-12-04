@@ -1345,12 +1345,6 @@ mod	ModCorrupted:V2AddedArmourWhileStationaryCorrupted3	unmapped-stat | armour_w
 mod	ModCorrupted:V2AddedEvasionWhileMovingCorrupted1_	unmapped-stat | global_evasion_rating_+_while_moving	W2 row	F4	
 mod	ModCorrupted:V2AddedEvasionWhileMovingCorrupted2	unmapped-stat | global_evasion_rating_+_while_moving	W2 row	F4	
 mod	ModCorrupted:V2AddedEvasionWhileMovingCorrupted3	unmapped-stat | global_evasion_rating_+_while_moving	W2 row	F4	
-mod	ModCorrupted:V2AddedLightningDamageCorrupted1	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2AddedLightningDamageCorrupted1	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2AddedLightningDamageCorrupted2	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2AddedLightningDamageCorrupted2	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2AddedLightningDamageCorrupted3	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2AddedLightningDamageCorrupted3	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 mod	ModCorrupted:V2AdditionalChainCorrupted	unmapped-stat | arrow_chains_+	W2 row	F4	
 mod	ModCorrupted:V2AdditionalPhysicalDamageReductionWhileStationaryCorrupted_	unmapped-stat | physical_damage_reduction_rating_%_while_not_moving	W2 row	F4	
 mod	ModCorrupted:V2AngerSkillReducedCorrupted	unmapped-stat | local_display_grants_skill_anger_level	W4 system	F9	
@@ -5287,12 +5281,6 @@ mod	ModExplicit:AddedColdDamage8Inverted	unmapped-stat | from_self_maximum_added
 mod	ModExplicit:AddedColdDamage8Inverted	unmapped-stat | from_self_minimum_added_attack_cold_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedColdDamage9Inverted	unmapped-stat | from_self_maximum_added_attack_cold_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedColdDamage9Inverted	unmapped-stat | from_self_minimum_added_attack_cold_damage_taken	W4 system	F9	
-mod	ModExplicit:AddedColdDamageCritRecentlyInfluence1	unmapped-stat | maximum_added_cold_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedColdDamageCritRecentlyInfluence1	unmapped-stat | minimum_added_cold_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedColdDamageCritRecentlyInfluence2	unmapped-stat | maximum_added_cold_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedColdDamageCritRecentlyInfluence2	unmapped-stat | minimum_added_cold_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedColdDamageCritRecentlyInfluenceMaven_	unmapped-stat | maximum_added_cold_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedColdDamageCritRecentlyInfluenceMaven_	unmapped-stat | minimum_added_cold_damage_if_have_crit_recently	W2 row	F4	
 mod	ModExplicit:AddedColdDamageEssence7Inverted	unmapped-stat | from_self_maximum_added_attack_cold_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedColdDamageEssence7Inverted	unmapped-stat | from_self_minimum_added_attack_cold_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedColdDamagePerDexterityInfluence1	unmapped-stat | attacks_with_this_weapon_maximum_added_cold_damage_per_10_dexterity	W3 row+state	F5	
@@ -5337,16 +5325,8 @@ mod	ModExplicit:AddedFireDamage8Inverted	unmapped-stat | from_self_maximum_added
 mod	ModExplicit:AddedFireDamage8Inverted	unmapped-stat | from_self_minimum_added_attack_fire_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedFireDamage9Inverted	unmapped-stat | from_self_maximum_added_attack_fire_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedFireDamage9Inverted	unmapped-stat | from_self_minimum_added_attack_fire_damage_taken	W4 system	F9	
-mod	ModExplicit:AddedFireDamageCritRecentlyInfluence1	unmapped-stat | maximum_added_fire_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedFireDamageCritRecentlyInfluence1	unmapped-stat | minimum_added_fire_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedFireDamageCritRecentlyInfluence2	unmapped-stat | maximum_added_fire_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedFireDamageCritRecentlyInfluence2	unmapped-stat | minimum_added_fire_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedFireDamageCritRecentlyInfluenceMaven_	unmapped-stat | maximum_added_fire_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedFireDamageCritRecentlyInfluenceMaven_	unmapped-stat | minimum_added_fire_damage_if_have_crit_recently	W2 row	F4	
 mod	ModExplicit:AddedFireDamageEssence7Inverted	unmapped-stat | from_self_maximum_added_attack_fire_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedFireDamageEssence7Inverted	unmapped-stat | from_self_minimum_added_attack_fire_damage_taken	W4 system	F9	
-mod	ModExplicit:AddedFireDamageIfBlockedRecentlyEssence1	unmapped-stat | maximum_added_fire_damage_if_blocked_recently	W2 row	F4	
-mod	ModExplicit:AddedFireDamageIfBlockedRecentlyEssence1	unmapped-stat | minimum_added_fire_damage_if_blocked_recently	W2 row	F4	
 mod	ModExplicit:AddedFireDamagePerEnduranceChargeInfluence1	unmapped-stat | maximum_added_fire_damage_per_endurance_charge	W3 row+state	F5	
 mod	ModExplicit:AddedFireDamagePerEnduranceChargeInfluence1	unmapped-stat | minimum_added_fire_damage_per_endurance_charge	W3 row+state	F5	
 mod	ModExplicit:AddedFireDamagePerEnduranceChargeInfluence2__	unmapped-stat | maximum_added_fire_damage_per_endurance_charge	W3 row+state	F5	
@@ -5381,12 +5361,6 @@ mod	ModExplicit:AddedLightningDamage8Inverted	unmapped-stat | from_self_maximum_
 mod	ModExplicit:AddedLightningDamage8Inverted	unmapped-stat | from_self_minimum_added_attack_lightning_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedLightningDamage9Inverted	unmapped-stat | from_self_maximum_added_attack_lightning_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedLightningDamage9Inverted	unmapped-stat | from_self_minimum_added_attack_lightning_damage_taken	W4 system	F9	
-mod	ModExplicit:AddedLightningDamageCritRecentlyInfluence1_	unmapped-stat | maximum_added_lightning_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedLightningDamageCritRecentlyInfluence1_	unmapped-stat | minimum_added_lightning_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedLightningDamageCritRecentlyInfluence2	unmapped-stat | maximum_added_lightning_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedLightningDamageCritRecentlyInfluence2	unmapped-stat | minimum_added_lightning_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedLightningDamageCritRecentlyInfluenceMaven	unmapped-stat | maximum_added_lightning_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedLightningDamageCritRecentlyInfluenceMaven	unmapped-stat | minimum_added_lightning_damage_if_have_crit_recently	W2 row	F4	
 mod	ModExplicit:AddedLightningDamageEssence7Inverted	unmapped-stat | from_self_maximum_added_attack_lightning_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedLightningDamageEssence7Inverted	unmapped-stat | from_self_minimum_added_attack_lightning_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedLightningDamagePerIntelligenceInfluence1	unmapped-stat | attack_maximum_added_lightning_damage_per_10_int	W3 row+state	F5	
@@ -5405,10 +5379,6 @@ mod	ModExplicit:AddedLightningDamagePerPowerChargeInfluence1__	unmapped-stat | m
 mod	ModExplicit:AddedLightningDamagePerPowerChargeInfluence1__	unmapped-stat | minimum_added_lightning_damage_per_power_charge	W2 row	F4	
 mod	ModExplicit:AddedLightningDamagePerPowerChargeInfluence2	unmapped-stat | maximum_added_lightning_damage_per_power_charge	W2 row	F4	
 mod	ModExplicit:AddedLightningDamagePerPowerChargeInfluence2	unmapped-stat | minimum_added_lightning_damage_per_power_charge	W2 row	F4	
-mod	ModExplicit:AddedLightningDamageToSpellsAndAttacksUber1	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:AddedLightningDamageToSpellsAndAttacksUber1	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:AddedLightningDamageToSpellsAndAttacksUber2	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:AddedLightningDamageToSpellsAndAttacksUber2	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:AddedManaRegenerationInfluence1	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
 mod	ModExplicit:AddedManaRegenerationInfluence2__	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
 mod	ModExplicit:AddedManaRegenerationInfluenceMaven_	unmapped-stat | mana_flasks_gain_X_charges_every_3_seconds	W2 row	F4	
@@ -5435,12 +5405,6 @@ mod	ModExplicit:AddedPhysicalDamage8Inverted	unmapped-stat | from_self_maximum_a
 mod	ModExplicit:AddedPhysicalDamage8Inverted	unmapped-stat | from_self_minimum_added_attack_physical_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedPhysicalDamage9Inverted	unmapped-stat | from_self_maximum_added_attack_physical_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedPhysicalDamage9Inverted	unmapped-stat | from_self_minimum_added_attack_physical_damage_taken	W4 system	F9	
-mod	ModExplicit:AddedPhysicalDamageCritRecentlyInfluence1	unmapped-stat | maximum_added_physical_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedPhysicalDamageCritRecentlyInfluence1	unmapped-stat | minimum_added_physical_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedPhysicalDamageCritRecentlyInfluence2	unmapped-stat | maximum_added_physical_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedPhysicalDamageCritRecentlyInfluence2	unmapped-stat | minimum_added_physical_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedPhysicalDamageCritRecentlyInfluenceMaven	unmapped-stat | maximum_added_physical_damage_if_have_crit_recently	W2 row	F4	
-mod	ModExplicit:AddedPhysicalDamageCritRecentlyInfluenceMaven	unmapped-stat | minimum_added_physical_damage_if_have_crit_recently	W2 row	F4	
 mod	ModExplicit:AddedPhysicalDamageEssenceAmulet7Inverted	unmapped-stat | from_self_maximum_added_attack_physical_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedPhysicalDamageEssenceAmulet7Inverted	unmapped-stat | from_self_minimum_added_attack_physical_damage_taken	W4 system	F9	
 mod	ModExplicit:AddedPhysicalDamageEssenceRing5Inverted	unmapped-stat | from_self_maximum_added_attack_physical_damage_taken	W4 system	F9	
@@ -7858,10 +7822,6 @@ mod	ModJewelAbyss:V2SilenceImmunityJewelCorrupted__	unmapped-stat | cannot_be_cu
 mod	ModJewelAbyss:VaalSkillDamageAbyssJewelCorrupted	unmapped-stat | vaal_skill_damage_+%	W2 row	F4	
 mod	ModJewelCharm:AnimalCharmAccuracyIfCritInLast8Seconds1	unmapped-stat | accuracy_rating_+%_if_have_crit_in_past_8_seconds	W2 row	F4	
 mod	ModJewelCharm:AnimalCharmAccuracyIfCritInLast8Seconds2	unmapped-stat | accuracy_rating_+%_if_have_crit_in_past_8_seconds	W2 row	F4	
-mod	ModJewelCharm:AnimalCharmAddedPhysicalDamageIfCritRecently1	unmapped-stat | maximum_added_physical_damage_if_have_crit_recently	W2 row	F4	
-mod	ModJewelCharm:AnimalCharmAddedPhysicalDamageIfCritRecently1	unmapped-stat | minimum_added_physical_damage_if_have_crit_recently	W2 row	F4	
-mod	ModJewelCharm:AnimalCharmAddedPhysicalDamageIfCritRecently2	unmapped-stat | maximum_added_physical_damage_if_have_crit_recently	W2 row	F4	
-mod	ModJewelCharm:AnimalCharmAddedPhysicalDamageIfCritRecently2	unmapped-stat | minimum_added_physical_damage_if_have_crit_recently	W2 row	F4	
 mod	ModJewelCharm:AnimalCharmAdditionalCriticalStrikeChanceAtMaximumPowerCharges1	unmapped-stat | additional_critical_strike_chance_permyriad_while_at_maximum_power_charges	W3 row+state	F5	
 mod	ModJewelCharm:AnimalCharmAdditionalCriticalStrikeChanceAtMaximumPowerCharges2	unmapped-stat | additional_critical_strike_chance_permyriad_while_at_maximum_power_charges	W3 row+state	F5	
 mod	ModJewelCharm:AnimalCharmAllDamageCanIgnite	unresolved-line | {"reason": "only-shadowed"}		F11	
@@ -8327,8 +8287,6 @@ mod	ModMaster:	unmapped-stat | local_flask_life_leech_on_damage_taken_%_permyria
 mod	ModMaster:	unmapped-stat | local_flask_life_regeneration_per_minute_%_during_flask_effect	W2 row	F4	
 mod	ModMaster:	unmapped-stat | local_socketed_gem_quality_+	W4 system	F9	
 mod	ModMaster:	unmapped-stat | max_fortification_while_focused_+1_per_5	W2 row	F4	
-mod	ModMaster:	unmapped-stat | maximum_added_chaos_damage_if_have_crit_recently	W2 row	F4	
-mod	ModMaster:	unmapped-stat | minimum_added_chaos_damage_if_have_crit_recently	W2 row	F4	
 mod	ModMaster:	unmapped-stat | minions_recover_%_maximum_life_when_you_focus	W6 pob-none	GC:minions_recover_%_maximum_life_when_you_focus	
 mod	ModMaster:	unmapped-stat | non_chaos_damage_to_add_as_chaos_damage_%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | physical_damage_reduction_rating_during_soul_gain_prevention	W2 row	F4	
@@ -8951,8 +8909,6 @@ mod	ModVeiled:JunMasterVeiledChanceToNotConsumeFlaskCharges	unmapped-stat | flas
 mod	ModVeiled:JunMasterVeiledChaosDamageAndChaosSkillDuration1h	unmapped-stat | chaos_skill_effect_duration_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledChaosDamageAndChaosSkillDuration2h_	unmapped-stat | chaos_skill_effect_duration_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledChaosPenetrationWithAttacks__	unmapped-stat | local_chaos_penetration_%	W3 row+state	F5	
-mod	ModVeiled:JunMasterVeiledCriticalChanceAndAddedChaosDamageIfHaveCritRecently_	unmapped-stat | maximum_added_chaos_damage_if_have_crit_recently	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledCriticalChanceAndAddedChaosDamageIfHaveCritRecently_	unmapped-stat | minimum_added_chaos_damage_if_have_crit_recently	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledCriticalChanceAndGainFrenzyChargeOnCriticalStrikePercent	unmapped-stat | gain_frenzy_charge_on_critical_strike_%	W6 pob-none	GC:gain_frenzy_charge_on_critical_strike_%	
 mod	ModVeiled:JunMasterVeiledDamageRemovedFromManaBeforeLifeWhileFocused	unmapped-stat | damage_removed_from_mana_before_life_%_while_focused	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledDamageWithNonVaalSkillsDuringSoulGainPrevention_	unmapped-stat | damage_+%_with_non_vaal_skills_during_soul_gain_prevention	W2 row	F4	
@@ -11162,8 +11118,6 @@ unique	Belly of the Beast	unmapped-stat | flask_life_recovery_rate_+%	W2 row	F4
 unique	Beltimber Blade (Current)	unmapped-stat | number_of_additional_projectiles_if_you_have_used_movement_skill_recently	W2 row	F4	
 unique	Berek's Grip (Current)	unmapped-stat | base_life_leech_permyriad_vs_shocked_enemies	W3 row+state	F5	
 unique	Berek's Grip (Current)	unmapped-stat | energy_shield_leech_permyriad_vs_frozen_enemies	W3 row+state	F5	
-unique	Berek's Grip (Current)	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-unique	Berek's Grip (Current)	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 unique	Berek's Pass (Current)	unmapped-stat | physical_damage_reduction_rating_while_frozen	W3 row+state	F5	
 unique	Berek's Respite (Current)	unmapped-stat | shock_X_nearby_enemies_for_2_s_on_killing_shocked_enemy	W6 pob-none	GC:shock_X_nearby_enemies_for_2_s_on_killing_shocked_enemy	
 unique	Betrayal's Sting	unresolved-line | {"reason": "ambiguous"}		F11	
@@ -11663,20 +11617,12 @@ unique	Doppelgänger Guise (Current)	unmapped-stat | regenerate_%_life_over_1_se
 unique	Doryani's Delusion (Purity of Fire: Cold)	unmapped-stat | local_display_grants_skill_purity_of_fire_level	W4 system	F9	
 unique	Doryani's Delusion (Purity of Fire: Fire)	unmapped-stat | local_display_grants_skill_purity_of_fire_level	W4 system	F9	
 unique	Doryani's Delusion (Purity of Fire: Lightning)	unmapped-stat | local_display_grants_skill_purity_of_fire_level	W4 system	F9	
-unique	Doryani's Delusion (Purity of Fire: Lightning)	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-unique	Doryani's Delusion (Purity of Fire: Lightning)	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 unique	Doryani's Delusion (Purity of Ice: Cold)	unmapped-stat | local_display_grants_skill_purity_of_cold_level	W4 system	F9	
 unique	Doryani's Delusion (Purity of Ice: Fire)	unmapped-stat | local_display_grants_skill_purity_of_cold_level	W4 system	F9	
 unique	Doryani's Delusion (Purity of Ice: Lightning)	unmapped-stat | local_display_grants_skill_purity_of_cold_level	W4 system	F9	
-unique	Doryani's Delusion (Purity of Ice: Lightning)	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-unique	Doryani's Delusion (Purity of Ice: Lightning)	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 unique	Doryani's Delusion (Purity of Lightning: Cold)	unmapped-stat | local_display_grants_skill_purity_of_lightning_level	W4 system	F9	
 unique	Doryani's Delusion (Purity of Lightning: Fire)	unmapped-stat | local_display_grants_skill_purity_of_lightning_level	W4 system	F9	
 unique	Doryani's Delusion (Purity of Lightning: Lightning)	unmapped-stat | local_display_grants_skill_purity_of_lightning_level	W4 system	F9	
-unique	Doryani's Delusion (Purity of Lightning: Lightning)	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-unique	Doryani's Delusion (Purity of Lightning: Lightning)	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
-unique	Doryani's Fist (Current)	unmapped-stat | attack_maximum_added_melee_lightning_damage_while_unarmed	W2 row	F4	
-unique	Doryani's Fist (Current)	unmapped-stat | attack_minimum_added_melee_lightning_damage_while_unarmed	W2 row	F4	
 unique	Doryani's Fist (Current)	unmapped-stat | gain_X_energy_shield_on_killing_shocked_enemy	W3 row+state	F5	
 unique	Doryani's Fist (Current)	unmapped-stat | local_display_grants_skill_doryanis_touch_level	W4 system	F9	
 unique	Doryani's Fist (Current)	unmapped-stat | spell_maximum_added_lightning_damage_while_unarmed	W2 row	F4	
@@ -11699,13 +11645,9 @@ unique	Dreamfeather (Current)	unmapped-stat | attack_damage_+%_per_450_evasion	W
 unique	Drillneck	unmapped-stat | arrow_base_number_of_targets_to_pierce	W2 row	F4	
 unique	Drillneck	unresolved-line | {"reason": "ambiguous"}		F11	
 unique	Duskblight (Current)	unmapped-stat | chaos_resistance_+_while_using_flask	W2 row	F4	
-unique	Duskblight (Current)	unmapped-stat | spell_and_attack_maximum_added_chaos_damage_during_flask_effect	W2 row	F4	
-unique	Duskblight (Current)	unmapped-stat | spell_and_attack_minimum_added_chaos_damage_during_flask_effect	W2 row	F4	
 unique	Duskblight (Current)	unmodelled-item | granted-skill-group		F11	
 unique	Duskdawn (Current)	unmapped-stat | critical_strike_multiplier_+_per_1%_block_chance	W3 row+state	F5	
 unique	Dusktoe (Current)	unmapped-stat | chaos_resistance_+_while_using_flask	W2 row	F4	
-unique	Dusktoe (Current)	unmapped-stat | spell_and_attack_maximum_added_chaos_damage_during_flask_effect	W2 row	F4	
-unique	Dusktoe (Current)	unmapped-stat | spell_and_attack_minimum_added_chaos_damage_during_flask_effect	W2 row	F4	
 unique	Dyadian Dawn (Current)	unmapped-stat | base_deal_no_physical_damage	W2 row	F4	
 unique	Dyadian Dawn (Current)	unmapped-stat | base_life_leech_from_attack_damage_permyriad_vs_chilled_enemies	W3 row+state	F5	
 unique	Dyadian Dawn (Current)	unmapped-stat | faster_burn_from_attacks_%	W2 row	F4	
@@ -12157,15 +12099,11 @@ unique	Hezmana's Bloodlust (Current)	unmapped-stat | attacks_use_life_in_place_o
 unique	Hezmana's Bloodlust (Current)	unmapped-stat | local_life_leech_from_physical_damage_permyriad	W2 row	F4	
 unique	Hezmana's Bloodlust (Current)	unmapped-stat | local_maim_on_hit_%	W7 pob-partial	GC:local_maim_on_hit_%	
 unique	Hidden Potential (Current)	unmapped-stat | damage_+%_per_equipped_magic_item	W3 row+state	F5	
-unique	Hide of the Vendigo	unmapped-stat | attack_maximum_added_cold_damage_while_unarmed	W2 row	F4	
-unique	Hide of the Vendigo	unmapped-stat | attack_minimum_added_cold_damage_while_unarmed	W2 row	F4	
 unique	Hide of the Vendigo	unmapped-stat | can_use_claw_attacks_while_unarmed	W2 row	F4	
 unique	Hide of the Vendigo	unresolved-line | {"reason": "ambiguous"}		F11	
 unique	Hiltless (Current)	unmapped-stat | maximum_physical_damage_to_reflect_to_self_on_attack	W6 pob-none	GC:maximum_physical_damage_to_reflect_to_self_on_attack	
 unique	Hiltless (Current)	unmapped-stat | minimum_physical_damage_to_reflect_to_self_on_attack	W6 pob-none	GC:minimum_physical_damage_to_reflect_to_self_on_attack	
 unique	Honoured Alliance	unmapped-stat | chance_to_gain_tukohamas_embrace_%_on_kill	W7 pob-partial	GC:chance_to_gain_tukohamas_embrace_%_on_kill	
-unique	Honourhome (Current)	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-unique	Honourhome (Current)	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 unique	Hopeshredder (Current)	unmapped-stat | avoid_elemental_damage_%_per_frenzy_charge	W3 row+state	F5	
 unique	Hopeshredder (Current)	unmapped-stat | cold_damage_taken_per_minute_per_frenzy_charge_while_moving	W3 row+state	F5	
 unique	Hopeshredder (Current)	unmapped-stat | life_leech_from_attack_damage_permyriad_per_frenzy_charge	W3 row+state	F5	
@@ -12749,8 +12687,6 @@ unique	Relentless Fury (Current)	unmapped-stat | onslaught_buff_duration_on_cull
 unique	Relic of the Pact (Current)	unmapped-stat | extra_critical_rolls_while_on_low_life	W2 row	F4	
 unique	Relic of the Pact (Current)	unmapped-stat | local_display_grants_skill_blood_sacrament_level	W4 system	F9	
 unique	Repentance (Current)	unmapped-stat | strong_casting	W4 system	F9	
-unique	Replica Advancing Fortress	unmapped-stat | maximum_added_fire_damage_if_blocked_recently	W2 row	F4	
-unique	Replica Advancing Fortress	unmapped-stat | minimum_added_fire_damage_if_blocked_recently	W2 row	F4	
 unique	Replica Alberon's Warpath (Current)	unmapped-stat | deal_no_non_chaos_damage	W2 row	F4	
 unique	Replica Alberon's Warpath (Current)	unmapped-stat | maximum_added_chaos_damage_to_attacks_per_50_strength	W3 row+state	F5	
 unique	Replica Alberon's Warpath (Current)	unmapped-stat | minimum_added_chaos_damage_to_attacks_per_50_strength	W3 row+state	F5	
@@ -12913,8 +12849,6 @@ unique	Replica Winterheart	unmapped-stat | unaffected_by_shock	W2 row	F4
 unique	Retaliation Charm (Current)	unmapped-stat | blind_does_not_affect_light_radius	W6 pob-none	GC:blind_does_not_affect_light_radius	
 unique	Retaliation Charm (Current)	unmapped-stat | blind_reflected_to_self	W6 pob-none	GC:blind_reflected_to_self	
 unique	Retaliation Charm (Current)	unmapped-stat | gain_frenzy_charge_on_hit_%_while_blinded	W6 pob-none	GC:gain_frenzy_charge_on_hit_%_while_blinded	
-unique	Reverberation Rod (Current)	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-unique	Reverberation Rod (Current)	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 unique	Reverberation Rod (Current)	unresolved-line | {"reason": "ambiguous"}		F11	
 unique	Rigwald's Command (Current)	unmapped-stat | bleed_dot_multiplier_+_per_rage_if_equipped_axe	W3 row+state	F5	
 unique	Rigwald's Command (Current)	unmapped-stat | block_while_dual_wielding_%	W2 row	F4	
@@ -13195,8 +13129,6 @@ unique	Steppan Eard (Current)	unmapped-stat | movement_velocity_+%_when_on_shock
 unique	Steppan Eard (Current)	unmapped-stat | unaffected_by_desecrated_ground	W6 pob-none	GC:unaffected_by_desecrated_ground	
 unique	Stone of Lazhwar (Current)	unresolved-line | {"reason": "ambiguous"}		F11	
 unique	Storm Cloud (Current)	unmodelled-item | no-physical-damage		F11	
-unique	Storm Prison (Current)	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-unique	Storm Prison (Current)	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 unique	Storm Secret	unmapped-stat | create_herald_of_thunder_storm_on_shocking_enemy	W6 pob-none	GC:create_herald_of_thunder_storm_on_shocking_enemy	
 unique	Storm Secret	unmapped-stat | display_herald_of_thunder_storm	W6 pob-none	GC:display_herald_of_thunder_storm	
 unique	Storm Secret	unmapped-stat | herald_of_thunder_bolt_frequency_+%	W2 row	F4	
@@ -13771,8 +13703,6 @@ unique	The Yielding Mortality (Current)	unresolved-line | {"reason": "no-templat
 unique	Thief's Torment (Current)	unmapped-stat | local_ring_disable_other_ring	W4 system	F9	
 unique	Thirst for Horrors (Current)	unmapped-stat | block_causes_monster_flee_%	W7 pob-partial	GC:block_causes_monster_flee_%	
 unique	Thirst for Horrors (Current)	unmapped-stat | life_leech_permyriad_vs_cursed_enemies	W3 row+state	F5	
-unique	Thousand Ribbons (Current)	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-unique	Thousand Ribbons (Current)	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 unique	Thousand Teeth Temu (Current)	unmapped-stat | maximum_physical_damage_to_return_on_block	W6 pob-none	GC:maximum_physical_damage_to_return_on_block	
 unique	Thousand Teeth Temu (Current)	unmapped-stat | minimum_physical_damage_to_return_on_block	W6 pob-none	GC:minimum_physical_damage_to_return_on_block	
 unique	Thread of Hope (Large Ring)	unmapped-stat | unique_thread_of_hope_base_resist_all_elements_%	W4 system	F9	
@@ -14028,8 +13958,6 @@ unique	Volkuur's Guidance (Fire)	unmapped-stat | fire_skills_chance_to_poison_on
 unique	Volkuur's Guidance (Fire)	unmapped-stat | unique_volkuurs_clutch_poison_duration_+%_final	W2 row	F4	
 unique	Volkuur's Guidance (Lightning)	unmapped-stat | base_lightning_damage_can_poison	W2 row	F4	
 unique	Volkuur's Guidance (Lightning)	unmapped-stat | lightning_skills_chance_to_poison_on_hit_%	W2 row	F4	
-unique	Volkuur's Guidance (Lightning)	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-unique	Volkuur's Guidance (Lightning)	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 unique	Volkuur's Guidance (Lightning)	unmapped-stat | unique_volkuurs_clutch_poison_duration_+%_final	W2 row	F4	
 unique	Voll's Devotion	unmapped-stat | gain_endurance_charge_on_power_charge_expiry	W6 pob-none	GC:gain_endurance_charge_on_power_charge_expiry	
 unique	Voll's Protector (Current)	unmapped-stat | gain_power_charge_per_enemy_you_crit	W6 pob-none	GC:gain_power_charge_per_enemy_you_crit	
@@ -14132,8 +14060,6 @@ unique	Yaomac's Accord (Current)	unmapped-stat | vaal_skill_damage_+%	W2 row	F4
 unique	Yaomac's Accord (Current)	unmapped-stat | vaal_skill_gem_level_+	W4 system	F9	
 unique	Ylfeban's Trickery (Current)	unmapped-stat | local_display_cast_level_x_shock_ground_when_hit	W4 system	F9	
 unique	Ylfeban's Trickery (Current)	unmapped-stat | random_curse_when_hit_%_ignoring_curse_limit	W6 pob-none	GC:random_curse_when_hit_%_ignoring_curse_limit	
-unique	Ylfeban's Trickery (Current)	unmapped-stat | spell_and_attack_maximum_added_lightning_damage	W2 row	F4	
-unique	Ylfeban's Trickery (Current)	unmapped-stat | spell_and_attack_minimum_added_lightning_damage	W2 row	F4	
 unique	Ynda's Stand	unmapped-stat | ward_instead_of_%_body_armour_and_evasion	W2 row	F4	
 unique	Ynda's Stand	unsettled-value | base_life_regeneration_rate_per_minute		F11	
 unique	Yoke of Suffering (Current)	unmapped-stat | ailment_types_apply_damage_taken_+%	W4 system	F9	

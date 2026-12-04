@@ -16,6 +16,12 @@ attack_cast_and_movement_speed_+%_during_onslaught	1	skip	Poe1:MovementSpeed	Inc
 attack_damage_+%_if_hit_recently	2	ok	Damage	Increased	1	ATTACK		BeenHitRecently	Damage INC flags=1 kw=0 tags=[{"type":"Condition","var":"BeenHitRecently"}]	line: 40% increased Attack Damage if you've been Hit Recently
 attack_damage_+%_while_in_blood_stance	2	ok	Damage	Increased	1	ATTACK		BloodStance	Damage INC flags=1 kw=0 tags=[{"type":"Condition","var":"BloodStance"}]	line: 20% increased Attack Damage while in Blood Stance
 attack_damage_+%_while_you_have_fortify	2	skip	Damage	Increased	1	KEYWORD_ATTACK		Fortified	Damage INC flags=0 kw=65536 tags=[{"type":"Condition","var":"Fortified"}]	reads Condition:Fortified, a named-only input (config::NAMED_ONLY): with fortification, F5
+attack_maximum_added_cold_damage_while_unarmed	3	ok	Added:Cold:Max	Base	1	HIT|UNARMED			ColdMax BASE flags=16777220 kw=0 tags={}	line: 205 to 310 Added Cold Damage with Unarmed Attacks
+attack_maximum_added_melee_lightning_damage_while_unarmed	3	ok	Added:Lightning:Max	Base	1	HIT|MELEE|UNARMED			LightningMax BASE flags=16777476 kw=0 tags={}	line: Adds 225 to 600 Lightning Damage to Unarmed Melee Hits
+attack_maximum_added_physical_damage_per_level	3	skip								tag {"type": "Multiplier", "var": "Level"}
+attack_minimum_added_cold_damage_while_unarmed	3	ok	Added:Cold:Min	Base	1	HIT|UNARMED			ColdMin BASE flags=16777220 kw=0 tags={}	line: 205 to 310 Added Cold Damage with Unarmed Attacks
+attack_minimum_added_melee_lightning_damage_while_unarmed	3	ok	Added:Lightning:Min	Base	1	HIT|MELEE|UNARMED			LightningMin BASE flags=16777476 kw=0 tags={}	line: Adds 225 to 600 Lightning Damage to Unarmed Melee Hits
+attack_minimum_added_physical_damage_per_level	3	skip								tag {"type": "Multiplier", "var": "Level"}
 attack_skills_damage_+%_while_dual_wielding	2	ok	Damage	Increased	1	KEYWORD_ATTACK		DualWielding	Damage INC flags=0 kw=65536 tags=[{"type":"Condition","var":"DualWielding"}]	line: Attack Skills deal 10% increased Damage while Dual Wielding
 attack_speed_+%_during_flask_effect	1	ok	Speed	Increased	1	ATTACK		UsingFlask	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 10% increased Attack Speed during any Flask Effect
 attack_speed_+%_if_cast_a_mark_spell_recently	1	ok	Speed	Increased	1	ATTACK		CastMarkRecently	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"CastMarkRecently"}]	line: 10% increased Attack Speed if you've cast a Mark Spell Recently
@@ -115,6 +121,14 @@ gain_attack_speed_+%_for_4_seconds_if_taken_savage_hit	1	ok	Speed	Increased	1	AT
 gain_divinity_ms_when_reaching_maximum_divine_charges	2	skip								no quantity for ElementalDamageTaken
 ghost_cutlass_melee_damage_+%_final_while_burning	2	ok	Damage	More	1	MELEE		Burning	Damage MORE flags=256 kw=0 tags=[{"type":"Condition","var":"Burning"}]	line: 30% more Melee Damage while Burning
 global_critical_strike_multiplier_while_dual_wielding_+	2	ok	CritMultiplier	Base	1			DualWielding	CritMultiplier BASE flags=0 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: +18% to Critical Strike Multiplier while Dual Wielding
+global_maximum_added_fire_damage	3	skip	Added:Fire:Max	Base	1				FireMax BASE flags=0 kw=0 tags={}	also a gem's constant stat (SupportAddedFireDamageEssence1) that PoB's SkillStatMap gives no row: mapped, that support would add damage PoB does not (mapping test "PoB has no row for these"); the item line's reading needs its source told apart (F5)
+global_maximum_added_fire_damage_vs_ignited_enemies	3	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Ignited"}
+global_maximum_added_lightning_damage_vs_ignited_enemies	3	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Ignited"}
+global_maximum_added_physical_damage	3	skip	Added:Physical:Max	Base	1				PhysicalMax BASE flags=0 kw=0 tags={}	a gem's stat PoB's SkillStatMap gives no row (mapping test "PoB has no row for these"): the item line's reading needs its source told apart (F5)
+global_minimum_added_fire_damage	3	skip	Added:Fire:Min	Base	1				FireMin BASE flags=0 kw=0 tags={}	also a gem's constant stat (SupportAddedFireDamageEssence1) that PoB's SkillStatMap gives no row: mapped, that support would add damage PoB does not (mapping test "PoB has no row for these"); the item line's reading needs its source told apart (F5)
+global_minimum_added_fire_damage_vs_ignited_enemies	3	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Ignited"}
+global_minimum_added_lightning_damage_vs_ignited_enemies	3	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Ignited"}
+global_minimum_added_physical_damage	3	skip	Added:Physical:Min	Base	1				PhysicalMin BASE flags=0 kw=0 tags={}	a gem's stat PoB's SkillStatMap gives no row (mapping test "PoB has no row for these"): the item line's reading needs its source told apart (F5)
 inquisitor_attack_damage_+%_final_per_non_instant_spell_cast_in_8_seconds_max_30%	2	skip								tag {"limit": "30", "limitTotal": true, "type": "Multiplier", "var": "CastLast8Seconds"}
 link_skill_cast_speed_+%	1	skip								tag {"skillType": 107, "type": "SkillType"}
 local_critical_strike_chance_+%	2	skip	CritChance	Increased	1				CritChance INC flags=0 kw=0 tags={}	a local weapon stat: the item's own values read it (loom_calc::item_values), not the character's
@@ -129,12 +143,32 @@ mace_critical_strike_multiplier_+	2	ok	CritMultiplier	Base	1	HIT|MACE			CritMult
 mace_damage_+%	2	ok	Damage	Increased	1	HIT|MACE			Damage INC flags=1048580 kw=0 tags={}	line: 16% increased Damage with Maces or Sceptres
 mace_elemental_damage_+%	2	ok	Damage	Increased	1	HIT|MACE	FIRE|COLD|LIGHTNING		ElementalDamage INC flags=1048580 kw=0 tags={}	line: 12% increased Elemental Damage with Maces or Sceptres
 mace_hit_and_ailment_damage_+%	2	ok	Damage	Increased	1	MACE	HIT|AILMENT		Damage INC flags=1048576 kw=786432 tags={}	line: Mace or Sceptre Attacks deal 10% increased Damage with Hits and Ailments
+maximum_added_chaos_damage_if_have_crit_recently	3	ok	Added:Chaos:Max	Base	1			CritRecently	ChaosMax BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 11 to 16 Chaos Damage if you've dealt a Critical Strike Recently
+maximum_added_cold_damage_if_have_crit_recently	3	ok	Added:Cold:Max	Base	1			CritRecently	ColdMax BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 20 to 25 Cold Damage if you've dealt a Critical Strike Recently
+maximum_added_fire_damage_if_blocked_recently	3	ok	Added:Fire:Max	Base	1			BlockedRecently	FireMax BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BlockedRecently"}]	line: Adds 45 to 75 Fire Damage if you've Blocked Recently
+maximum_added_fire_damage_if_have_crit_recently	3	ok	Added:Fire:Max	Base	1			CritRecently	FireMax BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 20 to 25 Fire Damage if you've dealt a Critical Strike Recently
+maximum_added_lightning_damage_if_have_crit_recently	3	ok	Added:Lightning:Max	Base	1			CritRecently	LightningMax BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 1 to 47 Lightning Damage if you've dealt a Critical Strike Recently
+maximum_added_lightning_damage_per_power_charge	3	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+maximum_added_lightning_damage_per_shocked_enemy_killed_recently	3	skip								tag {"type": "Multiplier", "var": "ShockedEnemyKilledRecently"}
+maximum_added_lightning_damage_to_spells_per_power_charge	3	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+maximum_added_physical_damage_if_have_crit_recently	3	ok	Added:Physical:Max	Base	1			CritRecently	PhysicalMax BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 12 to 16 Physical Damage if you've dealt a Critical Strike Recently
+maximum_added_physical_damage_vs_poisoned_enemies	3	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Poisoned"}
 melee_critical_strike_multiplier_+_while_wielding_shield	2	skip								tag {"type": "Condition", "varList": ["UsingShield"]}
 melee_damage_+%_per_second_of_warcry_affecting_you	2	skip								tag {"limit": 60, "limitTotal": true, "type": "Multiplier", "var": "AffectedByWarcryBuffDuration"}
 melee_damage_+%_when_on_full_life	2	ok	Damage	Increased	1	MELEE		FullLife	Damage INC flags=256 kw=0 tags=[{"type":"Condition","var":"FullLife"}]	line: 60% increased Melee Damage when on Full Life
 melee_fire_damage_+%	2	ok	Damage	Increased	1	FIRE|MELEE			FireDamage INC flags=256 kw=0 tags={}	line: 150% increased Melee Fire Damage
 melee_physical_damage_+%_vs_ignited_enemies	2	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Ignited"}
 mine_area_damage_+%_if_detonated_mine_recently	2	skip	Damage	Increased	1	AREA|KEYWORD_MINE		DetonatedMinesRecently	Damage INC flags=512 kw=8192 tags=[{"type":"Condition","var":"DetonatedMinesRecently"}]	reads Condition:DetonatedMinesRecently, a named-only input (config::NAMED_ONLY): F5
+minimum_added_chaos_damage_if_have_crit_recently	3	ok	Added:Chaos:Min	Base	1			CritRecently	ChaosMin BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 11 to 16 Chaos Damage if you've dealt a Critical Strike Recently
+minimum_added_cold_damage_if_have_crit_recently	3	ok	Added:Cold:Min	Base	1			CritRecently	ColdMin BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 20 to 25 Cold Damage if you've dealt a Critical Strike Recently
+minimum_added_fire_damage_if_blocked_recently	3	ok	Added:Fire:Min	Base	1			BlockedRecently	FireMin BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BlockedRecently"}]	line: Adds 45 to 75 Fire Damage if you've Blocked Recently
+minimum_added_fire_damage_if_have_crit_recently	3	ok	Added:Fire:Min	Base	1			CritRecently	FireMin BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 20 to 25 Fire Damage if you've dealt a Critical Strike Recently
+minimum_added_lightning_damage_if_have_crit_recently	3	ok	Added:Lightning:Min	Base	1			CritRecently	LightningMin BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 1 to 47 Lightning Damage if you've dealt a Critical Strike Recently
+minimum_added_lightning_damage_per_power_charge	3	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+minimum_added_lightning_damage_per_shocked_enemy_killed_recently	3	skip								tag {"type": "Multiplier", "var": "ShockedEnemyKilledRecently"}
+minimum_added_lightning_damage_to_spells_per_power_charge	3	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+minimum_added_physical_damage_if_have_crit_recently	3	ok	Added:Physical:Min	Base	1			CritRecently	PhysicalMin BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: Adds 12 to 16 Physical Damage if you've dealt a Critical Strike Recently
+minimum_added_physical_damage_vs_poisoned_enemies	3	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Poisoned"}
 movement_speed_+%_if_cast_a_mark_spell_recently	1	ok	Poe1:MovementSpeed	Increased	1			CastMarkRecently	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"CastMarkRecently"}]	line: 10% increased Movement Speed if you've cast a Mark Spell Recently
 movement_speed_+%_if_enemy_killed_recently	1	ok	Poe1:MovementSpeed	Increased	1			KilledRecently	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"KilledRecently"}]	line: 15% increased Movement Speed if you've Killed Recently
 movement_speed_+%_if_have_cast_dash_recently	1	ok	Poe1:MovementSpeed	Increased	1			CastDashRecently	MovementSpeed INC flags=0 kw=0 tags=[{"type":"Condition","var":"CastDashRecently"}]	line: 30% increased Movement Speed if you've Cast Dash recently
@@ -181,6 +215,10 @@ shock_and_freeze_apply_elemental_damage_taken_+%	2	skip	Damage	Increased	1	COLD	
 sigil_critical_strike_chance_+%	2	ok	CritChance	Increased	1	SKILL_BRAND			CritChance INC flags=0 kw=1048576 tags={}	line: 25% increased Brand Critical Strike Chance
 sigil_critical_strike_multiplier_+	2	ok	CritMultiplier	Base	1	SKILL_BRAND			CritMultiplier BASE flags=0 kw=1048576 tags={}	line: +30% to Brand Critical Strike Multiplier
 spell_additional_critical_strike_chance_permyriad	2	ok	CritChance	Base	100	SPELL			CritChance BASE flags=2 kw=0 tags={}	line: +0.8% to Spell Critical Strike Chance (divide_by_one_hundred)
+spell_and_attack_maximum_added_chaos_damage_during_flask_effect	3	ok	Added:Chaos:Max	Base	1		KEYWORD_ATTACK|KEYWORD_SPELL	UsingFlask	ChaosMax BASE flags=0 kw=196608 tags=[{"type":"Condition","var":"UsingFlask"}]	line: Adds 40 to 60 Chaos Damage to Spells and Attacks during any Flask Effect
+spell_and_attack_maximum_added_lightning_damage	3	ok	Added:Lightning:Max	Base	1		KEYWORD_ATTACK|KEYWORD_SPELL		LightningMax BASE flags=0 kw=196608 tags={}	line: Adds 1 to 12 Lightning Damage to Spells and Attacks
+spell_and_attack_minimum_added_chaos_damage_during_flask_effect	3	ok	Added:Chaos:Min	Base	1		KEYWORD_ATTACK|KEYWORD_SPELL	UsingFlask	ChaosMin BASE flags=0 kw=196608 tags=[{"type":"Condition","var":"UsingFlask"}]	line: Adds 40 to 60 Chaos Damage to Spells and Attacks during any Flask Effect
+spell_and_attack_minimum_added_lightning_damage	3	ok	Added:Lightning:Min	Base	1		KEYWORD_ATTACK|KEYWORD_SPELL		LightningMin BASE flags=0 kw=196608 tags={}	line: Adds 1 to 12 Lightning Damage to Spells and Attacks
 spell_critical_strike_chance_+%_while_dual_wielding	2	ok	CritChance	Increased	1	SPELL		DualWielding	CritChance INC flags=2 kw=0 tags=[{"type":"Condition","var":"DualWielding"}]	line: 3% increased Critical Strike Chance for Spells while Dual Wielding
 spell_critical_strike_chance_+%_while_holding_shield	2	skip								tag {"type": "Condition", "varList": ["UsingShield"]}
 spell_critical_strike_chance_+%_while_wielding_staff	2	ok	CritChance	Increased	1	SPELL		UsingStaff	CritChance INC flags=2 kw=0 tags=[{"type":"Condition","var":"UsingStaff"}]	line: 3% increased Critical Strike Chance for Spells while wielding a Staff
@@ -190,6 +228,12 @@ spell_critical_strike_multiplier_+_while_wielding_staff	2	ok	CritMultiplier	Base
 spell_damage_+%_final_if_you_have_been_stunned_while_casting_recently	2	ok	Damage	More	1	SPELL		StunnedWhileCastingRecently	Damage MORE flags=2 kw=0 tags=[{"type":"Condition","var":"StunnedWhileCastingRecently"}]	line: 25% more Spell Damage if you've been Stunned while Casting Recently
 spell_damage_+%_if_have_crit_in_past_8_seconds	2	ok	Damage	Increased	1	SPELL		CritInPast8Sec	Damage INC flags=2 kw=0 tags=[{"type":"Condition","var":"CritInPast8Sec"}]	line: 200% increased Spell Damage if you've dealt a Critical Strike in the past 8 seconds
 spell_damage_+%_if_have_crit_recently	2	ok	Damage	Increased	1	SPELL		CritRecently	Damage INC flags=2 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: 150% increased Spell Damage if you've dealt a Critical Strike Recently
+spell_maximum_added_cold_damage_per_power_charge	3	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+spell_maximum_added_lightning_damage_while_unarmed	3	skip	Added:Lightning:Max	Base	1	KEYWORD_SPELL		Unarmed	LightningMax BASE flags=0 kw=131072 tags=[{"type":"Condition","var":"Unarmed"}]	reads Condition:Unarmed, which the engine does not settle as a state (unarmed is a hit's weapon flag): F5
+spell_maximum_added_physical_damage_per_3_levels	3	skip								tag {"div": 3, "type": "Multiplier", "var": "Level"}
+spell_minimum_added_cold_damage_per_power_charge	3	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+spell_minimum_added_lightning_damage_while_unarmed	3	skip	Added:Lightning:Min	Base	1	KEYWORD_SPELL		Unarmed	LightningMin BASE flags=0 kw=131072 tags=[{"type":"Condition","var":"Unarmed"}]	reads Condition:Unarmed, which the engine does not settle as a state (unarmed is a hit's weapon flag): F5
+spell_minimum_added_physical_damage_per_3_levels	3	skip								tag {"div": 3, "type": "Multiplier", "var": "Level"}
 staff_attack_speed_+%	1	ok	Speed	Increased	1	ATTACK|HIT|STAFF			Speed INC flags=2097157 kw=0 tags={}	line: 2% increased Attack Speed with Staves
 staff_critical_strike_multiplier_+	2	ok	CritMultiplier	Base	1	HIT|STAFF			CritMultiplier BASE flags=2097156 kw=0 tags={}	line: +10% to Critical Strike Multiplier with Staves
 staff_damage_+%	2	ok	Damage	Increased	1	HIT|STAFF			Damage INC flags=2097156 kw=0 tags={}	line: 16% increased Damage with Staves
