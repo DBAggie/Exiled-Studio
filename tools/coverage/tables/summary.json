@@ -33,7 +33,7 @@
    "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
    "steam_build": 26856720
   },
-  "commit": "c0454904ba476920dbbd7312fc52f1052224cb0a",
+  "commit": "795e1f945e5b8374426bf2751c68a76749df7c8b",
   "pob": "v2.69.0",
   "tree": "3_30"
  },
@@ -50,25 +50,25 @@
  "outputs_to_add_distinct": 606,
  "stats": {
   "by_class": {
-   "W2 row": 726,
+   "W2 row": 702,
    "W3 row+state": 719,
    "W4 system": 675,
-   "W5 skill-data": 585,
+   "W5 skill-data": 586,
    "W6 pob-none": 553,
    "W7 pob-partial": 208,
    "W9 pob-empty": 21
   },
   "by_origin": {
    "gem": 416,
-   "mod": 695,
-   "support": 169,
-   "tree": 559,
-   "unique": 1648
+   "mod": 692,
+   "support": 170,
+   "tree": 554,
+   "unique": 1632
   },
   "corpus_only_not_in_probes": 16,
   "seen_in_corpus": 43,
   "seen_in_public": 94,
-  "total": 3487
+  "total": 3464
  },
  "unplaced_mods": 485
 }

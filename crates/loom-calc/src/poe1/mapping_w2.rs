@@ -47,6 +47,10 @@ pub const ROWS: &[W2Row] = &[
     ("ailment_bearer_elemental_damage_+%_final", &[
         (Quantity::Damage, Op::More, 1.0, Flags::NONE, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("Unbound", true))),
     ]),
+    // Chaos Skills inflict up to 15 Withered Debuffs on Hit for 7 seconds
+    ("apply_maximum_wither_for_Xs_on_chaos_skill_hit", &[
+        (Quantity::Poe1(Poe1Quantity::CanWither), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // 2% of Armour applies to Fire, Cold and Lightning Damage taken from Hits
     ("armour_%_applies_to_fire_cold_lightning_damage", &[
         (Quantity::Poe1(Poe1Quantity::ArmourAppliesTo(DamageType::Fire)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
@@ -255,6 +259,10 @@ pub const ROWS: &[W2Row] = &[
     ("burning_damage_+%_if_ignited_an_enemy_recently", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::FIRE.union(Flags::FIRE_DOT), Flags::NONE, Some(("IgnitedEnemyRecently", true))),
     ]),
+    // Cannot deal Critical Strikes with Attacks
+    ("cannot_critical_strike_with_attacks", &[
+        (Quantity::Poe1(Poe1Quantity::NeverCrit), Op::Flag, 1.0, Flags::ATTACK, Flags::NONE, None),
+    ]),
     // Cannot Leech when on Low Life
     ("cannot_leech_when_on_low_life", &[
         (Quantity::Poe1(Poe1Quantity::CannotLeech(Pool::Life)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
@@ -315,6 +323,36 @@ pub const ROWS: &[W2Row] = &[
     // 20% chance to deal Double Damage while affected by Glorious Madness
     ("chance_to_deal_double_damage_while_affected_by_glorious_madness_%", &[
         (Quantity::Poe1(Poe1Quantity::DoubleDamageChance), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("AffectedByGloriousMadness", true))),
+    ]),
+    // 20% chance to gain Elusive when you Block while Dual Wielding
+    ("chance_to_gain_elusive_when_you_block_while_dual_wielding_%", &[
+        (Quantity::Poe1(Poe1Quantity::CanBeElusive), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("DualWielding", true))),
+    ]),
+    // 10% chance to gain Chaotic Might for 10 seconds on Kill
+    ("chance_to_gain_old_unholy_might_on_kill_for_10_seconds_%", &[
+        (Quantity::Poe1(Poe1Quantity::ChaoticMight), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", true))),
+    ]),
+    // 10% chance to gain Onslaught for 10 seconds on Kill
+    ("chance_to_gain_onslaught_on_kill_for_10_seconds_%", &[
+        (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", true))),
+    ]),
+    // 10% chance to gain Onslaught for 4 seconds on Kill
+    ("chance_to_gain_onslaught_on_kill_for_4_seconds_%", &[
+        (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", true))),
+    ]),
+    // Gain Unholy Might on Block for 3 seconds (handlers: canonical_stat)
+    ("chance_to_gain_unholy_might_on_block_%", &[
+        (Quantity::Poe1(Poe1Quantity::UnholyMight), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+        (Quantity::Poe1(Poe1Quantity::CanWither), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+    ]),
+    // Gain Unholy Might on Block for 3 seconds (handlers: milliseconds_to_seconds)
+    ("chance_to_gain_unholy_might_on_block_ms", &[
+        (Quantity::Poe1(Poe1Quantity::UnholyMight), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+        (Quantity::Poe1(Poe1Quantity::CanWither), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+    ]),
+    // 10% chance to gain Unholy Might for 3 seconds on Kill
+    ("chance_to_gain_unholy_might_on_kill_for_3_seconds_%", &[
+        (Quantity::Poe1(Poe1Quantity::UnholyMight), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", true))),
     ]),
     // 10% chance to Ignite during any Flask Effect
     ("chance_to_ignite_%_while_using_flask", &[
@@ -702,13 +740,53 @@ pub const ROWS: &[W2Row] = &[
     ("fire_skills_chance_to_poison_on_hit_%", &[
         (Quantity::Poe1(Poe1Quantity::AilmentChance(Ailment::Poison)), Op::Base, 1.0, Flags::SKILL_FIRE, Flags::NONE, None),
     ]),
+    // 20% chance to Gain Arcane Surge when you deal a Critical Strike
+    ("gain_arcane_surge_on_crit_%_chance", &[
+        (Quantity::Poe1(Poe1Quantity::ArcaneSurgeWhen("CritRecently")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Gain Arcane Surge on Hit with Spells
+    ("gain_arcane_surge_on_hit_%_chance", &[
+        (Quantity::Poe1(Poe1Quantity::ArcaneSurgeWhen("HitSpellRecently")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Gain Arcane Surge when you use a Movement Skill
+    ("gain_arcane_surge_on_movement_skill_use", &[
+        (Quantity::Poe1(Poe1Quantity::ArcaneSurgeWhen("UsedMovementSkillRecently")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // 40% increased Attack Speed if you've taken a Savage Hit Recently
     ("gain_attack_speed_+%_for_4_seconds_if_taken_savage_hit", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("BeenSavageHitRecently", true))),
     ]),
+    // Gain Elusive on reaching Low Life
+    ("gain_elusive_on_reaching_low_life", &[
+        (Quantity::Poe1(Poe1Quantity::CanBeElusive), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
+    ]),
+    // You have Onslaught during Soul Gain Prevention
+    ("gain_onslaught_during_soul_gain_prevention", &[
+        (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("SoulGainPrevention", true))),
+    ]),
+    // You have Onslaught if you've changed Stance Recently
+    ("gain_onslaught_if_you_have_swapped_stance_recently", &[
+        (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("ChangedStanceRecently", true))),
+    ]),
+    // Gain Onslaught for 4 seconds when you Warcry (handlers: milliseconds_to_seconds)
+    ("gain_onslaught_ms_on_using_a_warcry", &[
+        (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("UsedWarcryRecently", true))),
+    ]),
+    // You have Onslaught while not on Low Mana
+    ("gain_onslaught_while_not_on_low_mana", &[
+        (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("LowMana", false))),
+    ]),
+    // You have Onslaught while on Low Life
+    ("gain_onslaught_while_on_low_life", &[
+        (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
+    ]),
     // 30% more Melee Damage while Burning
     ("ghost_cutlass_melee_damage_+%_final_while_burning", &[
         (Quantity::Damage, Op::More, 1.0, Flags::MELEE, Flags::NONE, Some(("Burning", true))),
+    ]),
+    // Never deal Critical Strikes
+    ("global_cannot_crit", &[
+        (Quantity::Poe1(Poe1Quantity::NeverCrit), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
     // +18% to Critical Strike Multiplier while Dual Wielding
     ("global_critical_strike_multiplier_while_dual_wielding_+", &[
@@ -782,6 +860,23 @@ pub const ROWS: &[W2Row] = &[
     // Lightning Skills have 20% chance to Poison on Hit
     ("lightning_skills_chance_to_poison_on_hit_%", &[
         (Quantity::Poe1(Poe1Quantity::AilmentChance(Ailment::Poison)), Op::Base, 1.0, Flags::SKILL_LIGHTNING, Flags::NONE, None),
+    ]),
+    // Unholy Might
+    ("local_display_grants_unholy_might", &[
+        (Quantity::Poe1(Poe1Quantity::UnholyMight), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::CanWither), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Gain Onslaught for 10 seconds when you Cast Socketed Golem Skill (handlers: milliseconds_to_seconds)
+    ("local_display_socketed_golem_skill_grants_onslaught_when_summoned", &[
+        (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("SummonedGolemInPast10Sec", true))),
+    ]),
+    // Socketed Vaal Skills grant Elusive when Used
+    ("local_display_socketed_vaal_skills_elusive_on_use", &[
+        (Quantity::Poe1(Poe1Quantity::CanBeElusive), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // You have Tailwind if you've used a Socketed Vaal Skill Recently
+    ("local_display_tailwind_if_socketed_vaal_skill_used_recently", &[
+        (Quantity::Poe1(Poe1Quantity::HasTailwind), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("UsedVaalSkillRecently", true))),
     ]),
     // 20% less Attack Speed
     ("local_ring_attack_speed_+%_final", &[
@@ -994,6 +1089,10 @@ pub const ROWS: &[W2Row] = &[
     // Attacks with One Handed Weapons deal 20% increased Damage with Ailments
     ("one_handed_weapon_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::WEAPON_1H), Flags::NONE, None),
+    ]),
+    // You gain Onslaught for 1 seconds on Killing Taunted Enemies (handlers: milliseconds_to_seconds)
+    ("onslaught_buff_duration_on_killing_taunted_enemy_ms", &[
+        (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("KilledTauntedEnemyRecently", true))),
     ]),
     // 15% more Projectile Speed
     ("passive_mastery_less_projectile_speed_+%_final", &[

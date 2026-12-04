@@ -150,7 +150,7 @@ pub fn collect(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) {
     super::buffs::buffs(active_config(build), &settled, ingest);
     // Elusive (the agent list): after the charges (its effect per power
     // charge).
-    super::buffs::elusive(input, ingest);
+    super::buffs::elusive(input, &settled, ingest);
     // The warcry mode (full coverage F3): a reason with a warcry.
     super::buffs::warcry_mode(input, ingest);
     // Full coverage F3, batch 14: the checks PoB gives named skills.

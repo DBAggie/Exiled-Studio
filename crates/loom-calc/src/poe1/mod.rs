@@ -351,6 +351,15 @@ pub enum Poe1Quantity {
     /// it (P3-12j); [`buffs`] gives its speed once, whatever the number of
     /// sources, as PoB's flag does.
     Onslaught,
+    /// Unholy Might from a stat (PoB's `Condition:UnholyMight`, which
+    /// `CalcSetup.lua` 98 turns into the `UnholyMight` flag; full coverage
+    /// F4, batch 9): a `Flag`, under settled states as [`Self::Onslaught`];
+    /// [`buffs`] gives the buff once, as its check does.
+    UnholyMight,
+    /// Chaotic Might from a stat (PoB's `Condition:ChaoticMight`,
+    /// `CalcSetup.lua` 99; full coverage F4, batch 9): as
+    /// [`Self::UnholyMight`].
+    ChaoticMight,
     /// Flasks applied to you have increased effect (PoB's `FlaskEffect`;
     /// P6-4b): `Increased`, read by [`flasks`].
     FlaskEffect,
@@ -1814,6 +1823,8 @@ impl core::fmt::Display for Poe1Quantity {
             Self::ShockMinimum => f.write_str("shock-minimum"),
             Self::ShockEffect => f.write_str("shock-effect"),
             Self::Onslaught => f.write_str("onslaught"),
+            Self::UnholyMight => f.write_str("unholy-might"),
+            Self::ChaoticMight => f.write_str("chaotic-might"),
             Self::FlaskEffect => f.write_str("flask-effect"),
             Self::MagicUtilityFlaskEffect => f.write_str("magic-utility-flask-effect"),
             Self::LocalFlaskEffect => f.write_str("local-flask-effect"),

@@ -134,7 +134,25 @@ QUANTITIES = {
     'BrandActivationFrequency': ('Poe1:BrandActivationFrequency', [], []),
     'ElementalDamageLifeLeech': ('Poe1:DamageLeech(Pool::Life, LeechSource::Elemental)', [], []),
     'ElementalDamageManaLeech': ('Poe1:DamageLeech(Pool::Mana, LeechSource::Elemental)', [], []),
+    # Batch 9: the condition flags a reader takes from a stat (`poe1::buffs`), under the
+    # states the build settles; `NeverCrit` as the skill's flag (`poe1::hit`).
+    'Condition:Onslaught': ('Poe1:Onslaught', [], []),
+    'Condition:UnholyMight': ('Poe1:UnholyMight', [], []),
+    'Condition:ChaoticMight': ('Poe1:ChaoticMight', [], []),
+    'Condition:Tailwind': ('Poe1:HasTailwind', [], []),
+    'Condition:CanBeElusive': ('Poe1:CanBeElusive', [], []),
+    'Condition:CanWither': ('Poe1:CanWither', [], []),
+    'NeverCrit': ('Poe1:NeverCrit', [], []),
 }
+# Buff flags PoB reads with no skill (`modDB:Flag(nil, ...)`, `CalcPerform.lua` 728 to 790): one
+# with skill flags never holds there, so it is not a row (batch 9).
+NO_SKILL_FLAGS = {'Condition:Onslaught', 'Condition:UnholyMight', 'Condition:ChaoticMight',
+                  'Condition:Tailwind', 'Condition:CanBeElusive', 'Condition:CanWither',
+                  'Condition:ArcaneSurge'}
+# Modifiers no reader takes, dropped with their line's others: `Condition:NeverCrit` beside
+# `NeverCrit` ("Never deal Critical Strikes"), a state no mapped row reads (`poe1::keystones`'
+# test).
+DROPPED = {('Condition:NeverCrit', 'FLAG')}
 for _t in ('Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'):
     QUANTITIES[f'DealNo{_t}'] = (f'Poe1:DealNo(DamageType::{_t})', [], [])
     QUANTITIES[f'{_t}DamageLifeLeech'] = (f'Poe1:DamageLeech(Pool::Life, LeechSource::Type(DamageType::{_t}))', [], [])
@@ -165,6 +183,8 @@ def expand(mods):
     """Each combined modifier as its parts, in `COMBINED`'s order."""
     out = []
     for m in mods:
+        if (m['name'], m['type']) in DROPPED:
+            continue
         parts = COMBINED.get((m['name'], m['type']))
         out += [dict(m, name=n, combined=m['name']) for n in parts] if parts else [m]
     return out
@@ -206,6 +226,18 @@ def flag_names(bits, table):
 
 def translate(mod):
     """One PoB modifier as a proposed row, or (None, why)."""
+    if mod['name'] in NO_SKILL_FLAGS and (mod.get('flags', 0) or mod.get('keywordFlags', 0)):
+        return None, f"{mod['name']} with skill flags: PoB reads it with no skill, so never"
+    # Arcane Surge under a condition: the engine's `ArcaneSurgeWhen(state)` (`poe1::buffs`).
+    if mod['name'] == 'Condition:ArcaneSurge' and mod['type'] == 'FLAG':
+        tags = mod.get('tags') or []
+        if len(tags) != 1 or tags[0].get('type') != 'Condition' or tags[0].get('neg') or 'var' not in tags[0]:
+            return None, f"Condition:ArcaneSurge with tags {json.dumps(tags, sort_keys=True)}"
+        return {
+            'quantity': f'Poe1:ArcaneSurgeWhen("{tags[0]["var"]}")', 'op': 'Flag', 'divisor': '1',
+            'all': '', 'any': '', 'state': '',
+            'pob': f"{mod['name']} FLAG flags=0 kw=0 tags={json.dumps(tags, sort_keys=True, separators=(',', ':'))}",
+        }, ''
     if mod['name'] not in QUANTITIES:
         return None, f"no quantity for {mod['name']}"
     q, name_all, name_any = QUANTITIES[mod['name']]

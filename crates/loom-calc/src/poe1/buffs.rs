@@ -216,7 +216,11 @@ pub const ELUSIVE_SKILLS: [&str; 2] = ["SupportNightblade", "WitheringStep"];
 /// stats, reasons), or the override input at most the full effect; then
 /// `AvoidAllDamageFromHitsChance` BASE `floor(15 x effect)` and
 /// `MovementSpeed` INC `floor(30 x effect)`.
-pub fn elusive(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>) {
+pub fn elusive(
+    input: &crate::input::CalcInput<'_>,
+    settled: &std::collections::BTreeMap<crate::condition::ConditionKey, bool>,
+    ingest: &mut Ingest<'_>,
+) {
     let set = super::collect::active_config(input.build);
     match check(set, ELUSIVE_INPUT) {
         Ok(false) => return,
@@ -257,7 +261,8 @@ pub fn elusive(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>) {
         let unconditional = e.conditions == Conditions::none();
         match e.quantity {
             Quantity::Poe1(Poe1Quantity::CanBeElusive) if e.op == Op::Flag && e.value != 0.0 => {
-                if unconditional {
+                // Under settled states too (F4, batch 9).
+                if holds(settled, &e.conditions) {
                     can = true;
                 } else {
                     conditional = Some(e.source.clone());
@@ -931,7 +936,7 @@ fn tailwind(
             input: TAILWIND_INPUT.to_owned(),
         },
         Ok(false) => match super::stacks::grants_tailwind(ingest)
-            .or_else(|| flag_source(ingest, Poe1Quantity::HasTailwind))
+            .or_else(|| flag_holds(settled, ingest, Poe1Quantity::HasTailwind))
             .or_else(|| tailwind_on_crit(settled, ingest))
         {
             Some(source) => source,
@@ -957,8 +962,14 @@ fn tailwind(
     });
 }
 
-/// The source of an unconditional `quantity` flag that is on.
-fn flag_source(ingest: &Ingest<'_>, quantity: Poe1Quantity) -> Option<Source> {
+/// The source of a `quantity` flag that is on, with no skill flags and
+/// every state it needs settled as it needs it (PoB's `modDB:Flag(nil,
+/// ...)`: no skill, so a flag that needs one never holds).
+fn flag_holds(
+    settled: &std::collections::BTreeMap<crate::condition::ConditionKey, bool>,
+    ingest: &Ingest<'_>,
+    quantity: Poe1Quantity,
+) -> Option<Source> {
     ingest
         .effects()
         .iter()
@@ -966,9 +977,23 @@ fn flag_source(ingest: &Ingest<'_>, quantity: Poe1Quantity) -> Option<Source> {
             e.quantity == Quantity::Poe1(quantity)
                 && e.op == Op::Flag
                 && e.value != 0.0
-                && e.conditions == Conditions::none()
+                && holds(settled, &e.conditions)
         })
         .map(|e| e.source.clone())
+}
+
+/// Conditions with no skill flags whose states are all settled as they
+/// need them.
+fn holds(
+    settled: &std::collections::BTreeMap<crate::condition::ConditionKey, bool>,
+    conditions: &Conditions,
+) -> bool {
+    conditions.all == Flags::NONE
+        && conditions.any == Flags::NONE
+        && conditions
+            .states
+            .iter()
+            .all(|(k, want)| settled.get(k) == Some(want))
 }
 
 /// "You have Tailwind if you have dealt a Critical Strike Recently" (the
@@ -1200,13 +1225,14 @@ pub fn buffs(
 ) {
     arcane_surge(set, settled, ingest);
     convergence(set, ingest);
-    // Full coverage F3: Chaotic Might. Its other sources (on kill, on crit)
-    // are unmapped stats, so reasons.
+    // Full coverage F3: Chaotic Might; a stat's flag under settled states
+    // too (F4, batch 9).
+    let chaotic = flag_holds(settled, ingest, Poe1Quantity::ChaoticMight);
     constant_buff(
         set,
         ingest,
         CHAOTIC_MIGHT_INPUT,
-        None,
+        chaotic,
         &[(
             Quantity::Poe1(Poe1Quantity::GainAs(
                 DamageType::Physical,
@@ -1311,12 +1337,14 @@ pub fn buffs(
         );
     }
     // Unholy Might (module docs): the conversion and `CanWither`, which
-    // `super::damage_taken`'s Withered (run after the buffs) reads.
+    // `super::damage_taken`'s Withered (run after the buffs) reads; a
+    // stat's flag under settled states too (F4, batch 9).
+    let unholy = flag_holds(settled, ingest, Poe1Quantity::UnholyMight);
     constant_buff(
         set,
         ingest,
         UNHOLY_MIGHT_INPUT,
-        None,
+        unholy,
         &[
             (
                 Quantity::Poe1(Poe1Quantity::Conversion(
@@ -1354,21 +1382,7 @@ pub fn buffs(
     // "Onslaught"), or under settled conditions that all hold (P6-11p: on
     // kill, with `KilledRecently`).
     if source.is_none() {
-        source = ingest
-            .effects()
-            .iter()
-            .find(|e| {
-                e.quantity == Quantity::Poe1(Poe1Quantity::Onslaught)
-                    && e.op == Op::Flag
-                    && e.value != 0.0
-                    && e.conditions.all == Flags::NONE
-                    && e.conditions.any == Flags::NONE
-                    && e.conditions
-                        .states
-                        .iter()
-                        .all(|(k, want)| settled.get(k) == Some(want))
-            })
-            .map(|e| e.source.clone());
+        source = flag_holds(settled, ingest, Poe1Quantity::Onslaught);
     }
     let Some(source) = source else { return };
     for flags in [Flags::ATTACK, Flags::CAST] {
@@ -1569,7 +1583,23 @@ mod tests {
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
             .chain(WEAPON_ROWS.iter().map(|r| r.0))
-            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0))
+            // The generated rows of the flags read here (F4, batch 9).
+            .chain(
+                crate::poe1::mapping_w2::ROWS
+                    .iter()
+                    .filter(|r| {
+                        !r.1.iter().all(|e| {
+                            e.1 == Op::Flag
+                                && matches!(
+                                    e.0,
+                                    Quantity::Poe1(
+                                        Poe1Quantity::Onslaught | Poe1Quantity::HasTailwind
+                                    )
+                                )
+                        })
+                    })
+                    .map(|r| r.0),
+            )
             .chain(NO_EFFECT.iter().map(|r| r.0));
         for id in ids {
             assert!(!names(id), "{id}: revisit poe1::buffs");

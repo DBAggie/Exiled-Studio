@@ -39,7 +39,6 @@ W2 row	mod	cannot_be_stunned_while_fortified	Jewel:1	0	0	Cannot be Stunned while
 W2 row	mod	cannot_recharge_energy_shield	Boots:1	0	0	You cannot Recharge Energy Shield	full	NoEnergyShieldRecharge			ModScourge:HellscapeDownsideNoEnergyShieldRecharge1	
 W2 row	mod	cannot_regenerate_energy_shield	Helmet:1	0	0	You cannot Regenerate Energy Shield	full	NoEnergyShieldRegen			ModScourge:HellscapeDownsideNoEnergyShieldRegeneration1	
 W2 row	mod	chance_to_evade_attacks_%_while_affected_by_grace	Amulet:1	0	0	+6% chance to Evade Attack Hits while affected by Grace	full	EvadeChance	Condition		ModSynthesis:SynthesisImplicitGraceAdditionalChanceToEvade1	
-W2 row	mod	chance_to_gain_unholy_might_on_kill_for_3_seconds_%	Amulet:4,One Hand Sword:3,Staff:3,Wand:4	0	0	10% chance to gain Unholy Might for 3 seconds on Kill | 15% chance to gain Unholy Might for 3 seconds on Kill	full	Condition	Condition		ModCorrupted:V2UnholyMightOnKillPercentChanceCorrupted,ModExplicit:UnholyMightOnKillUber1,ModExplicit:UnholyMightOnKillUber2_,ModExplicit:UnholyMightOnKillUber3	
 W2 row	mod	chance_to_gain_unholy_might_on_melee_kill_%	AbyssJewel:2,Jewel:1	0	0	5% chance to Gain Unholy Might for 4 seconds on Melee Kill | 8% chance to Gain Unholy Might for 4 seconds on Melee Kill	full	Condition	Condition		Malicious Intent,ModJewelAbyss:AbyssChanceToGainUnholyMightOnKillAbyssJewel1,ModJewelAbyss:AbyssChanceToGainUnholyMightOnKillAbyssJewel2_	
 W2 row	mod	chaos_damage_cannot_poison	Gloves:1	0	0	Your Chaos Damage cannot Poison	full	ChaosCannotPoison			ModScourge:HellscapeDownsideCannotApplyPoison1_	
 W2 row	mod	chaos_damage_does_not_bypass_energy_shield_while_not_low_mana	Amulet:1	0	0	Chaos Damage taken does not bypass Energy Shield while not on Low Mana	full	ChaosNotBypassEnergyShield	Condition		ModFoulborn:MutatedUniqueShieldInt9ChaosDamageDoesNotBypassESWhileNotLowMana	
@@ -66,9 +65,7 @@ W2 row	mod	fire_damage_can_shock	Amulet:1	0	0	Your Fire Damage can Shock	full	Fi
 W2 row	mod	fire_resistance_cannot_be_penetrated	Amulet:1	0	0	Fire Resistance cannot be Penetrated	full	EnemyCannotPenFireResistance			ModNecropolis:NecropolisCraftingFireResistanceCannotBePenetrated	
 W2 row	mod	flask_life_recovery_rate_+%	Belt:10,Body Armour:1	0	0	10% increased Flask Life Recovery rate | 14% increased Flask Life Recovery rate	full	FlaskLifeRecoveryRate			Belly of the Beast,Meginord's Girdle (Current),ModExplicit:BeltFlaskLifeRecoveryRate1,ModExplicit:BeltFlaskLifeRecoveryRate2	Flasks:FlaskLifeRecoveryRate
 W2 row	mod	flask_mana_recovery_rate_+%	Belt:9	0	0	10% increased Flask Mana Recovery rate | 14% increased Flask Mana Recovery rate	full	FlaskManaRecoveryRate			ModExplicit:BeltFlaskManaRecoveryRate1_,ModExplicit:BeltFlaskManaRecoveryRate2,ModExplicit:BeltFlaskManaRecoveryRate3_,ModExplicit:BeltFlaskManaRecoveryRate4__	
-W2 row	mod	gain_arcane_surge_on_hit_%_chance	Amulet:1	0	0	Gain Arcane Surge on Hit with Spells	full	Condition	Condition		ModSynthesis:SynthesisImplicitArcaneSurgeOnHit1	
 W2 row	mod	gain_no_inherent_bonus_from_strength	Amulet:1	0	0	Gain no inherent bonuses from Strength	full	NoStrengthAttributeBonuses			ModFoulborn:MutatedUniqueBodyStr7GainNoInherentBonusFromStrength	
-W2 row	mod	gain_onslaught_during_soul_gain_prevention	Boots:1,Gloves:1	0	0	You have Onslaught during Soul Gain Prevention	full	Condition	Condition		ModMaster:,ModVeiled:JunMasterVeiledGainOnslaughtDuringSoulGainPrevention	
 W2 row	mod	gain_onslaught_on_hit_duration_ms	Amulet:1	0	0	You gain Onslaught for 4 seconds on Hit	full	Condition			ModSynthesis:SynthesisImplicitOnslaughtOnHit1	
 W2 row	mod	global_maximum_added_fire_damage	AbyssJewel:2,Amulet:3,Gloves:4,Ring 1:6,Shield:8,Weapon 2:4	0	0	Adds 10 to 14 Fire Damage | Adds 12 to 16 Fire Damage	full	FireMax,FireMin			ModMaster:,Bitterbind Point (Fire and Cold Damage (Current)),Bitterbind Point (Fire and Lightning Damage (Current)),Circle of Anguish (Buff Effect (Current))	
 W2 row	mod	global_maximum_added_fire_damage_vs_ignited_enemies	Amulet:4	0	0	Adds 26 to 46 Fire Damage against Ignited Enemies | Adds 30 to 54 Fire Damage against Ignited Enemies	full	FireMax,FireMin	ActorCondition		ModExplicit:ChanceToIgniteAddedDamageInfluence1,ModExplicit:ChanceToIgniteAddedDamageInfluence2,ModExplicit:ChanceToIgniteAddedDamageUber1,ModExplicit:ChanceToI	
@@ -202,10 +199,6 @@ W2 row	tree	cast_speed_+%_while_holding_shield	Amulet:2,Jewel:1	0	0	2% increased
 W2 row	tree	chance_to_double_armour_effect_on_hit_%	Amulet:3,Gloves:3,Ring:3	0	0	20% chance to Defend with 200% of Armour | 30% chance to Defend with 200% of Armour	full	ArmourDefense	Condition		node 45358,node 48717,node 52462,node 54340	Armour:RawArmourDefense
 W2 row	tree	chance_to_gain_200_life_on_hit_with_attacks_%		0	0	15% chance to gain 200 Life on Hit with Attacks	full	LifeOnHit	Condition		node 63453	
 W2 row	tree	chance_to_gain_3_additional_exerted_attacks_%		0	0	Warcries have 10% chance to Exert 3 additional Attacks	full	ExtraExertedAttacks			node 25031,node 26154,node 35977,node 60992	
-W2 row	tree	chance_to_gain_elusive_when_you_block_while_dual_wielding_%		0	0	20% chance to gain Elusive when you Block while Dual Wielding	full	Condition	Condition		node 50071,node 51761,node 52018,node 8872	
-W2 row	tree	chance_to_gain_onslaught_on_kill_for_4_seconds_%		0	0	10% chance to gain Onslaught for 4 seconds on Kill | 20% chance to gain Onslaught for 4 seconds on Kill	full	Condition	Condition		node 18703,node 26096	
-W2 row	tree	chance_to_gain_unholy_might_on_block_%		0	0	Gain Unholy Might on Block for 3 seconds	full	Condition	Condition		node 39332,node 48349,node 5230,node 62416	
-W2 row	tree	chance_to_gain_unholy_might_on_block_ms		0	0	Gain Unholy Might on Block for 3 seconds	full	Condition	Condition		node 39332,node 48349,node 5230,node 62416	
 W2 row	tree	chance_to_not_gain_tincture_toxicity_%		0	0	15% chance for Tinctures to not inflict Mana Burn	full	TincturesNotInflictManaBurn			node 26763	Flasks:TincturesNotInflictManaBurn
 W2 row	tree	chill_minimum_slow_%_from_mastery		0	0	Chills from your Hits always reduce Action Speed by at least 10%	full	ChillBase			node 17380,node 38207,node 44179,node 54887	
 W2 row	tree	claw_damage_against_enemies_on_low_life_+%	AbyssJewel:1	0	0	40% increased Damage with Claws against Enemies that are on Low Life | 60% increased Damage with Claws against Enemies that are on Low Life	full	Damage	ActorCondition		node 12518,node 19050,node 4788,node 53365	Bleed:Damage,Decay:Damage,Dot:Damage,HitDamage:Damage,Ignite:Damage,Poison:Damage
@@ -237,7 +230,6 @@ W2 row	tree	gain_fanaticism_for_4_seconds_on_reaching_maximum_fanatic_charges		0
 W2 row	tree	gain_flask_chance_on_crit_%		0	0	25% chance to gain a Flask Charge when you deal a Critical Strike	full	FlaskChargeOnCritChance			node 18750,node 20736,node 41016,node 45019	Flasks:FlaskChargeOnCritChance
 W2 row	tree	gain_maximum_life_instead_of_maximum_es_from_armour	Body Armour:1	0	0	Gain Maximum Life instead of Maximum Energy Shield from Equipped Armour Items	full	ConvertArmourESToLife			node 20931,The Apostate	
 W2 row	tree	gain_no_inherent_evasion_rating_+%_from_dexterity		0	0	Dexterity provides no inherent bonus to Evasion Rating	full	NoDexBonusToEvasion			node 11032,node 1215	
-W2 row	tree	gain_onslaught_if_you_have_swapped_stance_recently		0	0	You have Onslaught if you've changed Stance Recently	full	Condition	Condition		node 29522	
 W2 row	tree	gain_phasing_if_suppressed_spell_recently		0	0	You have Phasing if you have Suppressed Spell Damage Recently	full	Condition	Condition		node 20730,node 49820,node 54413	
 W2 row	tree	gain_shrine_buff_every_x_ms_from_ascendancy		0	0	Gain a random Shrine buff every 10 seconds	full	Condition			node 61372	
 W2 row	tree	gain_spirit_infusion_every_x_ms_while_channelling_spells		0	0	Gain Spirit Infusion every 0.5 seconds while Channelling a Spell	full	Condition			node 5502	
@@ -357,7 +349,6 @@ W2 row	unique	all_damage_can_poison_while_affected_by_glorious_madness	Boots:1	0
 W2 row	unique	always_crit_on_next_non_channelling_attack_within_X_ms_after_being_crit	Belt:1	0	0	All Hits with your next Non-Channelling Attack within 4 seconds of taking a Critical Strike will be Critical Strikes	full	CritChance	Condition,SkillType		Binds of Bloody Vengeance	
 W2 row	unique	always_ignite_while_burning	Weapon 2:1	0	0	You always Ignite while Burning	full	EnemyIgniteChance	Condition		Glitterdisc (Current)	
 W2 row	unique	always_pierce_burning_enemies	Weapon 1:1	0	0	Projectiles Pierce all Burning Enemies	full	PierceAllTargets	ActorCondition		Xoph's Inception (Current)	SkillTypeStats:PierceCountString
-W2 row	unique	apply_maximum_wither_for_Xs_on_chaos_skill_hit	Weapon 1:1	0	0	Chaos Skills inflict up to 15 Withered Debuffs on Hit for 7 seconds	full	Condition			Unlight Extant	
 W2 row	unique	armour_increased_by_overcapped_fire_resistance	Amulet:1,Helmet:1	0	0	Armour is increased by Overcapped Fire Resistance	full	ArmourIncreasedByOvercappedFireRes			ModExplicit:BreachBodyArmourIncreasedByUncappedFireResistance1____,The Formless Flame (Current)	
 W2 row	unique	aspect_of_the_avian_buff_effect_+%	Body Armour:1	0	0	100% increased Aspect of the Avian Buff Effect	full	BuffEffect	SkillName		Saqawal's Nest	
 W2 row	unique	aspect_of_the_cat_base_secondary_duration	Body Armour:1	0	0	+2 seconds to Cat's Agility Duration	full	SecondaryDuration	SkillName		Replica Farrul's Fur	SkillTypeStats:SustainableTrauma
@@ -410,7 +401,6 @@ W2 row	unique	can_use_claw_attacks_while_unarmed	Body Armour:1	0	0	Can Attack as
 W2 row	unique	cannot_be_affected_by_flasks	Belt:1	0	0	Flasks do not apply to you	full	FlasksDoNotApplyToPlayer			Umbilicus Immortalis	
 W2 row	unique	cannot_block_attacks	Gloves:1,Weapon 2:1	0	0	Cannot Block Attack Damage	full	CannotBlockAttacks			ModScourge:HellscapeDownsideCannotBlock,Saffell's Frame (Current)	
 W2 row	unique	cannot_block_spells	Body Armour:1,Gloves:1	0	0	Cannot Block Spell Damage	full	CannotBlockSpells			Iron Heart,ModScourge:HellscapeDownsideCannotBlock	
-W2 row	unique	cannot_critical_strike_with_attacks	Helmet:1	0	0	Cannot deal Critical Strikes with Attacks	full	Condition,NeverCrit			Sandstorm Visage	
 W2 row	unique	cannot_gain_rage_during_soul_gain_prevention	Gloves:1	0	0	You cannot gain Rage during Soul Gain Prevention	full	RageRegen	Condition		Hateforge (Current)	
 W2 row	unique	cannot_knockback	Weapon 1:1	0	0	Cannot Knock Enemies Back	full	CannotKnockback			Callinellus Malleus (Current)	
 W2 row	unique	cannot_leech_or_regenerate_mana	Jewel:1	0	0	Cannot Leech or Regenerate Mana	full	CannotLeechMana,NoManaRegen			Replica Blood Sacrifice	
@@ -421,8 +411,6 @@ W2 row	unique	cast_speed_for_minion_skills_+%	Amulet:1,Weapon 2:1	0	0	40% increa
 W2 row	unique	cast_speed_increase_from_arcane_surge_also_applies_to_move_speed	Boots:1	0	0	Increases to Cast Speed from Arcane Surge also applies to Movement Speed	full	ArcaneSurgeCastSpeedToMovementSpeed			Scornflux	
 W2 row	unique	cats_stealth_duration_ms_+	Body Armour:1	0	0	+2 seconds to Cat's Stealth Duration	full	PrimaryDuration	SkillName		Farrul's Fur	SkillTypeStats:SustainableTrauma
 W2 row	unique	chance_to_freeze_%_while_using_flask	Belt:2	0	0	10% chance to Freeze during any Flask Effect | 30% chance to Freeze during any Flask Effect	full	EnemyFreezeChance	Condition		Doryani's Invitation (Cold Damage)	
-W2 row	unique	chance_to_gain_old_unholy_might_on_kill_for_10_seconds_%	Amulet:1	0	0	10% chance to gain Chaotic Might for 10 seconds on Kill	full	Condition	Condition		Extractor Mentis (Current)	
-W2 row	unique	chance_to_gain_onslaught_on_kill_for_10_seconds_%	Amulet:1	0	0	10% chance to gain Onslaught for 10 seconds on Kill	full	Condition	Condition		Extractor Mentis (Current)	
 W2 row	unique	chance_to_inflict_frostburn_%	Helmet:1	0	0	50% chance to inflict Brittle	full	EnemyBrittleChance			Galesight (Current)	
 W2 row	unique	chance_to_inflict_sapped_%	Amulet:1,Helmet:1	0	0	30% chance to Sap Enemies | 50% chance to Sap Enemies	full	EnemySapChance			ModFoulborn:MutatedUniqueGlovesStr4SapChance,Thundersight (Current)	
 W2 row	unique	chance_to_poison_on_hit_%_per_power_charge	Helmet:1	0	0	10% chance to Poison per Power Charge	full	PoisonChance	Multiplier		Fenumus' Toxins	
@@ -494,18 +482,12 @@ W2 row	unique	flask_effect_+%_per_level	Belt:1	0	0	Flasks applied to you have 1%
 W2 row	unique	focus_cooldown_speed_+%	AbyssJewel:2,Belt:11,Boots:3,Gloves:1,Helmet:1,Ring:1,Ring 1:1	0	0	3% increased Cooldown Recovery Rate | Focus has 25% increased Cooldown Recovery Rate	full	CooldownRecovery,FocusCooldownRecovery	Condition		Hyperboreus (Lucky Crit Chance while Focused (Current)),Hyperboreus (Cold and Chaos Resistances (Current)),Hyperboreus (Dexterity and Intelligence (Current)),Hy	Speed:SkillTriggerRate,Speed:TriggerRateCap
 W2 row	unique	gain_absorption_charges_instead_of_power_charges	Belt:1	0	0	Gain Absorption Charges instead of Power Charges	full	PowerChargesConvertToAbsorptionCharges			Graven's Secret (Current)	
 W2 row	unique	gain_affliction_charges_instead_of_frenzy_charges	Belt:1	1	0	Gain Affliction Charges instead of Frenzy Charges	full	FrenzyChargesConvertToAfflictionCharges			Olesya's Delight (Current)	
-W2 row	unique	gain_arcane_surge_on_crit_%_chance	Amulet:2,Weapon 2:11	0	0	20% chance to Gain Arcane Surge when you deal a Critical Strike | 30% chance to Gain Arcane Surge when you deal a Critical Strike	full	Condition	Condition		Bitterbind Point (Armour during Soul Gain Prevention (Current)),Bitterbind Point (Cold and Lightning Damage (Current)),Bitterbind Point (Energy Shield and Life 	
-W2 row	unique	gain_arcane_surge_on_movement_skill_use	Boots:1	0	0	Gain Arcane Surge when you use a Movement Skill	full	Condition	Condition		Scornflux	
 W2 row	unique	gain_blood_shrine_buff_every_x_ms_from_unique	Body Armour:1	0	0	Gain a random Blood Shrine buff every 10 seconds	full	Condition			Waxen Soul	
 W2 row	unique	gain_chilling_shocking_igniting_conflux_while_affected_by_glorious_madness	Boots:1	0	0	You have Igniting, Chilling and Shocking Conflux while affected by Glorious Madness	full	ChaosCanChill,ChaosCanIgnite,ChaosCanShock,ColdCanIgnite,ColdCanShock,EnemyIgniteChance,EnemyShockChance,FireCanChill,FireCanShock,LightningCanChill,LightningCanIgnite,PhysicalCanChill,PhysicalCanIgnite,PhysicalCanShock	Condition		Beacon of Madness (Two-Toned Boots (Armour/Energy Shield))	
 W2 row	unique	gain_divinity_ms_when_reaching_maximum_divine_charges	Body Armour:1	0	0	You gain Divinity for 10 seconds on reaching maximum Divine Charges	full	ElementalDamage,ElementalDamageTaken	Condition		Garb of the Ephemeral	Dot:ColdDamage,Dot:FireDamage,Dot:LightningDamage,HitDamage:ColdDamage,HitDamage:FireDamage,HitDamage:LightningDamage,Ignite:Damage
-W2 row	unique	gain_elusive_on_reaching_low_life	Amulet:1	0	0	Gain Elusive on reaching Low Life	full	Condition	Condition		Araku Tiki (Current)	
 W2 row	unique	gain_her_embrace_for_x_ms_on_enemy_ignited	Weapon 1:1	0	0	Gain Her Embrace for 3 seconds when you Ignite an Enemy	full	Condition			Oni-Goroshi	
 W2 row	unique	gain_no_armour_from_body_armour	Ring 1:1	0	0	Gain no Armour from Equipped Body Armour	full	GainNoArmourFromBody Armour			Prospero's Protection	
 W2 row	unique	gain_no_maximum_mana_from_intelligence	Helmet:1	0	0	Intelligence provides no inherent bonus to Maximum Mana	full	NoIntBonusToMana			Mask of the Stitched Demon	
-W2 row	unique	gain_onslaught_ms_on_using_a_warcry	Weapon 2:1	0	0	Gain Onslaught for 4 seconds when you Warcry	full	Condition	Condition		Mutewind Pennant (Current)	
-W2 row	unique	gain_onslaught_while_not_on_low_mana	Boots:2	0	0	You have Onslaught while not on Low Mana	full	Condition	Condition		Dance of the Offered (Current),Omeyocan (Current)	
-W2 row	unique	gain_onslaught_while_on_low_life	Weapon 1:1	0	0	You have Onslaught while on Low Life	full	Condition	Condition		Dreadbeak (Current)	
 W2 row	unique	gain_onslaught_while_you_have_fortify	Belt:1	0	0	You have Onslaught while Fortified	full	Condition	Condition		Perseverance (Current)	
 W2 row	unique	gain_phasing_for_4_seconds_on_begin_es_recharge	Belt:1	0	0	You have Phasing if Energy Shield Recharge has started Recently	full	Condition	Condition		Ascent From Flesh (Current)	
 W2 row	unique	gain_phasing_if_enemy_killed_recently	Boots:2	0	0	You have Phasing if you've Killed Recently	full	Condition	Condition		Replica Voidwalker,Voidwalker (Current)	
@@ -516,7 +498,6 @@ W2 row	unique	gain_soul_eater_during_flask_effect	Belt:1	0	0	Gain Soul Eater dur
 W2 row	unique	gain_soul_eater_for_x_ms_on_vaal_skill_use	Amulet:1	0	0	Gain Soul Eater for 20 seconds when you use a Vaal Skill	full	Condition	Condition		Zerphi's Heart (Current)	
 W2 row	unique	gain_spell_cost_as_mana_every_second_cast	Weapon 2:1	0	0	Every second time you cast each Spell, gain Mana equal to its Upfront Cost	full	Every2UseManaCostRefund	SkillType		Ordered Fate	
 W2 row	unique	global_always_hit	Weapon 2:1	0	0	Your hits can't be Evaded	full	CannotBeEvaded			Lycosidae (Current)	
-W2 row	unique	global_cannot_crit	Body Armour:1,Helmet:1,Weapon 1:2	0	0	Never deal Critical Strikes	full	Condition,NeverCrit			Cadigan's Crown,Geofri's Baptism (Current),Geofri's Devotion (Current),ModScourge:HellscapeDownsideCannotCrit_	
 W2 row	unique	global_maximum_added_lightning_damage_vs_ignited_enemies	Ring 1:1	0	0	Adds 3 to 145 Lightning Damage to Hits against Ignited Enemies	full	LightningMax,LightningMin	ActorCondition		Stormfire (Current)	
 W2 row	unique	global_maximum_added_physical_damage	Amulet:3,Gloves:3,Ring 1:6	0	0	Adds 10 to 15 Physical Damage | Adds 12 to 20 Physical Damage	full	PhysicalMax,PhysicalMin			Circle of Guilt (Buff Effect (Current)),Circle of Guilt (Damage Reduction),Circle of Guilt (Physical Damage),Circle of Guilt (Sentinel Damage)	
 W2 row	unique	global_minimum_added_lightning_damage_vs_ignited_enemies	Ring 1:1	0	0	Adds 3 to 145 Lightning Damage to Hits against Ignited Enemies	full	LightningMax,LightningMin	ActorCondition		Stormfire (Current)	
@@ -556,12 +537,8 @@ W2 row	unique	lightning_damage_can_ignite	Ring 1:1	0	0	Your Lightning Damage can
 W2 row	unique	lightning_damage_resistance_is_%	Helmet:1	0	0	Lightning Resistance is 75%	full	LightningResist			Cowl of the Ceraunophile	
 W2 row	unique	lightning_damage_taken_per_minute_per_power_charge_if_have_crit_recently	Weapon 1:1	0	0	300 Lightning Damage taken per second per Power Charge if	full	LightningDegen	Condition,Multiplier		Shimmeron (Current)	
 W2 row	unique	lightning_resistance_does_not_apply_to_lighting_damage	Body Armour:1	0	0	Lightning Resistance does not affect Lightning Damage taken	full	SelfIgnoreLightningResistance			Doryani's Prototype	
-W2 row	unique	local_display_grants_unholy_might	Weapon 1:1	0	0	Unholy Might	full	Condition			The Iron Mass (Current)	
 W2 row	unique	local_display_manifest_dancing_dervish_destroy_on_end_rampage	Weapon 1:2	0	0	Manifested Dancing Dervishes die when Rampage ends | Rampage	full	Condition			The Dancing Dervish (Current),The Dancing Duo (Current)	
 W2 row	unique	local_display_nearby_enemies_are_covered_in_ash	Amulet:1	0	0	Enemies within 3 metres are Covered in Ash	full	CoveredInAshEffect			Xoph's Heart (Current)	
-W2 row	unique	local_display_socketed_golem_skill_grants_onslaught_when_summoned	Ring 1:1	0	0	Gain Onslaught for 10 seconds when you Cast Socketed Golem Skill	full	Condition	Condition		Mutewind Seal (Current)	
-W2 row	unique	local_display_socketed_vaal_skills_elusive_on_use	Ring 1:1	0	0	Socketed Vaal Skills grant Elusive when Used	full	Condition			Triumvirate Authority (Grant Elusive)	
-W2 row	unique	local_display_tailwind_if_socketed_vaal_skill_used_recently	Ring 1:1	0	0	You have Tailwind if you've used a Socketed Vaal Skill Recently	full	Condition	Condition		Triumvirate Authority (Tailwind)	
 W2 row	unique	local_energy_shield_regeneration_per_minute_%_if_crit_recently	Weapon 1:1	0	0	Regenerate 20% of Energy Shield per second if you've dealt a Critical Strike with this weapon Recently	full	EnergyShieldRegenPercent	Condition		Replica Kongor's Undying Rage	
 W2 row	unique	local_gain_x_soul_eater_stacks_on_kill_vs_rare_or_unique_with_this_weapon	Weapon 1:1	0	0	Eat 4 Souls when you Kill a Rare or Unique Enemy with this Weapon	full	Condition			Soul Taker (Current)	
 W2 row	unique	local_inflict_hallowing_flame_on_hit	Weapon 1:1	0	0	Attacks with this weapon inflict Hallowing Flame on Hit	full	Condition			The Supreme Truth (Current)	
@@ -632,7 +609,6 @@ W2 row	unique	normal_monster_dropped_item_quantity_+%	Amulet:1	0	0	50% increased
 W2 row	unique	number_of_additional_ignites_allowed	Ring 1:1	0	0	You can inflict an additional Ignite on each Enemy	full	IgniteCanStack,IgniteStacks			Emberwake (Current)	Ignite:IgniteStacksMax
 W2 row	unique	number_of_zombies_allowed_+%	Weapon 1:1	0	0	50% reduced maximum number of Raised Zombies	full	ActiveZombieLimit			Mon'tregul's Grasp (Current)	
 W2 row	unique	offering_duration_+%	Amulet:1,Belt:1	0	0	Offering Skills have 20% increased Duration | Offering Skills have 50% reduced Duration	full	Duration	SkillName		Leash of Oblation,ModVeiled:JunMasterVeiledOfferingDuration	SkillTypeStats:SustainableTrauma
-W2 row	unique	onslaught_buff_duration_on_killing_taunted_enemy_ms	Weapon 1:1	0	0	You gain Onslaught for 1 seconds on Killing Taunted Enemies	full	Condition	Condition		Replica Allure	
 W2 row	unique	override_maximum_damage_resistance_%	Body Armour:2	0	0	Your Maximum Resistances are 72% | Your Maximum Resistances are 78%	full	ChaosResistMax,ColdResistMax,FireResistMax,LightningResistMax			Loreweave (Current),Replica Loreweave	
 W2 row	unique	pact_cast_speed_+%	Belt:1	0	0	Pact Skills have 50% increased Cast Speed	full	Speed	SkillType		Unholy Accomplice	Speed:Speed
 W2 row	unique	pact_cooldown_speed_+%	Belt:1	0	0	Pact Skills have 50% increased Cooldown Recovery Rate	full	CooldownRecovery	SkillType		Unholy Accomplice	Speed:TriggerRateCap
@@ -2568,6 +2544,7 @@ W5 skill-data	support	frostmage_gain_cold_damage_%_of_max_reserved_mana		0	0		sk
 W5 skill-data	support	gain_X_wildshard_stacks_on_cast		0	0		skill				SupportGluttony	
 W5 skill-data	support	gain_malignant_madness_on_skill_use		0	0		skill				SupportLethargy	
 W5 skill-data	support	gain_unholy_resonance_of_majority_damage_on_hit_for_2_seconds		0	0		skill				SupportUnholyTrinity	
+W5 skill-data	support	global_cannot_crit		0	0		skill				SupportMediocrity	
 W5 skill-data	support	global_hit_causes_monster_flee_%	Ring 1:2	0	0	10% chance to Cause Monsters to Flee	skill				Blackheart (Current),SupportChanceToFlee,SupportPacifism,Voidheart (Current)	
 W5 skill-data	support	greater_projectile_intensity_projectile_damage_+%_final_per_intensity		0	0		skill				SupportPinpoint	
 W5 skill-data	support	hallowing_flame_duration_ms		0	0		skill				SupportHallow	
