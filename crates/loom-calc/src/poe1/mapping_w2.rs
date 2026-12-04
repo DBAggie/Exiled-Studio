@@ -5,7 +5,7 @@
 use super::mapping::W2Row;
 use crate::condition::Flags;
 use crate::poe1::ailment::Ailment;
-use crate::poe1::{Poe1Quantity, Pool};
+use crate::poe1::{LeechSource, Poe1Quantity, Pool};
 use crate::quantity::{Bound, DamageType, Op, Quantity};
 
 /// The reviewed W2 rows, sorted by stat ID.
@@ -31,6 +31,18 @@ pub const ROWS: &[W2Row] = &[
     ("accuracy_rating_while_dual_wielding_+%", &[
         (Quantity::Accuracy, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("DualWielding", true))),
     ]),
+    // 10% additional Physical Damage Reduction while Focused
+    ("additional_physical_damage_reduction_%_during_focus", &[
+        (Quantity::Poe1(Poe1Quantity::DamageReduction(DamageType::Physical)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Focused", true))),
+    ]),
+    // 6% additional Physical Damage Reduction while affected by Determination
+    ("additional_physical_damage_reduction_%_while_affected_by_determination", &[
+        (Quantity::Poe1(Poe1Quantity::DamageReduction(DamageType::Physical)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("AffectedByDetermination", true))),
+    ]),
+    // 5% additional Physical Damage Reduction while moving
+    ("additional_physical_damage_reduction_%_while_moving", &[
+        (Quantity::Poe1(Poe1Quantity::DamageReduction(DamageType::Physical)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Moving", true))),
+    ]),
     // 100% more Elemental Damage while Unbound
     ("ailment_bearer_elemental_damage_+%_final", &[
         (Quantity::Damage, Op::More, 1.0, Flags::NONE, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("Unbound", true))),
@@ -50,6 +62,10 @@ pub const ROWS: &[W2Row] = &[
     // +138 Armour while stationary
     ("armour_while_stationary", &[
         (Quantity::Armour, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Stationary", true))),
+    ]),
+    // Arrows Chain +1 times
+    ("arrow_chains_+", &[
+        (Quantity::Poe1(Poe1Quantity::ChainCountMax), Op::Base, 1.0, Flags::KEYWORD_ARROW, Flags::NONE, None),
     ]),
     // Attack Skills deal 10% increased Damage with Ailments while Dual Wielding
     ("attack_ailment_damage_+%_while_dual_wielding", &[
@@ -98,6 +114,14 @@ pub const ROWS: &[W2Row] = &[
     // Adds 225 to 600 Lightning Damage to Unarmed Melee Hits
     ("attack_minimum_added_melee_lightning_damage_while_unarmed", &[
         (Quantity::AddedDamage(DamageType::Lightning, Bound::Min), Op::Base, 1.0, Flags::HIT.union(Flags::MELEE).union(Flags::UNARMED), Flags::NONE, None),
+    ]),
+    // Gain 15% of Physical Attack Damage as Extra Fire Damage
+    ("attack_physical_damage_%_to_add_as_fire", &[
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Fire)), Op::Base, 1.0, Flags::ATTACK, Flags::NONE, None),
+    ]),
+    // Gain 15% of Physical Attack Damage as Extra Lightning Damage
+    ("attack_physical_damage_%_to_add_as_lightning", &[
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Lightning)), Op::Base, 1.0, Flags::ATTACK, Flags::NONE, None),
     ]),
     // Attack Skills deal 10% increased Damage while Dual Wielding
     ("attack_skills_damage_+%_while_dual_wielding", &[
@@ -175,6 +199,10 @@ pub const ROWS: &[W2Row] = &[
     ("axe_hit_and_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::AXE, Flags::HIT.union(Flags::AILMENT), None),
     ]),
+    // 20% increased Mana Cost Efficiency of Curse Skills
+    ("base_mana_cost_efficiency_+%_of_curse_skills", &[
+        (Quantity::Poe1(Poe1Quantity::ManaCostEfficiency), Op::Increased, 1.0, Flags::KEYWORD_CURSE, Flags::NONE, None),
+    ]),
     // +10% to Unarmed Melee Attack Critical Strike Chance (divide_by_one_hundred)
     ("base_melee_critical_strike_chance_while_unarmed_%", &[
         (Quantity::CritChance, Op::Base, 100.0, Flags::ATTACK.union(Flags::HIT).union(Flags::MELEE).union(Flags::UNARMED), Flags::NONE, None),
@@ -234,6 +262,18 @@ pub const ROWS: &[W2Row] = &[
     // 10% chance to Block Spell Damage if you've used a Retaliation Skill Recently
     ("chance_to_block_spells_%_if_used_retaliation_recently", &[
         (Quantity::Poe1(Poe1Quantity::SpellBlockChance), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("UsedRetaliationRecently", true))),
+    ]),
+    // 10% chance to deal Double Damage if you have Stunned an Enemy Recently
+    ("chance_to_deal_double_damage_%_if_have_stunned_an_enemy_recently", &[
+        (Quantity::Poe1(Poe1Quantity::DoubleDamageChance), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("StunnedEnemyRecently", true))),
+    ]),
+    // 12% chance to deal Double Damage while Focused
+    ("chance_to_deal_double_damage_%_while_focused", &[
+        (Quantity::Poe1(Poe1Quantity::DoubleDamageChance), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Focused", true))),
+    ]),
+    // 20% chance to deal Double Damage while affected by Glorious Madness
+    ("chance_to_deal_double_damage_while_affected_by_glorious_madness_%", &[
+        (Quantity::Poe1(Poe1Quantity::DoubleDamageChance), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("AffectedByGloriousMadness", true))),
     ]),
     // 10% chance to Ignite during any Flask Effect
     ("chance_to_ignite_%_while_using_flask", &[
@@ -455,6 +495,14 @@ pub const ROWS: &[W2Row] = &[
     ("enchantment_boots_movement_speed_+%_when_not_hit_for_4_seconds", &[
         (Quantity::Poe1(Poe1Quantity::MovementSpeed), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
     ]),
+    // 10% increased Energy Shield Recovery Rate if you haven't Killed Recently
+    ("energy_shield_recovery_rate_+%_if_havent_killed_recently", &[
+        (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::EnergyShield)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", false))),
+    ]),
+    // 20% increased Energy Shield Recovery Rate if you haven't been Hit Recently
+    ("energy_shield_recovery_rate_+%_if_not_hit_recently", &[
+        (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::EnergyShield)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
+    ]),
     // 100% increased Evasion Rating if you have been Hit Recently
     ("evasion_+%_if_hit_recently", &[
         (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", true))),
@@ -531,6 +579,23 @@ pub const ROWS: &[W2Row] = &[
     ("global_evasion_rating_+_while_moving", &[
         (Quantity::Evasion, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Moving", true))),
     ]),
+    // 30% reduced Recovery rate of Life and Energy Shield
+    ("life_and_energy_shield_recovery_rate_+%", &[
+        (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::Life)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::EnergyShield)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 10% of Damage Leeched as Life while Focused (divisor from divide_by_one_hundred)
+    ("life_leech_from_any_damage_permyriad_while_focused", &[
+        (Quantity::Poe1(Poe1Quantity::DamageLeech(Pool::Life, LeechSource::Any)), Op::Base, 100.0, Flags::NONE, Flags::NONE, Some(("Focused", true))),
+    ]),
+    // 0.5% of Spell Damage Leeched as Life while you have Arcane Surge (divisor from divide_by_one_hundred)
+    ("life_leech_from_spell_damage_permyriad_while_you_have_arcane_surge", &[
+        (Quantity::Poe1(Poe1Quantity::DamageLeech(Pool::Life, LeechSource::Any)), Op::Base, 100.0, Flags::SPELL, Flags::NONE, Some(("AffectedByArcaneSurge", true))),
+    ]),
+    // 10% increased Life Recovery Rate if you haven't Killed Recently
+    ("life_recovery_rate_+%_if_havent_killed_recently", &[
+        (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::Life)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", false))),
+    ]),
     // Regenerate 1% of Life per second if you have Stunned an Enemy Recently (divisor from per_minute_to_per_second)
     ("life_regeneration_%_per_minute_if_stunned_an_enemy_recently", &[
         (Quantity::Poe1(Poe1Quantity::RegenPercent(Pool::Life)), Op::Base, 60.0, Flags::NONE, Flags::NONE, Some(("StunnedEnemyRecently", true))),
@@ -602,6 +667,10 @@ pub const ROWS: &[W2Row] = &[
     // Mace or Sceptre Attacks deal 10% increased Damage with Hits and Ailments
     ("mace_hit_and_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::MACE, Flags::HIT.union(Flags::AILMENT), None),
+    ]),
+    // 10% increased Mana Recovery Rate if you haven't Killed Recently
+    ("mana_recovery_rate_+%_if_havent_killed_recently", &[
+        (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::Mana)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", false))),
     ]),
     // 40% increased Mana Regeneration if you've used a Movement Skill Recently
     ("mana_regeneration_+%_for_4_seconds_on_movement_skill_use", &[
@@ -723,6 +792,22 @@ pub const ROWS: &[W2Row] = &[
     ("movement_velocity_while_not_hit_+%", &[
         (Quantity::Poe1(Poe1Quantity::MovementSpeed), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
     ]),
+    // Bow Attacks fire 2 additional Arrows if you haven't Cast Dash recently
+    ("number_of_additional_arrows_if_havent_cast_dash_recently", &[
+        (Quantity::Poe1(Poe1Quantity::ProjectileCount), Op::Base, 1.0, Flags::KEYWORD_ARROW, Flags::NONE, Some(("CastDashRecently", false))),
+    ]),
+    // Projectiles Chain +1 times while you have Phasing
+    ("number_of_additional_chains_for_projectiles_while_phasing", &[
+        (Quantity::Poe1(Poe1Quantity::ChainCountMax), Op::Base, 1.0, Flags::PROJECTILE, Flags::NONE, Some(("Phasing", true))),
+    ]),
+    // Skills fire 2 additional Projectiles if you've been Hit Recently
+    ("number_of_additional_projectiles_if_you_have_been_hit_recently", &[
+        (Quantity::Poe1(Poe1Quantity::ProjectileCount), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", true))),
+    ]),
+    // Skills fire 2 additional Projectiles if you've used a Movement Skill Recently
+    ("number_of_additional_projectiles_if_you_have_used_movement_skill_recently", &[
+        (Quantity::Poe1(Poe1Quantity::ProjectileCount), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("UsedMovementSkillRecently", true))),
+    ]),
     // 30% increased Global Critical Strike Chance
     ("old_dagger_implicit_critical_strike_chance_+30%", &[
         (Quantity::CritChance, Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
@@ -759,6 +844,14 @@ pub const ROWS: &[W2Row] = &[
     ("one_handed_weapon_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::WEAPON_1H), Flags::NONE, None),
     ]),
+    // 15% more Projectile Speed
+    ("passive_mastery_less_projectile_speed_+%_final", &[
+        (Quantity::Poe1(Poe1Quantity::ProjectileSpeed), Op::More, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 15% more Projectile Speed
+    ("passive_mastery_more_projectile_speed_+%_final", &[
+        (Quantity::Poe1(Poe1Quantity::ProjectileSpeed), Op::More, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // 10% increased Physical Damage with Bows
     ("physical_bow_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::BOW), Flags::NONE, None),
@@ -775,9 +868,25 @@ pub const ROWS: &[W2Row] = &[
     ("physical_dagger_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::DAGGER), Flags::NONE, None),
     ]),
+    // Gain 4% of Physical Damage as Extra Fire Damage if you've dealt a Critical Strike Recently
+    ("physical_damage_%_to_add_as_fire_if_have_crit_recently", &[
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Fire)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", true))),
+    ]),
+    // Gain 10% of Physical Damage as Extra Damage of a random Element
+    ("physical_damage_%_to_add_as_random_element", &[
+        (Quantity::Poe1(Poe1Quantity::GainAsRandom), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Gain 40% of Physical Damage as Extra Damage of a random Element while you are Ignited
+    ("physical_damage_%_to_add_as_random_element_while_ignited", &[
+        (Quantity::Poe1(Poe1Quantity::GainAsRandom), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Ignited", true))),
+    ]),
     // 122% increased Physical Damage over Time
     ("physical_damage_over_time_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::PHYSICAL_DOT), Flags::NONE, None),
+    ]),
+    // 10% additional Physical Damage Reduction while stationary
+    ("physical_damage_reduction_rating_%_while_not_moving", &[
+        (Quantity::Poe1(Poe1Quantity::DamageReduction(DamageType::Physical)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Stationary", true))),
     ]),
     // +1600 to Armour during Soul Gain Prevention
     ("physical_damage_reduction_rating_during_soul_gain_prevention", &[
@@ -798,6 +907,10 @@ pub const ROWS: &[W2Row] = &[
     // 60% increased Projectile Damage while in Blood Stance
     ("projectile_damage_+%_in_blood_stance", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::PROJECTILE, Flags::NONE, Some(("BloodStance", true))),
+    ]),
+    // 50% increased Projectile Speed while you have an active Tincture
+    ("projectile_speed_+%_while_tincture_active", &[
+        (Quantity::Poe1(Poe1Quantity::ProjectileSpeed), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("UsingTincture", true))),
     ]),
     // 150% increased Physical Damage with Ranged Weapons
     ("ranged_weapon_physical_damage_+%", &[
@@ -923,6 +1036,10 @@ pub const ROWS: &[W2Row] = &[
     ("sword_hit_and_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::SWORD, Flags::HIT.union(Flags::AILMENT), None),
     ]),
+    // Gain 99% of Sword Physical Damage as Extra Fire Damage
+    ("sword_physical_damage_%_to_add_as_fire", &[
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Fire)), Op::Base, 1.0, Flags::HIT.union(Flags::SWORD), Flags::NONE, None),
+    ]),
     // Traps and Mines have a 25% chance to Poison on Hit
     ("traps_and_mines_%_chance_to_poison", &[
         (Quantity::Poe1(Poe1Quantity::AilmentChance(Ailment::Poison)), Op::Base, 1.0, Flags::NONE, Flags::KEYWORD_TRAP.union(Flags::KEYWORD_MINE), None),
@@ -962,5 +1079,19 @@ pub const ROWS: &[W2Row] = &[
     // Wand Attacks deal 12% increased Damage with Ailments
     ("wand_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::WAND), Flags::NONE, None),
+    ]),
+    // Gain 20% of Wand Physical Damage as Extra Lightning Damage
+    ("wand_physical_damage_%_to_add_as_lightning", &[
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Lightning)), Op::Base, 1.0, Flags::HIT.union(Flags::WAND), Flags::NONE, None),
+    ]),
+    // Gain 100% of Weapon Physical Damage as Extra Damage of each Element
+    ("weapon_physical_damage_%_to_add_as_each_element", &[
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Lightning)), Op::Base, 1.0, Flags::WEAPON, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Cold)), Op::Base, 1.0, Flags::WEAPON, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Fire)), Op::Base, 1.0, Flags::WEAPON, Flags::NONE, None),
+    ]),
+    // Gain 25% of Weapon Physical Damage as Extra Damage of a random Element
+    ("weapon_physical_damage_%_to_add_as_random_element", &[
+        (Quantity::Poe1(Poe1Quantity::GainAsRandom), Op::Base, 1.0, Flags::WEAPON, Flags::NONE, None),
     ]),
 ];

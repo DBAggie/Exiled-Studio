@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 6): Smite with a Corsair Sword and gain as, random element, double
+     damage, physical damage reduction, chain, projectile, and recovery rate lines: stunned an enemy recently, moving,
+     phasing, killed recently, and a tincture on; the wand, Glorious Madness, and Determination lines stay off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Templar" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="5" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Smite" skillId="Smite" variantId="Smite" gemId="Metadata/Items/Gems/SkillGemSmite" level="20" quality="0" enabled="true" enableGlobal1="true" count="1" skillPart="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: NORMAL
+Corsair Sword
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionStunnedEnemyRecently" boolean="true"/>
+			<Input name="conditionMoving" boolean="true"/>
+			<Input name="buffPhasing" boolean="true"/>
+			<Input name="conditionKilledRecently" boolean="true"/>
+			<Input name="conditionUsingTincture" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				Gain 15% of Physical Attack Damage as Extra Fire Damage
+Gain 15% of Physical Attack Damage as Extra Lightning Damage
+Gain 99% of Sword Physical Damage as Extra Fire Damage
+Gain 20% of Wand Physical Damage as Extra Lightning Damage
+Gain 100% of Weapon Physical Damage as Extra Damage of each Element
+Gain 25% of Weapon Physical Damage as Extra Damage of a random Element
+Gain 10% of Physical Damage as Extra Damage of a random Element
+10% chance to deal Double Damage if you have Stunned an Enemy Recently
+20% chance to deal Double Damage while affected by Glorious Madness
+6% additional Physical Damage Reduction while affected by Determination
+5% additional Physical Damage Reduction while moving
+Arrows Chain +1 times
+Projectiles Chain +1 times while you have Phasing
+Bow Attacks fire 2 additional Arrows if you haven't Cast Dash recently
+Skills fire 2 additional Projectiles if you've used a Movement Skill Recently
+50% increased Projectile Speed while you have an active Tincture
+10% increased Life Recovery Rate if you haven't Killed Recently
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

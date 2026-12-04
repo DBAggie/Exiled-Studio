@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 6): Ice Nova with conditional physical damage reduction, double
+     damage, leech, recovery rate, gain as, projectile, and mana cost efficiency lines: focused, stationary, hit
+     recently, a critical strike recently, ignited, and Arcane Surge on; moving and killed recently stay off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items/>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionFocused" boolean="true"/>
+			<Input name="conditionStationary" number="1"/>
+			<Input name="conditionBeenHitRecently" boolean="true"/>
+			<Input name="conditionCritRecently" boolean="true"/>
+			<Input name="conditionIgnited" boolean="true"/>
+			<Input name="buffArcaneSurge" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				+200 to maximum Energy Shield
+10% additional Physical Damage Reduction while Focused
+10% additional Physical Damage Reduction while stationary
+5% additional Physical Damage Reduction while moving
+12% chance to deal Double Damage while Focused
+10% increased Energy Shield Recovery Rate if you haven't Killed Recently
+20% increased Energy Shield Recovery Rate if you haven't been Hit Recently
+30% reduced Recovery rate of Life and Energy Shield
+10% of Damage Leeched as Life while Focused
+0.5% of Spell Damage Leeched as Life while you have Arcane Surge
+10% increased Life Recovery Rate if you haven't Killed Recently
+10% increased Mana Recovery Rate if you haven't Killed Recently
+Skills fire 2 additional Projectiles if you've been Hit Recently
+Gain 4% of Physical Damage as Extra Fire Damage if you've dealt a Critical Strike Recently
+Gain 40% of Physical Damage as Extra Damage of a random Element while you are Ignited
+20% increased Mana Cost Efficiency of Curse Skills
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>
