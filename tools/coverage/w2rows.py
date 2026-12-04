@@ -41,17 +41,28 @@ MOD_FLAGS = {
 KEYWORD_FLAGS = {
     0x2: 'KEYWORD_CURSE', 0x10: 'SKILL_PHYSICAL', 0x20: 'SKILL_FIRE', 0x40: 'SKILL_COLD',
     0x80: 'SKILL_LIGHTNING', 0x100: 'SKILL_CHAOS', 0x400: 'KEYWORD_BOW', 0x800: 'KEYWORD_ARROW',
-    0x1000: 'KEYWORD_TRAP', 0x2000: 'KEYWORD_MINE', 0x4000: 'KEYWORD_TOTEM', 0x10000: 'ATTACK',
-    0x20000: 'SPELL', 0x40000: 'HIT', 0x80000: 'AILMENT', 0x100000: 'SKILL_BRAND', 0x200000: 'POISON',
+    0x1000: 'KEYWORD_TRAP', 0x2000: 'KEYWORD_MINE', 0x4000: 'KEYWORD_TOTEM', 0x10000: 'KEYWORD_ATTACK',
+    0x20000: 'KEYWORD_SPELL', 0x40000: 'HIT', 0x80000: 'AILMENT', 0x100000: 'SKILL_BRAND', 0x200000: 'POISON',
     0x400000: 'BLEED', 0x800000: 'IGNITE', 0x1000000: 'PHYSICAL_DOT', 0x2000000: 'LIGHTNING_DOT',
     0x4000000: 'COLD_DOT', 0x8000000: 'FIRE_DOT', 0x10000000: 'CHAOS_DOT',
 }
 MATCH_ALL = 0x40000000
 OPS = {'INC': 'Increased', 'MORE': 'More', 'BASE': 'Base', 'FLAG': 'Flag', 'OVERRIDE': 'Override'}
-# PoB modifier names and the engine's quantity for each (extended per batch).
+# PoB modifier names and the engine's quantity for each, with the flags the name itself adds (all
+# of, one of), as the hand-written rows read them (`fire_damage_+%`: FIRE; `elemental_damage_+%`:
+# one of FIRE, COLD, LIGHTNING). Extended per batch.
 QUANTITIES = {
-    'Speed': 'Speed',
-    'MovementSpeed': 'Poe1:MovementSpeed',
+    'Speed': ('Speed', [], []),
+    'MovementSpeed': ('Poe1:MovementSpeed', [], []),
+    'Damage': ('Damage', [], []),
+    'PhysicalDamage': ('Damage', ['PHYSICAL'], []),
+    'FireDamage': ('Damage', ['FIRE'], []),
+    'ColdDamage': ('Damage', ['COLD'], []),
+    'LightningDamage': ('Damage', ['LIGHTNING'], []),
+    'ChaosDamage': ('Damage', ['CHAOS'], []),
+    'ElementalDamage': ('Damage', [], ['FIRE', 'COLD', 'LIGHTNING']),
+    'CritChance': ('CritChance', [], []),
+    'CritMultiplier': ('CritMultiplier', [], []),
 }
 
 
@@ -80,9 +91,9 @@ def flag_names(bits, table):
 
 def translate(mod):
     """One PoB modifier as a proposed row, or (None, why)."""
-    q = QUANTITIES.get(mod['name'])
-    if not q:
+    if mod['name'] not in QUANTITIES:
         return None, f"no quantity for {mod['name']}"
+    q, name_all, name_any = QUANTITIES[mod['name']]
     op = OPS.get(mod['type'])
     if not op:
         return None, f"type {mod['type']}"
@@ -107,6 +118,11 @@ def translate(mod):
     if len(any_flags) == 1:
         all_flags += any_flags
         any_flags = []
+    all_flags = name_all + all_flags
+    if name_any:
+        if any_flags:
+            return None, f"one of {name_any} and one of {any_flags}"
+        any_flags = list(name_any)
     return {
         'quantity': q, 'op': op, 'divisor': '1', 'all': '|'.join(dict.fromkeys(all_flags)),
         'any': '|'.join(any_flags), 'state': state,

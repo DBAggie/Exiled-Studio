@@ -1162,10 +1162,14 @@ mod tests {
         // `power_maximum` gives `poe1::gems`; it changes no charge count.
         // Full coverage F4: attack speed if you have not gained a frenzy
         // charge recently, the config's check
-        // (`GainedFrenzyChargeRecently`); it reads no charge count.
+        // (`GainedFrenzyChargeRecently`); it reads no charge count. Batch 2:
+        // crit chance and multiplier by whether you have gained a power
+        // charge recently (`GainedPowerChargeRecently`), the same kind.
         let reads_maximum = [
             "has_curse_limit_equal_to_maximum_power_charges",
             "attack_speed_+%_if_not_gained_frenzy_charge_recently",
+            "critical_strike_chance_+%_if_not_gained_power_charge_recently",
+            "critical_strike_multiplier_+_if_gained_power_charge_recently",
         ];
         for id in ids {
             assert!(

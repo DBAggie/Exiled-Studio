@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 2): Smite dual wielding two Rusted Hatchets with the damage and
+     critical strike lines for dual wielding and one-handed melee weapons; the two-handed and staff lines stay off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Templar" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="5" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Smite" skillId="Smite" variantId="Smite" gemId="Metadata/Items/Gems/SkillGemSmite" level="20" quality="0" enabled="true" enableGlobal1="true" count="1" skillPart="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: NORMAL
+Rusted Hatchet
+Quality: 0
+Implicits: 0
+		</Item>
+		<Item id="2">
+Rarity: NORMAL
+Rusted Hatchet
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<CustomModifierBlock enabled="true" title="Default">
+				Attack Skills deal 10% increased Damage while Dual Wielding
+14% increased Attack Damage while Dual Wielding
+27% increased Physical Attack Damage while Dual Wielding
+100% increased Attack Critical Strike Chance while Dual Wielding
++10% to Attack Critical Strike Multiplier while Dual Wielding
++18% to Critical Strike Multiplier while Dual Wielding
+10% increased Damage with One Handed Weapons
+16% increased Physical Damage with One Handed Melee Weapons
+18% increased Critical Strike Chance with One Handed Melee Weapons
+Attacks with One Handed Melee Weapons deal 16% increased Damage with Ailments
+Attacks with Two Handed Weapons deal 60% increased Damage with Hits and Ailments
++10% to Critical Strike Multiplier with Staves
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

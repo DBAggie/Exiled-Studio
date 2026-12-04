@@ -43,6 +43,7 @@ unsettled-value | base_life_leech_from_physical_damage_permyriad	0	0	0	0	7	0	0	0
 unsettled-value | base_life_regeneration_rate_per_minute	0	0	0	22	39	0	0	5	7
 unsettled-value | base_mana_leech_from_attack_damage_permyriad	0	0	0	1	0	0	0	0	0
 unsettled-value | base_mana_regeneration_rate_per_minute	0	0	0	6	32	0	0	0	3
+unsettled-value | base_melee_critical_strike_chance_while_unarmed_%	0	0	0	2	0	0	0	0	0
 unsettled-value | critical_strike_chance_+%_while_affected_by_wrath	0	0	0	0	0	0	0	1	0
 unsettled-value | energy_shield_leech_from_any_damage_permyriad	0	0	0	0	2	0	0	0	0
 unsettled-value | energy_shield_regeneration_rate_per_minute_if_rare_or_unique_enemy_nearby	0	0	0	1	4	0	0	0	0
@@ -67,4 +68,5 @@ unsettled-value | maximum_life_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | maximum_mana_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | minion_life_regeneration_rate_per_minute_%	0	0	0	0	0	0	0	1	0
 unsettled-value | reduce_enemy_lightning_resistance_%_while_affected_by_wrath	0	0	0	0	0	0	0	1	0
+unsettled-value | spell_additional_critical_strike_chance_permyriad	0	0	0	0	8	0	0	0	0
 unsettled-value | you_and_totem_life_regeneration_rate_per_minute_%_per_active_totem	0	0	0	1	0	0	0	0	0

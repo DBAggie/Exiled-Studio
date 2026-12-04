@@ -10,6 +10,18 @@ use crate::quantity::{Op, Quantity};
 /// The reviewed W2 rows, sorted by stat ID.
 #[rustfmt::skip]
 pub const ROWS: &[W2Row] = &[
+    // Hits have 10% chance to deal 50% more Area Damage (the chance of 50% more, PoB's expected value 5 for 10)
+    ("%_chance_to_deal_150%_area_damage_+%_final", &[
+        (Quantity::Damage, Op::More, 2.0, Flags::HIT.union(Flags::AREA), Flags::NONE, None),
+    ]),
+    // 100% more Elemental Damage while Unbound
+    ("ailment_bearer_elemental_damage_+%_final", &[
+        (Quantity::Damage, Op::More, 1.0, Flags::NONE, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("Unbound", true))),
+    ]),
+    // Attack Skills deal 10% increased Damage with Ailments while Dual Wielding
+    ("attack_ailment_damage_+%_while_dual_wielding", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::KEYWORD_ATTACK), Flags::NONE, Some(("DualWielding", true))),
+    ]),
     // 20% increased Attack and Cast Speed if you've Consumed a Corpse Recently
     ("attack_and_cast_speed_+%_if_corpse_consumed_recently", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("ConsumedCorpseRecently", true))),
@@ -21,6 +33,18 @@ pub const ROWS: &[W2Row] = &[
     // 15% increased Attack and Cast Speed while Physical Aegis is depleted
     ("attack_and_cast_speed_+%_while_you_have_depleted_physical_aegis", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("PhysicalAegisDepleted", true))),
+    ]),
+    // 40% increased Attack Damage if you've been Hit Recently
+    ("attack_damage_+%_if_hit_recently", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("BeenHitRecently", true))),
+    ]),
+    // 20% increased Attack Damage while in Blood Stance
+    ("attack_damage_+%_while_in_blood_stance", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("BloodStance", true))),
+    ]),
+    // Attack Skills deal 10% increased Damage while Dual Wielding
+    ("attack_skills_damage_+%_while_dual_wielding", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::KEYWORD_ATTACK, Flags::NONE, Some(("DualWielding", true))),
     ]),
     // 10% increased Attack Speed during any Flask Effect
     ("attack_speed_+%_during_flask_effect", &[
@@ -70,6 +94,30 @@ pub const ROWS: &[W2Row] = &[
     ("attack_speed_+%_while_phasing", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("Phasing", true))),
     ]),
+    // 16% increased Critical Strike Chance with Axes
+    ("axe_critical_strike_chance_+%", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::HIT.union(Flags::AXE), Flags::NONE, None),
+    ]),
+    // +10% to Critical Strike Multiplier with Axes
+    ("axe_critical_strike_multiplier_+", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::HIT.union(Flags::AXE), Flags::NONE, None),
+    ]),
+    // 16% increased Damage with Axes
+    ("axe_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::HIT.union(Flags::AXE), Flags::NONE, None),
+    ]),
+    // Axe Attacks deal 10% increased Damage with Hits and Ailments
+    ("axe_hit_and_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::AXE, Flags::HIT.union(Flags::AILMENT), None),
+    ]),
+    // +10% to Unarmed Melee Attack Critical Strike Chance (divide_by_one_hundred)
+    ("base_melee_critical_strike_chance_while_unarmed_%", &[
+        (Quantity::CritChance, Op::Base, 100.0, Flags::ATTACK.union(Flags::HIT).union(Flags::MELEE).union(Flags::UNARMED), Flags::NONE, None),
+    ]),
+    // 100% increased Burning Damage if you've Ignited an Enemy Recently
+    ("burning_damage_+%_if_ignited_an_enemy_recently", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::FIRE.union(Flags::FIRE_DOT), Flags::NONE, Some(("IgnitedEnemyRecently", true))),
+    ]),
     // 12% increased Cast Speed during any Flask Effect
     ("cast_speed_+%_during_flask_effect", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::CAST, Flags::NONE, Some(("UsingFlask", true))),
@@ -98,13 +146,181 @@ pub const ROWS: &[W2Row] = &[
     ("cast_speed_while_dual_wielding_+%", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::CAST, Flags::NONE, Some(("DualWielding", true))),
     ]),
+    // Claw Attacks deal 15% increased Damage with Ailments
+    ("claw_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::CLAW), Flags::NONE, None),
+    ]),
     // 10% increased Attack Speed with Claws
     ("claw_attack_speed_+%", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK.union(Flags::HIT).union(Flags::CLAW), Flags::NONE, None),
     ]),
+    // 16% increased Critical Strike Chance with Claws
+    ("claw_critical_strike_chance_+%", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::HIT.union(Flags::CLAW), Flags::NONE, None),
+    ]),
+    // +10% to Critical Strike Multiplier with Claws
+    ("claw_critical_strike_multiplier_+", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::HIT.union(Flags::CLAW), Flags::NONE, None),
+    ]),
+    // 16% increased Damage with Claws
+    ("claw_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::HIT.union(Flags::CLAW), Flags::NONE, None),
+    ]),
+    // 200% increased Damage with Claws while on Low Life
+    ("claw_damage_+%_while_on_low_life", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::HIT.union(Flags::CLAW), Flags::NONE, Some(("LowLife", true))),
+    ]),
+    // Claw Attacks deal 12% increased Damage with Hits and Ailments
+    ("claw_hit_and_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::CLAW, Flags::HIT.union(Flags::AILMENT), None),
+    ]),
+    // 40% increased Critical Strike Chance during any Flask Effect
+    ("critical_strike_chance_+%_during_any_flask_effect", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("UsingFlask", true))),
+    ]),
+    // 60% more Critical Strike Chance while Insane
+    ("critical_strike_chance_+%_final_while_unhinged", &[
+        (Quantity::CritChance, Op::More, 1.0, Flags::NONE, Flags::NONE, Some(("Insane", true))),
+    ]),
+    // 250% increased Critical Strike Chance for Spells if you've Killed Recently
+    ("critical_strike_chance_+%_for_spells_if_you_have_killed_recently", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::SPELL, Flags::NONE, Some(("KilledRecently", true))),
+    ]),
+    // 100% increased Critical Strike Chance if you have Killed Recently
+    ("critical_strike_chance_+%_if_enemy_killed_recently", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", true))),
+    ]),
+    // 80% increased Critical Strike Chance if you haven't gained a Power Charge Recently
+    ("critical_strike_chance_+%_if_not_gained_power_charge_recently", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("GainedPowerChargeRecently", false))),
+    ]),
+    // 70% increased Critical Strike Chance while Physical Aegis is depleted
+    ("critical_strike_chance_+%_while_you_have_depleted_physical_aegis", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("PhysicalAegisDepleted", true))),
+    ]),
+    // 100% increased Attack Critical Strike Chance while Dual Wielding
+    ("critical_strike_chance_while_dual_wielding_+%", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("DualWielding", true))),
+    ]),
+    // +25% to Critical Strike Multiplier during any Flask Effect
+    ("critical_strike_multiplier_+_during_any_flask_effect", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("UsingFlask", true))),
+    ]),
+    // +100% to Critical Strike Multiplier for Spells if you haven't Killed Recently
+    ("critical_strike_multiplier_+_for_spells_if_you_havent_killed_recently", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::SPELL, Flags::NONE, Some(("KilledRecently", false))),
+    ]),
+    // +20% to Critical Strike Multiplier if you've Shattered an Enemy Recently
+    ("critical_strike_multiplier_+_if_enemy_shattered_recently", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("ShatteredEnemyRecently", true))),
+    ]),
+    // +40% to Critical Strike Multiplier if you've gained a Power Charge Recently
+    ("critical_strike_multiplier_+_if_gained_power_charge_recently", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("GainedPowerChargeRecently", true))),
+    ]),
+    // +25% to Critical Strike Multiplier if you've dealt a Non-Critical Strike Recently
+    ("critical_strike_multiplier_+_if_have_dealt_non_crit_recently", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("NonCritRecently", true))),
+    ]),
+    // +20% to Critical Strike Multiplier if you haven't dealt a Critical Strike Recently
+    ("critical_strike_multiplier_+_if_have_not_dealt_critical_strike_recently", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritRecently", false))),
+    ]),
+    // +10% to Attack Critical Strike Multiplier while Dual Wielding
+    ("critical_strike_multiplier_while_dual_wielding_+", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::ATTACK, Flags::NONE, Some(("DualWielding", true))),
+    ]),
+    // +10% to Critical Strike Multiplier with Daggers
+    ("critical_strike_multiplier_with_dagger_+", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::HIT.union(Flags::DAGGER), Flags::NONE, None),
+    ]),
+    // Dagger Attacks deal 16% increased Damage with Ailments
+    ("dagger_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::DAGGER), Flags::NONE, None),
+    ]),
     // 12% increased Attack Speed with Daggers
     ("dagger_attack_speed_+%", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK.union(Flags::HIT).union(Flags::DAGGER), Flags::NONE, None),
+    ]),
+    // 16% increased Critical Strike Chance with Daggers
+    ("dagger_critical_strike_chance_+%", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::HIT.union(Flags::DAGGER), Flags::NONE, None),
+    ]),
+    // 16% increased Damage with Daggers
+    ("dagger_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::HIT.union(Flags::DAGGER), Flags::NONE, None),
+    ]),
+    // Dagger Attacks deal 10% increased Damage with Hits and Ailments
+    ("dagger_hit_and_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::DAGGER, Flags::HIT.union(Flags::AILMENT), None),
+    ]),
+    // 23% increased Damage during any Flask Effect
+    ("damage_+%_during_flask_effect", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("UsingFlask", true))),
+    ]),
+    // 30% increased Damage if you Summoned a Golem in the past 8 seconds
+    ("damage_+%_if_golem_summoned_in_past_8_seconds", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("SummonedGolemInPast8Sec", true))),
+    ]),
+    // 60% increased Damage if you've Frozen an Enemy Recently
+    ("damage_+%_if_you_have_frozen_enemy_recently", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("FrozenEnemyRecently", true))),
+    ]),
+    // 50% increased Damage on Burning Ground
+    ("damage_+%_when_on_burning_ground", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("OnBurningGround", true))),
+    ]),
+    // 120% increased Damage when on Full Life
+    ("damage_+%_when_on_full_life", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("FullLife", true))),
+    ]),
+    // 100% increased Damage when on Low Life
+    ("damage_+%_when_on_low_life", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
+    ]),
+    // 100% increased Damage while Ignited
+    ("damage_+%_while_ignited", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Ignited", true))),
+    ]),
+    // 30% increased Damage while in Blood Stance
+    ("damage_+%_while_in_blood_stance", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BloodStance", true))),
+    ]),
+    // 16% increased Damage while Leeching Life
+    ("damage_+%_while_life_leeching", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("LeechingLife", true))),
+    ]),
+    // 16% increased Damage while Leeching Mana
+    ("damage_+%_while_mana_leeching", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("LeechingMana", true))),
+    ]),
+    // 10% increased Damage with One Handed Weapons
+    ("damage_+%_with_one_handed_weapons", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::HIT.union(Flags::WEAPON_1H), Flags::NONE, None),
+    ]),
+    // 12% increased Damage Over Time with Spell Skills
+    ("damage_over_time_+%_with_spells", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::DOT.union(Flags::KEYWORD_SPELL), Flags::NONE, None),
+    ]),
+    // 14% increased Attack Damage while Dual Wielding
+    ("damage_while_dual_wielding_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("DualWielding", true))),
+    ]),
+    // 14% increased Critical Strike Chance with Elemental Skills
+    ("elemental_critical_strike_chance_+%", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::NONE, Flags::SKILL_FIRE.union(Flags::SKILL_COLD).union(Flags::SKILL_LIGHTNING), None),
+    ]),
+    // 150% increased Elemental Damage if you've dealt a Critical Strike Recently
+    ("elemental_damage_+%_if_have_crit_recently", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("CritRecently", true))),
+    ]),
+    // 150% increased Elemental Damage if you've Warcried Recently
+    ("elemental_damage_+%_if_used_a_warcry_recently", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("UsedWarcryRecently", true))),
+    ]),
+    // 30% increased Elemental Damage with Attack Skills during any Flask Effect
+    ("elemental_damage_with_attack_skills_+%_while_using_flask", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::KEYWORD_ATTACK, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("UsingFlask", true))),
     ]),
     // 12% increased Movement Speed if you haven't been Hit Recently
     ("enchantment_boots_movement_speed_+%_when_not_hit_for_4_seconds", &[
@@ -114,9 +330,49 @@ pub const ROWS: &[W2Row] = &[
     ("gain_attack_speed_+%_for_4_seconds_if_taken_savage_hit", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("BeenSavageHitRecently", true))),
     ]),
+    // 30% more Melee Damage while Burning
+    ("ghost_cutlass_melee_damage_+%_final_while_burning", &[
+        (Quantity::Damage, Op::More, 1.0, Flags::MELEE, Flags::NONE, Some(("Burning", true))),
+    ]),
+    // +18% to Critical Strike Multiplier while Dual Wielding
+    ("global_critical_strike_multiplier_while_dual_wielding_+", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("DualWielding", true))),
+    ]),
     // 20% less Attack Speed
     ("local_ring_attack_speed_+%_final", &[
         (Quantity::Speed, Op::More, 1.0, Flags::ATTACK, Flags::NONE, None),
+    ]),
+    // Mace or Sceptre Attacks deal 10% increased Damage with Ailments
+    ("mace_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::MACE), Flags::NONE, None),
+    ]),
+    // 16% increased Critical Strike Chance with Maces or Sceptres
+    ("mace_critical_strike_chance_+%", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::HIT.union(Flags::MACE), Flags::NONE, None),
+    ]),
+    // +10% to Critical Strike Multiplier with Maces or Sceptres
+    ("mace_critical_strike_multiplier_+", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::HIT.union(Flags::MACE), Flags::NONE, None),
+    ]),
+    // 16% increased Damage with Maces or Sceptres
+    ("mace_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::HIT.union(Flags::MACE), Flags::NONE, None),
+    ]),
+    // 12% increased Elemental Damage with Maces or Sceptres
+    ("mace_elemental_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::HIT.union(Flags::MACE), Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), None),
+    ]),
+    // Mace or Sceptre Attacks deal 10% increased Damage with Hits and Ailments
+    ("mace_hit_and_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::MACE, Flags::HIT.union(Flags::AILMENT), None),
+    ]),
+    // 60% increased Melee Damage when on Full Life
+    ("melee_damage_+%_when_on_full_life", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::MELEE, Flags::NONE, Some(("FullLife", true))),
+    ]),
+    // 150% increased Melee Fire Damage
+    ("melee_fire_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::FIRE.union(Flags::MELEE), Flags::NONE, None),
     ]),
     // 10% increased Movement Speed if you've cast a Mark Spell Recently
     ("movement_speed_+%_if_cast_a_mark_spell_recently", &[
@@ -170,12 +426,156 @@ pub const ROWS: &[W2Row] = &[
     ("one_handed_melee_attack_speed_+%", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK.union(Flags::HIT).union(Flags::WEAPON_MELEE).union(Flags::WEAPON_1H), Flags::NONE, None),
     ]),
+    // 18% increased Critical Strike Chance with One Handed Melee Weapons
+    ("one_handed_melee_critical_strike_chance_+%", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::HIT.union(Flags::WEAPON_MELEE).union(Flags::WEAPON_1H), Flags::NONE, None),
+    ]),
+    // 16% increased Physical Damage with One Handed Melee Weapons
+    ("one_handed_melee_physical_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::WEAPON_MELEE).union(Flags::WEAPON_1H), Flags::NONE, None),
+    ]),
+    // Attacks with One Handed Melee Weapons deal 16% increased Damage with Ailments
+    ("one_handed_melee_weapon_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::WEAPON_MELEE).union(Flags::WEAPON_1H), Flags::NONE, None),
+    ]),
+    // Attacks with One Handed Weapons deal 20% increased Damage with Ailments
+    ("one_handed_weapon_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::WEAPON_1H), Flags::NONE, None),
+    ]),
+    // 10% increased Physical Damage with Bows
+    ("physical_bow_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::BOW), Flags::NONE, None),
+    ]),
+    // 4% increased Physical Damage with Claws
+    ("physical_claw_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::CLAW), Flags::NONE, None),
+    ]),
+    // 100% increased Claw Physical Damage when on Low Life
+    ("physical_claw_damage_+%_when_on_low_life", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::CLAW), Flags::NONE, Some(("LowLife", true))),
+    ]),
+    // 4% increased Physical Damage with Daggers
+    ("physical_dagger_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::DAGGER), Flags::NONE, None),
+    ]),
+    // 122% increased Physical Damage over Time
+    ("physical_damage_over_time_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::PHYSICAL_DOT), Flags::NONE, None),
+    ]),
+    // 27% increased Physical Attack Damage while Dual Wielding
+    ("physical_damage_while_dual_wielding_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::ATTACK), Flags::NONE, Some(("DualWielding", true))),
+    ]),
+    // 10% increased Physical Damage with Maces or Sceptres
+    ("physical_mace_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::MACE), Flags::NONE, None),
+    ]),
+    // 12% increased Physical Damage with Wands
+    ("physical_wand_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::WAND), Flags::NONE, None),
+    ]),
+    // 60% increased Projectile Damage while in Blood Stance
+    ("projectile_damage_+%_in_blood_stance", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PROJECTILE, Flags::NONE, Some(("BloodStance", true))),
+    ]),
+    // 150% increased Physical Damage with Ranged Weapons
+    ("ranged_weapon_physical_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::WEAPON_RANGED), Flags::NONE, None),
+    ]),
+    // 25% increased Brand Critical Strike Chance
+    ("sigil_critical_strike_chance_+%", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::SKILL_BRAND, Flags::NONE, None),
+    ]),
+    // +30% to Brand Critical Strike Multiplier
+    ("sigil_critical_strike_multiplier_+", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::SKILL_BRAND, Flags::NONE, None),
+    ]),
+    // +0.8% to Spell Critical Strike Chance (divide_by_one_hundred)
+    ("spell_additional_critical_strike_chance_permyriad", &[
+        (Quantity::CritChance, Op::Base, 100.0, Flags::SPELL, Flags::NONE, None),
+    ]),
+    // 3% increased Critical Strike Chance for Spells while Dual Wielding
+    ("spell_critical_strike_chance_+%_while_dual_wielding", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::SPELL, Flags::NONE, Some(("DualWielding", true))),
+    ]),
+    // 3% increased Critical Strike Chance for Spells while wielding a Staff
+    ("spell_critical_strike_chance_+%_while_wielding_staff", &[
+        (Quantity::CritChance, Op::Increased, 1.0, Flags::SPELL, Flags::NONE, Some(("UsingStaff", true))),
+    ]),
+    // +3% to Critical Strike Multiplier for Spells while Dual Wielding
+    ("spell_critical_strike_multiplier_+_while_dual_wielding", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::SPELL, Flags::NONE, Some(("DualWielding", true))),
+    ]),
+    // +3% to Critical Strike Multiplier for Spells while wielding a Staff
+    ("spell_critical_strike_multiplier_+_while_wielding_staff", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::SPELL, Flags::NONE, Some(("UsingStaff", true))),
+    ]),
+    // 25% more Spell Damage if you've been Stunned while Casting Recently
+    ("spell_damage_+%_final_if_you_have_been_stunned_while_casting_recently", &[
+        (Quantity::Damage, Op::More, 1.0, Flags::SPELL, Flags::NONE, Some(("StunnedWhileCastingRecently", true))),
+    ]),
+    // 200% increased Spell Damage if you've dealt a Critical Strike in the past 8 seconds
+    ("spell_damage_+%_if_have_crit_in_past_8_seconds", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::SPELL, Flags::NONE, Some(("CritInPast8Sec", true))),
+    ]),
+    // 150% increased Spell Damage if you've dealt a Critical Strike Recently
+    ("spell_damage_+%_if_have_crit_recently", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::SPELL, Flags::NONE, Some(("CritRecently", true))),
+    ]),
     // 2% increased Attack Speed with Staves
     ("staff_attack_speed_+%", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK.union(Flags::HIT).union(Flags::STAFF), Flags::NONE, None),
     ]),
+    // +10% to Critical Strike Multiplier with Staves
+    ("staff_critical_strike_multiplier_+", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::HIT.union(Flags::STAFF), Flags::NONE, None),
+    ]),
+    // 16% increased Damage with Staves
+    ("staff_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::HIT.union(Flags::STAFF), Flags::NONE, None),
+    ]),
+    // 10% increased Elemental Damage with Staves
+    ("staff_elemental_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::HIT.union(Flags::STAFF), Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), None),
+    ]),
+    // Sword Attacks deal 10% increased Damage with Hits and Ailments
+    ("sword_hit_and_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::SWORD, Flags::HIT.union(Flags::AILMENT), None),
+    ]),
+    // Attacks with Two Handed Weapons deal 60% increased Damage with Hits and Ailments
+    ("two_handed_weapon_hit_and_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::WEAPON_2H, Flags::HIT.union(Flags::AILMENT), None),
+    ]),
+    // +77% to Critical Strike Multiplier with Unarmed Melee Attacks
+    ("unarmed_melee_attack_critical_strike_multiplier_+", &[
+        (Quantity::CritMultiplier, Op::Base, 1.0, Flags::MELEE.union(Flags::UNARMED), Flags::NONE, None),
+    ]),
+    // 16% increased Melee Physical Damage with Unarmed Attacks
+    ("unarmed_melee_physical_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::MELEE).union(Flags::UNARMED), Flags::NONE, None),
+    ]),
     // 7% more Attack Speed with Unarmed Melee Attacks
     ("unique_body_armour_unarmed_melee_attack_speed_+%_final", &[
         (Quantity::Speed, Op::More, 1.0, Flags::ATTACK.union(Flags::MELEE).union(Flags::UNARMED), Flags::NONE, None),
+    ]),
+    // 50% more Damage with Arrow Hits at Close Range
+    ("unique_chin_sol_close_range_bow_damage_+%_final", &[
+        (Quantity::Damage, Op::More, 1.0, Flags::HIT.union(Flags::KEYWORD_ARROW), Flags::NONE, Some(("AtCloseRange", true))),
+    ]),
+    // 40% less Critical Strike Chance
+    ("unique_critical_strike_chance_+%_final", &[
+        (Quantity::CritChance, Op::More, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 50% more Damage with Arrow Hits not at Close Range
+    ("unique_foulborn_chin_sol_not_close_range_bow_damage_+%_final", &[
+        (Quantity::Damage, Op::More, 1.0, Flags::HIT.union(Flags::KEYWORD_ARROW), Flags::NONE, Some(("AtCloseRange", false))),
+    ]),
+    // 30% less Damage
+    ("unique_quill_rain_damage_+%_final", &[
+        (Quantity::Damage, Op::More, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Wand Attacks deal 12% increased Damage with Ailments
+    ("wand_ailment_damage_+%", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::AILMENT.union(Flags::WAND), Flags::NONE, None),
     ]),
 ];

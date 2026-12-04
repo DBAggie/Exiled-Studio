@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 2): Smite with a Siege Axe and damage and critical strike lines
+     for axes, two-handed weapons, and attacks, with been hit recently, killed recently, full life, burning, and a
+     warcry recently on; the one-handed, claw, and dual wielding lines stay off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Templar" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="5" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Smite" skillId="Smite" variantId="Smite" gemId="Metadata/Items/Gems/SkillGemSmite" level="20" quality="0" enabled="true" enableGlobal1="true" count="1" skillPart="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: NORMAL
+Siege Axe
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionBeenHitRecently" boolean="true"/>
+			<Input name="conditionKilledRecently" boolean="true"/>
+			<Input name="conditionFullLife" boolean="true"/>
+			<Input name="conditionBurning" boolean="true"/>
+			<Input name="conditionUsedWarcryRecently" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				16% increased Damage with Axes
+16% increased Critical Strike Chance with Axes
++10% to Critical Strike Multiplier with Axes
+Axe Attacks deal 10% increased Damage with Hits and Ailments
+Attacks with Two Handed Weapons deal 60% increased Damage with Hits and Ailments
+40% increased Attack Damage if you've been Hit Recently
+100% increased Critical Strike Chance if you have Killed Recently
+60% increased Melee Damage when on Full Life
+30% more Melee Damage while Burning
+150% increased Elemental Damage if you've Warcried Recently
++20% to Critical Strike Multiplier if you haven't dealt a Critical Strike Recently
+Hits have 10% chance to deal 50% more Area Damage
+4% increased Physical Damage with Claws
+10% increased Damage with One Handed Weapons
+14% increased Attack Damage while Dual Wielding
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>
