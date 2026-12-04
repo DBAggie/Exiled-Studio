@@ -396,7 +396,14 @@ impl CalcData for Bundle {
     }
 
     fn item_base(&self, name: &str) -> Option<ItemBase> {
-        let rows: Vec<_> = self.base_items.iter().filter(|b| b.name == name).collect();
+        // PoB's base export skips the Battle Royale bases (`Export/Scripts/
+        // bases.lua` 343, `Royale` in the ID; full coverage F3): Driftwood
+        // Wand's Royale twin made the name ambiguous.
+        let rows: Vec<_> = self
+            .base_items
+            .iter()
+            .filter(|b| b.name == name && !b.id.contains("Royale"))
+            .collect();
         // Without the property tables (format 1) no base's properties are
         // known: `None`, so the calculation reports missing data rather
         // than calling an armour piece something else.

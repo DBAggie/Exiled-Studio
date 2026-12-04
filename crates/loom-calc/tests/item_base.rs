@@ -73,6 +73,34 @@ fn rows_of_one_name_should_agree_or_be_ambiguous() {
 }
 
 #[test]
+fn a_battle_royale_base_should_not_make_a_name_ambiguous() {
+    let mut b = bundle();
+    let props = b.properties.as_mut().unwrap();
+    let mut royale: ArmourType = props.armour_types[0].clone();
+    royale.base_item = "Test/Items/ShieldRoyale1".to_owned();
+    royale.armour = ValueRange { min: 1, max: 2 };
+    props.armour_types.push(royale);
+    b.base_items.push(BaseItem {
+        id: "Test/Items/ShieldRoyale1".to_owned(),
+        name: "Plain Test Shield".to_owned(),
+        domain: 1,
+        item_class: None,
+        tags: None,
+        implicits: Vec::new(),
+        drop_level: None,
+        requirements: None,
+    });
+    // PoB's base export skips the `Royale` bases (`bases.lua` 343).
+    assert!(matches!(
+        b.item_base("Plain Test Shield"),
+        Some(ItemBase::Armour(ArmourBase {
+            armour: Range { min: 9, max: 12 },
+            ..
+        }))
+    ));
+}
+
+#[test]
 fn a_bundle_without_property_tables_should_know_no_base() {
     let mut b = bundle();
     b.properties = None;

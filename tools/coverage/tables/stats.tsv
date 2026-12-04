@@ -136,15 +136,12 @@ W2 row	mod	life_recovery_rate_+%_if_havent_killed_recently	Amulet:2	0	0	10% incr
 W2 row	mod	life_regeneration_rate_per_minute_%_while_using_flask	AbyssJewel:1	0	0	Regenerate 3% of Life per second during any Flask Effect	full	LifeRegenPercent	Condition		ModVeiled:JunMasterVeiledLifeRegenerationRatePerMinuteWhileUsingFlask	
 W2 row	mod	lightning_damage_can_freeze	Amulet:1	0	0	Your Lightning Damage can Freeze	full	LightningCanFreeze			ModExplicit:RecombinatorSpecialAllLightningDamageCanFreeze	
 W2 row	mod	lightning_resistance_cannot_be_penetrated	Amulet:1	0	0	Lightning Resistance cannot be Penetrated	full	EnemyCannotPenLightningResistance			ModNecropolis:NecropolisCraftingLightningResistanceCannotBePenetrated	
-W2 row	mod	local_accuracy_rating	Bow:26,Weapon 1:2	0	0	+100 to Accuracy Rating | +123 to Accuracy Rating	full	Accuracy			ModExplicit:LocalIncreasedAccuracy,ModExplicit:LocalIncreasedAccuracy1,ModExplicit:LocalIncreasedAccuracy2,ModExplicit:LocalIncreasedAccuracy3	
 W2 row	mod	local_additional_block_chance_%	Amulet:11	0	0	+11% Chance to Block | +13% Chance to Block	full	BlockChance			ModExplicit:AdditionalBlockChance1,ModExplicit:AdditionalBlockChance2,ModExplicit:AdditionalBlockChance3,ModExplicit:AdditionalBlockChance4_	
 W2 row	mod	local_armour_and_energy_shield_+%	AbyssJewel:3	0	0	50% increased Armour and Energy Shield	full	ArmourAndEnergyShield			ModDelve:DelveArmourArmourAndEnergyShield1__,ModJewel:DelveArmourArmourAndEnergyShield1__,ModJewelAbyss:DelveArmourArmourAndEnergyShield1__	
 W2 row	mod	local_armour_and_evasion_+%	AbyssJewel:3,Boots:1	0	0	300% increased Armour and Evasion | 50% increased Armour and Evasion	full	ArmourAndEvasion			Beacon of Madness (Two-Toned Boots (Armour/Evasion)),ModDelve:DelveArmourArmourAndEvasion1_,ModJewel:DelveArmourArmourAndEvasion1_,ModJewelAbyss:DelveArmourArmo	Armour:Armour,Evasion:Evasion
 W2 row	mod	local_armour_and_evasion_and_energy_shield_+%	AbyssJewel:3	0	0	50% increased Armour, Evasion and Energy Shield	full	Defences			ModDelve:DelveArmourDefences1,ModJewel:DelveArmourDefences1,ModJewelAbyss:DelveArmourDefences1	Armour:Armour,EnergyShield:EnergyShield,Evasion:Evasion,Ward:Ward
-W2 row	mod	local_attack_speed_+%	Bow:13,Wand:3,Weapon 1:2	0	0	10% increased Attack Speed | 13% increased Attack Speed	full	Speed			ModCorrupted:V2LocalIncreasedAttackSpeed2hCorrupted_,ModCorrupted:V2LocalIncreasedAttackSpeedBowCorrupted,ModCorrupted:V2LocalIncreasedAttackSpeedWandCorrupted_	Speed:Speed
-W2 row	mod	local_attacks_impale_on_hit_%_chance	Wand:1	0	0	25% chance to Impale Enemies on Hit with Attacks	full	ImpaleChance			ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndImpaleCrafted	
 W2 row	mod	local_chance_to_bleed_on_hit_%	Amulet:4,Bow:3,Dagger:5,One Hand Axe:1,One Hand Sword:1,Staff:2,Wand:1,Weapon 1:3	0	0	10% chance to cause Bleeding on Hit | 15% chance to cause Bleeding on Hit	full	BleedChance			ModMaster:,Bloodplay (Current),Flesh-Eater (Current),ModCorrupted:V2ChanceToBleedOnHitAndIncreasedDamageToBleedingTargetsCorrupted_	
-W2 row	mod	local_critical_strike_chance_+%	AbyssJewel:1,Amulet:7,Bow:8,Wand:1	0	0	100% increased Critical Strike Chance if you have Killed Recently | 14% increased Critical Strike Chance	full	CritChance	Condition		ModCorrupted:V2LocalIncreasedCriticalStrikeChance1hCorrupted1,ModCorrupted:V2LocalIncreasedCriticalStrikeChance2hCorrupted_,ModExplicit:CriticalStrikeChanceSupp	
+W2 row	mod	local_critical_strike_chance_+%	AbyssJewel:1,Amulet:7	0	0	100% increased Critical Strike Chance if you have Killed Recently | 20% increased Critical Strike Chance	full	CritChance	Condition		ModExplicit:CriticalStrikeChanceSupportedUber1,ModExplicit:CriticalStrikeChanceSupportedUber2,ModExplicit:CriticalStrikeChanceTwoHandedCritChanceRecentlyUber1_,	
 W2 row	mod	local_energy_shield_+%	AbyssJewel:3,Amulet:5	0	0	16% increased Energy Shield | 18% increased Energy Shield	full	EnergyShield			ModDelve:DelveArmourEnergyShield1,ModJewel:DelveArmourEnergyShield1,ModJewelAbyss:DelveArmourEnergyShield1,ModSynthesis:SynthesisImplicitIncreasedEnergyShield1	EnergyShield:EnergyShield
 W2 row	mod	local_evasion_and_energy_shield_+%	AbyssJewel:3	0	0	50% increased Evasion and Energy Shield	full	EvasionAndEnergyShield			ModDelve:DelveArmourEvasionAndEnergyShield1,ModJewel:DelveArmourEvasionAndEnergyShield1,ModJewelAbyss:DelveArmourEvasionAndEnergyShield1	
 W2 row	mod	local_evasion_rating_+%	AbyssJewel:3	0	0	50% increased Evasion Rating	full	Evasion			ModDelve:DelveArmourEvasion1,ModJewel:DelveArmourEvasion1,ModJewelAbyss:DelveArmourEvasion1	Evasion:Evasion
@@ -158,20 +155,9 @@ W2 row	mod	local_flask_physical_damage_can_ignite_during_effect	One Hand Sword:1
 W2 row	mod	local_item_quality_+	AbyssJewel:7,Shield:3	1	0	+18% to Quality | +20% to Quality	full	Quality			ModDelve:DelveArmourQuality,ModJewel:DelveArmourQuality,ModJewelAbyss:DelveArmourQuality,ModVeiled:JunMasterVeiledDexterityAndLocalItemQuality	
 W2 row	mod	local_life_leech_from_physical_damage_permyriad	Bow:3,One Hand Sword:25,Weapon 1:17	0	0	0.2% of Physical Attack Damage Leeched as Life | 0.3% of Physical Attack Damage Leeched as Life	full	PhysicalDamageLifeLeech			Bloodseeker (Current),Al Dhih (Current),Allure (Current),Flesh-Eater (Current)	
 W2 row	mod	local_mana_leech_from_physical_damage_permyriad	Bow:1,One Hand Sword:7,Weapon 1:4	0	0	0.1% of Physical Attack Damage Leeched as Mana | 0.2% of Physical Attack Damage Leeched as Mana	full	PhysicalDamageManaLeech			Kitava's Feast (Current),ModExplicit:LocalManaLeechPermyriadEssence5,ModExplicit:LocalManaLeechPermyriadEssence6,ModExplicit:LocalManaLeechPermyriadEssence7	
-W2 row	mod	local_maximum_added_chaos_damage	Bow:12	0	0	Adds 11 to 23 Chaos Damage | Adds 11 to 32 Chaos Damage	full	ChaosMax,ChaosMin			ModCorrupted:LocalAddedChaosDamageCorrupted1,ModCorrupted:LocalAddedChaosDamageCorrupted2,ModCorrupted:LocalAddedChaosDamageCorrupted3,ModExplicit:LocalAddedCha	
-W2 row	mod	local_maximum_added_cold_damage	Bow:21	0	0	Adds 104 to 178 Cold Damage | Adds 13 to 23 Cold Damage	full	ColdMax,ColdMin			ModCorrupted:V2LocalAddedColdDamage2hCorrupted1,ModCorrupted:V2LocalAddedColdDamage2hCorrupted2,ModCorrupted:V2LocalAddedColdDamage2hCorrupted3_,ModExplicit:Loc	
-W2 row	mod	local_maximum_added_fire_damage	Bow:21	0	0	Adds 115 to 200 Fire Damage | Adds 150 to 260 Fire Damage	full	FireMax,FireMin			ModCorrupted:V2LocalAddedFireDamage2hCorrupted1,ModCorrupted:V2LocalAddedFireDamage2hCorrupted2,ModCorrupted:V2LocalAddedFireDamage2hCorrupted3,ModExplicit:Loca	
-W2 row	mod	local_maximum_added_lightning_damage	Bow:21	0	0	Adds 10 to 170 Lightning Damage | Adds 10 to 173 Lightning Damage	full	LightningMax,LightningMin			ModCorrupted:V2LocalAddedLightningDamage2hCorrupted1,ModCorrupted:V2LocalAddedLightningDamage2hCorrupted2,ModCorrupted:V2LocalAddedLightningDamage2hCorrupted3,M	
-W2 row	mod	local_maximum_added_physical_damage	Bow:13,Weapon 1:1	0	0	Adds 12 to 21 Physical Damage | Adds 13 to 25 Physical Damage	full	PhysicalMax,PhysicalMin			ModExplicit:LocalAddedPhysicalDamageTwoHand1,ModExplicit:LocalAddedPhysicalDamageTwoHand2,ModExplicit:LocalAddedPhysicalDamageTwoHand3,ModExplicit:LocalAddedPhy	
-W2 row	mod	local_minimum_added_chaos_damage	Bow:12	0	0	Adds 11 to 23 Chaos Damage | Adds 11 to 32 Chaos Damage	full	ChaosMax,ChaosMin			ModCorrupted:LocalAddedChaosDamageCorrupted1,ModCorrupted:LocalAddedChaosDamageCorrupted2,ModCorrupted:LocalAddedChaosDamageCorrupted3,ModExplicit:LocalAddedCha	
-W2 row	mod	local_minimum_added_cold_damage	Bow:21	0	0	Adds 104 to 178 Cold Damage | Adds 13 to 23 Cold Damage	full	ColdMax,ColdMin			ModCorrupted:V2LocalAddedColdDamage2hCorrupted1,ModCorrupted:V2LocalAddedColdDamage2hCorrupted2,ModCorrupted:V2LocalAddedColdDamage2hCorrupted3_,ModExplicit:Loc	
-W2 row	mod	local_minimum_added_fire_damage	Bow:21	0	0	Adds 115 to 200 Fire Damage | Adds 150 to 260 Fire Damage	full	FireMax,FireMin			ModCorrupted:V2LocalAddedFireDamage2hCorrupted1,ModCorrupted:V2LocalAddedFireDamage2hCorrupted2,ModCorrupted:V2LocalAddedFireDamage2hCorrupted3,ModExplicit:Loca	
-W2 row	mod	local_minimum_added_lightning_damage	Bow:21	0	0	Adds 10 to 170 Lightning Damage | Adds 10 to 173 Lightning Damage	full	LightningMax,LightningMin			ModCorrupted:V2LocalAddedLightningDamage2hCorrupted1,ModCorrupted:V2LocalAddedLightningDamage2hCorrupted2,ModCorrupted:V2LocalAddedLightningDamage2hCorrupted3,M	
-W2 row	mod	local_minimum_added_physical_damage	Bow:13,Weapon 1:1	0	0	Adds 12 to 21 Physical Damage | Adds 13 to 25 Physical Damage	full	PhysicalMax,PhysicalMin			ModExplicit:LocalAddedPhysicalDamageTwoHand1,ModExplicit:LocalAddedPhysicalDamageTwoHand2,ModExplicit:LocalAddedPhysicalDamageTwoHand3,ModExplicit:LocalAddedPhy	
-W2 row	mod	local_physical_damage_+%	Amulet:1,Bow:18,One Hand Sword:2,Wand:4,Weapon 1:2	0	0	100% increased Physical Damage | 109% increased Physical Damage	full	PhysicalDamage			ModCorrupted:V2LocalIncreasedPhysicalDamageBowCorrupted1,ModCorrupted:V2LocalIncreasedPhysicalDamageBowCorrupted2,ModCorrupted:V2LocalIncreasedPhysicalDamageCor	Bleed:Damage,Dot:PhysicalDamage,HitDamage:PhysicalDamage
+W2 row	mod	local_physical_damage_+%	Amulet:1,One Hand Sword:2	0	0	15% increased Physical Damage | 20% increased Physical Damage	full	PhysicalDamage			ModCorrupted:V2LocalIncreasedPhysicalDamageCorrupted1,ModCorrupted:V2LocalIncreasedPhysicalDamageCorrupted2,ModExplicit:CullingStrikeOnBleedingEnemiesUber1	Bleed:Damage,Dot:PhysicalDamage,HitDamage:PhysicalDamage
 W2 row	mod	local_physical_damage_reduction_rating_+%	AbyssJewel:3	0	0	50% increased Armour | 50% increased Armour and Evasion	full	Armour,ArmourAndEvasion			ModDelve:DelveArmourArmour1,ModJewel:DelveArmourArmour1,ModJewelAbyss:DelveArmourArmour1	Armour:Armour,Evasion:Evasion
-W2 row	mod	local_poison_on_hit_%	Bow:6,Wand:1	0	0	10% chance to Poison on Hit | 20% chance to Poison on Hit	full	PoisonChance			ModExplicit:ChanceToPoison1,ModExplicit:ChanceToPoison2,ModExplicit:ChanceToPoison3_,ModExplicit:PoisonDamage1	
-W2 row	mod	local_weapon_no_physical_damage	Amulet:1,Bow:18,One Hand Sword:2,Wand:4,Weapon 1:2	0	0	100% increased Physical Damage | 109% increased Physical Damage	full	PhysicalDamage			ModCorrupted:V2LocalIncreasedPhysicalDamageBowCorrupted1,ModCorrupted:V2LocalIncreasedPhysicalDamageBowCorrupted2,ModCorrupted:V2LocalIncreasedPhysicalDamageCor	Bleed:Damage,Dot:PhysicalDamage,HitDamage:PhysicalDamage
+W2 row	mod	local_weapon_no_physical_damage	Amulet:1,One Hand Sword:2	0	0	15% increased Physical Damage | 20% increased Physical Damage	full	PhysicalDamage			ModCorrupted:V2LocalIncreasedPhysicalDamageCorrupted1,ModCorrupted:V2LocalIncreasedPhysicalDamageCorrupted2,ModExplicit:CullingStrikeOnBleedingEnemiesUber1	Bleed:Damage,Dot:PhysicalDamage,HitDamage:PhysicalDamage
 W2 row	mod	mace_damage_+%	One Hand Mace:1	0	0	16% increased Damage with Maces or Sceptres	full	Damage			ModJewel:MaceDamageJewel	Bleed:Damage,Decay:Damage,Dot:Damage,HitDamage:Damage,Ignite:Damage,Poison:Damage
 W2 row	mod	mana_degeneration_per_minute	Helmet:8	0	0	Lose 10 Mana per Second | Lose 11.7 Mana per Second	full	ManaDegen			ModScourge:HellscapeDownsideManaRegenFlat0________,ModScourge:HellscapeDownsideManaRegenFlat1,ModScourge:HellscapeDownsideManaRegenFlat1b_,ModScourge:HellscapeD	
 W2 row	mod	mana_degeneration_per_minute_not_in_grace	AbyssJewel:2,Amulet:2	0	0	Lose 5 Mana per second | Lose 5.3 Mana per second	full	ManaDegen			ModDelve:AddedManaRegenerationDelveInverted,ModExplicit:IncreasedManaEnhancedLevel50ModRegenInverted,ModVeiled:JunMasterVeiledBaseLifeAndManaRegenInverted,ModVe	
@@ -1372,7 +1358,6 @@ W3 row+state	unique	attack_minimum_added_lightning_damage_per_10_dex	Weapon 1:1	
 W3 row+state	unique	attack_minimum_added_physical_damage_if_you_have_beast_minion	Body Armour:1	0	0	Adds 24 to 36 Physical Damage to Attacks while you have a Bestial Minion	full	PhysicalMax,PhysicalMin	Condition	HaveBestialMinion	Yriel's Fostering (Ursa Current)	
 W3 row+state	unique	attack_minimum_added_physical_damage_per_25_dexterity	Weapon 1:1	0	0	Adds 1 to 3 Physical Damage to Attacks per 25 Dexterity	full	PhysicalMax,PhysicalMin	PerStat		Iron Commander	
 W3 row+state	unique	attack_minimum_added_physical_damage_per_25_strength	Weapon 1:1	0	0	Adds 1 to 3 Physical Damage to Attacks per 25 Strength	full	PhysicalMax,PhysicalMin	PerStat		Replica Iron Commander	
-W3 row+state	unique	attack_skills_have_added_lightning_damage_equal_to_%_of_maximum_mana	Helmet:1	0	0	Attack Skills have Added Lightning Damage equal to 6% of maximum Mana	full	LightningMax,LightningMin	PercentStat		Mind of the Council (Current)	
 W3 row+state	unique	attack_speed_+%_per_10_dex	Weapon 1:1	0	0	1% increased Attack Speed per 10 Dexterity	full	Speed	PerStat		Pillar of the Caged God (Current)	Speed:Speed
 W3 row+state	unique	attack_speed_+%_per_25_dex	Amulet:1,Weapon 1:1	0	0	1% increased Attack Speed per 25 Dexterity	full	Speed	PerStat		Hand of Wisdom and Action (Current),ModExplicit:BreachBodyIncreasedAttackSpeedPerDexterity1	Speed:Speed
 W3 row+state	unique	attack_speed_+%_per_fortification	Gloves:1	0	0	1% increased Attack Speed per Fortification	full	Speed	PerStat		The Celestial Brace	Speed:Speed
@@ -2484,6 +2469,7 @@ W5 skill-data	gem	animation_effect_variation		0	0		skill				WhirlingBlades
 W5 skill-data	gem	area_of_effect_+%_final_per_removable_power_frenzy_or_endurance_charge		0	0		skill				Discharge,DischargeAltX	
 W5 skill-data	gem	artillery_ballista_cross_strafe_pattern		0	0		skill				ArtilleryBallistaAltX	
 W5 skill-data	gem	artillery_ballista_number_of_arrows_is_equal_to_number_of_nearby_targets		0	0		skill				ArtilleryBallistaAltY	
+W5 skill-data	gem	attack_skills_have_added_lightning_damage_equal_to_%_of_maximum_mana	Helmet:1	0	0	Attack Skills have Added Lightning Damage equal to 6% of maximum Mana	skill	LightningMax,LightningMin	PercentStat		Mind of the Council (Current),PowerSiphonAltX	
 W5 skill-data	gem	ball_lightning_projectile_speed_and_hit_frequency_+%_final		0	0		skill				BallLightning,BallLightningAltX,BallLightningAltY	
 W5 skill-data	gem	barrage_final_volley_fires_x_additional_projectiles_simultaneously		0	0		skill				BarrageAltX	
 W5 skill-data	gem	base_arrows_always_pierce	Weapon 1:1	0	0	Arrows Pierce all Targets	skill	PierceAllTargets			Infractem (Current),ScourgeArrow,ScourgeArrowAltX	SkillTypeStats:PierceCountString
@@ -2526,6 +2512,7 @@ W5 skill-data	gem	chain_hook_attachment_rage_to_gain_per_hit		0	0		skill				Chai
 W5 skill-data	gem	chain_hook_attachment_range		0	0		skill				ChainHookAltY	
 W5 skill-data	gem	chain_strike_cone_radius_+_per_x_rage		0	0		skill				ChainHook,ChainHookAltY,CleaveAltX	
 W5 skill-data	gem	chance_to_deal_double_damage_%_per_10_intelligence		0	0		skill				HeavyStrikeAltY	
+W5 skill-data	gem	chance_to_gain_power_charge_on_rare_or_unique_enemy_hit_%		0	0		skill				PowerSiphon,PowerSiphonAltX,VaalPowerSiphon	
 W5 skill-data	gem	chaos_damage_resisted_by_highest_resistance		0	0		skill				HexblastAltX	
 W5 skill-data	gem	chaos_damage_resisted_by_lowest_resistance		0	0		skill				Hexblast	
 W5 skill-data	gem	charged_attack_damage_per_stack_+%_final		0	0		skill				BladeFlurry,VaalBladeFlurry	
@@ -2544,12 +2531,14 @@ W5 skill-data	gem	corpse_explosion_monster_life_%		0	0		skill				InfernalBlow
 W5 skill-data	gem	corpse_explosion_monster_life_permillage_fire		0	2		skill				Bodyswap,Cremation,CremationAltX,DetonateDead	
 W5 skill-data	gem	corpse_warp_area_of_effect_+%_final_when_consuming_corpse		0	0		skill				Bodyswap	
 W5 skill-data	gem	cremation_base_fires_projectile_every_x_ms		0	0		skill				Cremation,CremationAltX,CremationAltY	
+W5 skill-data	gem	critical_strike_chance_+%_final_per_power_charge_from_power_siphon		0	0		skill				PowerSiphon,VaalPowerSiphon	
 W5 skill-data	gem	cyclone_attack_speed_+%_final_per_stage		0	0		skill				CycloneAltX	
 W5 skill-data	gem	cyclone_gain_stage_every_x_ms_while_channelling		0	0		skill				CycloneAltX	
 W5 skill-data	gem	cyclone_max_number_of_stages		0	0		skill				CycloneAltX	
 W5 skill-data	gem	cyclone_melee_weapon_range_+_per_stage		0	0		skill				CycloneAltX	
 W5 skill-data	gem	cyclone_movement_speed_+%_final_per_stage		0	0		skill				CycloneAltX	
 W5 skill-data	gem	cyclone_stage_decay_time_ms		0	0		skill				CycloneAltX	
+W5 skill-data	gem	damage_cannot_break_kinetic_shells		0	0		skill				SomaticShell	
 W5 skill-data	gem	damage_per_blade_vortex_blade_description_mode		0	0		skill				BladeBlastAltX	
 W5 skill-data	gem	damage_taken_from_suppressed_hits_is_unlucky		2	0		skill				VaalGrace	
 W5 skill-data	gem	dark_pact_chaos_damage_added_from_sacrifice_+%		0	0		skill				DarkPactAltX	
@@ -2667,6 +2656,16 @@ W5 skill-data	gem	immolation_brand_burn_damage_+%_final_per_stage		0	0		skill			
 W5 skill-data	gem	infernal_blow_explosion_damage_%_of_total_per_stack		0	0		skill				InfernalBlow,InfernalBlowAltX	
 W5 skill-data	gem	is_snipe_default_projectile		0	0		skill				Snipe	
 W5 skill-data	gem	is_snipe_default_projectile_2		0	0		skill				Snipe	
+W5 skill-data	gem	kinetic_bolt_forks_apply_to_zig_zags		0	0		skill				KineticBolt,KineticBoltAltX	
+W5 skill-data	gem	kinetic_fusillade_base_delay_between_projectiles_ms		1	0		skill				KineticFusillade,KineticFusilladeAltX	
+W5 skill-data	gem	kinetic_fusillade_damage_+%_final_per_projectile_fired		1	0		skill				KineticFusillade,KineticFusilladeAltX	
+W5 skill-data	gem	kinetic_fusillade_maximum_floating_projectiles		1	0		skill				KineticFusillade,KineticFusilladeAltX	
+W5 skill-data	gem	kinetic_shell_hit_damage_absorbed_%		0	0		skill				SomaticShell	
+W5 skill-data	gem	kinetic_shell_immunity_after_explosion_ms		0	0		skill				SomaticShell	
+W5 skill-data	gem	kinetic_shell_maximum_damage_absorbed_from_hits		0	0		skill				SomaticShell	
+W5 skill-data	gem	kinetic_shell_number_of_active_buffs_allowed		0	0		skill				SomaticShell	
+W5 skill-data	gem	kinetic_shell_transfer_to_X_targets_on_projectile_hit		0	0		skill				SomaticShell	
+W5 skill-data	gem	kinetic_wand_base_number_of_zig_zags		0	0		skill				KineticBolt,KineticBoltAltX	
 W5 skill-data	gem	lancing_steel_damage_+%_final_after_first_hit_on_target		0	0		skill				LancingSteel,LancingSteelAltX	
 W5 skill-data	gem	life_regeneration_rate_+%		0	0		skill				FrostBomb	
 W5 skill-data	gem	lightning_ailment_effect_+%		0	0		skill				VaalArc	
@@ -2707,7 +2706,7 @@ W5 skill-data	gem	number_of_additional_totems_allowed_per_maximum_power_charge		
 W5 skill-data	gem	number_of_allowed_firewalls		0	0		skill				FlameWall	
 W5 skill-data	gem	number_of_allowed_storm_arrows		0	0		skill				StormRain,StormRainAltX,StormRainAltY	
 W5 skill-data	gem	number_of_monsters_to_summon		0	0		skill				VaalDoubleStrike	
-W5 skill-data	gem	number_of_projectiles_override		0	0		skill				BallLightningAltY	
+W5 skill-data	gem	number_of_projectiles_override		0	0		skill				BallLightningAltY,PowerSiphon,PowerSiphonAltX,VaalPowerSiphon	
 W5 skill-data	gem	number_of_projectiles_to_fire_+%_final_per_steel_ammo_consumed		0	0		skill				LancingSteel	
 W5 skill-data	gem	orb_of_storms_base_bolt_frequency_ms		0	0		skill				OrbOfStorms	
 W5 skill-data	gem	orb_of_storms_base_channelling_bolt_frequency_ms		0	0		skill				OrbOfStorms,OrbOfStormsAltX	
@@ -2717,13 +2716,15 @@ W5 skill-data	gem	pact_of_ghorr_can_modify_damage_over_time_of_skill		0	0		skill
 W5 skill-data	gem	phys_cascade_trap_base_interval_duration_ms		0	0		skill				SeismicTrap	
 W5 skill-data	gem	phys_cascade_trap_number_of_cascades		0	0		skill				SeismicTrap,SeismicTrapAltX	
 W5 skill-data	gem	poison_duration_is_skill_duration		0	0		skill				ViperStrike,ViperStrikeAltX	
+W5 skill-data	gem	power_siphon_base_fire_at_x_targets		0	0		skill				PowerSiphon,PowerSiphonAltX,VaalPowerSiphon	
+W5 skill-data	gem	power_siphon_fire_at_all_targets		0	0		skill				VaalPowerSiphon	
 W5 skill-data	gem	prismatic_rain_beam_base_frequency_ms		0	0		skill				StormRain,StormRainAltX,StormRainAltY	
 W5 skill-data	gem	projectile_angle_variance		0	0		skill				CobraLash	
 W5 skill-data	gem	projectile_number_to_split	Quiver:1	0	0	Projectiles Split towards +1 targets	skill	SplitCount			ArcAltX,IceSpearAltX,OrbOfStorms,OrbOfStormsAltX	
 W5 skill-data	gem	projectile_speed_variation_+%		0	0		skill				IcicleMine,IcicleMineAltX,IcicleMineAltY,CobraLash	
-W5 skill-data	gem	projectiles_are_not_fired		0	0		skill				VaalVenomGyre	
+W5 skill-data	gem	projectiles_are_not_fired		0	0		skill				PowerSiphon,PowerSiphonAltX,VaalPowerSiphon,VaalVenomGyre	
 W5 skill-data	gem	projectiles_barrage		0	1		skill				Barrage,BarrageAltX,VaalLightningArrow	
-W5 skill-data	gem	projectiles_can_shotgun		0	0		skill				ShrapnelBallista,ShrapnelBallistaAltX	
+W5 skill-data	gem	projectiles_can_shotgun		0	0		skill				KineticBoltAltX,ShrapnelBallista,ShrapnelBallistaAltX	
 W5 skill-data	gem	projectiles_rain		0	0		skill				TornadoShotAltX	
 W5 skill-data	gem	purge_expose_resist_%_matching_highest_element_damage		0	0		skill				WaveOfConviction	
 W5 skill-data	gem	pyroclast_mine_aura_fire_exposure_%_to_apply		0	0		skill				PyroclastMine,PyroclastMineAltX	

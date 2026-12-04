@@ -6,10 +6,10 @@ missing-data | {"key": "Shaper Item", "table": "base_items"}	0	0	0	1	0	0	0	0	0
 scaled-line | {"scaling": "modifier-magnitude"}	0	0	0	278	0	0	0	2	0
 tree-version | {"build": "3_13", "data": "3_30"}	0	0	0	0	0	0	0	5	0
 unhandled-kind | {"kind": "item-property"}	0	0	0	0	0	0	0	1	1
-unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}	12	0	0	5	16	0	0	0	1
+unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}	0	0	0	1	1	0	0	0	0
 unmodelled-condition | {"condition": "NoLifeModifiersOnBodyArmour", "quantity": "life"}	0	0	0	0	0	588	0	3	0
 unmodelled-item | abyssal-socket	0	0	0	0	0	0	0	3	1
-unmodelled-item | ambiguous-base	12	0	0	7	16	0	0	2	3
+unmodelled-item | ambiguous-base	0	0	0	3	1	0	0	2	2
 unmodelled-item | flask-base	0	0	0	0	0	0	0	3	0
 unmodelled-item | flask-merge	0	0	0	0	0	0	0	1	0
 unmodelled-item | granted-skill-group	0	0	0	16	16	0	0	0	0

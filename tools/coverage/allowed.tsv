@@ -683,30 +683,24 @@ gem	InfernalBlowAltX	unmapped-stat | infernal_blow_explosion_damage_%_of_total_p
 gem	InfernalBlowAltX	unmodelled-skill | pob-skill-data		F7	
 gem	InfernalCry	unmodelled-skill | full-dps-skill		F7	
 gem	IntuitiveLink	unmodelled-skill | cost-resource		F7	
-gem	KineticBlast	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticBlast	unmodelled-item | ambiguous-base		F11	
-gem	KineticBlast	unmodelled-skill | full-dps-skill		F7	
-gem	KineticBlastAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticBlastAltX	unmodelled-item | ambiguous-base		F11	
-gem	KineticBlastAltX	unmodelled-skill | full-dps-skill		F7	
-gem	KineticBolt	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticBolt	unmodelled-item | ambiguous-base		F11	
-gem	KineticBolt	unmodelled-skill | full-dps-skill		F7	
-gem	KineticBoltAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticBoltAltX	unmodelled-item | ambiguous-base		F11	
-gem	KineticBoltAltX	unmodelled-skill | full-dps-skill		F7	
-gem	KineticFusillade	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticFusillade	unmodelled-item | ambiguous-base		F11	
-gem	KineticFusillade	unmodelled-skill | full-dps-skill		F7	
-gem	KineticFusilladeAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticFusilladeAltX	unmodelled-item | ambiguous-base		F11	
-gem	KineticFusilladeAltX	unmodelled-skill | full-dps-skill		F7	
-gem	KineticRain	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticRain	unmodelled-item | ambiguous-base		F11	
+gem	KineticBolt	unmapped-stat | kinetic_bolt_forks_apply_to_zig_zags	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticBolt	unmapped-stat | kinetic_wand_base_number_of_zig_zags	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticBoltAltX	unmapped-stat | kinetic_bolt_forks_apply_to_zig_zags	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticBoltAltX	unmapped-stat | kinetic_wand_base_number_of_zig_zags	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticBoltAltX	unmapped-stat | projectiles_can_shotgun	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticFusillade	unmapped-stat | kinetic_fusillade_base_delay_between_projectiles_ms	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticFusillade	unmapped-stat | kinetic_fusillade_damage_+%_final_per_projectile_fired	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticFusillade	unmapped-stat | kinetic_fusillade_maximum_floating_projectiles	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticFusillade	unmodelled-skill | pob-skill-data		F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticFusilladeAltX	unmapped-stat | kinetic_fusillade_base_delay_between_projectiles_ms	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticFusilladeAltX	unmapped-stat | kinetic_fusillade_damage_+%_final_per_projectile_fired	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticFusilladeAltX	unmapped-stat | kinetic_fusillade_maximum_floating_projectiles	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticFusilladeAltX	unmodelled-skill | pob-skill-data		F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticRain	unmapped-stat | active_skill_base_tertiary_area_of_effect_radius	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticRain	unmapped-stat | active_skill_tertiary_area_of_effect_description_mode	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
 gem	KineticRain	unmodelled-skill | full-dps-skill		F7	
-gem	KineticRainAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	KineticRainAltX	unmodelled-item | ambiguous-base		F11	
-gem	KineticRainAltX	unmodelled-skill | full-dps-skill		F7	
+gem	KineticRainAltX	unmapped-stat | active_skill_base_tertiary_area_of_effect_radius	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	KineticRainAltX	unmapped-stat | active_skill_tertiary_area_of_effect_description_mode	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
 gem	LacerateAltX	unmapped-stat | display_active_skill_forced_stance	W5 skill-data	F7	
 gem	LancingSteel	unmapped-stat | lancing_steel_damage_+%_final_after_first_hit_on_target	W5 skill-data	F7	
 gem	LancingSteel	unmapped-stat | number_of_projectiles_to_fire_+%_final_per_steel_ammo_consumed	W5 skill-data	F7	
@@ -791,12 +785,18 @@ gem	PestilentStrike	unmapped-stat | active_skill_poison_duration_+%_final	W5 ski
 gem	PestilentStrike	unmapped-stat | mamba_strike_deal_%_of_all_poison_total_damage_per_minute	W5 skill-data	F7	
 gem	PoisonousConcoction	unmodelled-skill | full-dps-skill		F7	
 gem	PoisonousConcoctionAltX	unmodelled-skill | full-dps-skill		F7	
-gem	PowerSiphon	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	PowerSiphon	unmodelled-item | ambiguous-base		F11	
-gem	PowerSiphon	unmodelled-skill | full-dps-skill		F7	
-gem	PowerSiphonAltX	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	PowerSiphonAltX	unmodelled-item | ambiguous-base		F11	
-gem	PowerSiphonAltX	unmodelled-skill | full-dps-skill		F7	
+gem	PowerSiphon	unmapped-stat | chance_to_gain_power_charge_on_rare_or_unique_enemy_hit_%	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphon	unmapped-stat | critical_strike_chance_+%_final_per_power_charge_from_power_siphon	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphon	unmapped-stat | number_of_projectiles_override	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphon	unmapped-stat | power_siphon_base_fire_at_x_targets	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphon	unmapped-stat | projectiles_are_not_fired	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphon	unmodelled-skill | pob-skill-data		F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphonAltX	unmapped-stat | attack_skills_have_added_lightning_damage_equal_to_%_of_maximum_mana	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphonAltX	unmapped-stat | chance_to_gain_power_charge_on_rare_or_unique_enemy_hit_%	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphonAltX	unmapped-stat | number_of_projectiles_override	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphonAltX	unmapped-stat | power_siphon_base_fire_at_x_targets	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphonAltX	unmapped-stat | projectiles_are_not_fired	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	PowerSiphonAltX	unmodelled-skill | pob-skill-data		F7	maintainer, 2026-12-03 (Battle Royale bases)
 gem	ProtectiveLink	unmodelled-skill | cost-resource		F7	
 gem	Puncture	unmapped-stat | bleed_duration_is_skill_duration	W5 skill-data	F7	
 gem	Puncture	unmodelled-skill | ailment-skill-data		F7	
@@ -919,9 +919,14 @@ gem	Snipe	unmapped-stat | snipe_max_stacks	W5 skill-data	F7
 gem	Snipe	unmapped-stat | snipe_triggered_skill_ailment_damage_+%_final_per_stage	W5 skill-data	F7	
 gem	Snipe	unmapped-stat | snipe_triggered_skill_hit_damage_+%_final_per_stage	W5 skill-data	F7	
 gem	Snipe	unmodelled-skill | pob-skill-data		F7	
-gem	SomaticShell	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	SomaticShell	unmodelled-item | ambiguous-base		F11	
-gem	SomaticShell	unmodelled-skill | full-dps-skill		F7	
+gem	SomaticShell	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	SomaticShell	unmapped-stat | damage_cannot_break_kinetic_shells	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	SomaticShell	unmapped-stat | kinetic_shell_hit_damage_absorbed_%	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	SomaticShell	unmapped-stat | kinetic_shell_immunity_after_explosion_ms	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	SomaticShell	unmapped-stat | kinetic_shell_maximum_damage_absorbed_from_hits	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	SomaticShell	unmapped-stat | kinetic_shell_number_of_active_buffs_allowed	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	SomaticShell	unmapped-stat | kinetic_shell_transfer_to_X_targets_on_projectile_hit	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	SomaticShell	unmodelled-skill | several-stat-sets		F7	maintainer, 2026-12-03 (Battle Royale bases)
 gem	SoulLink	unmodelled-skill | cost-resource		F7	
 gem	SoulrendAltY	unmapped-stat | base_number_of_projectiles_in_spiral_nova	W5 skill-data	F7	
 gem	SparkAltX	unmodelled-skill | pob-skill-data		F7	
@@ -1151,9 +1156,13 @@ gem	VaalLightningTrap	unmodelled-skill | pob-skill-data		F7
 gem	VaalLightningWarpInstant	unmapped-stat | base_skill_show_average_damage_instead_of_dps	W5 skill-data	F7	
 gem	VaalMoltenStrike	unmapped-stat | active_skill_hit_ailment_damage_with_projectile_+%_final	W5 skill-data	F7	
 gem	VaalMoltenStrike	unmodelled-skill | pob-skill-data		F7	
-gem	VaalPowerSiphon	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-gem	VaalPowerSiphon	unmodelled-item | ambiguous-base		F11	
-gem	VaalPowerSiphon	unmodelled-skill | full-dps-skill		F7	
+gem	VaalPowerSiphon	unmapped-stat | chance_to_gain_power_charge_on_rare_or_unique_enemy_hit_%	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	VaalPowerSiphon	unmapped-stat | critical_strike_chance_+%_final_per_power_charge_from_power_siphon	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	VaalPowerSiphon	unmapped-stat | number_of_projectiles_override	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	VaalPowerSiphon	unmapped-stat | power_siphon_base_fire_at_x_targets	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	VaalPowerSiphon	unmapped-stat | power_siphon_fire_at_all_targets	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	VaalPowerSiphon	unmapped-stat | projectiles_are_not_fired	W5 skill-data	F7	maintainer, 2026-12-03 (Battle Royale bases)
+gem	VaalPowerSiphon	unmodelled-skill | pob-skill-data		F7	maintainer, 2026-12-03 (Battle Royale bases)
 gem	VaalRainOfArrows	unmapped-stat | global_maim_on_hit	W5 skill-data	F7	
 gem	VaalRainOfArrows	unmapped-stat | rain_of_arrows_additional_sequences	W5 skill-data	F7	
 gem	VaalReap	unmapped-stat | blood_scythe_cost_+%_final_per_charge	W5 skill-data	F7	
@@ -1293,12 +1302,8 @@ gem-other-nofull	VampiricLink	unmodelled-gem | {}		F1
 gem-other-nofull	VengefulCry	unmodelled-gem | {}		F1	
 gem-other-nofull	WarlordsMark	unmodelled-gem | {}		F1	
 gem-other-nofull	WintertideBrand	unmodelled-gem | {}		F1	
-mod	Crude Bow	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-mod	Crude Bow	unmodelled-item | ambiguous-base		F11	
 mod	Crude Bow	unmodelled-item | granted-skill-group		F11	
 mod	Driftwood Club	unmodelled-item | granted-skill-group		F11	
-mod	Driftwood Wand	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-mod	Driftwood Wand	unmodelled-item | ambiguous-base		F11	
 mod	Energy Blade	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
 mod	Energy Blade	unmodelled-item | ambiguous-base		F11	
 mod	Iron Gauntlets	unmodelled-item | granted-skill-group		F11	
@@ -1327,12 +1332,6 @@ mod	ModCorrupted:FrostbiteSkillCorrupted	unmapped-stat | local_display_grants_sk
 mod	ModCorrupted:GraceSkillCorrupted	unmapped-stat | local_display_grants_skill_grace_level	W4 system	F9	
 mod	ModCorrupted:HasteSkillCorrupted	unmapped-stat | local_display_grants_skill_haste_level	W4 system	F9	
 mod	ModCorrupted:HatredSkillCorrupted	unmapped-stat | local_display_grants_skill_hatred_level	W4 system	F9	
-mod	ModCorrupted:LocalAddedChaosDamageCorrupted1	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModCorrupted:LocalAddedChaosDamageCorrupted1	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
-mod	ModCorrupted:LocalAddedChaosDamageCorrupted2	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModCorrupted:LocalAddedChaosDamageCorrupted2	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
-mod	ModCorrupted:LocalAddedChaosDamageCorrupted3	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModCorrupted:LocalAddedChaosDamageCorrupted3	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
 mod	ModCorrupted:ProjectileWeaknessSkillCorrupted	unmapped-stat | local_display_grants_skill_projectile_weakness_level	W4 system	F9	
 mod	ModCorrupted:PurityOfColdSkillCorrupted	unmapped-stat | local_display_grants_skill_purity_of_cold_level	W4 system	F9	
 mod	ModCorrupted:PurityOfFireSkillCorrupted_	unmapped-stat | local_display_grants_skill_purity_of_fire_level	W4 system	F9	
@@ -1402,33 +1401,6 @@ mod	ModCorrupted:V2ItemQuantityCorrupted_	unmapped-stat | base_item_found_quanti
 mod	ModCorrupted:V2LocalAddedChaosDamage1hCorrupted1	unresolved-line | {"reason": "ambiguous"}		F11	
 mod	ModCorrupted:V2LocalAddedChaosDamage1hCorrupted2	unresolved-line | {"reason": "ambiguous"}		F11	
 mod	ModCorrupted:V2LocalAddedChaosDamage1hCorrupted3	unresolved-line | {"reason": "ambiguous"}		F11	
-mod	ModCorrupted:V2LocalAddedColdDamage2hCorrupted1	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedColdDamage2hCorrupted1	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedColdDamage2hCorrupted2	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedColdDamage2hCorrupted2	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedColdDamage2hCorrupted3_	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedColdDamage2hCorrupted3_	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedFireDamage2hCorrupted1	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedFireDamage2hCorrupted1	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedFireDamage2hCorrupted2	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedFireDamage2hCorrupted2	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedFireDamage2hCorrupted3	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedFireDamage2hCorrupted3	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedLightningDamage2hCorrupted1	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedLightningDamage2hCorrupted1	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedLightningDamage2hCorrupted2	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedLightningDamage2hCorrupted2	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedLightningDamage2hCorrupted3	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalAddedLightningDamage2hCorrupted3	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalIncreasedAttackSpeed2hCorrupted_	unmapped-stat | local_attack_speed_+%	W2 row	F4	
-mod	ModCorrupted:V2LocalIncreasedAttackSpeedBowCorrupted	unmapped-stat | local_attack_speed_+%	W2 row	F4	
-mod	ModCorrupted:V2LocalIncreasedAttackSpeedWandCorrupted_	unmapped-stat | local_attack_speed_+%	W2 row	F4	
-mod	ModCorrupted:V2LocalIncreasedCriticalStrikeChance1hCorrupted1	unmapped-stat | local_critical_strike_chance_+%	W2 row	F4	
-mod	ModCorrupted:V2LocalIncreasedCriticalStrikeChance2hCorrupted_	unmapped-stat | local_critical_strike_chance_+%	W2 row	F4	
-mod	ModCorrupted:V2LocalIncreasedPhysicalDamageBowCorrupted1	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModCorrupted:V2LocalIncreasedPhysicalDamageBowCorrupted1	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
-mod	ModCorrupted:V2LocalIncreasedPhysicalDamageBowCorrupted2	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModCorrupted:V2LocalIncreasedPhysicalDamageBowCorrupted2	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModCorrupted:V2LocalIncreasedPhysicalDamageCorrupted1	unmapped-stat | local_physical_damage_+%	W2 row	F4	
 mod	ModCorrupted:V2LocalIncreasedPhysicalDamageCorrupted1	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModCorrupted:V2LocalIncreasedPhysicalDamageCorrupted2	unmapped-stat | local_physical_damage_+%	W2 row	F4	
@@ -5753,9 +5725,6 @@ mod	ModExplicit:ChanceToMaimUber1	unresolved-line | {"reason": "no-template"}		F
 mod	ModExplicit:ChanceToMaimUber2	unmapped-stat | local_display_socketed_gems_supported_by_level_x_maim	W4 system	F9	
 mod	ModExplicit:ChanceToMaimUber2	unmapped-stat | local_maim_on_hit_%	W7 pob-partial	GC:local_maim_on_hit_%	
 mod	ModExplicit:ChanceToMaimUber2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:ChanceToPoison1	unmapped-stat | local_poison_on_hit_%	W2 row	F4	
-mod	ModExplicit:ChanceToPoison2	unmapped-stat | local_poison_on_hit_%	W2 row	F4	
-mod	ModExplicit:ChanceToPoison3_	unmapped-stat | local_poison_on_hit_%	W2 row	F4	
 mod	ModExplicit:ChanceToPoisonUber1	unmapped-stat | local_display_socketed_gems_supported_by_X_lesser_poison	W4 system	F9	
 mod	ModExplicit:ChanceToPoisonUber1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:ChanceToPoisonUber2	unmapped-stat | local_display_socketed_gems_supported_by_X_lesser_poison	W4 system	F9	
@@ -6186,8 +6155,6 @@ mod	ModExplicit:LocalAddedChaosDamageAndPenetrationTwoHandInfluence4	unmapped-st
 mod	ModExplicit:LocalAddedChaosDamageAndPenetrationTwoHandInfluence4	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedChaosDamageAndPenetrationTwoHandInfluence5	unmapped-stat | local_chaos_penetration_%	W3 row+state	F5	
 mod	ModExplicit:LocalAddedChaosDamageAndPenetrationTwoHandInfluence5	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedChaosDamageTwoHand1	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedChaosDamageTwoHand1	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedChaosDamageTwoHand1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedColdDamage1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedColdDamage10__	unresolved-line | {"reason": "no-template"}		F11	
@@ -6233,35 +6200,15 @@ mod	ModExplicit:LocalAddedColdDamageRanged6	unresolved-line | {"reason": "no-tem
 mod	ModExplicit:LocalAddedColdDamageRanged7	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedColdDamageRanged8	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedColdDamageRanged9	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedColdDamageTwoHand1	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedColdDamageTwoHand1	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedColdDamageTwoHand1	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedColdDamageTwoHand10	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedColdDamageTwoHand10	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedColdDamageTwoHand10	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedColdDamageTwoHand2	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedColdDamageTwoHand2	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedColdDamageTwoHand2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedColdDamageTwoHand3	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedColdDamageTwoHand3	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedColdDamageTwoHand3	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedColdDamageTwoHand4	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedColdDamageTwoHand4	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedColdDamageTwoHand4	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedColdDamageTwoHand5	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedColdDamageTwoHand5	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedColdDamageTwoHand5	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedColdDamageTwoHand6	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedColdDamageTwoHand6	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedColdDamageTwoHand6	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedColdDamageTwoHand7	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedColdDamageTwoHand7	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedColdDamageTwoHand7	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedColdDamageTwoHand8	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedColdDamageTwoHand8	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedColdDamageTwoHand8	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedColdDamageTwoHand9	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedColdDamageTwoHand9	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedColdDamageTwoHand9	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedFireDamage1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedFireDamage10_	unresolved-line | {"reason": "no-template"}		F11	
@@ -6307,35 +6254,15 @@ mod	ModExplicit:LocalAddedFireDamageRanged6	unresolved-line | {"reason": "no-tem
 mod	ModExplicit:LocalAddedFireDamageRanged7	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedFireDamageRanged8	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedFireDamageRanged9_	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedFireDamageTwoHand1	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedFireDamageTwoHand1	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedFireDamageTwoHand1	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedFireDamageTwoHand10	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedFireDamageTwoHand10	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedFireDamageTwoHand10	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedFireDamageTwoHand2	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedFireDamageTwoHand2	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedFireDamageTwoHand2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedFireDamageTwoHand3	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedFireDamageTwoHand3	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedFireDamageTwoHand3	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedFireDamageTwoHand4	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedFireDamageTwoHand4	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedFireDamageTwoHand4	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedFireDamageTwoHand5	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedFireDamageTwoHand5	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedFireDamageTwoHand5	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedFireDamageTwoHand6	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedFireDamageTwoHand6	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedFireDamageTwoHand6	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedFireDamageTwoHand7	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedFireDamageTwoHand7	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedFireDamageTwoHand7	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedFireDamageTwoHand8_	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedFireDamageTwoHand8_	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedFireDamageTwoHand8_	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedFireDamageTwoHand9	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedFireDamageTwoHand9	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedFireDamageTwoHand9	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedLightningDamage1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedLightningDamage10	unresolved-line | {"reason": "no-template"}		F11	
@@ -6381,35 +6308,15 @@ mod	ModExplicit:LocalAddedLightningDamageRanged6_	unresolved-line | {"reason": "
 mod	ModExplicit:LocalAddedLightningDamageRanged7	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedLightningDamageRanged8	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedLightningDamageRanged9	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand10	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand10	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedLightningDamageTwoHand10	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand1_	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand1_	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedLightningDamageTwoHand1_	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand2	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand2	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedLightningDamageTwoHand2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand3	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand3	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedLightningDamageTwoHand3	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand4	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand4	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedLightningDamageTwoHand4	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand5	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand5	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedLightningDamageTwoHand5	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand6	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand6	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedLightningDamageTwoHand6	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand7	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand7	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedLightningDamageTwoHand7	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand8	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand8	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedLightningDamageTwoHand8	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand9	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedLightningDamageTwoHand9	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedLightningDamageTwoHand9	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedPhysicalDamage1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedPhysicalDamage2	unresolved-line | {"reason": "no-template"}		F11	
@@ -6420,32 +6327,14 @@ mod	ModExplicit:LocalAddedPhysicalDamage6	unresolved-line | {"reason": "no-templ
 mod	ModExplicit:LocalAddedPhysicalDamage7	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedPhysicalDamage8	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalAddedPhysicalDamage9	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand1	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand1	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedPhysicalDamageTwoHand1	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand2	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand2	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedPhysicalDamageTwoHand2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand3	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand3	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedPhysicalDamageTwoHand3	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand4	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand4	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedPhysicalDamageTwoHand4	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand5	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand5	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedPhysicalDamageTwoHand5	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand6	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand6	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedPhysicalDamageTwoHand6	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand7	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand7	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedPhysicalDamageTwoHand7	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand8	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand8	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedPhysicalDamageTwoHand8	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand9	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModExplicit:LocalAddedPhysicalDamageTwoHand9	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalAddedPhysicalDamageTwoHand9	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalBleedDamageOverTimeMultiplierUber1___	unmapped-stat | local_bleeding_ailment_dot_multiplier_+	W3 row+state	F5	
 mod	ModExplicit:LocalBleedDamageOverTimeMultiplierUber2	unmapped-stat | local_bleeding_ailment_dot_multiplier_+	W3 row+state	F5	
@@ -6453,17 +6342,11 @@ mod	ModExplicit:LocalBleedDamageOverTimeMultiplierUber3	unmapped-stat | local_bl
 mod	ModExplicit:LocalChanceToMaimPhysicalDamageInfluence1	unmapped-stat | local_maim_on_hit_%	W7 pob-partial	GC:local_maim_on_hit_%	
 mod	ModExplicit:LocalChanceToMaimPhysicalDamageInfluence2	unmapped-stat | local_maim_on_hit_%	W7 pob-partial	GC:local_maim_on_hit_%	
 mod	ModExplicit:LocalChanceToMaimPhysicalDamageInfluence3	unmapped-stat | local_maim_on_hit_%	W7 pob-partial	GC:local_maim_on_hit_%	
-mod	ModExplicit:LocalCriticalStrikeChance1	unmapped-stat | local_critical_strike_chance_+%	W2 row	F4	
 mod	ModExplicit:LocalCriticalStrikeChance1	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalCriticalStrikeChance2	unmapped-stat | local_critical_strike_chance_+%	W2 row	F4	
 mod	ModExplicit:LocalCriticalStrikeChance2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalCriticalStrikeChance3	unmapped-stat | local_critical_strike_chance_+%	W2 row	F4	
 mod	ModExplicit:LocalCriticalStrikeChance3	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalCriticalStrikeChance4	unmapped-stat | local_critical_strike_chance_+%	W2 row	F4	
 mod	ModExplicit:LocalCriticalStrikeChance4	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalCriticalStrikeChance5	unmapped-stat | local_critical_strike_chance_+%	W2 row	F4	
 mod	ModExplicit:LocalCriticalStrikeChance5	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalCriticalStrikeChance6	unmapped-stat | local_critical_strike_chance_+%	W2 row	F4	
 mod	ModExplicit:LocalCriticalStrikeChance6	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalGemLevelIfOnlySocketedGemEssence1	unmapped-stat | local_socketed_gem_level_+_if_only_socketed_gem	W4 system	F9	
 mod	ModExplicit:LocalIncreaseSocketedActiveGemLevelUberMaven	unmapped-stat | local_socketed_active_skill_gem_quality_+	W4 system	F9	
@@ -6473,42 +6356,19 @@ mod	ModExplicit:LocalIncreaseSocketedGemUnsetRing3	unmapped-stat | local_sockete
 mod	ModExplicit:LocalIncreaseSocketedMeleeGemLevel	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreaseSocketedMeleeGemLevel1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreaseSocketedSupportGemLevelUberMaven___	unmapped-stat | local_socketed_support_gem_quality_+	W4 system	F9	
-mod	ModExplicit:LocalIncreasedAccuracy	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedAccuracy1	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedAccuracy2	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedAccuracy3	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedAccuracy4	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedAccuracy5	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedAccuracy6	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedAccuracy7	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedAccuracy9_	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedAccuracyNew1	unmapped-stat | local_accuracy_rating	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAccuracyNew1	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAccuracyNew2	unmapped-stat | local_accuracy_rating	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAccuracyNew2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAccuracyNew3	unmapped-stat | local_accuracy_rating	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAccuracyNew3	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAccuracyNew4	unmapped-stat | local_accuracy_rating	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAccuracyNew4	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAccuracyNew5	unmapped-stat | local_accuracy_rating	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAccuracyNew5	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAccuracyNew6	unmapped-stat | local_accuracy_rating	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAccuracyNew6	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAttackSpeed1	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAttackSpeed1	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAttackSpeed2	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAttackSpeed2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAttackSpeed3	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAttackSpeed3	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAttackSpeed4	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAttackSpeed4	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAttackSpeed5	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAttackSpeed5	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAttackSpeed6	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAttackSpeed6	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAttackSpeed7	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAttackSpeed7	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedAttackSpeed8	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAttackSpeed8	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreasedAttackSpeedFasterAttacksUber1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreasedAttackSpeedFasterAttacksUber2	unresolved-line | {"reason": "no-template"}		F11	
@@ -6530,64 +6390,24 @@ mod	ModExplicit:LocalIncreasedAttackSpeedTwoHandedKilledRecentlyUber1	unmapped-s
 mod	ModExplicit:LocalIncreasedAttackSpeedTwoHandedKilledRecentlyUber1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreasedAttackSpeedTwoHandedKilledRecentlyUber2	unmapped-stat | attack_speed_+%_if_enemy_killed_recently	W2 row	F4	
 mod	ModExplicit:LocalIncreasedAttackSpeedTwoHandedKilledRecentlyUber2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent1	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent1	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercent1	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent2	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent2	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercent2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent3	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent3	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercent3	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent4	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent4	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercent4	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent5	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent5	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercent5	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent6	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent6	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercent6	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent7	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent7	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercent7	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent8	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercent8	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercent8	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAddedFireUber1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAddedFireUber2	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAddedFireUber3_	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating1	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating1	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating1	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating1	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating2	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating2	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating2	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating2	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating3	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating3	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating3	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating3	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating4	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating4	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating4	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating4	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating5	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating5	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating5	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating5	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating6	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating6	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating6	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating6	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating7	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating7	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating7	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating7	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating8	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating8	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating8	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAccuracyRating8	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAreaInfluence1_	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentAndAreaInfluence2_	unresolved-line | {"reason": "no-template"}		F11	
@@ -6669,8 +6489,6 @@ mod	ModExplicit:LocalIncreasedPhysicalDamagePercentProjectileAttackDamageUber3	u
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentRuthlessUber1	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentRuthlessUber2__	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalIncreasedPhysicalDamagePercentRuthlessUber3	unresolved-line | {"reason": "no-template"}		F11	
-mod	ModExplicit:LocalLightRadiusAndAccuracy1	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModExplicit:LocalLightRadiusAndAccuracy2	unmapped-stat | local_accuracy_rating	W2 row	F4	
 mod	ModExplicit:LocalLightRadiusAndAccuracyNew1_	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalLightRadiusAndAccuracyNew2	unresolved-line | {"reason": "no-template"}		F11	
 mod	ModExplicit:LocalManaLeechPermyriadEssence5	unmapped-stat | local_mana_leech_from_physical_damage_permyriad	W2 row	F4	
@@ -6851,9 +6669,6 @@ mod	ModExplicit:PierceChanceEssence5	unresolved-line | {"reason": "ambiguous"}		
 mod	ModExplicit:PierceChanceEssence6_	unresolved-line | {"reason": "ambiguous"}		F11	
 mod	ModExplicit:PierceChanceEssence7	unresolved-line | {"reason": "ambiguous"}		F11	
 mod	ModExplicit:PlayerIsDeliriousEssence1	unmapped-stat | player_is_delirious	W6 pob-none	GC:player_is_delirious	
-mod	ModExplicit:PoisonDamage1	unmapped-stat | local_poison_on_hit_%	W2 row	F4	
-mod	ModExplicit:PoisonDamage2	unmapped-stat | local_poison_on_hit_%	W2 row	F4	
-mod	ModExplicit:PoisonDamage3	unmapped-stat | local_poison_on_hit_%	W2 row	F4	
 mod	ModExplicit:PoisonDamageSupportedUber1_	unmapped-stat | local_display_socketed_gems_supported_by_X_lesser_poison	W4 system	F9	
 mod	ModExplicit:PoisonDamageSupportedUber2	unmapped-stat | local_display_socketed_gems_supported_by_X_lesser_poison	W4 system	F9	
 mod	ModExplicit:PoisonDamageSupportedUber3	unmapped-stat | local_display_socketed_gems_supported_by_X_lesser_poison	W4 system	F9	
@@ -8591,7 +8406,6 @@ mod	ModMaster:	unmapped-stat | item_generation_cannot_change_x_suffixes	W6 pob-n
 mod	ModMaster:	unmapped-stat | life_leech_from_any_damage_permyriad_while_focused	W2 row	F4	
 mod	ModMaster:	unmapped-stat | light_radius_scales_with_energy_shield	W6 pob-none	GC:light_radius_scales_with_energy_shield	
 mod	ModMaster:	unmapped-stat | local_always_hit	W3 row+state	F5	
-mod	ModMaster:	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | local_chance_to_bleed_on_hit_%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | local_chaos_penetration_%	W3 row+state	F5	
 mod	ModMaster:	unmapped-stat | local_display_trigger_level_18_summon_spectral_wolf_on_kill_10%_chance	W4 system	F9	
@@ -8823,78 +8637,6 @@ mod	ModScourge:HellscapeUpsideLifeRegeneration4_	unsettled-value | base_life_reg
 mod	ModScourge:HellscapeUpsideLightningDamageLeechedAsLife2__	unsettled-value | base_life_leech_from_lightning_damage_permyriad		F11	
 mod	ModScourge:HellscapeUpsideLightningDamageLeechedAsLife3_	unsettled-value | base_life_leech_from_lightning_damage_permyriad		F11	
 mod	ModScourge:HellscapeUpsideLightningDamageLeechedAsLife4_	unsettled-value | base_life_leech_from_lightning_damage_permyriad		F11	
-mod	ModScourge:HellscapeUpsideLocalChaosDamage2h1_	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamage2h1_	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamage2h2	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamage2h2	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamage2h3_____	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamage2h3_____	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamage2h4	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamage2h4	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamageRanged1_	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamageRanged1_	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamageRanged2	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamageRanged2	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamageRanged3_	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamageRanged3_	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamageRanged4	unmapped-stat | local_maximum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalChaosDamageRanged4	unmapped-stat | local_minimum_added_chaos_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamage2h1	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamage2h1	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamage2h2_____	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamage2h2_____	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamage2h3__	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamage2h3__	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamage2h4__	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamage2h4__	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamageRanged1_	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamageRanged1_	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamageRanged2_____	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamageRanged2_____	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamageRanged3___	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamageRanged3___	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamageRanged4	unmapped-stat | local_maximum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalColdDamageRanged4	unmapped-stat | local_minimum_added_cold_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamage2h1_	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamage2h1_	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamage2h2__	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamage2h2__	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamage2h3______	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamage2h3______	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamage2h4______	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamage2h4______	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamageRanged1__	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamageRanged1__	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamageRanged2	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamageRanged2	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamageRanged3_	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamageRanged3_	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamageRanged4______	unmapped-stat | local_maximum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalFireDamageRanged4______	unmapped-stat | local_minimum_added_fire_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamage2h1__	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamage2h1__	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamage2h2_	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamage2h2_	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamage2h3_	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamage2h3_	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamage2h4_	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamage2h4_	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamageRanged1__	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamageRanged1__	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamageRanged2_	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamageRanged2_	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamageRanged3___	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamageRanged3___	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamageRanged4_	unmapped-stat | local_maximum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalLightningDamageRanged4_	unmapped-stat | local_minimum_added_lightning_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalPhysicalDamage2h1_	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalPhysicalDamage2h1_	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalPhysicalDamage2h2_	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalPhysicalDamage2h2_	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalPhysicalDamage2h3__	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalPhysicalDamage2h3__	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalPhysicalDamage2h4_	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-mod	ModScourge:HellscapeUpsideLocalPhysicalDamage2h4_	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
 mod	ModScourge:HellscapeUpsideManaRegenFlat1	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
 mod	ModScourge:HellscapeUpsideManaRegenFlat1b	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
 mod	ModScourge:HellscapeUpsideManaRegenFlat1c	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
@@ -9390,18 +9132,12 @@ mod	ModVeiled:JunMasterVeiledLifeRegeneration	unsettled-value | life_regeneratio
 mod	ModVeiled:JunMasterVeiledLifeRegenerationPerEvasionDuringFocus	unmapped-stat | evasion_rating_%_as_life_regeneration_per_minute_during_focus	W3 row+state	F5	
 mod	ModVeiled:JunMasterVeiledLifeRegenerationRatePerMinuteWhileUsingFlask	unmapped-stat | life_regeneration_rate_per_minute_%_while_using_flask	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalAccuracyRatingAndLocalItemQuality	unmapped-stat | local_item_quality_+	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalAccuracyRatingStrengthDexterity_	unmapped-stat | local_accuracy_rating	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalAttackSpeedAndLocalDisplayTriggerLevel1BloodRageOnKillChanceRangedWeapon	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalAttackSpeedAndLocalDisplayTriggerLevel1BloodRageOnKillChanceRangedWeapon	unmapped-stat | local_display_trigger_level_1_blood_rage_on_kill_chance_%	W4 system	F9	
-mod	ModVeiled:JunMasterVeiledLocalAttackSpeedAndLocalDisplayTriggerLevel1BloodRageOnKillChance_	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalAttackSpeedAndLocalDisplayTriggerLevel1BloodRageOnKillChance_	unmapped-stat | local_display_trigger_level_1_blood_rage_on_kill_chance_%	W4 system	F9	
 mod	ModVeiled:JunMasterVeiledLocalAttackSpeedAndLocalItemQuality	unmapped-stat | local_item_quality_+	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalAttackSpeedAndLocalItemQualityRangedWeapon	unmapped-stat | local_item_quality_+	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalAttackSpeedDexterityIntelligence	unmapped-stat | local_attack_speed_+%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalAttackSpeedDexterityIntelligenceRanged	unmapped-stat | local_attack_speed_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalCriticalStrikeChanceAndLocalItemQuality	unmapped-stat | local_critical_strike_chance_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalCriticalStrikeChanceAndLocalItemQuality	unmapped-stat | local_item_quality_+	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalCriticalStrikeChanceStrengthIntelligence__	unmapped-stat | local_critical_strike_chance_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalFlaskAdditionalCurseOnEnemies	unmapped-stat | local_flask_number_of_additional_curses_allowed_during_effect	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalFlaskAvoidStunChanceAndMovementSpeedDuringFlaskEffect	unmapped-stat | local_flask_avoid_stun_chance_%_during_flask_effect	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalFlaskCriticalStrikeChanceDuringFlaskEffect_	unmapped-stat | local_flask_critical_strike_chance_+%_during_flask_effect	W2 row	F4	
@@ -9410,16 +9146,6 @@ mod	ModVeiled:JunMasterVeiledLocalFlaskIgniteProlif	unmapped-stat | local_flask_
 mod	ModVeiled:JunMasterVeiledLocalFlaskPhysicalDamageCanIgnite	unmapped-stat | local_flask_physical_damage_can_ignite_during_effect	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalIncreaseSocketedSupportGemLevel	unmapped-stat | local_socketed_support_gem_quality_+	W4 system	F9	
 mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndBleedChanceCrafted_	unmapped-stat | local_chance_to_bleed_on_hit_%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndBleedChanceCrafted_	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndBleedChanceCrafted_	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndBlindChanceCrafted_	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndBlindChanceCrafted_	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndImpaleCrafted	unmapped-stat | local_attacks_impale_on_hit_%_chance	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndImpaleCrafted	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndImpaleCrafted	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndPoisonChanceCrafted_	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndPoisonChanceCrafted_	unmapped-stat | local_poison_on_hit_%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndPoisonChanceCrafted_	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLuckyCriticalsDuringFocus	unmapped-stat | extra_critical_rolls_during_focus	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLuckyCriticalsDuringFocus	unmapped-stat | focus_cooldown_speed_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledManaRegenerationRatePercentageIfCorpseConsumedRecently	unmapped-stat | mana_regeneration_rate_per_minute_%_if_consumed_corpse_recently	W2 row	F4	
@@ -13007,8 +12733,6 @@ unique	Legacy of the Rose (Shaper's Ire)	unmapped-stat | gain_celestial_charge_p
 unique	Legacy of the Rose (Shaper's Ire)	unmapped-stat | maximum_celestial_charges	W6 pob-none	GC:maximum_celestial_charges	
 unique	Legacy of the Rose (Shaper's Ire)	unresolved-line | {"reason": "no-template"}		F11	
 unique	Leper's Alms (Current)	unmapped-stat | keystone_shared_suffering	W6 pob-none	GC:keystone_shared_suffering	
-unique	Lifesprig	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-unique	Lifesprig	unmodelled-item | ambiguous-base		F11	
 unique	Lifesprig	unresolved-line | {"reason": "no-template"}		F11	
 unique	Light of Lunaris (Current)	unmapped-stat | critical_strike_multiplier_+_if_have_dealt_non_crit_recently	W2 row	F4	
 unique	Light of Lunaris (Current)	unmapped-stat | critical_strike_multiplier_+_per_1%_block_chance	W3 row+state	F5	
@@ -13195,7 +12919,7 @@ unique	Militant Faith (Skill Cost)	unmodelled-passive | timeless-jewel		F12
 unique	Militant Faith (Skill Cost)	unresolved-line | {"reason": "no-template"}		F11	
 unique	Militant Faith (Totem Damage)	unmodelled-passive | timeless-jewel		F12	
 unique	Militant Faith (Totem Damage)	unresolved-line | {"reason": "no-template"}		F11	
-unique	Mind of the Council (Current)	unmapped-stat | attack_skills_have_added_lightning_damage_equal_to_%_of_maximum_mana	W3 row+state	F5	
+unique	Mind of the Council (Current)	unmapped-stat | attack_skills_have_added_lightning_damage_equal_to_%_of_maximum_mana	W5 skill-data	F7	
 unique	Mind of the Council (Current)	unmapped-stat | chance_to_be_shocked_%	W7 pob-partial	GC:chance_to_be_shocked_%	
 unique	Mind of the Council (Current)	unmapped-stat | lose_%_of_mana_when_you_use_an_attack_skill	W7 pob-partial	GC:lose_%_of_mana_when_you_use_an_attack_skill	
 unique	Mirebough (Current)	unmapped-stat | local_display_socketed_gems_supported_by_level_x_cluster_trap	W4 system	F9	
@@ -13757,20 +13481,6 @@ unique	Sidhebreath (Current)	unmapped-stat | minion_deal_no_non_cold_damage	W4 s
 unique	Siegebreaker	unmapped-stat | minion_caustic_cloud_on_death_maximum_life_per_minute_to_deal_as_chaos_damage_%	W4 system	F9	
 unique	Sign of the Sin Eater	unmapped-stat | local_display_grants_skill_smite_level	W4 system	F9	
 unique	Sign of the Sin Eater	unmapped-stat | local_display_you_get_elemental_ailments_instead_of_allies	W4 system	F9	
-unique	Silverbough	unmapped-stat | local_accuracy_rating	W2 row	F4	
-unique	Silverbough	unmapped-stat | local_attack_speed_+%	W2 row	F4	
-unique	Silverbough	unmapped-stat | local_maximum_added_physical_damage	W2 row	F4	
-unique	Silverbough	unmapped-stat | local_minimum_added_physical_damage	W2 row	F4	
-unique	Silverbough	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-unique	Silverbough	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
-unique	Silverbough	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-unique	Silverbough	unmodelled-item | ambiguous-base		F11	
-unique	Silverbranch (Current)	unmapped-stat | local_accuracy_rating	W2 row	F4	
-unique	Silverbranch (Current)	unmapped-stat | local_attack_speed_+%	W2 row	F4	
-unique	Silverbranch (Current)	unmapped-stat | local_physical_damage_+%	W2 row	F4	
-unique	Silverbranch (Current)	unmapped-stat | local_weapon_no_physical_damage	W2 row	F4	
-unique	Silverbranch (Current)	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-unique	Silverbranch (Current)	unmodelled-item | ambiguous-base		F11	
 unique	Singularity (Current)	unmapped-stat | damage_+%_vs_hindered_enemies	W3 row+state	F5	
 unique	Singularity (Current)	unmapped-stat | local_display_nearby_enemies_movement_speed_+%	W4 system	F9	
 unique	Sinvicta's Mettle (Current)	unmapped-stat | add_frenzy_charge_every_50_rampage_stacks	W7 pob-partial	GC:add_frenzy_charge_every_50_rampage_stacks	
@@ -14778,8 +14488,6 @@ unique	Whispers of Infinity (Current)	unmapped-stat | min_attack_added_chaos_dam
 unique	White Wind (Current)	unmapped-stat | cold_damage_+%_while_off_hand_is_empty	W3 row+state	F5	
 unique	White Wind (Current)	unmapped-stat | spell_suppression_chance_%_while_off_hand_empty	W3 row+state	F5	
 unique	Widowhail	unmapped-stat | quiver_mod_effect_+%	W2 row	F4	
-unique	Widowhail	unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}		F3	
-unique	Widowhail	unmodelled-item | ambiguous-base		F11	
 unique	Widowmaker (Current)	unmapped-stat | attack_critical_strike_damage_life_leech_permyriad	W3 row+state	F5	
 unique	Wildfire (Current)	unmapped-stat | local_jewel_molten_strike_projectiles_chain_count_+_with_40_str_in_radius	W4 system	F9	
 unique	Wildfire (Current)	unmapped-stat | local_jewel_molten_strike_projectiles_chain_when_impacting_ground_with_40_str_in_radius	W6 pob-none	GC:local_jewel_molten_strike_projectiles_chain_when_impacting_ground_with_40_str_in_radius	

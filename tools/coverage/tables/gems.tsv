@@ -264,14 +264,14 @@ Infernal Blow of Immolation	InfernalBlowAltX	active	Two Hand Axe	G3 skill data ;
 Infernal Cry	InfernalCry	active		G5 full-dps-skill	unsupported	unsupported		
 Intimidating Cry	IntimidatingCry	active		none	unsupported	unsupported		
 Intuitive Link	IntuitiveLink	active		G5 cost-resource	unsupported	unsupported		
-Kinetic Blast	KineticBlast	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Blast of Clustering	KineticBlastAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Bolt	KineticBolt	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Bolt of Fragmentation	KineticBoltAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Fusillade	KineticFusillade	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Fusillade of Detonation	KineticFusilladeAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Rain	KineticRain	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Kinetic Rain of Impact	KineticRainAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Kinetic Blast	KineticBlast	active	Wand	none	complete	complete		
+Kinetic Blast of Clustering	KineticBlastAltX	active	Wand	none	complete	complete		
+Kinetic Bolt	KineticBolt	active	Wand	G4 own stats (2)	partial	partial		kinetic_bolt_forks_apply_to_zig_zags,kinetic_wand_base_number_of_zig_zags
+Kinetic Bolt of Fragmentation	KineticBoltAltX	active	Wand	G4 own stats (3)	partial	partial		kinetic_bolt_forks_apply_to_zig_zags,kinetic_wand_base_number_of_zig_zags,projectiles_can_shotgun
+Kinetic Fusillade	KineticFusillade	active	Wand	G3 skill data ; G4 own stats (3)	partial	partial		kinetic_fusillade_base_delay_between_projectiles_ms,kinetic_fusillade_damage_+%_final_per_projectile_fired,kinetic_fusillade_maximum_floating_projectiles
+Kinetic Fusillade of Detonation	KineticFusilladeAltX	active	Wand	G3 skill data ; G4 own stats (3)	partial	partial		kinetic_fusillade_base_delay_between_projectiles_ms,kinetic_fusillade_damage_+%_final_per_projectile_fired,kinetic_fusillade_maximum_floating_projectiles
+Kinetic Rain	KineticRain	active	Wand	G4 own stats (2) ; G5 full-dps-skill	partial	partial		active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode
+Kinetic Rain of Impact	KineticRainAltX	active	Wand	G4 own stats (2)	partial	partial		active_skill_base_tertiary_area_of_effect_radius,active_skill_tertiary_area_of_effect_description_mode
 Lacerate	Lacerate	active	Two Hand Axe	none	complete	complete		
 Lacerate of Butchering	LacerateAltX	active	Two Hand Axe	G4 own stats (1)	partial	partial		display_active_skill_forced_stance
 Lacerate of Haemorrhage	LacerateAltY	active	One Hand Sword	none	complete	complete		
@@ -323,8 +323,8 @@ Poacher's Mark	PoachersMark	active		none	unsupported	unsupported
 Poisonous Concoction	PoisonousConcoction	active		G5 full-dps-skill	unsupported	unsupported		
 Poisonous Concoction of Bouncing	PoisonousConcoctionAltX	active		G5 full-dps-skill	unsupported	unsupported		
 Portal	Portal	active		none	unsupported	unsupported		
-Power Siphon	PowerSiphon	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
-Power Siphon of the Archmage	PowerSiphonAltX	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Power Siphon	PowerSiphon	active	Wand	G3 skill data ; G4 own stats (5)	partial	partial		chance_to_gain_power_charge_on_rare_or_unique_enemy_hit_%,critical_strike_chance_+%_final_per_power_charge_from_power_siphon,number_of_projectiles_override,power_siphon_base_fire_at_x_targets,projectiles_are_not_fired
+Power Siphon of the Archmage	PowerSiphonAltX	active	Wand	G3 skill data ; G4 own stats (5)	partial	partial		attack_skills_have_added_lightning_damage_equal_to_%_of_maximum_mana,chance_to_gain_power_charge_on_rare_or_unique_enemy_hit_%,number_of_projectiles_override,power_siphon_base_fire_at_x_targets,projectiles_are_not_fired
 Precision	Precision	active		none	unsupported	unsupported		
 Pride	Pride	active		none	unsupported	unsupported		
 Protective Link	ProtectiveLink	active		G5 cost-resource	unsupported	unsupported		
@@ -392,7 +392,7 @@ Smite of Divine Judgement	SmiteAltX	active	Two Hand Axe	none	complete	complete
 Smoke Mine	SmokeMine	active		none	unsupported	unsupported		
 Snipe	Snipe	active	Bow	G3 skill data ; G4 own stats (6)	partial	partial		is_snipe_default_projectile,is_snipe_default_projectile_2,override_turn_duration_ms,snipe_max_stacks,snipe_triggered_skill_ailment_damage_+%_final_per_stage,snipe_triggered_skill_hit_damage_+%_final_per_stage
 Sniper's Mark	SnipersMark	active		none	unsupported	unsupported		
-Somatic Shell	SomaticShell	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Somatic Shell	SomaticShell	active	Wand	G4 own stats (7) ; G5 several-stat-sets	partial	partial		base_skill_show_average_damage_instead_of_dps,damage_cannot_break_kinetic_shells,kinetic_shell_hit_damage_absorbed_%,kinetic_shell_immunity_after_explosion_ms,kinetic_shell_maximum_damage_absorbed_from_hits,kinetic_shell_number_of_active_buffs_allowed,kinetic_shell_transfer_to_X_targets_on_projectil
 Soul Link	SoulLink	active		G5 cost-resource	unsupported	unsupported		
 Soulrend	Soulrend	active		none	complete	complete	complete	
 Soulrend of Reaping	SoulrendAltX	active		none	complete	complete		
@@ -790,7 +790,7 @@ Vaal Lightning Trap	VaalLightningTrap	active		G3 skill data ; G4 own stats (3)	p
 Vaal Lightning Warp	VaalLightningWarpInstant	active		G4 own stats (1)	complete	partial		base_skill_show_average_damage_instead_of_dps
 Vaal Molten Shell	VaalMoltenShell	active		none	unsupported	unsupported		
 Vaal Molten Strike	VaalMoltenStrike	active	Two Hand Axe	G3 skill data ; G4 own stats (1)	partial	partial		active_skill_hit_ailment_damage_with_projectile_+%_final
-Vaal Power Siphon	VaalPowerSiphon	active	Wand	G5 ambiguous-base ; G5 full-dps-skill ; G5 {"condition": "DualWielding", "quantity": "block-chance"}	unsupported	unsupported		
+Vaal Power Siphon	VaalPowerSiphon	active	Wand	G3 skill data ; G4 own stats (6)	partial	partial		chance_to_gain_power_charge_on_rare_or_unique_enemy_hit_%,critical_strike_chance_+%_final_per_power_charge_from_power_siphon,number_of_projectiles_override,power_siphon_base_fire_at_x_targets,power_siphon_fire_at_all_targets,projectiles_are_not_fired
 Vaal Rain of Arrows	VaalRainOfArrows	active	Bow	G4 own stats (2)	partial	partial		global_maim_on_hit,rain_of_arrows_additional_sequences
 Vaal Reap	VaalReap	active		G3 skill data ; G4 own stats (3)	partial	partial	partial	blood_scythe_cost_+%_final_per_charge,blood_scythe_damage_+%_final_per_charge,vaal_reap_additional_maximum_blood_charges
 Vaal Reave	VaalReave	active	One Hand Sword	G3 skill data ; G4 own stats (6)	partial	partial		base_attack_repeat_count,display_reave_base_maximum_stacks,reave_additional_max_stacks,reave_additional_starting_stacks,reave_area_of_effect_+%_final_per_stage,reave_rotation_on_repeat

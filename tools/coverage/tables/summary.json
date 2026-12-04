@@ -16,11 +16,11 @@
  "gems": {
   "active:G1": 37,
   "active:G2": 24,
-  "active:G3": 222,
-  "active:G4": 274,
-  "active:G5": 135,
-  "active:needs": 390,
-  "active:none": 171,
+  "active:G3": 227,
+  "active:G4": 284,
+  "active:G5": 101,
+  "active:needs": 388,
+  "active:none": 173,
   "support:S1": 32,
   "support:S2": 117,
   "support:S3": 20,
@@ -33,7 +33,7 @@
    "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
    "steam_build": 26856720
   },
-  "commit": "73f0fa99637a748850b38b33e727f0b30ab884eb",
+  "commit": "dfe5a3f4a7f28c549f33b35d41abccd8991cf464",
   "pob": "v2.69.0",
   "tree": "3_30"
  },
@@ -50,25 +50,25 @@
  "outputs_to_add_distinct": 606,
  "stats": {
   "by_class": {
-   "W2 row": 1054,
-   "W3 row+state": 720,
+   "W2 row": 1040,
+   "W3 row+state": 719,
    "W4 system": 675,
-   "W5 skill-data": 569,
+   "W5 skill-data": 585,
    "W6 pob-none": 553,
    "W7 pob-partial": 208,
    "W9 pob-empty": 21
   },
   "by_origin": {
-   "gem": 400,
-   "mod": 803,
+   "gem": 416,
+   "mod": 789,
    "support": 169,
    "tree": 654,
-   "unique": 1774
+   "unique": 1773
   },
   "corpus_only_not_in_probes": 16,
   "seen_in_corpus": 45,
-  "seen_in_public": 91,
-  "total": 3800
+  "seen_in_public": 94,
+  "total": 3801
  },
  "unplaced_mods": 485
 }
