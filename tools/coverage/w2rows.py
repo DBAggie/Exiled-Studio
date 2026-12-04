@@ -113,7 +113,35 @@ QUANTITIES = {
     'EnemyPoisonDuration': ('Poe1:AilmentDuration', ['POISON'], []),
     'EnemyIgniteDuration': ('Poe1:AilmentDuration', ['IGNITE'], []),
     'EnemyBleedDuration': ('Poe1:AilmentDuration', ['BLEED'], []),
+    # Batch 8: the remaining names with a hand-written row's quantity.
+    'EnemyAilmentDuration': ('Poe1:AilmentDuration', [], []),
+    'IgniteBurnFaster': ('Poe1:AilmentFaster', ['IGNITE'], []),
+    'BleedChance': ('Poe1:AilmentChance(Ailment::Bleed)', [], []),
+    'EnergyShieldRegenPercent': ('Poe1:RegenPercent(Pool::EnergyShield)', [], []),
+    'ManaRegenPercent': ('Poe1:RegenPercent(Pool::Mana)', [], []),
+    'EnergyShieldRecharge': ('Poe1:EnergyShieldRecharge', [], []),
+    'EnergyShieldRechargeFaster': ('Poe1:EnergyShieldRechargeFaster', [], []),
+    'Cost': ('Poe1:Cost', [], []),
+    'CostEfficiency': ('Poe1:CostEfficiency', [], []),
+    'Life': ('Life', [], []),
+    'CannotLeechLife': ('Poe1:CannotLeech(Pool::Life)', [], []),
+    'CannotLeechMana': ('Poe1:CannotLeech(Pool::Mana)', [], []),
+    'ReduceCritExtraDamage': ('Poe1:CritExtraDamageReduction', [], []),
+    'ChaosNotBypassEnergyShield': ('Poe1:ChaosNotBypassEs', [], []),
+    'EnemyCurseLimit': ('Poe1:CurseLimit', [], []),
+    'ChanceToIgnoreEnemyPhysicalDamageReduction': ('Poe1:IgnorePdrChance', [], []),
+    'ImpaleEffect': ('Poe1:ImpaleEffect', [], []),
+    'BrandActivationFrequency': ('Poe1:BrandActivationFrequency', [], []),
+    'ElementalDamageLifeLeech': ('Poe1:DamageLeech(Pool::Life, LeechSource::Elemental)', [], []),
+    'ElementalDamageManaLeech': ('Poe1:DamageLeech(Pool::Mana, LeechSource::Elemental)', [], []),
 }
+for _t in ('Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'):
+    QUANTITIES[f'DealNo{_t}'] = (f'Poe1:DealNo(DamageType::{_t})', [], [])
+    QUANTITIES[f'{_t}DamageLifeLeech'] = (f'Poe1:DamageLeech(Pool::Life, LeechSource::Type(DamageType::{_t}))', [], [])
+    QUANTITIES[f'{_t}DamageManaLeech'] = (f'Poe1:DamageLeech(Pool::Mana, LeechSource::Type(DamageType::{_t}))', [], [])
+for _t in ('Fire', 'Cold', 'Lightning'):
+    QUANTITIES[f'ArmourAppliesTo{_t}DamageTaken'] = (f'Poe1:ArmourAppliesTo(DamageType::{_t})', [], [])
+    QUANTITIES[f'{_t}Penetration'] = (f'Penetration(DamageType::{_t})', [], [])
 for _t in ('Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'):
     QUANTITIES[f'{_t}DamageTaken'] = (f'Poe1:SelfDamageTaken(TakenWhen::Always, TakenOf::Type(DamageType::{_t}))', [], [])
     QUANTITIES[f'{_t}DotMultiplier'] = ('DotMultiplier', [_t.upper()], [])
@@ -129,6 +157,7 @@ COMBINED = {
     ('Defences', 'INC'): ['EnergyShield', 'Ward', 'Armour', 'Evasion', 'ArmourAndEvasionShared'],
     ('ElementalResist', 'BASE'): ['FireResist', 'ColdResist', 'LightningResist'],
     ('ElementalResist', 'INC'): ['FireResist', 'ColdResist', 'LightningResist'],
+    ('ElementalPenetration', 'BASE'): ['FirePenetration', 'ColdPenetration', 'LightningPenetration'],
 }
 
 
@@ -242,7 +271,8 @@ def own_lines(bundle, parse):
 
 # The description's value handlers: a divisor from the stat's value to the number shown (which PoB
 # reads); a handler not here and not in SHOWN_ONLY marks the stat for review.
-DIVISOR_HANDLERS = {'per_minute_to_per_second': 60, 'divide_by_one_hundred': 100}
+DIVISOR_HANDLERS = {'per_minute_to_per_second': 60, 'per_minute_to_per_second_2dp_if_required': 60,
+                    'divide_by_one_hundred': 100}
 SHOWN_ONLY = {'negate', 'reminderstring', 'canonical_line'}
 
 

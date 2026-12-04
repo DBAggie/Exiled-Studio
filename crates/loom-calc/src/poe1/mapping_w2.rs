@@ -47,6 +47,18 @@ pub const ROWS: &[W2Row] = &[
     ("ailment_bearer_elemental_damage_+%_final", &[
         (Quantity::Damage, Op::More, 1.0, Flags::NONE, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("Unbound", true))),
     ]),
+    // 2% of Armour applies to Fire, Cold and Lightning Damage taken from Hits
+    ("armour_%_applies_to_fire_cold_lightning_damage", &[
+        (Quantity::Poe1(Poe1Quantity::ArmourAppliesTo(DamageType::Fire)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::ArmourAppliesTo(DamageType::Cold)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::ArmourAppliesTo(DamageType::Lightning)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 12% of Armour applies to Fire, Cold and Lightning Damage taken from Hits if you have Blocked Recently
+    ("armour_%_applies_to_fire_cold_lightning_damage_if_have_blocked_recently", &[
+        (Quantity::Poe1(Poe1Quantity::ArmourAppliesTo(DamageType::Fire)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+        (Quantity::Poe1(Poe1Quantity::ArmourAppliesTo(DamageType::Cold)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+        (Quantity::Poe1(Poe1Quantity::ArmourAppliesTo(DamageType::Lightning)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+    ]),
     // 30% increased Armour if you haven't Killed Recently
     ("armour_+%_if_enemy_not_killed_recently", &[
         (Quantity::Armour, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", false))),
@@ -199,6 +211,22 @@ pub const ROWS: &[W2Row] = &[
     ("axe_hit_and_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::AXE, Flags::HIT.union(Flags::AILMENT), None),
     ]),
+    // Deal no Cold Damage
+    ("base_deal_no_cold_damage", &[
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Deal no Fire Damage
+    ("base_deal_no_fire_damage", &[
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Deal no Lightning Damage
+    ("base_deal_no_lightning_damage", &[
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Lightning)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Deal no Physical Damage
+    ("base_deal_no_physical_damage", &[
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Physical)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // 20% increased Mana Cost Efficiency of Curse Skills
     ("base_mana_cost_efficiency_+%_of_curse_skills", &[
         (Quantity::Poe1(Poe1Quantity::ManaCostEfficiency), Op::Increased, 1.0, Flags::KEYWORD_CURSE, Flags::NONE, None),
@@ -206,6 +234,10 @@ pub const ROWS: &[W2Row] = &[
     // +10% to Unarmed Melee Attack Critical Strike Chance (divide_by_one_hundred)
     ("base_melee_critical_strike_chance_while_unarmed_%", &[
         (Quantity::CritChance, Op::Base, 100.0, Flags::ATTACK.union(Flags::HIT).union(Flags::MELEE).union(Flags::UNARMED), Flags::NONE, None),
+    ]),
+    // Melee Attacks have 50% chance to cause Bleeding
+    ("bleed_on_melee_attack_chance_%", &[
+        (Quantity::Poe1(Poe1Quantity::AilmentChance(Ailment::Bleed)), Op::Base, 1.0, Flags::MELEE, Flags::NONE, None),
     ]),
     // +6% Chance to Block Attack Damage if you have Blocked Attack Damage Recently
     ("block_%_if_blocked_an_attack_recently", &[
@@ -215,9 +247,18 @@ pub const ROWS: &[W2Row] = &[
     ("block_while_dual_wielding_%", &[
         (Quantity::BlockChance, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("DualWielding", true))),
     ]),
+    // Brands have 100% more Activation Frequency if 75% of Attached Duration expired
+    ("brand_activation_rate_+%_final_during_last_20%_of_active_duration", &[
+        (Quantity::Poe1(Poe1Quantity::BrandActivationFrequency), Op::More, 1.0, Flags::NONE, Flags::NONE, Some(("BrandLastQuarter", true))),
+    ]),
     // 100% increased Burning Damage if you've Ignited an Enemy Recently
     ("burning_damage_+%_if_ignited_an_enemy_recently", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::FIRE.union(Flags::FIRE_DOT), Flags::NONE, Some(("IgnitedEnemyRecently", true))),
+    ]),
+    // Cannot Leech when on Low Life
+    ("cannot_leech_when_on_low_life", &[
+        (Quantity::Poe1(Poe1Quantity::CannotLeech(Pool::Life)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
+        (Quantity::Poe1(Poe1Quantity::CannotLeech(Pool::Mana)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
     ]),
     // 12% increased Cast Speed during any Flask Effect
     ("cast_speed_+%_during_flask_effect", &[
@@ -503,6 +544,34 @@ pub const ROWS: &[W2Row] = &[
     ("damage_while_dual_wielding_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("DualWielding", true))),
     ]),
+    // Deal no Physical or Elemental Damage
+    ("deal_no_elemental_physical_damage", &[
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Physical)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Lightning)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Cannot deal non-Chaos Damage
+    ("deal_no_non_chaos_damage", &[
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Physical)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Lightning)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Deal no Non-Lightning Damage
+    ("deal_no_non_lightning_damage", &[
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Physical)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Chaos)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Deal no Non-Physical Damage
+    ("deal_no_non_physical_damage", &[
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Lightning)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Chaos)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // +60% to Damage over Time Multiplier if you've dealt a Critical Strike in the past 8 seconds
     ("dot_multiplier_+_if_crit_in_past_8_seconds", &[
         (Quantity::DotMultiplier, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritInPast8Sec", true))),
@@ -541,6 +610,14 @@ pub const ROWS: &[W2Row] = &[
     ("enchantment_boots_movement_speed_+%_when_not_hit_for_4_seconds", &[
         (Quantity::Poe1(Poe1Quantity::MovementSpeed), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
     ]),
+    // 50% slower start of Energy Shield Recharge during any Flask Effect
+    ("energy_shield_delay_during_flask_effect_-%", &[
+        (Quantity::Poe1(Poe1Quantity::EnergyShieldRechargeFaster), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("UsingFlask", true))),
+    ]),
+    // 200% increased Energy Shield Recharge Rate during any Flask Effect
+    ("energy_shield_recharge_rate_during_flask_effect_+%", &[
+        (Quantity::Poe1(Poe1Quantity::EnergyShieldRecharge), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("UsingFlask", true))),
+    ]),
     // 10% increased Energy Shield Recovery Rate if you haven't Killed Recently
     ("energy_shield_recovery_rate_+%_if_havent_killed_recently", &[
         (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::EnergyShield)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", false))),
@@ -548,6 +625,10 @@ pub const ROWS: &[W2Row] = &[
     // 20% increased Energy Shield Recovery Rate if you haven't been Hit Recently
     ("energy_shield_recovery_rate_+%_if_not_hit_recently", &[
         (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::EnergyShield)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
+    ]),
+    // divisor 60 from per_minute_to_per_second_2dp_if_required (shown per second) (divisor from per_minute_to_per_second_2dp_if_required)
+    ("energy_shield_regeneration_rate_per_minute_%_if_consumed_corpse_recently", &[
+        (Quantity::Poe1(Poe1Quantity::RegenPercent(Pool::EnergyShield)), Op::Base, 60.0, Flags::NONE, Flags::NONE, Some(("ConsumedCorpseRecently", true))),
     ]),
     // 100% increased Evasion Rating if you have been Hit Recently
     ("evasion_+%_if_hit_recently", &[
@@ -597,6 +678,10 @@ pub const ROWS: &[W2Row] = &[
     ("evasion_rating_plus_in_sand_stance", &[
         (Quantity::Evasion, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("SandStance", true))),
     ]),
+    // Ignites you inflict with Attacks deal Damage 35% Faster
+    ("faster_burn_from_attacks_%", &[
+        (Quantity::Poe1(Poe1Quantity::AilmentFaster), Op::Increased, 1.0, Flags::IGNITE.union(Flags::ATTACK), Flags::NONE, None),
+    ]),
     // +10% to Fire Damage over Time Multiplier with Attack Skills
     ("fire_damage_over_time_multiplier_+_with_attacks", &[
         (Quantity::DotMultiplier, Op::Base, 1.0, Flags::FIRE.union(Flags::KEYWORD_ATTACK), Flags::NONE, None),
@@ -608,6 +693,10 @@ pub const ROWS: &[W2Row] = &[
     // 55% reduced Fire Resistance
     ("fire_damage_resistance_+%", &[
         (Quantity::Resistance(DamageType::Fire), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Damage Penetrates 15% of Fire Resistance if you have Blocked Recently
+    ("fire_penetration_%_if_you_have_blocked_recently", &[
+        (Quantity::Penetration(DamageType::Fire), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
     ]),
     // Fire Skills have 20% chance to Poison on Hit
     ("fire_skills_chance_to_poison_on_hit_%", &[
@@ -629,6 +718,10 @@ pub const ROWS: &[W2Row] = &[
     ("global_evasion_rating_+_while_moving", &[
         (Quantity::Evasion, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Moving", true))),
     ]),
+    // 50% increased Effect of Impales inflicted with Spells
+    ("impale_effect_+%_for_impales_inficted_by_spells", &[
+        (Quantity::Poe1(Poe1Quantity::ImpaleEffect), Op::Increased, 1.0, Flags::KEYWORD_SPELL, Flags::NONE, None),
+    ]),
     // 30% reduced Recovery rate of Life and Energy Shield
     ("life_and_energy_shield_recovery_rate_+%", &[
         (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::Life)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
@@ -637,6 +730,10 @@ pub const ROWS: &[W2Row] = &[
     // 10% of Damage Leeched as Life while Focused (divisor from divide_by_one_hundred)
     ("life_leech_from_any_damage_permyriad_while_focused", &[
         (Quantity::Poe1(Poe1Quantity::DamageLeech(Pool::Life, LeechSource::Any)), Op::Base, 100.0, Flags::NONE, Flags::NONE, Some(("Focused", true))),
+    ]),
+    // 2% of Fire Damage Leeched as Life while Ignited (divisor from divide_by_one_hundred)
+    ("life_leech_from_fire_damage_while_ignited_permyriad", &[
+        (Quantity::Poe1(Poe1Quantity::DamageLeech(Pool::Life, LeechSource::Type(DamageType::Fire))), Op::Base, 100.0, Flags::NONE, Flags::NONE, Some(("Ignited", true))),
     ]),
     // 0.5% of Spell Damage Leeched as Life while you have Arcane Surge (divisor from divide_by_one_hundred)
     ("life_leech_from_spell_damage_permyriad_while_you_have_arcane_surge", &[
@@ -733,6 +830,10 @@ pub const ROWS: &[W2Row] = &[
     // 20% increased Mana Regeneration Rate while stationary
     ("mana_regeneration_rate_+%_while_stationary", &[
         (Quantity::Poe1(Poe1Quantity::Regen(Pool::Mana)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Stationary", true))),
+    ]),
+    // divisor 60 from per_minute_to_per_second_2dp_if_required (shown per second) (divisor from per_minute_to_per_second_2dp_if_required)
+    ("mana_regeneration_rate_per_minute_%_if_consumed_corpse_recently", &[
+        (Quantity::Poe1(Poe1Quantity::RegenPercent(Pool::Mana)), Op::Base, 60.0, Flags::NONE, Flags::NONE, Some(("ConsumedCorpseRecently", true))),
     ]),
     // Regenerate 0.7 Mana per Second while Dual Wielding (divisor from per_minute_to_per_second)
     ("mana_regeneration_rate_per_minute_while_dual_wielding", &[
@@ -979,6 +1080,14 @@ pub const ROWS: &[W2Row] = &[
     ("ranged_weapon_physical_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::WEAPON_RANGED), Flags::NONE, None),
     ]),
+    // Damage with Weapons Penetrates 6% Cold Resistance
+    ("reduce_enemy_cold_resistance_with_weapons_%", &[
+        (Quantity::Penetration(DamageType::Cold), Op::Base, 1.0, Flags::WEAPON, Flags::NONE, None),
+    ]),
+    // Damage with Weapons Penetrates 6% Lightning Resistance
+    ("reduce_enemy_lightning_resistance_with_weapons_%", &[
+        (Quantity::Penetration(DamageType::Lightning), Op::Base, 1.0, Flags::WEAPON, Flags::NONE, None),
+    ]),
     // 25% increased Brand Critical Strike Chance
     ("sigil_critical_strike_chance_+%", &[
         (Quantity::CritChance, Op::Increased, 1.0, Flags::SKILL_BRAND, Flags::NONE, None),
@@ -1103,6 +1212,10 @@ pub const ROWS: &[W2Row] = &[
     ("staff_elemental_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::HIT.union(Flags::STAFF), Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), None),
     ]),
+    // 20% increased Duration of Ailments you inflict while Focused
+    ("status_ailments_you_inflict_duration_+%_while_focused", &[
+        (Quantity::Poe1(Poe1Quantity::AilmentDuration), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Focused", true))),
+    ]),
     // Sword Attacks deal 10% increased Damage with Hits and Ailments
     ("sword_hit_and_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::SWORD, Flags::HIT.union(Flags::AILMENT), None),
@@ -1150,6 +1263,10 @@ pub const ROWS: &[W2Row] = &[
     // 50% less Ignite Duration
     ("unique_replica_volkuurs_guidance_ignite_duration_+%_final", &[
         (Quantity::Poe1(Poe1Quantity::AilmentDuration), Op::More, 1.0, Flags::IGNITE, Flags::NONE, None),
+    ]),
+    // 40% less Energy Shield Recharge Rate
+    ("unique_soulless_elegance_energy_shield_recharge_rate_+%_final", &[
+        (Quantity::Poe1(Poe1Quantity::EnergyShieldRecharge), Op::More, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
     // 50% less Poison Duration
     ("unique_volkuurs_clutch_poison_duration_+%_final", &[
