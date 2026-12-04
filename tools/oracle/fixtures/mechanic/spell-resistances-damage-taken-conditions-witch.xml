@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 7): Ice Nova with increased elemental resistances and conditional
+     damage taken, mana before life, and suppression effect lines: stationary, full energy shield, phasing, and hit
+     recently on; focused stays off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items/>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionStationary" number="1"/>
+			<Input name="conditionFullEnergyShield" boolean="true"/>
+			<Input name="buffPhasing" boolean="true"/>
+			<Input name="conditionBeenHitRecently" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				+200 to maximum Energy Shield
++40% to all Elemental Resistances
+22% increased Elemental Resistances
+5% reduced Elemental Damage taken while stationary
+10% increased Damage taken while on Full Energy Shield
+10% increased Damage taken while Phasing
+10% less Physical Damage Taken while on Full Energy Shield
++20% chance to Suppress Spell Damage
+Prevent +20% of Suppressed Spell Damage while on Full Energy Shield
+15% of Damage is taken from Mana before Life while Focused
+35% less Damage taken if you have not been Hit Recently
+12% increased Damage taken while on Full Life
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

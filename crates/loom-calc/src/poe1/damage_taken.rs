@@ -1685,6 +1685,15 @@ mod tests {
             "physical_damage_taken_+",
             "physical_hit_and_dot_damage_%_taken_as_fire",
             "physical_ranged_attack_damage_taken_+",
+            // Full coverage F4 batch 7: the character's damage taken on a
+            // state (`SelfDamageTaken`, `poe1::taken`), not the enemy's.
+            "damage_taken_+%_if_not_hit_recently_final",
+            "damage_taken_+%_on_full_life",
+            "damage_taken_+%_while_es_full",
+            "damage_taken_+%_while_phasing",
+            "elemental_damage_taken_+%_while_stationary",
+            "passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield",
+            "physical_and_chaos_damage_taken_+%_final_while_not_unhinged",
         ];
         for id in ids {
             assert!(

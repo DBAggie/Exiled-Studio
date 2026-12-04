@@ -5,7 +5,7 @@
 use super::mapping::W2Row;
 use crate::condition::Flags;
 use crate::poe1::ailment::Ailment;
-use crate::poe1::{LeechSource, Poe1Quantity, Pool};
+use crate::poe1::{LeechSource, Poe1Quantity, Pool, TakenOf, TakenWhen};
 use crate::quantity::{Bound, DamageType, Op, Quantity};
 
 /// The reviewed W2 rows, sorted by stat ID.
@@ -283,6 +283,10 @@ pub const ROWS: &[W2Row] = &[
     ("chance_to_poison_on_melee_hit_%", &[
         (Quantity::Poe1(Poe1Quantity::AilmentChance(Ailment::Poison)), Op::Base, 1.0, Flags::MELEE, Flags::NONE, None),
     ]),
+    // +20% to Chaos Damage over Time Multiplier with Attack Skills
+    ("chaos_damage_over_time_multiplier_+_with_attacks", &[
+        (Quantity::DotMultiplier, Op::Base, 1.0, Flags::CHAOS.union(Flags::KEYWORD_ATTACK), Flags::NONE, None),
+    ]),
     // +25% to Chaos Resistance when on Low Life
     ("chaos_damage_resistance_%_when_on_low_life", &[
         (Quantity::Resistance(DamageType::Chaos), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
@@ -471,9 +475,37 @@ pub const ROWS: &[W2Row] = &[
     ("damage_over_time_+%_with_spells", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::DOT.union(Flags::KEYWORD_SPELL), Flags::NONE, None),
     ]),
+    // +11% to Damage over Time Multiplier with Attack Skills
+    ("damage_over_time_multiplier_+_with_attacks", &[
+        (Quantity::DotMultiplier, Op::Base, 1.0, Flags::KEYWORD_ATTACK, Flags::NONE, None),
+    ]),
+    // 15% of Damage is taken from Mana before Life while Focused
+    ("damage_removed_from_mana_before_life_%_while_focused", &[
+        (Quantity::Poe1(Poe1Quantity::ManaBeforeLife(TakenOf::All)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Focused", true))),
+    ]),
+    // 35% less Damage taken if you have not been Hit Recently
+    ("damage_taken_+%_if_not_hit_recently_final", &[
+        (Quantity::Poe1(Poe1Quantity::SelfDamageTaken(TakenWhen::Always, TakenOf::All)), Op::More, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
+    ]),
+    // 12% increased Damage taken while on Full Life
+    ("damage_taken_+%_on_full_life", &[
+        (Quantity::Poe1(Poe1Quantity::SelfDamageTaken(TakenWhen::Always, TakenOf::All)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("FullLife", true))),
+    ]),
+    // 10% increased Damage taken while on Full Energy Shield
+    ("damage_taken_+%_while_es_full", &[
+        (Quantity::Poe1(Poe1Quantity::SelfDamageTaken(TakenWhen::Always, TakenOf::All)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("FullEnergyShield", true))),
+    ]),
+    // 10% increased Damage taken while Phasing
+    ("damage_taken_+%_while_phasing", &[
+        (Quantity::Poe1(Poe1Quantity::SelfDamageTaken(TakenWhen::Always, TakenOf::All)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Phasing", true))),
+    ]),
     // 14% increased Attack Damage while Dual Wielding
     ("damage_while_dual_wielding_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("DualWielding", true))),
+    ]),
+    // +60% to Damage over Time Multiplier if you've dealt a Critical Strike in the past 8 seconds
+    ("dot_multiplier_+_if_crit_in_past_8_seconds", &[
+        (Quantity::DotMultiplier, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritInPast8Sec", true))),
     ]),
     // 14% increased Critical Strike Chance with Elemental Skills
     ("elemental_critical_strike_chance_+%", &[
@@ -487,9 +519,23 @@ pub const ROWS: &[W2Row] = &[
     ("elemental_damage_+%_if_used_a_warcry_recently", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::NONE, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("UsedWarcryRecently", true))),
     ]),
+    // 22% increased Elemental Resistances
+    ("elemental_damage_resistance_+%", &[
+        (Quantity::Resistance(DamageType::Fire), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Resistance(DamageType::Cold), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Resistance(DamageType::Lightning), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 5% reduced Elemental Damage taken while stationary
+    ("elemental_damage_taken_+%_while_stationary", &[
+        (Quantity::Poe1(Poe1Quantity::SelfDamageTaken(TakenWhen::Always, TakenOf::Elemental)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Stationary", true))),
+    ]),
     // 30% increased Elemental Damage with Attack Skills during any Flask Effect
     ("elemental_damage_with_attack_skills_+%_while_using_flask", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::KEYWORD_ATTACK, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("UsingFlask", true))),
+    ]),
+    // 50% less Duration of Ignites you inflict
+    ("emberglow_ignite_duration_+%_final", &[
+        (Quantity::Poe1(Poe1Quantity::AilmentDuration), Op::More, 1.0, Flags::IGNITE, Flags::NONE, None),
     ]),
     // 12% increased Movement Speed if you haven't been Hit Recently
     ("enchantment_boots_movement_speed_+%_when_not_hit_for_4_seconds", &[
@@ -550,6 +596,10 @@ pub const ROWS: &[W2Row] = &[
     // +1000 to Evasion Rating while in Sand Stance
     ("evasion_rating_plus_in_sand_stance", &[
         (Quantity::Evasion, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("SandStance", true))),
+    ]),
+    // +10% to Fire Damage over Time Multiplier with Attack Skills
+    ("fire_damage_over_time_multiplier_+_with_attacks", &[
+        (Quantity::DotMultiplier, Op::Base, 1.0, Flags::FIRE.union(Flags::KEYWORD_ATTACK), Flags::NONE, None),
     ]),
     // +25% to Fire Resistance while on Low Life
     ("fire_damage_resistance_%_when_on_low_life", &[
@@ -852,6 +902,15 @@ pub const ROWS: &[W2Row] = &[
     ("passive_mastery_more_projectile_speed_+%_final", &[
         (Quantity::Poe1(Poe1Quantity::ProjectileSpeed), Op::More, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
+    // 10% less Physical Damage Taken while on Full Energy Shield
+    ("passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield", &[
+        (Quantity::Poe1(Poe1Quantity::SelfDamageTaken(TakenWhen::Always, TakenOf::Type(DamageType::Physical))), Op::More, 1.0, Flags::NONE, Flags::NONE, Some(("FullEnergyShield", true))),
+    ]),
+    // 40% less Physical and Chaos Damage Taken while Sane
+    ("physical_and_chaos_damage_taken_+%_final_while_not_unhinged", &[
+        (Quantity::Poe1(Poe1Quantity::SelfDamageTaken(TakenWhen::Always, TakenOf::Type(DamageType::Physical))), Op::More, 1.0, Flags::NONE, Flags::NONE, Some(("Insane", false))),
+        (Quantity::Poe1(Poe1Quantity::SelfDamageTaken(TakenWhen::Always, TakenOf::Type(DamageType::Chaos))), Op::More, 1.0, Flags::NONE, Flags::NONE, Some(("Insane", false))),
+    ]),
     // 10% increased Physical Damage with Bows
     ("physical_bow_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::HIT).union(Flags::BOW), Flags::NONE, None),
@@ -883,6 +942,10 @@ pub const ROWS: &[W2Row] = &[
     // 122% increased Physical Damage over Time
     ("physical_damage_over_time_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::PHYSICAL.union(Flags::PHYSICAL_DOT), Flags::NONE, None),
+    ]),
+    // +20% to Physical Damage over Time Multiplier with Attack Skills
+    ("physical_damage_over_time_multiplier_+_with_attacks", &[
+        (Quantity::DotMultiplier, Op::Base, 1.0, Flags::PHYSICAL.union(Flags::KEYWORD_ATTACK), Flags::NONE, None),
     ]),
     // 10% additional Physical Damage Reduction while stationary
     ("physical_damage_reduction_rating_%_while_not_moving", &[
@@ -975,6 +1038,14 @@ pub const ROWS: &[W2Row] = &[
     // +3% to Critical Strike Multiplier for Spells while wielding a Staff
     ("spell_critical_strike_multiplier_+_while_wielding_staff", &[
         (Quantity::CritMultiplier, Op::Base, 1.0, Flags::SPELL, Flags::NONE, Some(("UsingStaff", true))),
+    ]),
+    // Prevent +35% of Suppressed Spell Damage if you have not Suppressed Spell Damage Recently
+    ("spell_damage_%_suppressed_if_not_suppressed_spell_recently", &[
+        (Quantity::Poe1(Poe1Quantity::SpellSuppressionEffect), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("SuppressedRecently", false))),
+    ]),
+    // Prevent +20% of Suppressed Spell Damage while on Full Energy Shield
+    ("spell_damage_%_suppressed_while_on_full_energy_shield", &[
+        (Quantity::Poe1(Poe1Quantity::SpellSuppressionEffect), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("FullEnergyShield", true))),
     ]),
     // 25% more Spell Damage if you've been Stunned while Casting Recently
     ("spell_damage_+%_final_if_you_have_been_stunned_while_casting_recently", &[
@@ -1075,6 +1146,14 @@ pub const ROWS: &[W2Row] = &[
     // 30% less Damage
     ("unique_quill_rain_damage_+%_final", &[
         (Quantity::Damage, Op::More, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 50% less Ignite Duration
+    ("unique_replica_volkuurs_guidance_ignite_duration_+%_final", &[
+        (Quantity::Poe1(Poe1Quantity::AilmentDuration), Op::More, 1.0, Flags::IGNITE, Flags::NONE, None),
+    ]),
+    // 50% less Poison Duration
+    ("unique_volkuurs_clutch_poison_duration_+%_final", &[
+        (Quantity::Poe1(Poe1Quantity::AilmentDuration), Op::More, 1.0, Flags::POISON, Flags::NONE, None),
     ]),
     // Wand Attacks deal 12% increased Damage with Ailments
     ("wand_ailment_damage_+%", &[

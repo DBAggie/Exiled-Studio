@@ -98,7 +98,47 @@ QUANTITIES = {
     'LifeRecoveryRate': ('Poe1:RecoveryRate(Pool::Life)', [], []),
     'ManaRecoveryRate': ('Poe1:RecoveryRate(Pool::Mana)', [], []),
     'EnergyShieldRecoveryRate': ('Poe1:RecoveryRate(Pool::EnergyShield)', [], []),
+    # Batch 7: the combined names' parts (`COMBINED`).
+    'Ward': ('Poe1:Ward', [], []),
+    'ArmourAndEvasionShared': ('Poe1:ArmourAndEvasionShared', [], []),
+    # Batch 7: the damage you take, damage over time multipliers, the suppression effect, mana
+    # before life, and the ailments' durations, as the hand-written rows.
+    'DamageTaken': ('Poe1:SelfDamageTaken(TakenWhen::Always, TakenOf::All)', [], []),
+    'DamageTakenWhenHit': ('Poe1:SelfDamageTaken(TakenWhen::Hit, TakenOf::All)', [], []),
+    'DamageTakenOverTime': ('Poe1:SelfDamageTaken(TakenWhen::OverTime, TakenOf::All)', [], []),
+    'ElementalDamageTaken': ('Poe1:SelfDamageTaken(TakenWhen::Always, TakenOf::Elemental)', [], []),
+    'DotMultiplier': ('DotMultiplier', [], []),
+    'SpellSuppressionEffect': ('Poe1:SpellSuppressionEffect', [], []),
+    'DamageTakenFromManaBeforeLife': ('Poe1:ManaBeforeLife(TakenOf::All)', [], []),
+    'EnemyPoisonDuration': ('Poe1:AilmentDuration', ['POISON'], []),
+    'EnemyIgniteDuration': ('Poe1:AilmentDuration', ['IGNITE'], []),
+    'EnemyBleedDuration': ('Poe1:AilmentDuration', ['BLEED'], []),
 }
+for _t in ('Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'):
+    QUANTITIES[f'{_t}DamageTaken'] = (f'Poe1:SelfDamageTaken(TakenWhen::Always, TakenOf::Type(DamageType::{_t}))', [], [])
+    QUANTITIES[f'{_t}DotMultiplier'] = ('DotMultiplier', [_t.upper()], [])
+# PoB's combined names (batch 7) by type, as the modifiers each stands for in `CalcDefence.lua`:
+# `ArmourAndEvasion` and `Defences` are in armour's and evasion's sums (811, 942 to 956, 1004),
+# `Defences` in energy shield's and ward's too (897, 921), `ElementalResist` in each element's
+# resistance (603, 604). An increase of armour and evasion is also Iron Reflexes' shared term,
+# counted once (`phases::iron_reflexes_modifier`, as the hand-written `global_defences_+%`); a more
+# of both has no row (that function's product), so it stays a skip, as other types.
+COMBINED = {
+    ('ArmourAndEvasion', 'BASE'): ['Armour', 'Evasion'],
+    ('ArmourAndEvasion', 'INC'): ['Armour', 'Evasion', 'ArmourAndEvasionShared'],
+    ('Defences', 'INC'): ['EnergyShield', 'Ward', 'Armour', 'Evasion', 'ArmourAndEvasionShared'],
+    ('ElementalResist', 'BASE'): ['FireResist', 'ColdResist', 'LightningResist'],
+    ('ElementalResist', 'INC'): ['FireResist', 'ColdResist', 'LightningResist'],
+}
+
+
+def expand(mods):
+    """Each combined modifier as its parts, in `COMBINED`'s order."""
+    out = []
+    for m in mods:
+        parts = COMBINED.get((m['name'], m['type']))
+        out += [dict(m, name=n, combined=m['name']) for n in parts] if parts else [m]
+    return out
 # One type's damage gained as another's ("Gain #% of Physical Damage as Extra Fire Damage"):
 # `PhysicalDamageGainAsFire` BASE, the engine's `GainAs(Physical, Fire)`.
 for _f in ('Physical', 'Fire', 'Cold', 'Lightning'):
@@ -175,7 +215,7 @@ def translate(mod):
     return {
         'quantity': q, 'op': op, 'divisor': '1', 'all': '|'.join(dict.fromkeys(all_flags)),
         'any': '|'.join(any_flags), 'state': state,
-        'pob': f"{mod['name']} {mod['type']} flags={mod.get('flags', 0)} kw={kw} "
+        'pob': f"{mod.get('combined', mod['name'])} {mod['type']} flags={mod.get('flags', 0)} kw={kw} "
                f"tags={json.dumps(mod.get('tags', []), sort_keys=True, separators=(',', ':'))}",
     }, ''
 
@@ -257,7 +297,7 @@ def cmd_propose(a):
             skipped += 1
             continue
         out = []
-        for i, mod in enumerate(own_bound(s['stat'], e['mods'])):
+        for i, mod in enumerate(expand(own_bound(s['stat'], e['mods']))):
             row, why = translate(mod)
             if not row:
                 out = [{'stat': s['stat'], 'batch': a.batch, 'status': 'skip', 'note': why}]
@@ -271,7 +311,7 @@ def cmd_propose(a):
             shape = lambda rs: [tuple(r.get(k) for k in ('quantity', 'op', 'all', 'any', 'state')) for r in rs]
             for other in s['sample text'].split(' | ')[1:]:
                 o = parse.get(other)
-                rs = [translate(m)[0] for m in (own_bound(s['stat'], o['mods']) if o and not o.get('extra') else [])]
+                rs = [translate(m)[0] for m in (expand(own_bound(s['stat'], o['mods'])) if o and not o.get('extra') else [])]
                 if not o or o.get('extra') or None in rs or shape(rs) != shape(out):
                     for r in out:
                         r['status'] = 'review'
@@ -331,7 +371,7 @@ def generate():
     lines.append('];')
     # The imports the rows use, in rustfmt's order.
     body = '\n'.join(lines)
-    poe1 = [n for n in ('LeechSource', 'Poe1Quantity', 'Pool') if f'{n}::' in body or f'{n}(' in body]
+    poe1 = [n for n in ('LeechSource', 'Poe1Quantity', 'Pool', 'TakenOf', 'TakenWhen') if f'{n}::' in body or f'{n}(' in body]
     quantity = [n for n in ('Bound', 'DamageType') if f'{n}::' in body] + ['Op', 'Quantity']
     head = [
         '//! Generated by `tools/coverage/w2rows.py gen` from the reviewed table',

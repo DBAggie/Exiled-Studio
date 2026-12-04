@@ -5661,8 +5661,6 @@ mod	ModExplicit:ChanceToShockAttackersOnBlockUber1	unmapped-stat | shock_attacke
 mod	ModExplicit:ChanceToShockAttackersOnBlockUber2	unmapped-stat | shock_attackers_for_4_seconds_on_block_%_chance	W4 system	F9	
 mod	ModExplicit:ChaosDamageLifeLeechInfluence1_	unsettled-value | base_life_leech_from_chaos_damage_permyriad		F11	
 mod	ModExplicit:ChaosDamageLifeLeechSuffixInfluence1_	unsettled-value | base_life_leech_from_chaos_damage_permyriad		F11	
-mod	ModExplicit:ChaosDamageOverTimeMultiplierQuiverInfluence1__	unmapped-stat | chaos_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
-mod	ModExplicit:ChaosDamageOverTimeMultiplierQuiverInfluence2	unmapped-stat | chaos_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
 mod	ModExplicit:ChillingConfluxInfluence1__	unmapped-stat | gain_single_conflux_for_3_seconds_every_8_seconds	W6 pob-none	GC:gain_single_conflux_for_3_seconds_every_8_seconds	
 mod	ModExplicit:ChillingConfluxInfluenceMaven_	unmapped-stat | gain_single_conflux_for_3_seconds_every_8_seconds	W6 pob-none	GC:gain_single_conflux_for_3_seconds_every_8_seconds	
 mod	ModExplicit:ColdDamageESLeechInfluence1__	unsettled-value | base_energy_shield_leech_from_cold_damage_permyriad		F11	
@@ -5775,8 +5773,6 @@ mod	ModExplicit:FireDamageLifeLeechInfluence1	unsettled-value | base_life_leech_
 mod	ModExplicit:FireDamageLifeLeechSuffixInfluence1	unsettled-value | base_life_leech_from_fire_damage_permyriad		F11	
 mod	ModExplicit:FireDamageLifeLeechSuffixUber1	unsettled-value | base_life_leech_from_fire_damage_permyriad		F11	
 mod	ModExplicit:FireDamageLifeLeechUber1	unsettled-value | base_life_leech_from_fire_damage_permyriad		F11	
-mod	ModExplicit:FireDamageOverTimeMultiplierQuiverInfluence1	unmapped-stat | fire_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
-mod	ModExplicit:FireDamageOverTimeMultiplierQuiverInfluence2	unmapped-stat | fire_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
 mod	ModExplicit:FireExposureOnHitWeaponInfluence1_	unmapped-stat | base_inflict_fire_exposure_on_hit_%_chance	W2 row	F4	
 mod	ModExplicit:FireExposureOnHitWeaponInfluence2	unmapped-stat | base_inflict_fire_exposure_on_hit_%_chance	W2 row	F4	
 mod	ModExplicit:FireResistEnhancedLevel50ModLeechInverted	unmapped-stat | enemy_life_leech_from_fire_damage_permyriad	W7 pob-partial	GC:enemy_life_leech_from_fire_damage_permyriad	
@@ -5810,11 +5806,6 @@ mod	ModExplicit:GainRareMonsterModsOnKillChanceInfluence1	unmapped-stat | gain_1
 mod	ModExplicit:GainRareMonsterModsOnKillChanceInfluence2	unmapped-stat | gain_1_rare_monster_mod_on_kill_for_10_seconds_%_chance	W6 pob-none	GC:gain_1_rare_monster_mod_on_kill_for_10_seconds_%_chance	
 mod	ModExplicit:GainRareMonsterModsOnKillChanceUber1	unmapped-stat | gain_1_rare_monster_mod_on_kill_for_10_seconds_%_chance	W6 pob-none	GC:gain_1_rare_monster_mod_on_kill_for_10_seconds_%_chance	
 mod	ModExplicit:GlobalChanceToBlindOnHitInfluenceMaven	unmapped-stat | damage_+%_vs_blinded_enemies	W3 row+state	F5	
-mod	ModExplicit:GlobalDamageOverTimeMultiplierWithAttacks1h1	unmapped-stat | damage_over_time_multiplier_+_with_attacks	W2 row	F4	
-mod	ModExplicit:GlobalDamageOverTimeMultiplierWithAttacks1h2___	unmapped-stat | damage_over_time_multiplier_+_with_attacks	W2 row	F4	
-mod	ModExplicit:GlobalDamageOverTimeMultiplierWithAttacks1h3	unmapped-stat | damage_over_time_multiplier_+_with_attacks	W2 row	F4	
-mod	ModExplicit:GlobalDamageOverTimeMultiplierWithAttacks1h4_	unmapped-stat | damage_over_time_multiplier_+_with_attacks	W2 row	F4	
-mod	ModExplicit:GlobalDamageOverTimeMultiplierWithAttacks1h5	unmapped-stat | damage_over_time_multiplier_+_with_attacks	W2 row	F4	
 mod	ModExplicit:GlobalDefencesNoOtherDefenceModifiersOnEquipmentEssence1	unmapped-stat | global_defences_+%_if_no_defence_modifiers_on_equipment_except_body_armour	W3 row+state	F5	
 mod	ModExplicit:GraceReducedReservationInfluence1	unresolved-line | {"reason": "ambiguous"}		F11	
 mod	ModExplicit:GraceReservationEfficiencyInfluence1	unresolved-line | {"reason": "ambiguous"}		F11	
@@ -6532,8 +6523,6 @@ mod	ModExplicit:PhysicalDamageLifeLeechInfluence1	unsettled-value | base_life_le
 mod	ModExplicit:PhysicalDamageLifeLeechSuffixInfluence1	unsettled-value | base_life_leech_from_physical_damage_permyriad		F11	
 mod	ModExplicit:PhysicalDamageLifeLeechSuffixUber1	unsettled-value | base_life_leech_from_physical_damage_permyriad		F11	
 mod	ModExplicit:PhysicalDamageLifeLeechUber1	unsettled-value | base_life_leech_from_physical_damage_permyriad		F11	
-mod	ModExplicit:PhysicalDamageOverTimeMultiplierQuiverInfluence1__	unmapped-stat | physical_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
-mod	ModExplicit:PhysicalDamageOverTimeMultiplierQuiverInfluence2	unmapped-stat | physical_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
 mod	ModExplicit:PhysicalDamageTakenAsColdPercentUberMaven	unmapped-stat | cold_damage_taken_goes_to_life_over_4_seconds_%	W3 row+state	F5	
 mod	ModExplicit:PhysicalDamageTakenAsFirePercentUberMaven	unmapped-stat | fire_damage_taken_goes_to_life_over_4_seconds_%	W3 row+state	F5	
 mod	ModExplicit:PhysicalDamageTakenAsLightningPercentUberMaven	unmapped-stat | lightning_damage_taken_goes_to_life_over_4_seconds_%	W3 row+state	F5	
@@ -6891,7 +6880,6 @@ mod	ModFoulborn:MutatedUniqueBodyDex11EvasionRatingPer10PlayerLife	unmapped-stat
 mod	ModFoulborn:MutatedUniqueBodyDex11GhostDance	unmapped-stat | keystone_ghost_dance	W4 system	F9	
 mod	ModFoulborn:MutatedUniqueBodyDex5MovementSkillCooldown	unmapped-stat | movement_skills_cooldown_speed_+%	W2 row	F4	
 mod	ModFoulborn:MutatedUniqueBodyDex6ProjectileSpeedPercentPerEvasionRatingUpToCap	unmapped-stat | projectile_speed_+1%_per_X_evasion_rating_up_to_75%	W3 row+state	F5	
-mod	ModFoulborn:MutatedUniqueBodyDex8SuppressionPreventionIfYouHaventSuppressedRecently	unmapped-stat | spell_damage_%_suppressed_if_not_suppressed_spell_recently	W2 row	F4	
 mod	ModFoulborn:MutatedUniqueBodyDex9WitherOnHitChanceVsCursedEnemies	unmapped-stat | withered_on_hit_chance_%_vs_cursed_enemies	W3 row+state	F5	
 mod	ModFoulborn:MutatedUniqueBodyDexInt1AuraEffectOnEnemies	unmapped-stat | non_curse_aura_effect_+%_vs_enemies	W2 row	F4	
 mod	ModFoulborn:MutatedUniqueBodyDexInt1DisplaySocketedGemsSupportedByIntensify	unresolved-line | {"reason": "ambiguous"}		F11	
@@ -7851,8 +7839,6 @@ mod	ModJewelCharm:AnimalCharmRemoveBleedOnFlaskUse	unmapped-stat | remove_bleed_
 mod	ModJewelCharm:AnimalCharmRemoveCursesAndAilmentsEvery10seconds	unmapped-stat | guardian_remove_curses_and_status_ailments_every_10_seconds	W6 pob-none	GC:guardian_remove_curses_and_status_ailments_every_10_seconds	
 mod	ModJewelCharm:AnimalCharmReservedManaGrantedAsArmour1	unmapped-stat | guardian_reserved_mana_granted_to_you_and_allies_as_armour_%	W7 pob-partial	GC:guardian_reserved_mana_granted_to_you_and_allies_as_armour_%	
 mod	ModJewelCharm:AnimalCharmReservedManaGrantedAsArmour2	unmapped-stat | guardian_reserved_mana_granted_to_you_and_allies_as_armour_%	W7 pob-partial	GC:guardian_reserved_mana_granted_to_you_and_allies_as_armour_%	
-mod	ModJewelCharm:AnimalCharmSpellDamageSuppressedOnFullEnergyShield1	unmapped-stat | spell_damage_%_suppressed_while_on_full_energy_shield	W2 row	F4	
-mod	ModJewelCharm:AnimalCharmSpellDamageSuppressedOnFullEnergyShield2	unmapped-stat | spell_damage_%_suppressed_while_on_full_energy_shield	W2 row	F4	
 mod	ModJewelCharm:AnimalCharmSpellSuppressionChance2	unmapped-stat | base_spell_suppression_chance_150%_of_value	W2 row	F4	
 mod	ModJewelCharm:AnimalCharmStunImmuneAgainstBlockedHits	unmapped-stat | cannot_be_stunned_by_blocked_hits	W6 pob-none	GC:cannot_be_stunned_by_blocked_hits	
 mod	ModJewelCharm:AnimalCharmStunImmuneWhileFortified	unmapped-stat | cannot_be_stunned_while_fortified	W2 row	F4	
@@ -8198,7 +8184,6 @@ mod	ModMaster:	unmapped-stat | base_physical_damage_reduction_and_evasion_rating
 mod	ModMaster:	unmapped-stat | base_spell_suppression_chance_150%_of_value	W2 row	F4	
 mod	ModMaster:	unmapped-stat | chaos_skill_effect_duration_+%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | damage_+%_with_non_vaal_skills_during_soul_gain_prevention	W2 row	F4	
-mod	ModMaster:	unmapped-stat | damage_removed_from_mana_before_life_%_while_focused	W2 row	F4	
 mod	ModMaster:	unmapped-stat | evasion_rating_%_as_life_regeneration_per_minute_during_focus	W3 row+state	F5	
 mod	ModMaster:	unmapped-stat | extra_critical_rolls_during_focus	W2 row	F4	
 mod	ModMaster:	unmapped-stat | focus_cooldown_speed_+%	W2 row	F4	
@@ -8276,8 +8261,6 @@ mod	ModScourge:HellscapeDownsideCursedWithFrostbite1	unmapped-stat | you_are_cur
 mod	ModScourge:HellscapeDownsideCursedWithTemporalChains1	unmapped-stat | you_are_cursed_with_temporal_chains	W4 system	F9	
 mod	ModScourge:HellscapeDownsideCursedWithVulnerability1____	unresolved-line | {"reason": "ambiguous"}		F11	
 mod	ModScourge:HellscapeDownsideDamageIsUnlucky1___	unmapped-stat | base_extra_damage_rolls	W2 row	F4	
-mod	ModScourge:HellscapeDownsideDamageTakenOnFullLife2	unmapped-stat | damage_taken_+%_on_full_life	W2 row	F4	
-mod	ModScourge:HellscapeDownsideDamageTakenOnFullLife3_	unmapped-stat | damage_taken_+%_on_full_life	W2 row	F4	
 mod	ModScourge:HellscapeDownsideDealNoColdDamage_	unmapped-stat | base_deal_no_cold_damage	W2 row	F4	
 mod	ModScourge:HellscapeDownsideDealNoDamageYourself_	unmapped-stat | deal_no_damage_yourself	W6 pob-none	GC:deal_no_damage_yourself	
 mod	ModScourge:HellscapeDownsideDealNoFireDamage	unmapped-stat | base_deal_no_fire_damage	W2 row	F4	
@@ -8834,7 +8817,6 @@ mod	ModVeiled:JunMasterVeiledChaosDamageAndChaosSkillDuration1h	unmapped-stat | 
 mod	ModVeiled:JunMasterVeiledChaosDamageAndChaosSkillDuration2h_	unmapped-stat | chaos_skill_effect_duration_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledChaosPenetrationWithAttacks__	unmapped-stat | local_chaos_penetration_%	W3 row+state	F5	
 mod	ModVeiled:JunMasterVeiledCriticalChanceAndGainFrenzyChargeOnCriticalStrikePercent	unmapped-stat | gain_frenzy_charge_on_critical_strike_%	W6 pob-none	GC:gain_frenzy_charge_on_critical_strike_%	
-mod	ModVeiled:JunMasterVeiledDamageRemovedFromManaBeforeLifeWhileFocused	unmapped-stat | damage_removed_from_mana_before_life_%_while_focused	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledDamageWithNonVaalSkillsDuringSoulGainPrevention_	unmapped-stat | damage_+%_with_non_vaal_skills_during_soul_gain_prevention	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledDexterityAndLocalItemQuality	unmapped-stat | local_item_quality_+	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledElementalPenetrationWithAttacks_	unmapped-stat | local_elemental_penetration_%	W3 row+state	F5	
@@ -9223,7 +9205,6 @@ tree	node 10643	unmodelled-passive | unconnected-node		F12
 tree	node 10696	unmodelled-passive | unconnected-node		F12	
 tree	node 10729	unmapped-stat | base_chaos_damage_damages_energy_shield_%	W2 row	F4	
 tree	node 10729	unmapped-stat | light_radius_scales_with_energy_shield	W6 pob-none	GC:light_radius_scales_with_energy_shield	
-tree	node 10729	unmapped-stat | passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield	W2 row	F4	
 tree	node 10808	unmapped-stat | keystone_vaal_pact	W4 system	F9	
 tree	node 10840	unmapped-stat | base_attack_skill_cost_efficiency_+%	W2 row	F4	
 tree	node 10989	unmapped-stat | retaliation_skill_damage_+%	W2 row	F4	
@@ -9395,7 +9376,6 @@ tree	node 17988	unmapped-stat | gain_%_total_phys_damage_prevented_in_the_past_1
 tree	node 18097	unmodelled-passive | unconnected-node		F12	
 tree	node 18240	unmapped-stat | base_chaos_damage_damages_energy_shield_%	W2 row	F4	
 tree	node 18240	unmapped-stat | light_radius_scales_with_energy_shield	W6 pob-none	GC:light_radius_scales_with_energy_shield	
-tree	node 18240	unmapped-stat | passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield	W2 row	F4	
 tree	node 18335	unmapped-stat | assassin_critical_strike_multiplier_+_vs_enemies_not_on_low_life	W2 row	F4	
 tree	node 18335	unmapped-stat | assassinate_passive_critical_strike_chance_vs_enemies_on_low_life_+%_final	W2 row	F4	
 tree	node 18361	unmodelled-passive | unconnected-node		F12	
@@ -9481,7 +9461,6 @@ tree	node 21801	unmapped-stat | life_gained_on_kill_per_wither_stack_on_slain_en
 tree	node 21801	unmapped-stat | lose_%_of_life_and_energy_shield_when_you_use_a_chaos_skill	W7 pob-partial	GC:lose_%_of_life_and_energy_shield_when_you_use_a_chaos_skill	
 tree	node 21801	unmapped-stat | passive_mastery_chaos_damage_+%_final_against_enemies_with_energy_shield	W3 row+state	F5	
 tree	node 22046	unmodelled-passive | unconnected-node		F12	
-tree	node 22133	unmapped-stat | fire_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
 tree	node 22133	unmapped-stat | recover_%_life_when_you_ignite_a_non_ignited_enemy	W6 pob-none	GC:recover_%_life_when_you_ignite_a_non_ignited_enemy	
 tree	node 22174	unmapped-stat | azmeri_primalist_wisps_found_+%	W6 pob-none	GC:azmeri_primalist_wisps_found_+%	
 tree	node 22295	unmapped-stat | aggravate_bleeding_older_than_ms_on_hit	W6 pob-none	GC:aggravate_bleeding_older_than_ms_on_hit	
@@ -9629,7 +9608,6 @@ tree	node 27235	unmapped-stat | recover_1_life_per_x_life_regeneration_per_minut
 tree	node 27235	unmapped-stat | recover_maximum_life_on_enemy_killed_chance_%	W3 row+state	F5	
 tree	node 27307	unmapped-stat | base_chaos_damage_damages_energy_shield_%	W2 row	F4	
 tree	node 27307	unmapped-stat | light_radius_scales_with_energy_shield	W6 pob-none	GC:light_radius_scales_with_energy_shield	
-tree	node 27307	unmapped-stat | passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield	W2 row	F4	
 tree	node 27325	unmapped-stat | flask_charges_gained_from_marked_enemy_+%	W6 pob-none	GC:flask_charges_gained_from_marked_enemy_+%	
 tree	node 27371	unmapped-stat | avoid_impale_%	W2 row	F4	
 tree	node 27371	unmapped-stat | body_armour_evasion_rating_+%	W3 row+state	F5	
@@ -9804,7 +9782,6 @@ tree	node 34637	unmapped-stat | flasks_adjacent_to_active_tinctures_gain_X_charg
 tree	node 34637	unmapped-stat | flasks_adjacent_to_active_tinctures_have_effect_+%_if_hit_with_weapon_recently	W6 pob-none	GC:flasks_adjacent_to_active_tinctures_have_effect_+%_if_hit_with_weapon_recently	
 tree	node 3471	unmapped-stat | base_chaos_damage_damages_energy_shield_%	W2 row	F4	
 tree	node 3471	unmapped-stat | light_radius_scales_with_energy_shield	W6 pob-none	GC:light_radius_scales_with_energy_shield	
-tree	node 3471	unmapped-stat | passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield	W2 row	F4	
 tree	node 34723	unmapped-stat | cannot_be_chilled_while_at_maximum_frenzy_charges	W3 row+state	F5	
 tree	node 34723	unmapped-stat | cannot_be_ignited_while_at_maximum_endurance_charges	W3 row+state	F5	
 tree	node 34723	unmapped-stat | guardian_nearby_enemies_cannot_gain_charges	W6 pob-none	GC:guardian_nearby_enemies_cannot_gain_charges	
@@ -9860,7 +9837,6 @@ tree	node 35992	unmapped-stat | while_using_mace_stun_threshold_reduction_+%	W2 
 tree	node 36072	unmapped-stat | critical_strike_chance_increased_by_overcapped_lightning_resistance	W2 row	F4	
 tree	node 36072	unmapped-stat | local_display_cast_lightning_on_critical_strike	W4 system	F9	
 tree	node 36414	unmodelled-passive | unconnected-node		F12	
-tree	node 36736	unmapped-stat | fire_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
 tree	node 36958	unmapped-stat | tinctures_can_apply_to_ranged_weapons	W2 row	F4	
 tree	node 37147	unmodelled-passive | unconnected-node		F12	
 tree	node 37303	unmapped-stat | triggered_spells_all_damage_can_poison	W2 row	F4	
@@ -10000,7 +9976,6 @@ tree	node 41744	unmapped-stat | gain_random_retaliation_requirement_on_retaliati
 tree	node 41744	unmapped-stat | retaliation_skills_all_ailment_duration_+%	W2 row	F4	
 tree	node 41744	unmapped-stat | retaliation_skills_debilitate_on_hit_ms	W2 row	F4	
 tree	node 41891	unmapped-stat | energy_shield_recharges_on_suppress_%	W7 pob-partial	GC:energy_shield_recharges_on_suppress_%	
-tree	node 41891	unmapped-stat | spell_damage_%_suppressed_while_on_full_energy_shield	W2 row	F4	
 tree	node 4194	unmapped-stat | cannot_be_stunned_with_25_rage	W3 row+state	F5	
 tree	node 4194	unmapped-stat | life_and_mana_leech_from_attack_damage_permyriad_if_killed_recently	W2 row	F4	
 tree	node 42086	unmapped-stat | base_attack_skill_cost_efficiency_+%	W2 row	F4	
@@ -10247,7 +10222,6 @@ tree	node 50540	unmapped-stat | non_cursed_enemies_you_curse_are_blinded_for_4_s
 tree	node 50540	unmapped-stat | recover_%_maximum_life_when_cursing_non_cursed_enemy	W6 pob-none	GC:recover_%_maximum_life_when_cursing_non_cursed_enemy	
 tree	node 50540	unmapped-stat | recover_%_maximum_mana_when_cursing_non_cursed_enemy	W6 pob-none	GC:recover_%_maximum_mana_when_cursing_non_cursed_enemy	
 tree	node 50540	unmapped-stat | while_curse_is_50%_expired_curse_effect_+%	W3 row+state	F5	
-tree	node 50562	unmapped-stat | fire_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
 tree	node 50690	unmapped-stat | mana_flasks_gain_X_charges_every_3_seconds	W2 row	F4	
 tree	node 50692	unmapped-stat | display_additive_damage_modifiers_in_large_radius_of_non_unique_jewels_instead_apply_to_fire_damage	W3 row+state	F5	
 tree	node 50692	unmapped-stat | display_passives_in_large_radius_of_non_unique_jewels_grant_additional_strength	W3 row+state	F5	
@@ -10315,7 +10289,6 @@ tree	node 52780	unmapped-stat | spells_you_cast_gain_added_physical_damage_%_lif
 tree	node 52875	unmapped-stat | remove_damaging_ailments_on_swapping_stance	W6 pob-none	GC:remove_damaging_ailments_on_swapping_stance	
 tree	node 52875	unmapped-stat | stance_swap_cooldown_modifier_ms	W2 row	F4	
 tree	node 53002	unmapped-stat | onslaught_effect_+%	W3 row+state	F5	
-tree	node 53072	unmapped-stat | fire_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
 tree	node 53095	unmapped-stat | chieftain_body_armour_supported_by_level_x_ancestral_call	W4 system	F9	
 tree	node 53095	unmapped-stat | chieftain_body_armour_supported_by_level_x_fist_of_war	W4 system	F9	
 tree	node 53203	unmodelled-passive | unconnected-node		F12	
@@ -10622,7 +10595,6 @@ tree	node 63306	unmapped-stat | retaliation_skill_damage_+%	W2 row	F4
 tree	node 63362	unmapped-stat | tincture_mod_effect_+%_per_empty_flask_slot	W6 pob-none	GC:tincture_mod_effect_+%_per_empty_flask_slot	
 tree	node 6338	unmapped-stat | base_chaos_damage_damages_energy_shield_%	W2 row	F4	
 tree	node 6338	unmapped-stat | light_radius_scales_with_energy_shield	W6 pob-none	GC:light_radius_scales_with_energy_shield	
-tree	node 6338	unmapped-stat | passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield	W2 row	F4	
 tree	node 63437	unmodelled-passive | unconnected-node		F12	
 tree	node 63453	unmapped-stat | chance_to_gain_200_life_on_hit_with_attacks_%	W2 row	F4	
 tree	node 63482	unmapped-stat | additive_mana_modifiers_apply_to_shock_effect_at_30%_value	W2 row	F4	
@@ -10687,7 +10659,6 @@ tree	node 6588	unmapped-stat | gain_endurance_charge_on_melee_stun_%	W7 pob-part
 tree	node 6588	unmapped-stat | stun_nearby_enemies_when_stunned_chance_%	W7 pob-partial	GC:stun_nearby_enemies_when_stunned_chance_%	
 tree	node 6615	unmapped-stat | reduce_enemy_lightning_resistance_with_weapons_%	W2 row	F4	
 tree	node 6616	unmapped-stat | movement_skills_cooldown_speed_+%	W2 row	F4	
-tree	node 6778	unmapped-stat | spell_damage_%_suppressed_while_on_full_energy_shield	W2 row	F4	
 tree	node 6778	unmapped-stat | trickster_damage_+%_final_per_different_mastery	W3 row+state	F5	
 tree	node 6912	unmapped-stat | armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	W7 pob-partial	GC:armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	
 tree	node 6912	unmapped-stat | damage_+%_to_rare_and_unique_enemies	W2 row	F4	
@@ -10702,7 +10673,6 @@ tree	node 699	unmapped-stat | penance_mark_phantasms_grant_%_increased_flask_cha
 tree	node 7023	unmapped-stat | chill_minimum_slow_%_from_mastery	W2 row	F4	
 tree	node 7023	unmapped-stat | cold_damage_over_time_multiplier_+_per_4%_overcapped_cold_resistance	W3 row+state	F5	
 tree	node 7023	unmapped-stat | permanent_damage_+%_per_second_of_freeze	W4 system	F9	
-tree	node 7187	unmapped-stat | fire_damage_over_time_multiplier_+_with_attacks	W2 row	F4	
 tree	node 7285	unmapped-stat | base_attack_skill_cost_efficiency_+%	W2 row	F4	
 tree	node 7488	unmapped-stat | damage_recouped_as_life_%_if_leech_removed_by_filling_recently	W7 pob-partial	GC:damage_recouped_as_life_%_if_leech_removed_by_filling_recently	
 tree	node 7488	unmapped-stat | leech_mastery_hit_damage_+%_final_vs_leech_immune	W7 pob-partial	GC:leech_mastery_hit_damage_+%_final_vs_leech_immune	
@@ -10735,7 +10705,6 @@ tree	node 8556	unmapped-stat | stance_swap_cooldown_modifier_ms	W2 row	F4
 tree	node 8566	unmapped-stat | bow_stun_threshold_reduction_+%	W2 row	F4	
 tree	node 857	unmapped-stat | base_chaos_damage_damages_energy_shield_%	W2 row	F4	
 tree	node 857	unmapped-stat | light_radius_scales_with_energy_shield	W6 pob-none	GC:light_radius_scales_with_energy_shield	
-tree	node 857	unmapped-stat | passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield	W2 row	F4	
 tree	node 8620	unmapped-stat | flask_charges_gained_from_marked_enemy_+%	W6 pob-none	GC:flask_charges_gained_from_marked_enemy_+%	
 tree	node 8629	unmapped-stat | remove_damaging_ailments_on_swapping_stance	W6 pob-none	GC:remove_damaging_ailments_on_swapping_stance	
 tree	node 8629	unmapped-stat | stance_swap_cooldown_modifier_ms	W2 row	F4	
@@ -11057,7 +11026,6 @@ unique	Brinerot Mark (Current)	unmapped-stat | local_socketed_golem_gem_level_+	
 unique	Brinerot Whalers (Current)	unmapped-stat | unaffected_by_shocked_ground	W6 pob-none	GC:unaffected_by_shocked_ground	
 unique	Briskwrap (Current)	unmapped-stat | damage_+%_per_15_dex	W3 row+state	F5	
 unique	Briskwrap (Current)	unmapped-stat | flask_mana_to_recover_+%	W2 row	F4	
-unique	Brittle Barrier	unmapped-stat | damage_taken_+%_while_es_full	W2 row	F4	
 unique	Broken Faith (Current)	unmapped-stat | armour_+%_while_no_energy_shield	W3 row+state	F5	
 unique	Broken Faith (Current)	unmapped-stat | create_profane_ground_instead_of_consecrated_ground	W2 row	F4	
 unique	Broken Faith (Current)	unmapped-stat | unholy_might_while_you_have_no_energy_shield	W3 row+state	F5	
@@ -11415,7 +11383,6 @@ unique	Doon Cuebiyari (Current)	unmapped-stat | damage_+1%_per_X_strength_when_i
 unique	Doon Cuebiyari (Current)	unmapped-stat | physical_damage_reduction_rating_+1%_per_X_strength_when_in_off_hand	W3 row+state	F5	
 unique	Doppelgänger Guise (Current)	unmapped-stat | enemies_explode_on_kill_while_unhinged	W6 pob-none	GC:enemies_explode_on_kill_while_unhinged	
 unique	Doppelgänger Guise (Current)	unmapped-stat | local_display_grants_skill_unhinge_level	W4 system	F9	
-unique	Doppelgänger Guise (Current)	unmapped-stat | physical_and_chaos_damage_taken_+%_final_while_not_unhinged	W2 row	F4	
 unique	Doppelgänger Guise (Current)	unmapped-stat | regenerate_%_life_over_1_second_when_hit_while_not_unhinged	W2 row	F4	
 unique	Doryani's Delusion (Purity of Fire: Cold)	unmapped-stat | local_display_grants_skill_purity_of_fire_level	W4 system	F9	
 unique	Doryani's Delusion (Purity of Fire: Fire)	unmapped-stat | local_display_grants_skill_purity_of_fire_level	W4 system	F9	
@@ -11821,7 +11788,6 @@ unique	Goblinedge (Current)	unmapped-stat | frenzy_and_power_charge_add_duration
 unique	Goblinedge (Current)	unmapped-stat | life_gained_on_cull	W7 pob-partial	GC:life_gained_on_cull	
 unique	Goblinedge (Current)	unmapped-stat | mana_gained_on_cull	W7 pob-partial	GC:mana_gained_on_cull	
 unique	Goredrill (Current)	unmapped-stat | local_chance_to_bleed_on_crit_50%	W3 row+state	F5	
-unique	Gorgon's Gaze	unmapped-stat | elemental_damage_taken_+%_while_stationary	W2 row	F4	
 unique	Gorgon's Gaze	unmapped-stat | local_display_grant_level_x_petrification_statue	W6 pob-none	GC:local_display_grant_level_x_petrification_statue	
 unique	Grace of the Goddess (Current)	unmapped-stat | base_number_of_sacred_wisps_allowed	W2 row	F4	
 unique	Grand Spectrum (Current - Chance to avoid Ailments)	unmapped-stat | avoid_all_elemental_status_%_per_stackable_unique_jewel	W3 row+state	F5	
@@ -12039,7 +12005,6 @@ unique	Kingmaker (Current)	unmapped-stat | local_display_nearby_allies_critical_
 unique	Kingmaker (Current)	unmapped-stat | local_display_nearby_allies_have_fortify	W4 system	F9	
 unique	Kingmaker (Current)	unmapped-stat | melee_attacks_usable_without_mana_cost	W6 pob-none	GC:melee_attacks_usable_without_mana_cost	
 unique	Kingsguard	unmapped-stat | gain_x_life_when_endurance_charge_expires_or_consumed	W7 pob-partial	GC:gain_x_life_when_endurance_charge_expires_or_consumed	
-unique	Kintsugi (Current)	unmapped-stat | damage_taken_+%_if_not_hit_recently_final	W2 row	F4	
 unique	Kitava's Feast (Current)	unmapped-stat | enemies_explode_on_kill	W6 pob-none	GC:enemies_explode_on_kill	
 unique	Kitava's Feast (Current)	unmapped-stat | local_life_leech_from_physical_damage_permyriad	W2 row	F4	
 unique	Kitava's Feast (Current)	unmapped-stat | local_mana_leech_from_physical_damage_permyriad	W2 row	F4	
@@ -12311,7 +12276,6 @@ unique	Night's Hold	unmapped-stat | local_socketed_gem_level_+	W4 system	F9
 unique	Nightgrip (Current)	unmapped-stat | base_damage_bypass_ward_%	W2 row	F4	
 unique	Nightgrip (Current)	unmapped-stat | global_added_chaos_damage_%_of_ward	W3 row+state	F5	
 unique	Nimis	unmapped-stat | projectile_return_%_chance	W7 pob-partial	GC:projectile_return_%_chance	
-unique	Nomic's Storm (Current)	unmapped-stat | damage_taken_+%_while_es_full	W2 row	F4	
 unique	Null and Void	unmapped-stat | dispel_status_ailments_on_rampage_threshold	W7 pob-partial	GC:dispel_status_ailments_on_rampage_threshold	
 unique	Null and Void	unmapped-stat | gain_physical_damage_immunity_on_rampage_threshold_ms	W7 pob-partial	GC:gain_physical_damage_immunity_on_rampage_threshold_ms	
 unique	Null and Void	unmapped-stat | player_gain_rampage_stacks	W2 row	F4	
@@ -12415,7 +12379,6 @@ unique	Pure Talent (Current)	unmapped-stat | local_unique_jewel_melee_skills_are
 unique	Pure Talent (Current)	unmapped-stat | local_unique_jewel_movement_speed_+%_with_passive_tree_connected_to_ranger_start	W9 pob-empty	F2	
 unique	Pyre (Current)	unmapped-stat | base_cold_damage_%_to_convert_to_fire	W2 row	F4	
 unique	Pyre (Current)	unmapped-stat | ignited_enemies_explode_on_kill	W6 pob-none	GC:ignited_enemies_explode_on_kill	
-unique	Qotra's Regulator	unmapped-stat | dot_multiplier_+_if_crit_in_past_8_seconds	W2 row	F4	
 unique	Qotra's Regulator	unmapped-stat | lose_%_of_es_on_crit	W2 row	F4	
 unique	Qotra's Regulator	unmapped-stat | lose_%_of_life_on_crit	W2 row	F4	
 unique	Qotra's Regulator	unsettled-value | life_regeneration_rate_per_minute_%_if_crit_in_past_8_seconds		F11	maintainer, 2026-12-04 (F4 batch 5, per-minute regeneration)
@@ -12599,17 +12562,14 @@ unique	Replica Ungil's Gauche (Current)	unmapped-stat | chill_attackers_for_4_se
 unique	Replica Ungil's Gauche (Current)	unmapped-stat | shock_attackers_for_4_seconds_on_block_%_chance	W4 system	F9	
 unique	Replica Unstable Payload	unmapped-stat | gain_x_life_on_trap_triggered_by_an_enemy	W6 pob-none	GC:gain_x_life_on_trap_triggered_by_an_enemy	
 unique	Replica Veil of the Night	unmapped-stat | defences_are_zero	W2 row	F4	
-unique	Replica Veil of the Night	unmapped-stat | elemental_damage_resistance_+%	W2 row	F4	
 unique	Replica Veil of the Night	unmapped-stat | maximum_lightning_damage_to_return_on_block	W6 pob-none	GC:maximum_lightning_damage_to_return_on_block	
 unique	Replica Veil of the Night	unmapped-stat | minimum_lightning_damage_to_return_on_block	W6 pob-none	GC:minimum_lightning_damage_to_return_on_block	
 unique	Replica Victario's Charity	unmapped-stat | chance_to_grant_endurance_charge_to_nearby_allies_on_hit_%	W6 pob-none	GC:chance_to_grant_endurance_charge_to_nearby_allies_on_hit_%	
 unique	Replica Victario's Charity	unmapped-stat | chance_to_grant_frenzy_charge_to_nearby_allies_on_kill_%	W6 pob-none	GC:chance_to_grant_frenzy_charge_to_nearby_allies_on_kill_%	
 unique	Replica Voideye	unmapped-stat | local_socketed_gem_quality_+	W4 system	F9	
 unique	Replica Voidwalker	unmapped-stat | celestial_footprints_from_item	W6 pob-none	GC:celestial_footprints_from_item	
-unique	Replica Voidwalker	unmapped-stat | damage_taken_+%_while_phasing	W2 row	F4	
 unique	Replica Voidwalker	unmapped-stat | gain_phasing_if_enemy_killed_recently	W2 row	F4	
 unique	Replica Volkuur's Guidance	unmapped-stat | base_chaos_damage_can_ignite	W2 row	F4	
-unique	Replica Volkuur's Guidance	unmapped-stat | unique_replica_volkuurs_guidance_ignite_duration_+%_final	W2 row	F4	
 unique	Replica Windripper	unmapped-stat | frozen_monsters_take_increased_damage	W4 system	F9	
 unique	Replica Windripper	unmapped-stat | gain_X_energy_shield_on_killing_shocked_enemy	W3 row+state	F5	
 unique	Replica Wings of Entropy (Current)	unmapped-stat | additional_off_hand_critical_strike_chance_permyriad	W3 row+state	F5	
@@ -12787,7 +12747,6 @@ unique	Skirmish	unresolved-line | {"reason": "no-template"}		F11
 unique	Skyforth	unmapped-stat | no_life_regeneration	W2 row	F4	
 unique	Skyforth	unmapped-stat | stun_threshold_based_on_%_mana_instead_of_life	W2 row	F4	
 unique	Skyforth	unresolved-line | {"reason": "ambiguous"}		F11	
-unique	Skysunder	unmapped-stat | emberglow_ignite_duration_+%_final	W2 row	F4	
 unique	Skysunder	unmapped-stat | ignites_reflected_to_self	W6 pob-none	GC:ignites_reflected_to_self	
 unique	Skysunder	unmapped-stat | local_emberglow_ignite_proliferation_radius	W6 pob-none	GC:local_emberglow_ignite_proliferation_radius	
 unique	Slavedriver's Hand	unmapped-stat | %_chance_to_gain_random_charge_on_trap_triggered_by_an_enemy	W6 pob-none	GC:%_chance_to_gain_random_charge_on_trap_triggered_by_an_enemy	
@@ -12996,7 +12955,6 @@ unique	Terminus Est (Current)	unmapped-stat | add_frenzy_charge_on_critical_stri
 unique	The Admiral (Current)	unmapped-stat | elemental_damage_resisted_by_lowest_elemental_resistance	W2 row	F4	
 unique	The Adorned (Current)	unmapped-stat | local_unique_jewel_passive_jewel_socket_mod_effect_+%_with_corrupted_magic_jewel_socketed	W4 system	F9	
 unique	The Anima Stone (Current)	unmapped-stat | number_of_golems_allowed_with_3_primordial_jewels	W3 row+state	F5	
-unique	The Annihilating Light (Current)	unmapped-stat | elemental_damage_resistance_+%	W2 row	F4	
 unique	The Annihilating Light (Current)	unmapped-stat | elemental_skills_deal_triple_damage	W2 row	F4	
 unique	The Anticipation (Current)	unmapped-stat | permanently_intimidate_enemy_on_block	W4 system	F9	
 unique	The Anvil (Current)	unmapped-stat | maximum_physical_damage_to_return_on_block	W6 pob-none	GC:maximum_physical_damage_to_return_on_block	
@@ -13704,11 +13662,8 @@ unique	Voidwalker (Current)	unmapped-stat | celestial_footprints_from_item	W6 po
 unique	Voidwalker (Current)	unmapped-stat | gain_phasing_if_enemy_killed_recently	W2 row	F4	
 unique	Voidwalker (Current)	unmapped-stat | projectiles_pierce_x_additional_targets_while_you_have_phasing	W2 row	F4	
 unique	Volkuur's Guidance (Cold)	unmapped-stat | base_cold_damage_can_poison	W2 row	F4	
-unique	Volkuur's Guidance (Cold)	unmapped-stat | unique_volkuurs_clutch_poison_duration_+%_final	W2 row	F4	
 unique	Volkuur's Guidance (Fire)	unmapped-stat | base_fire_damage_can_poison	W2 row	F4	
-unique	Volkuur's Guidance (Fire)	unmapped-stat | unique_volkuurs_clutch_poison_duration_+%_final	W2 row	F4	
 unique	Volkuur's Guidance (Lightning)	unmapped-stat | base_lightning_damage_can_poison	W2 row	F4	
-unique	Volkuur's Guidance (Lightning)	unmapped-stat | unique_volkuurs_clutch_poison_duration_+%_final	W2 row	F4	
 unique	Voll's Devotion	unmapped-stat | gain_endurance_charge_on_power_charge_expiry	W6 pob-none	GC:gain_endurance_charge_on_power_charge_expiry	
 unique	Voll's Protector (Current)	unmapped-stat | gain_power_charge_per_enemy_you_crit	W6 pob-none	GC:gain_power_charge_per_enemy_you_crit	
 unique	Voll's Protector (Current)	unmapped-stat | keystone_quiet_might	W4 system	F9	

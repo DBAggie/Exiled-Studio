@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 7): Smite with a Siege Axe, poison and ignite, and damage over
+     time multiplier, ailment duration, damage taken, mana before life, and suppression effect lines: focused on,
+     not hit recently and not suppressed recently by default.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Templar" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="5" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Smite" skillId="Smite" variantId="Smite" gemId="Metadata/Items/Gems/SkillGemSmite" level="20" quality="0" enabled="true" enableGlobal1="true" count="1" skillPart="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: NORMAL
+Siege Axe
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionFocused" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				Melee Attacks have 40% chance to Poison on Hit
+Attacks have 10% chance to Ignite
+Gain 20% of Physical Attack Damage as Extra Fire Damage
++20% to Chaos Damage over Time Multiplier with Attack Skills
++11% to Damage over Time Multiplier with Attack Skills
++10% to Fire Damage over Time Multiplier with Attack Skills
++20% to Physical Damage over Time Multiplier with Attack Skills
+50% less Duration of Ignites you inflict
+50% less Poison Duration
+35% less Damage taken if you have not been Hit Recently
+12% increased Damage taken while on Full Life
+40% less Physical and Chaos Damage Taken while Sane
+15% of Damage is taken from Mana before Life while Focused
++20% chance to Suppress Spell Damage
+Prevent +35% of Suppressed Spell Damage if you have not Suppressed Spell Damage Recently
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>
