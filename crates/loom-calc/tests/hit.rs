@@ -572,11 +572,7 @@ fn with_config(mut b: Build, inputs: &[(&str, f64)]) -> Build {
 fn run(b: &Build) -> CalcResult {
     let data = Data::new();
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(b, &data, &options);
     let r = calculate(&input).unwrap();
     r.graph.check().unwrap();
     r
@@ -713,11 +709,7 @@ fn a_spells_cooldown_should_cap_its_rate() {
 fn only_a_self_cast_spell_should_be_computed() {
     let (data, options) = (Data::new(), CalcOptions::default());
     let not_cast = |b: &Build| {
-        let input = CalcInput {
-            build: b,
-            data: &data,
-            options: &options,
-        };
+        let input = CalcInput::new(b, &data, &options);
         spell_skill(&input, &GemLevels::none()).is_none()
     };
     for main in ["TestStrike"] {
@@ -797,12 +789,7 @@ fn base_damage_should_be_the_games_resolved_value() {
     set.levels[0].float_stats[0].resolved = 1;
     let b = build(vec![group(&["IceNova"])]);
     let options = CalcOptions::default();
-    let r = calculate(&CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    })
-    .unwrap();
+    let r = calculate(&CalcInput::new(&b, &data, &options)).unwrap();
     let expected = average(1.0, 200.0, 5.0, 1.5, 50.0);
     assert_eq!(
         value(&r, Field::AverageDamage).to_bits(),
@@ -953,12 +940,7 @@ fn enemy_inputs_of_another_type_and_missing_constants_should_be_reasons() {
     data.constants = false;
     let b = build(vec![group(&["IceNova"])]);
     let options = CalcOptions::default();
-    let r = calculate(&CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    })
-    .unwrap();
+    let r = calculate(&CalcInput::new(&b, &data, &options)).unwrap();
     for f in [Field::CritMultiplier, Field::AverageDamage, Field::HitDps] {
         assert_eq!(r.fields[&f].state.kind(), StateKind::Indeterminate, "{f}");
     }
@@ -2107,11 +2089,7 @@ fn a_main_skill_that_reserves_should_reserve() {
     }
     let b = build(vec![group(&["IceNova"])]);
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(&b, &data, &options);
     let r = calculate(&input).unwrap_or_else(|e| panic!("{e}"));
     assert!(gem_reasons(&r).is_empty(), "{:?}", gem_reasons(&r));
     assert_eq!(value(&r, Field::ManaUnreserved), mana(&r) - 5.0);
@@ -2131,11 +2109,7 @@ fn cooldown_recovery_should_shorten_the_cooldown_cap() {
     }
     let speed = |b: &Build| {
         let options = CalcOptions::default();
-        let input = CalcInput {
-            build: b,
-            data: &data,
-            options: &options,
-        };
+        let input = CalcInput::new(b, &data, &options);
         let r = calculate(&input).unwrap_or_else(|e| panic!("{e}"));
         value(&r, Field::Speed)
     };

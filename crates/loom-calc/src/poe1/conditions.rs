@@ -1251,11 +1251,27 @@ pub fn main_skill_recently(input: &CalcInput<'_>) -> Option<MainSkillRecently> {
 /// that is not a boolean.
 #[must_use]
 pub fn check(set: Option<&ConfigSet>, name: &str) -> Option<bool> {
-    match set.and_then(|s| last(s, name, ConfigInputKind::Input)) {
+    check_value(set.and_then(|s| last(s, name, ConfigInputKind::Input)))
+}
+
+/// [`check`] of an input's value (`None`: unset).
+const fn check_value(value: Option<&ConfigValue>) -> Option<bool> {
+    match value {
         None | Some(ConfigValue::Boolean(false)) => Some(false),
         Some(ConfigValue::Boolean(true)) => Some(true),
         Some(ConfigValue::Number(_) | ConfigValue::String(_)) => None,
     }
+}
+
+/// Each input's value in `set`, the last one of each name as
+/// [`last`] reads it: [`settle`] reads its hundreds of checks here, not
+/// with a scan of the set each (full coverage F16, step 2).
+fn last_inputs(set: Option<&ConfigSet>) -> BTreeMap<&str, &ConfigValue> {
+    set.into_iter()
+        .flat_map(|s| s.inputs.typed())
+        .filter(|i| i.kind == ConfigInputKind::Input)
+        .map(|i| (i.name.as_str(), &i.value))
+        .collect()
 }
 
 /// Whether this module settles `input` from `value` (a check as a
@@ -1295,9 +1311,10 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
         }
         Some(_) => {}
     }
+    let inputs = last_inputs(set);
     let mut seen: BTreeMap<&str, Option<bool>> = BTreeMap::new();
     for &(name, condition) in CHECKS {
-        let mut value = check(set, name);
+        let mut value = check_value(inputs.get(name).copied());
         if condition == ENEMY_RARE_OR_UNIQUE
             && enemy::enemy(input.build, input.data).kind != BossKind::None
         {
@@ -1380,7 +1397,7 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
     // true, any on false; a value of another type leaves it unsettled.
     let checks: Vec<Option<bool>> = IGNITED_FROZEN_SHOCKED_INPUTS
         .iter()
-        .map(|name| check(set, name))
+        .map(|name| check_value(inputs.get(name).copied()))
         .collect();
     if checks.contains(&Some(true)) {
         out.insert(ConditionKey::new(NOT_IGNITED_FROZEN_SHOCKED), false);

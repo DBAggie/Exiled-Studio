@@ -914,13 +914,13 @@ fn every_active_skill_should_be_the_main_skill_of_the_build_that_picks_it() {
         2,
     );
     let levels = GemLevels::default();
-    let all = active_skills(&b, &data, &levels);
+    let options = loom_calc::CalcOptions::default();
+    let all = active_skills(&loom_calc::CalcInput::new(&b, &data, &options), &levels);
     assert_eq!(
         all.iter().map(|(g, a, _)| (*g, *a)).collect::<Vec<_>>(),
         [(1, 1), (2, 1), (2, 2)],
         "enabled groups, each active skill in order"
     );
-    let options = loom_calc::CalcOptions::default();
     for (g, a, skill) in &all {
         let picked = main_skill(&with_main_skill(&b, *g, *a), &data, &levels).unwrap();
         assert_eq!(format!("{skill:?}"), format!("{picked:?}"));
@@ -928,11 +928,7 @@ fn every_active_skill_should_be_the_main_skill_of_the_build_that_picks_it() {
         // options, on the build itself.
         let nested = nested_options(&options, *g, *a);
         assert!(nested.nested);
-        let input = loom_calc::CalcInput {
-            build: &b,
-            data: &data,
-            options: &nested,
-        };
+        let input = loom_calc::CalcInput::new(&b, &data, &nested);
         let by_options = main_skill_of(&input, &levels).unwrap();
         assert_eq!(format!("{skill:?}"), format!("{by_options:?}"));
     }

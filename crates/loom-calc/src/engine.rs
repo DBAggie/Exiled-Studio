@@ -460,6 +460,10 @@ pub fn calculate_with(
         return Ok(CalcResult::game_unsupported(game));
     }
     poll(cancel)?;
+    // One cache per calculation, shared by its nested calculations (full
+    // coverage F16, step 2).
+    let cache = crate::input::CalcCache::default();
+    let input = &input.with_cache(&cache);
     let mut calc = collected(input, rules)?;
     poll(cancel)?;
     for phase in rules.phases() {
@@ -615,11 +619,8 @@ mod tests {
         let build: &'static loom_domain::Build =
             Box::leak(Box::new(loom_domain::Build::new(Game::Poe1)));
         let options: &'static crate::input::CalcOptions = Box::leak(Box::default());
-        let input: &'static CalcInput<'static> = Box::leak(Box::new(CalcInput {
-            build,
-            data: &NoData,
-            options,
-        }));
+        let input: &'static CalcInput<'static> =
+            Box::leak(Box::new(CalcInput::new(build, &NoData, options)));
         let mut c = calc(input);
         assert_eq!(c.with_actor(Actor::Minion, |_| ()), None);
         assert_eq!(c.actor(), Actor::Player);
@@ -648,11 +649,8 @@ mod tests {
         let build: &'static loom_domain::Build =
             Box::leak(Box::new(loom_domain::Build::new(Game::Poe1)));
         let options: &'static crate::input::CalcOptions = Box::leak(Box::default());
-        let input: &'static CalcInput<'static> = Box::leak(Box::new(CalcInput {
-            build,
-            data: &NoData,
-            options,
-        }));
+        let input: &'static CalcInput<'static> =
+            Box::leak(Box::new(CalcInput::new(build, &NoData, options)));
         let mut c = calc(input);
         c.add_minion(state(None));
         let query = |c: &mut Calc<'_>, v: f64| {

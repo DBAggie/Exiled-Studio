@@ -5230,7 +5230,7 @@ pub fn arcane_surge_support(input: &CalcInput<'_>, levels: &GemLevels) -> bool {
     let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     groups.iter().enumerate().any(|(g, group)| {
         let slot = group.slot.as_ref().map(|s| s.as_str());
         if main_group != Some(g) && !(group.enabled && slot_enabled(build, slot)) {
@@ -5290,7 +5290,7 @@ fn applied_curses(input: &CalcInput<'_>, levels: &GemLevels) -> Vec<bool> {
     let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut out = Vec::new();
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -5323,7 +5323,7 @@ pub fn self_cast_curses(input: &CalcInput<'_>) -> Option<BTreeSet<&'static str>>
     let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut out = BTreeSet::new();
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -5371,7 +5371,7 @@ pub fn affected_by(input: &CalcInput<'_>, levels: &GemLevels) -> BTreeSet<&'stat
     let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
         if main_group != Some(g) && !(group.enabled && slot_enabled(build, slot)) {
@@ -5421,7 +5421,7 @@ pub fn herald_and_aura_counts(input: &CalcInput<'_>) -> (usize, usize) {
     let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let (mut heralds, mut auras) = (BTreeSet::new(), BTreeSet::new());
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -5469,7 +5469,7 @@ pub fn any_skill_of_type(input: &CalcInput<'_>, ty: &str) -> bool {
     let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     groups.iter().enumerate().any(|(g, group)| {
         let slot = group.slot.as_ref().map(|s| s.as_str());
         if main_group != Some(g) && !(group.enabled && slot_enabled(build, slot)) {
@@ -5495,7 +5495,7 @@ pub fn any_effect(input: &CalcInput<'_>, ids: &[&str]) -> bool {
     let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     groups.iter().enumerate().any(|(g, group)| {
         let slot = group.slot.as_ref().map(|s| s.as_str());
         if main_group != Some(g) && !(group.enabled && slot_enabled(build, slot)) {
@@ -5527,7 +5527,7 @@ pub fn brand_attach_limit(input: &CalcInput<'_>) -> Option<f64> {
     let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut best: Option<f64> = None;
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -5587,7 +5587,7 @@ pub fn minion_limit(input: &CalcInput<'_>, limit: &str, stat: &str, extra: f64) 
     let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut best: f64 = 0.0;
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -5711,7 +5711,7 @@ pub fn can_wither(input: &CalcInput<'_>, everyone: bool) -> Option<(bool, bool)>
     let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let (mut player, mut minion) = (false, false);
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -6022,7 +6022,7 @@ pub fn gems(
     let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut collected = Collected {
         main_slot: main_group
             .and_then(|g| groups.get(g))
@@ -6636,7 +6636,7 @@ pub fn minion_buffs(
     let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut merged = Merged::new();
     let reason = |source: Source| UnsupportedReason::UnmodelledSkill {
         source,

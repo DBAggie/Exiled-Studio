@@ -296,11 +296,7 @@ fn run_with(b: &Build, options: &CalcOptions) -> CalcResult {
 )]
 fn run_on(data: &Data, b: &Build, options: &CalcOptions) -> CalcResult {
     let options = &with_passives(b, options);
-    let input = CalcInput {
-        build: b,
-        data,
-        options,
-    };
+    let input = CalcInput::new(b, data, options);
     let r = calculate(&input).unwrap();
     r.graph.check().unwrap();
     r
@@ -2558,12 +2554,7 @@ fn item_values_should_be_the_calculations_own_nodes() {
     let values = |b: &Build, o: &CalcOptions| {
         let data = Data::new();
         let options = with_passives(b, o);
-        loom_calc::item_values(&CalcInput {
-            build: b,
-            data: &data,
-            options: &options,
-        })
-        .unwrap()
+        loom_calc::item_values(&CalcInput::new(b, &data, &options)).unwrap()
     };
     // A body armour's shown armour gives its roll back (E4); a shield's
     // block is floored.

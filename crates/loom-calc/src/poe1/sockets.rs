@@ -48,7 +48,8 @@ use loom_domain::{Build, Item, LineKind, LineResolution, Resolved, SocketGroup, 
 
 use super::collect::active_item_set;
 use super::skill;
-use crate::input::CalcData;
+use crate::input::{CalcData, CalcInput};
+use std::borrow::Cow;
 
 /// The quality a matching socket adds (PoB's
 /// `data.misc.MatchingSocketQualityBonus`).
@@ -315,6 +316,26 @@ const fn colour(attribute: i64) -> Option<char> {
         2 => Some('G'),
         3 => Some('B'),
         _ => None,
+    }
+}
+
+/// [`socket_matches`] of the input's build for `groups`, which are its
+/// active skill set's ([`skill::active_groups`]): worked out once per
+/// calculation when the engine's cache is attached (full coverage F16,
+/// step 2; the settle's helpers and every main skill question ask for
+/// them), else now.
+#[must_use]
+pub fn active_matches<'c>(
+    input: &CalcInput<'c>,
+    groups: &[&SocketGroup],
+) -> Cow<'c, [Vec<SocketMatch>]> {
+    match input.cache() {
+        Some(cache) => Cow::Borrowed(
+            cache
+                .socket_matches
+                .get_or_init(|| socket_matches(input.build, groups, input.data)),
+        ),
+        None => Cow::Owned(socket_matches(input.build, groups, input.data)),
     }
 }
 

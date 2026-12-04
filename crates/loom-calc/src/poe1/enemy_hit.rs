@@ -194,7 +194,7 @@ fn stone_golem_life(
         return Some(n.value().0);
     }
     let levels = super::gem_levels::GemLevels::from_effects(calc.store().effects());
-    let Some((g, a, skill)) = super::skill::active_skills(input.build, input.data, &levels)
+    let Some((g, a, skill)) = super::skill::active_skills(&input, &levels)
         .into_iter()
         .find(|(_, _, s)| s.active_gem.effect.id == STONE_GOLEM)
     else {
@@ -212,11 +212,7 @@ fn stone_golem_life(
         return None;
     }
     let options = super::skill::nested_options(input.options, g, a);
-    let sub = crate::input::CalcInput {
-        build: input.build,
-        data: input.data,
-        options: &options,
-    };
+    let sub = input.with_options(&options);
     let life = crate::calculate(&sub).ok().and_then(|r| {
         let f = r
             .fields

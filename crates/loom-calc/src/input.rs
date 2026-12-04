@@ -947,7 +947,8 @@ impl Scaling {
     }
 }
 
-/// A calculation's input: an immutable snapshot.
+/// A calculation's input: an immutable snapshot. Made with
+/// [`CalcInput::new`]; the engine attaches its per-calculation cache.
 #[derive(Clone, Copy)]
 pub struct CalcInput<'a> {
     /// The resolved build.
@@ -956,6 +957,72 @@ pub struct CalcInput<'a> {
     pub data: &'a dyn CalcData,
     /// The options.
     pub options: &'a CalcOptions,
+    /// What one calculation and its nested calculations (on the same build
+    /// and data) work out once (full coverage F16, step 2); `None` outside
+    /// the engine.
+    cache: Option<&'a CalcCache>,
+}
+
+/// What depends on the build and the data alone, worked out once per
+/// calculation and shared by its nested calculations, which change only
+/// the options (full coverage F16, step 2).
+#[derive(Debug, Default)]
+pub(crate) struct CalcCache {
+    /// PoE1: the active skill set's socket matches
+    /// (`poe1::sockets::active_matches`).
+    pub(crate) socket_matches: std::sync::OnceLock<Vec<Vec<crate::poe1::sockets::SocketMatch>>>,
+}
+
+impl<'a> CalcInput<'a> {
+    /// An input of `build` with `data` and `options`.
+    #[must_use]
+    pub const fn new(build: &'a Build, data: &'a dyn CalcData, options: &'a CalcOptions) -> Self {
+        Self {
+            build,
+            data,
+            options,
+            cache: None,
+        }
+    }
+
+    /// This input with `options`: a nested calculation's, sharing the
+    /// cache (the build and the data are the same).
+    #[must_use]
+    pub(crate) const fn with_options<'b>(&self, options: &'b CalcOptions) -> CalcInput<'b>
+    where
+        'a: 'b,
+    {
+        CalcInput {
+            build: self.build,
+            data: self.data,
+            options,
+            cache: self.cache,
+        }
+    }
+
+    /// This input with `cache`, unless it has one already (a nested
+    /// calculation keeps its parent's).
+    #[must_use]
+    pub(crate) const fn with_cache<'b>(&self, cache: &'b CalcCache) -> CalcInput<'b>
+    where
+        'a: 'b,
+    {
+        CalcInput {
+            build: self.build,
+            data: self.data,
+            options: self.options,
+            cache: match self.cache {
+                Some(c) => Some(c),
+                None => Some(cache),
+            },
+        }
+    }
+
+    /// The calculation's cache, if the engine attached one.
+    #[must_use]
+    pub(crate) const fn cache(&self) -> Option<&'a CalcCache> {
+        self.cache
+    }
 }
 
 impl core::fmt::Debug for CalcInput<'_> {

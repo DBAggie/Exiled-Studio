@@ -115,7 +115,7 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
         cull: 1.0,
         ..Parts::default()
     };
-    for (g, a, skill) in super::skill::active_skills(input.build, input.data, &levels) {
+    for (g, a, skill) in super::skill::active_skills(&input, &levels) {
         let Some(group) = groups.get(g - 1) else {
             continue;
         };
@@ -169,11 +169,7 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
             }
         };
         let options = super::skill::nested_options(input.options, g, a);
-        let sub = crate::input::CalcInput {
-            build: input.build,
-            data: input.data,
-            options: &options,
-        };
+        let sub = input.with_options(&options);
         let Ok(result) = crate::calculate(&sub) else {
             reasons.partial.insert(unmodelled("full-dps-skill"));
             continue;

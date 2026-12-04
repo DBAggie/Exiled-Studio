@@ -490,11 +490,7 @@ fn engine_result() -> CalcResult {
     let b = build(Game::Poe1, 1);
     let data = Data(b.data.clone().unwrap());
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(&b, &data, &options);
     calculate_with(&input, &Rules, &|| false).unwrap()
 }
 
@@ -504,12 +500,7 @@ fn shipped_result(game: Game) -> CalcResult {
     b.character.class = Some(loom_domain::ClassId::new("Witch"));
     let data = Data(b.data.clone().unwrap());
     let options = CalcOptions::default();
-    calculate(&CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    })
-    .unwrap()
+    calculate(&CalcInput::new(&b, &data, &options)).unwrap()
 }
 
 fn goldens() -> [(&'static str, CalcResult); 4] {

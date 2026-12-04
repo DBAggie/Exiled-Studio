@@ -864,7 +864,7 @@ pub fn rate(calc: &Calc<'_>, skill: &MainSkill<'_>, source: &Source, flags: Flag
         }
         return Outcome::Rate(cap, reasons, true);
     }
-    let skills = skill::active_skills(input.build, input.data, &levels);
+    let skills = skill::active_skills(&input, &levels);
     let main_group = skill.group;
     let is_main = |s: &MainSkill<'_>| {
         s.active_gem.gem == skill.active_gem.gem && s.effect().id == skill.effect().id
@@ -1072,11 +1072,7 @@ pub fn rate(calc: &Calc<'_>, skill: &MainSkill<'_>, source: &Source, flags: Flag
             continue;
         }
         let options = skill::nested_options(input.options, *g, *a);
-        let sub = crate::input::CalcInput {
-            build: input.build,
-            data: input.data,
-            options: &options,
-        };
+        let sub = input.with_options(&options);
         let Ok(result) = crate::calculate(&sub) else {
             return unsupported("trigger-source");
         };
@@ -1335,11 +1331,7 @@ fn arcanist_rate(
     let repeat = gem_stat(REPEAT_STAT) / 1000.0;
     let mut options = skill::nested_options(input.options, *g, *a);
     options.own_skill_context = true;
-    let sub = crate::input::CalcInput {
-        build: input.build,
-        data: input.data,
-        options: &options,
-    };
+    let sub = input.with_options(&options);
     let context = crate::engine::collected(&sub, &super::Poe1Rules).ok()?;
     let flags = Flags::CAST | Flags::SPELL | Flags::KEYWORD_SPELL | brand.keyword_flags();
     let cx = context.context(flags);
@@ -1444,11 +1436,7 @@ fn source_mana_cost_raw(
     let (_, _, source) = skills.iter().find(|(g, a, _)| (*g, *a) == at)?;
     let mut options = skill::nested_options(input.options, at.0, at.1);
     options.own_skill_context = true;
-    let sub = crate::input::CalcInput {
-        build: input.build,
-        data: input.data,
-        options: &options,
-    };
+    let sub = input.with_options(&options);
     let context = crate::engine::collected(&sub, &super::Poe1Rules).ok()?;
     let cost = super::costs::mana_cost_raw(&context, source, reasons)?;
     for r in &context.global().partial {
@@ -1529,11 +1517,7 @@ fn source_has_repeats(
     skills.iter().find(|(g, a, _)| (*g, *a) == at)?;
     let mut options = skill::nested_options(input.options, at.0, at.1);
     options.own_skill_context = true;
-    let sub = crate::input::CalcInput {
-        build: input.build,
-        data: input.data,
-        options: &options,
-    };
+    let sub = input.with_options(&options);
     let context = crate::engine::collected(&sub, &super::Poe1Rules).ok()?;
     let q = Quantity::Poe1(Poe1Quantity::RepeatCount);
     Some(

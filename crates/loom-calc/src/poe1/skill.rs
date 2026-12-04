@@ -60,7 +60,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use loom_domain::{Attributes, Build, Gem, SocketGroup};
 
 use super::gem_levels::GemLevels;
-use super::sockets::{SocketMatch, socket_matches};
+use super::sockets::{SocketMatch, active_matches, socket_matches};
 use crate::condition::Flags;
 use crate::input::{
     ActiveSkill, CalcData, CalcInput, EffectLevel, GemEffect, GrantedEffect, StatSet, StatSetLevel,
@@ -947,7 +947,7 @@ pub fn main_skill_of<'d>(
     levels: &GemLevels,
 ) -> Result<MainSkill<'d>, SkillProblem> {
     let groups = active_groups(input.build)?;
-    let all = socket_matches(input.build, &groups, input.data);
+    let all = active_matches(input, &groups);
     let pick = input.options.skill.map(|c| (c.group, c.active));
     skill_at(input.build, input.data, levels, &groups, &all, pick)
 }
@@ -1099,14 +1099,14 @@ pub fn with_main_skill(build: &Build, group: usize, active: usize) -> Build {
 /// a trigger triggers). A group whose pick is uncertain is left out.
 #[must_use]
 pub fn active_skills<'d>(
-    build: &Build,
-    data: &'d dyn CalcData,
+    input: &CalcInput<'d>,
     levels: &GemLevels,
 ) -> Vec<(usize, usize, MainSkill<'d>)> {
+    let (build, data) = (input.build, input.data);
     let Ok(groups) = active_groups(build) else {
         return Vec::new();
     };
-    let all = socket_matches(build, &groups, data);
+    let all = active_matches(input, &groups);
     let mut out = Vec::new();
     for (i, group) in groups.iter().enumerate() {
         if !group.enabled {
