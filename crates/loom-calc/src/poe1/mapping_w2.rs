@@ -47,6 +47,12 @@ pub const ROWS: &[W2Row] = &[
     ("ailment_bearer_elemental_damage_+%_final", &[
         (Quantity::Damage, Op::More, 1.0, Flags::NONE, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("Unbound", true))),
     ]),
+    // All Damage from Hits can Poison
+    ("all_damage_can_poison", &[
+        (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Poison, DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Poison, DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Poison, DamageType::Lightning)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // Chaos Skills inflict up to 15 Withered Debuffs on Hit for 7 seconds
     ("apply_maximum_wither_for_Xs_on_chaos_skill_hit", &[
         (Quantity::Poe1(Poe1Quantity::CanWither), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
@@ -215,6 +221,14 @@ pub const ROWS: &[W2Row] = &[
     ("axe_hit_and_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::AXE, Flags::HIT.union(Flags::AILMENT), None),
     ]),
+    // Your Chaos Damage can Ignite
+    ("base_chaos_damage_can_ignite", &[
+        (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Ignite, DamageType::Chaos)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Your Cold Damage can Poison
+    ("base_cold_damage_can_poison", &[
+        (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Poison, DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // Deal no Cold Damage
     ("base_deal_no_cold_damage", &[
         (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
@@ -230,6 +244,14 @@ pub const ROWS: &[W2Row] = &[
     // Deal no Physical Damage
     ("base_deal_no_physical_damage", &[
         (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Physical)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Your Fire Damage can Poison
+    ("base_fire_damage_can_poison", &[
+        (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Poison, DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Your Lightning Damage can Poison
+    ("base_lightning_damage_can_poison", &[
+        (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Poison, DamageType::Lightning)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
     // 20% increased Mana Cost Efficiency of Curse Skills
     ("base_mana_cost_efficiency_+%_of_curse_skills", &[
@@ -413,6 +435,10 @@ pub const ROWS: &[W2Row] = &[
     // Claw Attacks deal 12% increased Damage with Hits and Ailments
     ("claw_hit_and_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::CLAW, Flags::HIT.union(Flags::AILMENT), None),
+    ]),
+    // Your Cold Damage can Ignite
+    ("cold_damage_can_ignite", &[
+        (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Ignite, DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
     // 55% reduced Cold Resistance
     ("cold_damage_resistance_+%", &[
@@ -780,6 +806,22 @@ pub const ROWS: &[W2Row] = &[
     ("gain_onslaught_while_on_low_life", &[
         (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
     ]),
+    // You have Phasing if Energy Shield Recharge has started Recently
+    ("gain_phasing_for_4_seconds_on_begin_es_recharge", &[
+        (Quantity::Poe1(Poe1Quantity::SetsCondition("Phasing")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("EnergyShieldRechargeRecently", true))),
+    ]),
+    // You have Phasing if you've Killed Recently
+    ("gain_phasing_if_enemy_killed_recently", &[
+        (Quantity::Poe1(Poe1Quantity::SetsCondition("Phasing")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", true))),
+    ]),
+    // You have Phasing if you have Suppressed Spell Damage Recently
+    ("gain_phasing_if_suppressed_spell_recently", &[
+        (Quantity::Poe1(Poe1Quantity::SetsCondition("Phasing")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("SuppressedRecently", true))),
+    ]),
+    // You have Phasing while on Low Life
+    ("gain_phasing_while_you_have_low_life", &[
+        (Quantity::Poe1(Poe1Quantity::SetsCondition("Phasing")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
+    ]),
     // 30% more Melee Damage while Burning
     ("ghost_cutlass_melee_damage_+%_final_while_burning", &[
         (Quantity::Damage, Op::More, 1.0, Flags::MELEE, Flags::NONE, Some(("Burning", true))),
@@ -852,6 +894,10 @@ pub const ROWS: &[W2Row] = &[
     // Regenerate 100 Life per Second while on Low Life (divisor from per_minute_to_per_second)
     ("life_regeneration_rate_per_minute_while_on_low_life", &[
         (Quantity::Poe1(Poe1Quantity::Regen(Pool::Life)), Op::Base, 60.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
+    ]),
+    // Your Lightning Damage can Ignite
+    ("lightning_damage_can_ignite", &[
+        (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Ignite, DamageType::Lightning)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
     // 55% reduced Lightning Resistance
     ("lightning_damage_resistance_+%", &[
@@ -1106,6 +1152,18 @@ pub const ROWS: &[W2Row] = &[
     ("passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield", &[
         (Quantity::Poe1(Poe1Quantity::SelfDamageTaken(TakenWhen::Always, TakenOf::Type(DamageType::Physical))), Op::More, 1.0, Flags::NONE, Flags::NONE, Some(("FullEnergyShield", true))),
     ]),
+    // 30% chance to gain Phasing for 4 seconds when your Trap is triggered by an Enemy; a flag in PoB, the chance and duration not read
+    ("phasing_%_for_3_seconds_on_trap_triggered_by_an_enemy", &[
+        (Quantity::Poe1(Poe1Quantity::SetsCondition("Phasing")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("TriggeredTrapsRecently", true))),
+    ]),
+    // You have Phasing if you have Blocked Recently
+    ("phasing_if_blocked_recently", &[
+        (Quantity::Poe1(Poe1Quantity::SetsCondition("Phasing")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+    ]),
+    // 30% chance to gain Phasing for 4 seconds when your Trap is triggered by an Enemy; a flag in PoB, the chance and duration not read
+    ("phasing_on_trap_triggered_by_an_enemy_ms", &[
+        (Quantity::Poe1(Poe1Quantity::SetsCondition("Phasing")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("TriggeredTrapsRecently", true))),
+    ]),
     // 40% less Physical and Chaos Damage Taken while Sane
     ("physical_and_chaos_damage_taken_+%_final_while_not_unhinged", &[
         (Quantity::Poe1(Poe1Quantity::SelfDamageTaken(TakenWhen::Always, TakenOf::Type(DamageType::Physical))), Op::More, 1.0, Flags::NONE, Flags::NONE, Some(("Insane", false))),
@@ -1346,6 +1404,10 @@ pub const ROWS: &[W2Row] = &[
     // 50% more Damage with Arrow Hits at Close Range
     ("unique_chin_sol_close_range_bow_damage_+%_final", &[
         (Quantity::Damage, Op::More, 1.0, Flags::HIT.union(Flags::KEYWORD_ARROW), Flags::NONE, Some(("AtCloseRange", true))),
+    ]),
+    // Your Cold Damage can Ignite
+    ("unique_cold_damage_can_also_ignite", &[
+        (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Ignite, DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
     // 40% less Critical Strike Chance
     ("unique_critical_strike_chance_+%_final", &[

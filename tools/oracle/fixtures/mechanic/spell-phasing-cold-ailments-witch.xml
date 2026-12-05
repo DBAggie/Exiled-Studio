@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 10): Ice Nova with Phasing a stat sets ("You have
+     Phasing while on Low Life") read by evasion, suppression, and damage taken while Phasing, cold damage that
+     can poison, and added chaos damage that can ignite: low life on.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items/>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionLowLife" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				You have Phasing while on Low Life
+30% increased Evasion Rating while Phasing
++8% chance to Suppress Spell Damage while Phasing
+10% increased Damage taken while Phasing
+Adds 10 to 20 Chaos Damage to Spells
+Your Chaos Damage can Ignite
+Your Cold Damage can Poison
+25% chance to Ignite
+20% chance to Poison on Hit
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

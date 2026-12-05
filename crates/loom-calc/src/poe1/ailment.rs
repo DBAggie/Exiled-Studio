@@ -285,11 +285,17 @@ const fn spec(ailment: Ailment) -> Spec {
                 "bleedBasePercent",
             ],
         },
-        // PoB sums chaos first, then the other types that can poison
-        // (physical always; lightning, cold, and fire with their flags, not
-        // modelled).
+        // PoB sums chaos first, then lightning, cold, and fire with their
+        // flags ("Your Cold Damage can Poison"; full coverage F4, batch 10),
+        // then physical always (`CalcOffence.lua` 4829 to 4869).
         Ailment::Poison => Spec {
-            sources: &[(DamageType::Chaos, false), (DamageType::Physical, false)],
+            sources: &[
+                (DamageType::Chaos, false),
+                (DamageType::Lightning, true),
+                (DamageType::Cold, true),
+                (DamageType::Fire, true),
+                (DamageType::Physical, false),
+            ],
             gate: DamageType::Chaos,
             dot_type: DamageType::Chaos,
             duration_base: POISON_DURATION_BASE,
@@ -1307,6 +1313,16 @@ mod tests {
             ]
         );
         assert!(spec(Ailment::Bleed).sources.iter().all(|(_, f)| !f));
-        assert!(spec(Ailment::Poison).sources.iter().all(|(_, f)| !f));
+        // Poison: chaos, the flagged elements, then physical (batch 10).
+        assert_eq!(
+            spec(Ailment::Poison).sources,
+            &[
+                (Chaos, false),
+                (Lightning, true),
+                (Cold, true),
+                (Fire, true),
+                (Physical, false)
+            ]
+        );
     }
 }

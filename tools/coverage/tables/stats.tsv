@@ -20,7 +20,6 @@ W2 row	mod	avoid_fire_damage_%	Amulet:8,Body Armour:3,Weapon 2:1	0	0	10% chance 
 W2 row	mod	avoid_lightning_damage_%	Amulet:10,Body Armour:3	0	0	10% chance to Avoid Lightning Damage from Hits | 5% chance to Avoid Lightning Damage from Hits	full	AvoidLightningDamageChance			ModDelve:DelveBodyArmourAvoidLightning1,ModExplicit:AvoidLightningDamageInfluence1,ModExplicit:AvoidLightningDamageInfluence2,ModExplicit:AvoidLightningDamageIn	DamageAvoidance:AvoidLightningDamageChance
 W2 row	mod	avoid_physical_damage_%	Amulet:2	0	0	10% chance to Avoid Physical Damage from Hits | 7% chance to Avoid Physical Damage from Hits	full	AvoidPhysicalDamageChance			ModExplicit:AvoidPhysicalDamageInfluence1,ModExplicit:AvoidPhysicalDamageInfluence2	DamageAvoidance:AvoidPhysicalDamageChance
 W2 row	mod	base_attack_block_luck	Amulet:1	0	0	Chance to Block Attack Damage is Unlucky	full	BlockChanceIsUnlucky,ProjectileBlockChanceIsUnlucky			ModFoulborn:MutatedUniqueBodyStr9AttackBlockLuck	
-W2 row	mod	base_chaos_damage_can_ignite	Amulet:2,Gloves:1	0	0	Your Chaos Damage can Ignite	full	ChaosCanIgnite			ModFoulborn:MutatedUniqueDagger10ChaosDamageCanIgnite,ModFoulborn:MutatedUniqueHelmetDexInt4ChaosDamageCanIgnite,Replica Volkuur's Guidance	
 W2 row	mod	base_frozen_effect_on_self_+%	Helmet:2	0	0	15% reduced Effect of Freeze on you | 20% reduced Effect of Freeze on you	full	SelfFreezeEffect			ModMaster:	MiscDefences:SelfFreezeEffect
 W2 row	mod	base_inflict_cold_exposure_on_hit_%_chance	Helmet:1,One Hand Sword:2,Sceptre:3,Staff:3	0	0	10% chance to inflict Cold Exposure on Hit | 12% chance to inflict Cold Exposure on Hit	full	ColdExposureChance			Eye of Malice,ModExplicit:ColdExposureOnHitWeaponInfluence1,ModExplicit:ColdExposureOnHitWeaponInfluence2,ModScourge:HellscapeUpsideInflictColdExposureOnHit1h2	
 W2 row	mod	base_inflict_fire_exposure_on_hit_%_chance	Helmet:1,One Hand Sword:2,Sceptre:3,Staff:3	0	0	10% chance to inflict Fire Exposure on Hit | 12% chance to inflict Fire Exposure on Hit	full	FireExposureChance			Eye of Malice,ModExplicit:FireExposureOnHitWeaponInfluence1_,ModExplicit:FireExposureOnHitWeaponInfluence2,ModScourge:HellscapeUpsideInflictFireExposureOnHit1h2	
@@ -44,7 +43,6 @@ W2 row	mod	chaos_damage_cannot_poison	Gloves:1	0	0	Your Chaos Damage cannot Pois
 W2 row	mod	chaos_damage_does_not_bypass_energy_shield_while_not_low_mana	Amulet:1	0	0	Chaos Damage taken does not bypass Energy Shield while not on Low Mana	full	ChaosNotBypassEnergyShield	Condition		ModFoulborn:MutatedUniqueShieldInt9ChaosDamageDoesNotBypassESWhileNotLowMana	
 W2 row	mod	chaos_damage_taken_goes_to_life_over_4_seconds_%	Amulet:2	0	0	50% of Chaos Damage taken Recouped as Life	full	ChaosLifeRecoup			ModFoulborn:MutatedUniqueAmulet43ChaosDamageTakenRecoupedAsLife,ModFoulborn:MutatedUniqueBodyInt21ChaosDamageTakenRecoupedAsLifeActual	
 W2 row	mod	chaos_skill_effect_duration_+%	Dagger:3,Staff:4,Wand:1,Weapon 1:1	0	0	Chaos Skills have 10% increased Skill Effect Duration | Chaos Skills have 12% increased Skill Effect Duration	full	Duration			ModMaster:,Breath of the Council (Current),ModVeiled:JunMasterVeiledChaosDamageAndChaosSkillDuration1h,ModVeiled:JunMasterVeiledChaosDamageAndChaosSkillDuration	SkillTypeStats:SustainableTrauma
-W2 row	mod	cold_damage_can_ignite	Amulet:1	0	0	Your Cold Damage can Ignite	full	ColdCanIgnite			ModExplicit:RecombinatorSpecialAllColdDamageCanIgnite	
 W2 row	mod	cold_damage_over_time_multiplier_+_per_power_charge	Amulet:1	0	0	+20% to Cold Damage over Time Multiplier per Power Charge	full	ColdDotMultiplier	Multiplier		ModFoulborn:MutatedUniqueWand16ColdDamageOverTimeMultiplierPerPowerCharge	Dot:ColdDotMultiplier
 W2 row	mod	cold_resistance_cannot_be_penetrated	Amulet:1	0	0	Cold Resistance cannot be Penetrated	full	EnemyCannotPenColdResistance			ModNecropolis:NecropolisCraftingColdResistanceCannotBePenetrated	
 W2 row	mod	critical_strike_chance_+%_vs_poisoned_enemies	Amulet:1	0	0	100% increased Critical Strike Chance against Poisoned Enemies	full	CritChance	ActorCondition		ModExplicit:CriticalStrikeChanceAgainstPoisonedEnemiesUber1	
@@ -151,7 +149,6 @@ W2 row	tree	additive_mana_modifiers_apply_to_shock_effect_at_30%_value		1	0	Incr
 W2 row	tree	additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value_while_wielding_wand		0	0	Attacks have 100% Arcane Might while wielding a Wand	full	ImprovedSpellDamageAppliesToAttacks,SpellDamageAppliesToAttacks	Condition		node 35038,node 48411,node 53828,node 56128	
 W2 row	tree	ailment_bearer_always_freeze_shock_ignite		0	0	Your Hits always inflict Freeze, Shock and Ignite while Unbound	full	EnemyFreezeChance,EnemyIgniteChance,EnemyShockChance	Condition		node 55509	
 W2 row	tree	all_damage_can_chill	Ring 1:1	0	0	All Damage with Hits can Chill	full	ChaosCanChill,FireCanChill,LightningCanChill,PhysicalCanChill			node 40810,Call of the Void	
-W2 row	tree	all_damage_can_poison		0	0	All Damage from Hits can Poison	full	ColdCanPoison,FireCanPoison,LightningCanPoison			node 21192	
 W2 row	tree	apply_scorch_instead_of_ignite		0	0	Hits that would Ignite instead Scorch	full	CannotIgnite,IgniteCanScorch			node 33645	
 W2 row	tree	area_of_effect_+%_if_have_crit_recently		0	0	20% increased Area of Effect if you've dealt a Critical Strike Recently	full	AreaOfEffect	Condition		node 11596,node 14832,node 27931,node 31292	
 W2 row	tree	area_of_effect_+%_if_have_stunned_an_enemy_recently	Amulet:6	0	0	15% increased Area of Effect if you have Stunned an Enemy Recently | 25% increased Area of Effect if you have Stunned an Enemy Recently	full	AreaOfEffect	Condition		node 24721,ModExplicit:AreaOfEffectIfStunnedEnemyRecentlyUber1___,ModExplicit:AreaOfEffectIfStunnedRecentlyInfluence1,ModExplicit:AreaOfEffectIfStunnedRecentlyI	
@@ -230,7 +227,6 @@ W2 row	tree	gain_fanaticism_for_4_seconds_on_reaching_maximum_fanatic_charges		0
 W2 row	tree	gain_flask_chance_on_crit_%		0	0	25% chance to gain a Flask Charge when you deal a Critical Strike	full	FlaskChargeOnCritChance			node 18750,node 20736,node 41016,node 45019	Flasks:FlaskChargeOnCritChance
 W2 row	tree	gain_maximum_life_instead_of_maximum_es_from_armour	Body Armour:1	0	0	Gain Maximum Life instead of Maximum Energy Shield from Equipped Armour Items	full	ConvertArmourESToLife			node 20931,The Apostate	
 W2 row	tree	gain_no_inherent_evasion_rating_+%_from_dexterity		0	0	Dexterity provides no inherent bonus to Evasion Rating	full	NoDexBonusToEvasion			node 11032,node 1215	
-W2 row	tree	gain_phasing_if_suppressed_spell_recently		0	0	You have Phasing if you have Suppressed Spell Damage Recently	full	Condition	Condition		node 20730,node 49820,node 54413	
 W2 row	tree	gain_shrine_buff_every_x_ms_from_ascendancy		0	0	Gain a random Shrine buff every 10 seconds	full	Condition			node 61372	
 W2 row	tree	gain_spirit_infusion_every_x_ms_while_channelling_spells		0	0	Gain Spirit Infusion every 0.5 seconds while Channelling a Spell	full	Condition			node 5502	
 W2 row	tree	guardian_gain_life_regeneration_per_minute_%_for_1_second_every_10_seconds	Amulet:2,Jewel:2	0	0	Every 4 seconds, Regenerate 10% of Life over one second | Every 4 seconds, Regenerate 100% of Life over one second	full	LifeRegenPercent	Condition		node 28449,node 30919,node 55146,ModExplicit:RegenerateLifeOver1SecondInfluence1	
@@ -373,15 +369,12 @@ W2 row	unique	base_cannot_be_ignited	Amulet:1,Body Armour:1,Ring:1,Weapon 1:1,We
 W2 row	unique	base_cannot_be_shocked	Amulet:1,Helmet:1	0	0	Cannot be Shocked	full	ShockImmune			Fairgraves' Tricorne (Current),ModSynthesis:SynthesisImplicitImmuneToShock1	MiscDefences:ShockAvoidChance
 W2 row	unique	base_cannot_evade	Boots:1,Helmet:1	0	0	Cannot Evade Enemy Attacks	full	CannotEvade			Ezomyte Hold,ModScourge:HellscapeDownsideCannotEvade_	
 W2 row	unique	base_cold_damage_%_to_convert_to_fire	Amulet:1,Ring 1:1	0	0	40% of Cold Damage Converted to Fire Damage | 50% of Cold Damage Converted to Fire Damage	full	ColdDamageConvertToFire			ModFoulborn:MutatedUniqueHelmetDex2ConvertColdToFire,Pyre (Current)	
-W2 row	unique	base_cold_damage_can_poison	Gloves:1	0	0	Your Cold Damage can Poison	full	ColdCanPoison			Volkuur's Guidance (Cold)	
 W2 row	unique	base_convert_%_physical_damage_to_random_element	Weapon 1:1	0	0	75% of Physical Damage converted to a random Element	full	PhysicalDamageConvertToRandom			The Winds of Fate (Current)	
 W2 row	unique	base_damage_bypass_ward_%	Gloves:1	0	0	75% of Damage taken bypasses Ward	full	WardBypass			Nightgrip (Current)	
-W2 row	unique	base_fire_damage_can_poison	Gloves:1	0	0	Your Fire Damage can Poison	full	FireCanPoison			Volkuur's Guidance (Fire)	
 W2 row	unique	base_fire_hit_damage_taken_%_as_physical_value_negated	Body Armour:1	0	0	10% of Fire Damage from Hits taken as Physical Damage	full	FireDamageFromHitsTakenAsPhysical			The Rat Cage (3.19.0)	
 W2 row	unique	base_immune_to_chill	Gloves:1,Ring 1:1	0	0	Immune to Chill	full	ChillImmune			Replica Allelopathy (Current),Replica Tasalio's Sign	MiscDefences:ChillAvoidChance
 W2 row	unique	base_lightning_damage_%_to_convert_to_chaos	Weapon 1:1	0	0	100% of Lightning Damage Converted to Chaos Damage	full	LightningDamageConvertToChaos			Voltaxic Rift (Current)	
 W2 row	unique	base_lightning_damage_%_to_convert_to_cold	Ring 1:1	0	0	40% of Lightning Damage Converted to Cold Damage	full	LightningDamageConvertToCold			Call of the Brotherhood (Current)	
-W2 row	unique	base_lightning_damage_can_poison	Gloves:1	0	0	Your Lightning Damage can Poison	full	LightningCanPoison			Volkuur's Guidance (Lightning)	
 W2 row	unique	base_mana_cost_efficiency_+%_of_minion_skills	Amulet:1,Helmet:1	0	0	30% increased Mana Cost Efficiency of Minion Skills | 60% increased Mana Cost Efficiency of Minion Skills	full	ManaCostEfficiency	SkillType		Maw of Mischief (Current),ModFoulborn:MutatedUniqueRing33MinionSkillManaCostEfficiency	
 W2 row	unique	base_non_chaos_damage_bypass_energy_shield_%	Amulet:1,Belt:1	0	0	33% of Non-Chaos Damage taken bypasses Energy Shield | 40% of Non-Chaos Damage taken bypasses Energy Shield	full	ColdEnergyShieldBypass,FireEnergyShieldBypass,LightningEnergyShieldBypass,PhysicalEnergyShieldBypass			ModFoulborn:MutatedUniqueBodyStrInt15NonChaosDamageBypassEnergyShieldPercent,The Burden of Truth	
 W2 row	unique	base_number_of_relics_allowed	Helmet:2	0	0	+1 to maximum number of Summoned Holy Relics	full	ActiveHolyRelicLimit			Geofri's Crest (Current),Geofri's Legacy	
@@ -489,9 +482,6 @@ W2 row	unique	gain_her_embrace_for_x_ms_on_enemy_ignited	Weapon 1:1	0	0	Gain Her
 W2 row	unique	gain_no_armour_from_body_armour	Ring 1:1	0	0	Gain no Armour from Equipped Body Armour	full	GainNoArmourFromBody Armour			Prospero's Protection	
 W2 row	unique	gain_no_maximum_mana_from_intelligence	Helmet:1	0	0	Intelligence provides no inherent bonus to Maximum Mana	full	NoIntBonusToMana			Mask of the Stitched Demon	
 W2 row	unique	gain_onslaught_while_you_have_fortify	Belt:1	0	0	You have Onslaught while Fortified	full	Condition	Condition		Perseverance (Current)	
-W2 row	unique	gain_phasing_for_4_seconds_on_begin_es_recharge	Belt:1	0	0	You have Phasing if Energy Shield Recharge has started Recently	full	Condition	Condition		Ascent From Flesh (Current)	
-W2 row	unique	gain_phasing_if_enemy_killed_recently	Boots:2	0	0	You have Phasing if you've Killed Recently	full	Condition	Condition		Replica Voidwalker,Voidwalker (Current)	
-W2 row	unique	gain_phasing_while_you_have_low_life	Amulet:1	0	0	You have Phasing while on Low Life	full	Condition	Condition		Araku Tiki (Current)	
 W2 row	unique	gain_sacrificial_zeal_on_skill_use_%_cost_as_damage_per_minute	Gloves:1	0	0	Gain Sacrificial Zeal when you use a Skill, dealing you 150% of the Skill's Mana Cost as Physical Damage per Second	full	SacrificialZeal			Hand of the Fervent (Current)	
 W2 row	unique	gain_shrine_buff_on_rare_or_unique_kill_centiseconds	Weapon 1:1	0	0	Gain a random Shrine Buff for 30 seconds when you Kill a Rare or Unique Enemy	full	Condition			The Golden Charlatan	
 W2 row	unique	gain_soul_eater_during_flask_effect	Belt:1	0	0	Gain Soul Eater during any Flask Effect	full	Condition	Condition		Soulthirst	
@@ -533,7 +523,6 @@ W2 row	unique	life_reserved_by_stat_%	Weapon 1:2	0	0	Reserves 30% of Life	full	E
 W2 row	unique	light_radius_additive_modifiers_apply_to_area_%_value	Helmet:1	0	0	Increases and Reductions to Light Radius also apply to Area of Effect at 50% of their value	full	LightRadiusAppliesToAreaOfEffect			Wreath of Phrecia	
 W2 row	unique	light_radius_additive_modifiers_apply_to_damage	Helmet:1	0	0	Increases and Reductions to Light Radius also apply to Damage	full	LightRadiusAppliesToDamage			Wreath of Phrecia	
 W2 row	unique	light_radius_increases_apply_to_accuracy	Amulet:1,Weapon 1:1	0	0	Increases and Reductions to Light Radius also apply to Accuracy	full	LightRadiusAppliesToAccuracy			Corona Solaris (Current),ModFoulborn:MutatedUniqueBodyStrInt5LightRadiusAppliesToAccuracy	
-W2 row	unique	lightning_damage_can_ignite	Ring 1:1	0	0	Your Lightning Damage can Ignite	full	LightningCanIgnite			Stormfire (Current)	
 W2 row	unique	lightning_damage_resistance_is_%	Helmet:1	0	0	Lightning Resistance is 75%	full	LightningResist			Cowl of the Ceraunophile	
 W2 row	unique	lightning_damage_taken_per_minute_per_power_charge_if_have_crit_recently	Weapon 1:1	0	0	300 Lightning Damage taken per second per Power Charge if	full	LightningDegen	Condition,Multiplier		Shimmeron (Current)	
 W2 row	unique	lightning_resistance_does_not_apply_to_lighting_damage	Body Armour:1	0	0	Lightning Resistance does not affect Lightning Damage taken	full	SelfIgnoreLightningResistance			Doryani's Prototype	
@@ -612,9 +601,6 @@ W2 row	unique	offering_duration_+%	Amulet:1,Belt:1	0	0	Offering Skills have 20% 
 W2 row	unique	override_maximum_damage_resistance_%	Body Armour:2	0	0	Your Maximum Resistances are 72% | Your Maximum Resistances are 78%	full	ChaosResistMax,ColdResistMax,FireResistMax,LightningResistMax			Loreweave (Current),Replica Loreweave	
 W2 row	unique	pact_cast_speed_+%	Belt:1	0	0	Pact Skills have 50% increased Cast Speed	full	Speed	SkillType		Unholy Accomplice	Speed:Speed
 W2 row	unique	pact_cooldown_speed_+%	Belt:1	0	0	Pact Skills have 50% increased Cooldown Recovery Rate	full	CooldownRecovery	SkillType		Unholy Accomplice	Speed:TriggerRateCap
-W2 row	unique	phasing_%_for_3_seconds_on_trap_triggered_by_an_enemy	Body Armour:1	0	0	30% chance to gain Phasing for 4 seconds when your Trap is triggered by an Enemy	full	Condition	Condition		Tinkerskin	
-W2 row	unique	phasing_if_blocked_recently	Weapon 2:2	0	0	You have Phasing if you have Blocked Recently	full	Condition	Condition		Mistwall,Replica Mistwall	
-W2 row	unique	phasing_on_trap_triggered_by_an_enemy_ms	Body Armour:1	0	0	30% chance to gain Phasing for 4 seconds when your Trap is triggered by an Enemy	full	Condition	Condition		Tinkerskin	
 W2 row	unique	physical_damage_+%_vs_ignited_enemies	Weapon 1:1	0	0	100% increased Physical Damage with Hits and Ailments against Ignited Enemies	full	PhysicalDamage	ActorCondition		Vulconus (Current)	Bleed:Damage,Dot:PhysicalDamage,HitDamage:PhysicalDamage
 W2 row	unique	physical_damage_can_chill	Weapon 1:1	0	0	Your Physical Damage can Chill	full	PhysicalCanChill			Soul Taker (Current)	
 W2 row	unique	physical_damage_can_freeze	Weapon 1:1	0	0	Your Physical Damage can Freeze	full	PhysicalCanFreeze			Replica Soul Taker	
@@ -685,7 +671,6 @@ W2 row	unique	unaffected_by_curses	Weapon 2:1	0	0	Unaffected by Curses	full	Curs
 W2 row	unique	unaffected_by_shock	Amulet:3,Body Armour:1	0	0	Unaffected by Shock	full	SelfShockEffect			Inpulsa's Broken Heart (Current),ModExplicit:ImmuneToShockedGroundUberMaven,ModExplicit:UnaffectedByShockedGroundInfluenceMaven,Replica Winterheart	MiscDefences:SelfShockEffect
 W2 row	unique	unaffected_by_shock_while_es_leeching	Gloves:1	0	0	Unaffected by Shock while Leeching Energy Shield	full	SelfShockEffect	Condition		Stormseeker	MiscDefences:SelfShockEffect
 W2 row	unique	unaffected_by_temporal_chains	Ring 1:2	0	0	Unaffected by Temporal Chains	full	CurseEffectOnSelf	GlobalEffect,SkillName		Timeclasp (Current),Timetwist (Current)	MiscDefences:CurseEffectOnSelf
-W2 row	unique	unique_cold_damage_can_also_ignite	Gloves:1	0	0	Your Cold Damage can Ignite	full	ColdCanIgnite			Hrimburn (Current)	
 W2 row	unique	unique_cold_damage_ignites	Helmet:1	0	0	Your Cold Damage can Ignite but not Freeze or Chill	full	ColdCanIgnite,ColdCannotChill,ColdCannotFreeze			The Three Dragons	
 W2 row	unique	unique_fire_damage_shocks	Helmet:1	0	0	Your Fire Damage can Shock but not Ignite	full	FireCanShock,FireCannotIgnite			The Three Dragons	
 W2 row	unique	unique_helmet_cast_speed_+%_applies_to_attack_speed_at_%_of_original_value	Helmet:1	1	0	Increases and Reductions to Cast Speed apply to Attack Speed	full	CastSpeedAppliesToAttacks			Wilma's Requital	

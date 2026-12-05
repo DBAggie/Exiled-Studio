@@ -143,7 +143,19 @@ QUANTITIES = {
     'Condition:CanBeElusive': ('Poe1:CanBeElusive', [], []),
     'Condition:CanWither': ('Poe1:CanWither', [], []),
     'NeverCrit': ('Poe1:NeverCrit', [], []),
+    # Batch 10: a condition the build settles that a stat sets (`poe1::states::modifier_conditions`,
+    # PoB's `GetCondition` reading `Condition:<var>`).
+    'Condition:Phasing': ('Poe1:SetsCondition("Phasing")', [], []),
 }
+# Batch 10: "Cold Damage can Ignite", "Lightning Damage can Poison", and kin (`poe1::ailment`'s
+# sources, `CalcOffence.lua` 4843 to 4862, 5153 to 5186).
+for _t in ('Physical', 'Lightning', 'Cold', 'Chaos'):
+    QUANTITIES[f'{_t}CanIgnite'] = (f'Poe1:CanInflictWith(Ailment::Ignite, DamageType::{_t})', [], [])
+for _t in ('Lightning', 'Cold', 'Fire'):
+    QUANTITIES[f'{_t}CanPoison'] = (f'Poe1:CanInflictWith(Ailment::Poison, DamageType::{_t})', [], [])
+# Conditions a stat sets, settled once for the character (batch 10): one with skill flags is the
+# skill's in PoB (`GetCondition(var, cfg)`), not a settled state.
+SETS_CONDITION = {'Condition:Phasing'}
 # Buff flags PoB reads with no skill (`modDB:Flag(nil, ...)`, `CalcPerform.lua` 728 to 790): one
 # with skill flags never holds there, so it is not a row (batch 9).
 NO_SKILL_FLAGS = {'Condition:Onslaught', 'Condition:UnholyMight', 'Condition:ChaoticMight',
@@ -228,6 +240,8 @@ def translate(mod):
     """One PoB modifier as a proposed row, or (None, why)."""
     if mod['name'] in NO_SKILL_FLAGS and (mod.get('flags', 0) or mod.get('keywordFlags', 0)):
         return None, f"{mod['name']} with skill flags: PoB reads it with no skill, so never"
+    if mod['name'] in SETS_CONDITION and (mod.get('flags', 0) or mod.get('keywordFlags', 0)):
+        return None, f"{mod['name']} with skill flags: the skill's condition in PoB, not a settled state"
     # Arcane Surge under a condition: the engine's `ArcaneSurgeWhen(state)` (`poe1::buffs`).
     if mod['name'] == 'Condition:ArcaneSurge' and mod['type'] == 'FLAG':
         tags = mod.get('tags') or []

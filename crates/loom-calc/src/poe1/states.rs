@@ -35,8 +35,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use loom_domain::{LineKind, LineResolution, Resolved};
 
 use super::collect::{self, Held};
-use crate::condition::ConditionKey;
+use crate::condition::{ConditionKey, Flags};
 use crate::input::CalcInput;
+use crate::poe1::Poe1Quantity;
+use crate::quantity::Quantity;
 
 /// A hand holds a melee weapon, an empty main hand counting as unarmed
 /// (PoB's `UsingMeleeWeapon`; P6-11en).
@@ -205,6 +207,7 @@ pub fn states(input: &CalcInput<'_>) -> BTreeMap<ConditionKey, bool> {
     }
     // The config's condition checks (P3-8n).
     super::conditions::settle(input, &mut out);
+    modifier_conditions(input, &mut out);
     if let Some(v) = six_life_masteries(input) {
         out.insert(ConditionKey::new(SIX_LIFE_MASTERIES), v);
     }
@@ -218,6 +221,60 @@ pub fn states(input: &CalcInput<'_>) -> BTreeMap<ConditionKey, bool> {
         out.insert(ConditionKey::new(NO_LIFE_MODIFIERS_ON_BODY_ARMOUR), v);
     }
     out
+}
+
+/// The conditions a stat sets (full coverage F4, batch 10): each W2 row's
+/// [`Poe1Quantity::SetsCondition`] of a stat the build has, under its own
+/// settled state, sets its condition true, as PoB's `GetCondition` reads
+/// `Condition:<name>` beside the config's check. A row whose state is
+/// unsettled leaves a condition not set true unsettled. Repeated until
+/// nothing changes, as one set condition can be another's state.
+fn modifier_conditions(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
+    let has: Vec<_> = super::mapping_w2::ROWS
+        .iter()
+        .flat_map(|(stat, effects)| {
+            effects
+                .iter()
+                .filter_map(move |&(q, _, _, all, any, state)| match q {
+                    Quantity::Poe1(Poe1Quantity::SetsCondition(name))
+                        if all == Flags::NONE && any == Flags::NONE =>
+                    {
+                        Some((*stat, name, state))
+                    }
+                    _ => None,
+                })
+        })
+        .filter(|(stat, _, _)| build_has_stat(input, stat))
+        .collect();
+    let mut unsettled = BTreeSet::new();
+    loop {
+        let mut changed = false;
+        for &(_, name, state) in &has {
+            let key = ConditionKey::new(name);
+            if out.get(&key) == Some(&true) {
+                continue;
+            }
+            match state.map(|(s, v)| out.get(&ConditionKey::new(s)).map(|x| *x == v)) {
+                None | Some(Some(true)) => {
+                    out.insert(key, true);
+                    changed = true;
+                }
+                Some(Some(false)) => {}
+                Some(None) => {
+                    unsettled.insert(name);
+                }
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    for name in unsettled {
+        let key = ConditionKey::new(name);
+        if out.get(&key) != Some(&true) {
+            out.remove(&key);
+        }
+    }
 }
 
 /// The slot the main skill's group is socketed in (P6-11gl): PoB's main
@@ -536,6 +593,27 @@ mod tests {
 
     fn set(ids: &[&str]) -> BTreeSet<String> {
         ids.iter().map(|s| (*s).to_owned()).collect()
+    }
+
+    #[test]
+    fn a_condition_a_stat_sets_should_be_one_the_config_settles() {
+        let mut n = 0;
+        for (stat, effects) in super::super::mapping_w2::ROWS {
+            for &(q, op, _, all, any, _) in *effects {
+                if let Quantity::Poe1(Poe1Quantity::SetsCondition(name)) = q {
+                    n += 1;
+                    assert_eq!(op, crate::quantity::Op::Flag, "{stat}");
+                    assert!(all == Flags::NONE && any == Flags::NONE, "{stat}");
+                    assert!(
+                        super::super::conditions::CHECKS
+                            .iter()
+                            .any(|(_, c)| *c == name),
+                        "{stat}: {name}"
+                    );
+                }
+            }
+        }
+        assert!(n > 0);
     }
 
     #[test]

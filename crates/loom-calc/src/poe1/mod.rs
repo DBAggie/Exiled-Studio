@@ -360,6 +360,12 @@ pub enum Poe1Quantity {
     /// `CalcSetup.lua` 99; full coverage F4, batch 9): as
     /// [`Self::UnholyMight`].
     ChaoticMight,
+    /// A condition the build settles that a stat sets, such as "You have
+    /// Phasing if you've Killed Recently" (full coverage F4, batch 10;
+    /// PoB's `Condition:<name>` FLAG, which its `GetCondition` reads): a
+    /// `Flag`, read by [`states`] once the config's conditions are
+    /// settled.
+    SetsCondition(&'static str),
     /// Flasks applied to you have increased effect (PoB's `FlaskEffect`;
     /// P6-4b): `Increased`, read by [`flasks`].
     FlaskEffect,
@@ -1825,6 +1831,7 @@ impl core::fmt::Display for Poe1Quantity {
             Self::Onslaught => f.write_str("onslaught"),
             Self::UnholyMight => f.write_str("unholy-might"),
             Self::ChaoticMight => f.write_str("chaotic-might"),
+            Self::SetsCondition(c) => write!(f, "sets-condition.{c}"),
             Self::FlaskEffect => f.write_str("flask-effect"),
             Self::MagicUtilityFlaskEffect => f.write_str("magic-utility-flask-effect"),
             Self::LocalFlaskEffect => f.write_str("local-flask-effect"),
