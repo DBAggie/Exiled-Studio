@@ -29,7 +29,9 @@
 //!   physical and joins each type the same way, the total at most 100
 //!   (1720 to 1777). The penetration is the
 //!   config's `enemy<Type>Pen` or the placeholder (`pinnacleBossPen` 3,
-//!   `uberBossPen` 8 for the elements).
+//!   `uberBossPen` 8 for the elements), 0 for a type whose resistance
+//!   cannot be penetrated (`EnemyCannotPen<Type>Resistance`, 2035; full
+//!   coverage F4, batch 15).
 //! - **Taken as:** each type's share moved to another
 //!   (`<Type>DamageTakenAs<Other>`, `<Type>DamageFromHitsTakenAs<Other>`,
 //!   and the elemental forms), the rest `max(100 - moved, 0)`.
@@ -194,7 +196,7 @@ fn stone_golem_life(
         return Some(n.value().0);
     }
     let levels = super::gem_levels::GemLevels::from_effects(calc.store().effects());
-    let Some((g, a, skill)) = super::skill::active_skills(input.build, input.data, &levels)
+    let Some((g, a, skill)) = super::skill::active_skills(&input, &levels)
         .into_iter()
         .find(|(_, _, s)| s.active_gem.effect.id == STONE_GOLEM)
     else {
@@ -211,14 +213,8 @@ fn stone_golem_life(
         reasons.partial.insert(unmodelled);
         return None;
     }
-    let b = super::skill::with_main_skill(input.build, g, a);
-    let mut options = input.options.clone();
-    options.nested = true;
-    let sub = crate::input::CalcInput {
-        build: &b,
-        data: input.data,
-        options: &options,
-    };
+    let options = super::skill::nested_options(input.options, g, a);
+    let sub = input.with_options(&options);
     let life = crate::calculate(&sub).ok().and_then(|r| {
         let f = r
             .fields
@@ -554,8 +550,23 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
         let Some(reduction) = read(calc, Field::Poe1(Poe1Field::BaseDamageReduction(ty))) else {
             continue;
         };
-        let pen =
-            number(&format!("enemy{}Pen", pob_type(ty))).unwrap_or_else(|| pen_placeholder(ty));
+        // "<Type> Resistance cannot be Penetrated" (`CalcDefence.lua` 2035;
+        // full coverage F4, batch 15): no penetration; queried only when
+        // the store has it.
+        let cannot_pen = Quantity::Poe1(Poe1Quantity::EnemyCannotPen(ty));
+        let cannot_pen = if phases::has(calc, cannot_pen) {
+            let (store, graph) = calc.parts();
+            let q = store.flag(graph, cannot_pen, &cx)?;
+            type_reasons.extend(&q.reasons);
+            q.value != 0.0
+        } else {
+            false
+        };
+        let pen = if cannot_pen {
+            0.0
+        } else {
+            number(&format!("enemy{}Pen", pob_type(ty))).unwrap_or_else(|| pen_placeholder(ty))
+        };
         let overwhelm = if ty == DamageType::Physical {
             number("enemyPhysicalOverwhelm").unwrap_or(0.0)
         } else {
@@ -1298,7 +1309,12 @@ fn maximum_hit(
                 Quantity::Poe1(Poe1Quantity::EhpReason(stat)) => Some(stat),
                 _ => None,
             },
-            |q| q == Quantity::Poe1(Poe1Quantity::AvoidProjectiles),
+            |q| {
+                matches!(
+                    q,
+                    Quantity::Poe1(Poe1Quantity::AvoidProjectiles | Poe1Quantity::AvoidDamage(_))
+                )
+            },
         ));
         let mut taken_hit = [0.0; 5];
         for (i, p) in parts.iter().enumerate() {
@@ -1324,6 +1340,15 @@ fn maximum_hit(
             &mut reasons,
         )?
         .min(AVOID_CHANCE_CAP);
+        // Each type's own avoidance (`CalcDefence.lua` 1604 to 1610; full
+        // coverage F4, batch 14), queried only when the store has it.
+        let mut avoid_types = [0.0; 5];
+        for (i, ty) in TYPES.into_iter().enumerate() {
+            let q = Poe1Quantity::AvoidDamage(ty);
+            if phases::has(calc, Quantity::Poe1(q)) {
+                avoid_types[i] = sum(calc, q, Op::Base, &cx, &mut reasons)?.min(AVOID_CHANCE_CAP);
+            }
+        }
         // `BlockEffect = 100 - BlockEffect BASE` (`CalcDefence.lua` 768).
         let block_effect =
             100.0 - sum(calc, Poe1Quantity::BlockEffect, Op::Base, &cx, &mut reasons)?;
@@ -1403,6 +1428,8 @@ fn maximum_hit(
             melee_evade: field(calc, Field::Poe1(Poe1Field::MeleeEvadeChance)),
             projectile_evade: field(calc, Field::Poe1(Poe1Field::ProjectileEvadeChance)),
             avoid_projectiles,
+            avoid_types,
+            avoid_cap: AVOID_CHANCE_CAP,
             attack_dodge: 0.0,
             spell_dodge,
             // Elusive's chance (the agent list; `CalcDefence.lua` 1546).
@@ -1556,7 +1583,8 @@ fn smoothed(
 }
 
 /// The fortification stacks (`CalcPerform.lua` 632 to 653), `None` when
-/// not fortified: while the config's `buffFortification` is on, `min(the
+/// not fortified: while `Fortified` is settled true (the config's
+/// `buffFortification` or a stat that sets it), `min(the
 /// config's overrideFortification or the maximum, the maximum)`, the
 /// maximum `base_max_fortification` (20 without it) plus
 /// `MaximumFortification` BASE. Read by the enemy's hit and, per stack,
@@ -1570,7 +1598,12 @@ pub(super) fn fortification_stacks(
     reasons: &mut Reasons,
 ) -> Result<Option<f64>, CalcError> {
     let set = super::collect::active_config(calc.input().build);
-    if super::conditions::check(set, "buffFortification") != Some(true) {
+    // The settled `Fortified`: the config's check or a stat that sets it
+    // (full coverage F4, batch 11).
+    if cx.states.get(&crate::condition::ConditionKey::new(
+        super::conditions::FORTIFIED,
+    )) != Some(&true)
+    {
         return Ok(None);
     }
     #[expect(clippy::cast_precision_loss, reason = "a small integer")]

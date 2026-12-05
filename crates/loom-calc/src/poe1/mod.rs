@@ -14,6 +14,7 @@
 //! another kind of skill, are `Unsupported` with `NotComputed`.
 
 pub mod ailment;
+pub mod ailments_on_you;
 pub mod buffs;
 pub mod charges;
 pub mod collect;
@@ -40,6 +41,7 @@ pub mod item_values;
 pub mod keystones;
 pub mod leech;
 pub mod mapping;
+pub mod mapping_w2;
 pub mod minion_actor;
 pub mod minion_hit;
 pub mod minions;
@@ -349,6 +351,21 @@ pub enum Poe1Quantity {
     /// it (P3-12j); [`buffs`] gives its speed once, whatever the number of
     /// sources, as PoB's flag does.
     Onslaught,
+    /// Unholy Might from a stat (PoB's `Condition:UnholyMight`, which
+    /// `CalcSetup.lua` 98 turns into the `UnholyMight` flag; full coverage
+    /// F4, batch 9): a `Flag`, under settled states as [`Self::Onslaught`];
+    /// [`buffs`] gives the buff once, as its check does.
+    UnholyMight,
+    /// Chaotic Might from a stat (PoB's `Condition:ChaoticMight`,
+    /// `CalcSetup.lua` 99; full coverage F4, batch 9): as
+    /// [`Self::UnholyMight`].
+    ChaoticMight,
+    /// A condition the build settles that a stat sets, such as "You have
+    /// Phasing if you've Killed Recently" (full coverage F4, batch 10;
+    /// PoB's `Condition:<name>` FLAG, which its `GetCondition` reads): a
+    /// `Flag`, read by [`states`] once the config's conditions are
+    /// settled.
+    SetsCondition(&'static str),
     /// Flasks applied to you have increased effect (PoB's `FlaskEffect`;
     /// P6-4b): `Increased`, read by [`flasks`].
     FlaskEffect,
@@ -854,6 +871,10 @@ pub enum Poe1Quantity {
     /// "Never deal Critical Strikes" (PoB's `NeverCrit`, P3-8m): a `Flag`;
     /// the hit's crit chance and crit multiplier are then 0 ([`hit`]).
     NeverCrit,
+    /// "Your Critical Strike Chance is Lucky" (PoB's `CritChanceLucky`;
+    /// full coverage F4, batch 15): a `Flag`; the hit's crit chance is
+    /// then rolled twice, `(1 - (1 - c / 100)^2) x 100` ([`hit`]).
+    CritChanceLucky,
     /// "Your Critical Strikes do not deal extra Damage" (PoB's
     /// `NoCritMultiplier`, P3-8m): a `Flag`; the crit multiplier is then 1
     /// ([`hit`]).
@@ -1067,6 +1088,15 @@ pub enum Poe1Quantity {
     /// The chance to avoid projectiles (PoB's `AvoidProjectilesChance` BASE;
     /// P6-10b part 14), read by [`ehp`].
     AvoidProjectiles,
+    /// The chance to avoid a damage type's damage from hits (PoB's
+    /// `Avoid<Type>DamageChance` BASE; full coverage F4, batch 14), read by
+    /// [`ehp`].
+    AvoidDamage(DamageType),
+    /// "<Type> Resistance cannot be Penetrated" (PoB's
+    /// `EnemyCannotPen<Type>Resistance`; full coverage F4, batch 15): a
+    /// `Flag`; the enemy's hit of that type then has no penetration
+    /// ([`enemy_hit`]).
+    EnemyCannotPen(DamageType),
     /// A stat that changes the effective health pool alone in a way the
     /// engine does not model (P6-10b part 14): a `Flag` only [`ehp`]'s
     /// fields read.
@@ -1075,6 +1105,13 @@ pub enum Poe1Quantity {
     /// `<Type>Degen` BASE; open items S7, part 8): flat, or per point of a
     /// pool (`PerStat`), read by [`degen`].
     Degen(DamageType, DegenOf),
+    /// A pool's own degeneration per second, "Lose # Life per second"
+    /// (PoB's `<Pool>Degen` BASE, flat) and "Lose #% of Life per second"
+    /// (`<Pool>DegenPercent` BASE, percent of the pool, `true`; full
+    /// coverage F4, batch 13): `Base`, read by [`degen`]'s net
+    /// regeneration, taken from the pool's regeneration as PoB's
+    /// `<Pool>RegenRecovery`.
+    PoolDegen(Pool, bool),
     /// A stat that changes a pool's net regeneration alone in a way the
     /// engine does not model (open items S7, part 8: a pool's own
     /// degeneration or recovery): a `Flag` only [`degen`]'s net fields read.
@@ -1812,6 +1849,9 @@ impl core::fmt::Display for Poe1Quantity {
             Self::ShockMinimum => f.write_str("shock-minimum"),
             Self::ShockEffect => f.write_str("shock-effect"),
             Self::Onslaught => f.write_str("onslaught"),
+            Self::UnholyMight => f.write_str("unholy-might"),
+            Self::ChaoticMight => f.write_str("chaotic-might"),
+            Self::SetsCondition(c) => write!(f, "sets-condition.{c}"),
             Self::FlaskEffect => f.write_str("flask-effect"),
             Self::MagicUtilityFlaskEffect => f.write_str("magic-utility-flask-effect"),
             Self::LocalFlaskEffect => f.write_str("local-flask-effect"),
@@ -1884,8 +1924,16 @@ impl core::fmt::Display for Poe1Quantity {
             Self::ManaBeforeLife(o) => write!(f, "mana-before-life.{}", o.name()),
             Self::BlockEffect => f.write_str("block-effect"),
             Self::AvoidProjectiles => f.write_str("avoid-projectiles"),
+            Self::AvoidDamage(t) => write!(f, "avoid-damage.{}", t.name()),
+            Self::EnemyCannotPen(t) => write!(f, "enemy-cannot-pen.{}", t.name()),
             Self::EhpReason(stat) => write!(f, "ehp-reason.{stat}"),
             Self::Degen(t, of) => write!(f, "degen.{}.{}", t.name(), of.name()),
+            Self::PoolDegen(p, percent) => write!(
+                f,
+                "pool-degen.{}.{}",
+                p.name(),
+                if *percent { "percent" } else { "flat" }
+            ),
             Self::NetRegenReason(stat) => write!(f, "net-regen-reason.{stat}"),
             Self::SelfDamageTaken(w, o) => write!(f, "self-damage-taken.{}.{}", w.name(), o.name()),
             Self::EnergyShieldRecharge => f.write_str("energy-shield-recharge"),
@@ -2023,6 +2071,7 @@ impl core::fmt::Display for Poe1Quantity {
             Self::SlotIncreased(s, d) => write!(f, "slot-increased.{}.{}", s.row(), d.name()),
             Self::CannotBeEvaded => f.write_str("cannot-be-evaded"),
             Self::NeverCrit => f.write_str("never-crit"),
+            Self::CritChanceLucky => f.write_str("crit-chance-lucky"),
             Self::NoCritMultiplier => f.write_str("no-crit-multiplier"),
             Self::DealNo(t) => write!(f, "deal-no.{}", t.name()),
             Self::EnemyTypeDamageTaken(t) => write!(f, "enemy-damage-taken.{}", t.name()),
@@ -2614,8 +2663,9 @@ impl Ruleset for Poe1Rules {
         &self,
         input: &CalcInput<'_>,
         player: &crate::store::ModStore,
+        states: &std::collections::BTreeMap<crate::condition::ConditionKey, bool>,
     ) -> Option<Result<crate::engine::ActorState, crate::state::UnsupportedReason>> {
-        minion_actor::minion(input, player)
+        minion_actor::minion(input, player, states)
     }
 
     fn states(

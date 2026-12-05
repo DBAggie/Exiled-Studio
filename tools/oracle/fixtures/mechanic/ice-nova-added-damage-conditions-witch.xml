@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 3): Ice Nova with added damage lines: to spells and attacks, if
+     you have dealt a critical strike recently, and during a flask effect, those conditions on; the blocked recently
+     and unarmed attack lines stay off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items/>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionCritRecently" boolean="true"/>
+			<Input name="conditionUsingFlask" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				Adds 1 to 12 Lightning Damage to Spells and Attacks
+Adds 20 to 25 Cold Damage if you've dealt a Critical Strike Recently
+Adds 11 to 16 Chaos Damage if you've dealt a Critical Strike Recently
+Adds 40 to 60 Chaos Damage to Spells and Attacks during any Flask Effect
+Adds 45 to 75 Fire Damage if you've Blocked Recently
+205 to 310 Added Cold Damage with Unarmed Attacks
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

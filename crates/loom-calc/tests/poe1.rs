@@ -296,11 +296,7 @@ fn run_with(b: &Build, options: &CalcOptions) -> CalcResult {
 )]
 fn run_on(data: &Data, b: &Build, options: &CalcOptions) -> CalcResult {
     let options = &with_passives(b, options);
-    let input = CalcInput {
-        build: b,
-        data,
-        options,
-    };
+    let input = CalcInput::new(b, data, options);
     let r = calculate(&input).unwrap();
     r.graph.check().unwrap();
     r
@@ -2558,12 +2554,7 @@ fn item_values_should_be_the_calculations_own_nodes() {
     let values = |b: &Build, o: &CalcOptions| {
         let data = Data::new();
         let options = with_passives(b, o);
-        loom_calc::item_values(&CalcInput {
-            build: b,
-            data: &data,
-            options: &options,
-        })
-        .unwrap()
+        loom_calc::item_values(&CalcInput::new(b, &data, &options)).unwrap()
     };
     // A body armour's shown armour gives its roll back (E4); a shield's
     // block is floored.
@@ -2809,4 +2800,193 @@ fn movement_speed_should_follow_pob() {
     // 150% reduced action speed: the modifier stops at 0.
     let r = witch_with(&[("action_speed_-%", 150)]);
     assert_eq!(value_of(&r, effective), 0.0);
+}
+
+#[test]
+fn the_calculation_modes_should_change_nothing_without_their_skills() {
+    // Full coverage F3: the armour mode sets only the conditions of
+    // unmapped stats; the warcry mode is a reason only with a warcry.
+    let bare = run(&witch(1));
+    let text = |v: &str| ConfigValue::String(v.to_owned());
+    for (name, v) in [
+        ("armourCalculationMode", "MIN"),
+        ("armourCalculationMode", "AVERAGE"),
+        ("armourCalculationMode", "MAX"),
+        ("warcryMode", "AVERAGE"),
+        ("warcryMode", "MAX"),
+    ] {
+        let r = run(&with_inputs(witch(1), &[(name, text(v))]));
+        assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name} {v}");
+        assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
+    }
+    // A value of another type: the armour mode is a reason; the warcry
+    // mode still needs a warcry.
+    let r = run(&with_inputs(
+        witch(1),
+        &[("armourCalculationMode", ConfigValue::Boolean(true))],
+    ));
+    assert_eq!(partial_reasons(&r, Field::Life), ["unmodelled-config"]);
+}
+
+#[test]
+fn the_skill_counts_on_you_should_change_nothing_without_their_lines() {
+    // Full coverage F3, batch 10: each only sets a named multiplier.
+    let bare = run(&witch(1));
+    let n = |v: f64| ConfigValue::Number(Sourced::new(loom_domain::Number(v)));
+    for name in [
+        "bannerValour",
+        "configSnipeStages",
+        "curseOverlaps",
+        "minionPactLife",
+        "multiplierHexDoom",
+        "multiplierUsedVaalSkillInPast8Seconds",
+        "voltaxicBurstSpellsQueued",
+        // Batch 12: the enemy's bleeds and poisons (their ailments only).
+        "multiplierBleedsOnEnemy",
+        "multiplierPoisonOnEnemy",
+        // Batch 13: four counts on the enemy.
+        "multiplierCurseDurationExpiredOnEnemy",
+        "multiplierCurseExpiredOnEnemy",
+        "multiplierFrozenByYouSeconds",
+        "multiplierRuptureStacks",
+        // Batch 19: the non-Vaal and permanent minion counts.
+        "multiplierNonVaalSummonedMinion",
+        "multiplierPermanentMinion",
+        // Batch 14: the counts PoB gives named skills.
+        "barkskinStacks",
+        "bloodsoakedBannerStages",
+        "conditionCorruptingCryStages",
+    ] {
+        let r = run(&with_inputs(witch(1), &[(name, n(3.0))]));
+        assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name}");
+        assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
+    }
+    // Batch 14: the checks PoB gives named skills, and Fanaticism and Wild
+    // Savagery without the lines that grant them.
+    for name in [
+        "bladestormInBloodstorm",
+        "buffFanaticism",
+        "buffWildSavagery",
+        "iceNovaCastOnFrostbolt",
+        "vortexCastOnFrostbolt",
+    ] {
+        let r = run(&with_inputs(
+            witch(1),
+            &[(name, ConfigValue::Boolean(true))],
+        ));
+        assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name}");
+        assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
+    }
+    // Batch 16: the gem flasks' checks, read only by the Chalices' lines.
+    for name in [
+        "conditionUsedAmethystFlaskRecently",
+        "conditionUsedRubyFlaskRecently",
+        "conditionUsedSapphireFlaskRecently",
+        "conditionUsedTopazFlaskRecently",
+    ] {
+        let r = run(&with_inputs(
+            witch(1),
+            &[(name, ConfigValue::Boolean(true))],
+        ));
+        assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name}");
+        assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
+    }
+    // Batch 18: Bleeding on you without its chill line, and the enemy
+    // Excommunicated or affected by Hallowing Flame without the lines that
+    // let you inflict them.
+    for name in [
+        "conditionBleeding",
+        "conditionEnemyExcommunicated",
+        "conditionEnemyHallowingFlame",
+        // Batch 21: the single bleed check without Blood Sap Tincture's
+        // line, and the non-poisoned check without a poison.
+        "conditionNonPoisonedOnly",
+        "conditionSingleBleed",
+    ] {
+        let r = run(&with_inputs(
+            witch(1),
+            &[(name, ConfigValue::Boolean(true))],
+        ));
+        assert_eq!(state(&r, Field::Life), StateKind::Complete, "{name}");
+        assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
+    }
+    // Batch 15: Sacrificial Zeal reaches only a spell's hit (its fixture);
+    // the character's own fields stay complete.
+    let r = run(&with_inputs(
+        witch(1),
+        &[("buffSacrificialZeal", ConfigValue::Boolean(true))],
+    ));
+    assert_eq!(state(&r, Field::Life), StateKind::Complete);
+    assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
+}
+
+/// F4 batch 13: a pool's own degeneration takes from its net regeneration,
+/// and Death's Oath's chaos degeneration counts in the build's degeneration
+/// when its condition holds. As PoB's on the batch's fixtures (level 90
+/// Witch: life 1125, mana 590, mana regeneration 10.3, no energy shield).
+#[test]
+fn a_pools_own_degeneration_should_take_from_its_net_regeneration() {
+    let close = |a: f64, b: f64| (a - b).abs() < 0.05;
+    // Death's Oath, 27000 per minute; "Lose 7% of Mana per Second", 420
+    // per minute; "Lose 2% of Life per second if you have been Hit
+    // Recently", 120 per minute.
+    let armour = item(
+        1,
+        vec![modifier(vec![stat(
+            "deaths_oath_debuff_on_kill_base_chaos_damage_to_deal_per_minute",
+            27000,
+        )])],
+    );
+    let boots = item(
+        2,
+        vec![modifier(vec![stat("mana_degeneration_per_minute_%", 420)])],
+    );
+    let ring = item(
+        3,
+        vec![modifier(vec![stat(
+            "life_loss_%_per_minute_if_have_been_hit_recently",
+            120,
+        )])],
+    );
+    let b = with_items(
+        witch(90),
+        vec![armour, boots, ring],
+        &[
+            ("Body Armour", 1, false),
+            ("Boots", 2, false),
+            ("Ring 1", 3, false),
+        ],
+    );
+    let degen = Field::Poe1(Poe1Field::TotalBuildDegen);
+    let net = |r: &CalcResult, pool| value(r, Field::Poe1(Poe1Field::NetRegen(pool)));
+    // Without the kill, no build degeneration and no net fields.
+    let r = run(&b);
+    assert!(r.fields.get(&degen).and_then(|f| f.value).is_none());
+    // The kill: 450 per second, times the -60% chaos resistance, 720, all
+    // from life. Mana: 10.3 - 590 x 7% = -31.0. Life, not hit: -720.
+    let r = run(&with_inputs(
+        b.clone(),
+        &[("conditionKilledLast3Seconds", ConfigValue::Boolean(true))],
+    ));
+    assert!(close(value(&r, degen), 720.0), "{}", value(&r, degen));
+    assert!(close(net(&r, Pool::Mana), -31.0), "{}", net(&r, Pool::Mana));
+    assert!(
+        close(net(&r, Pool::Life), -720.0),
+        "{}",
+        net(&r, Pool::Life)
+    );
+    // Hit recently too: 1125 x 2% = 22.5 more off life.
+    let r = run(&with_inputs(
+        b,
+        &[
+            ("conditionKilledLast3Seconds", ConfigValue::Boolean(true)),
+            ("conditionBeenHitRecently", ConfigValue::Boolean(true)),
+        ],
+    ));
+    assert!(
+        close(net(&r, Pool::Life), -742.5),
+        "{}",
+        net(&r, Pool::Life)
+    );
+    assert!(close(net(&r, Pool::Mana), -31.0), "{}", net(&r, Pool::Mana));
 }

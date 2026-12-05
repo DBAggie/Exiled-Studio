@@ -9,23 +9,23 @@
   "unique": 1787
  },
  "config": {
-  "C1 condition-only": 232,
-  "C2 effect": 119,
+  "C1 condition-only": 4,
+  "C2 effect": 118,
   "C3 mode": 28
  },
  "gems": {
-  "active:G1": 391,
-  "active:G2": 138,
-  "active:G3": 222,
-  "active:G4": 276,
-  "active:G5": 134,
-  "active:needs": 453,
-  "active:none": 108,
-  "support:S1": 33,
-  "support:S2": 118,
+  "active:G1": 37,
+  "active:G2": 24,
+  "active:G3": 227,
+  "active:G4": 284,
+  "active:G5": 101,
+  "active:needs": 388,
+  "active:none": 173,
+  "support:S1": 32,
+  "support:S2": 117,
   "support:S3": 20,
-  "support:needs": 137,
-  "support:none": 138
+  "support:needs": 136,
+  "support:none": 139
  },
  "manifest": {
   "bundle": {
@@ -33,7 +33,7 @@
    "sha256": "58b5aa92805de591bc7b838413558be58d49f942a8beadaa0b1cc10fee098bcc",
    "steam_build": 26856720
   },
-  "commit": "5aadce0f2264f1df8fb888e0c47ed56607ff1022",
+  "commit": "d6084014a39a04bca9e87573b5d369edd8eb0359",
   "pob": "v2.69.0",
   "tree": "3_30"
  },
@@ -50,26 +50,25 @@
  "outputs_to_add_distinct": 606,
  "stats": {
   "by_class": {
-   "W1 no-slice": 27,
-   "W2 row": 943,
-   "W3 row+state": 831,
+   "W2 row": 648,
+   "W3 row+state": 719,
    "W4 system": 675,
-   "W5 skill-data": 569,
+   "W5 skill-data": 586,
    "W6 pob-none": 553,
    "W7 pob-partial": 208,
-   "W9 pob-empty": 36
+   "W9 pob-empty": 21
   },
   "by_origin": {
-   "gem": 400,
-   "mod": 809,
-   "support": 169,
-   "tree": 668,
-   "unique": 1796
+   "gem": 416,
+   "mod": 669,
+   "support": 170,
+   "tree": 548,
+   "unique": 1607
   },
   "corpus_only_not_in_probes": 16,
-  "seen_in_corpus": 45,
-  "seen_in_public": 92,
-  "total": 3842
+  "seen_in_corpus": 43,
+  "seen_in_public": 94,
+  "total": 3410
  },
  "unplaced_mods": 485
 }

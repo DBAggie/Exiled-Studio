@@ -217,6 +217,37 @@ The hover numbers on the passive tree are one calculation of the build, so the c
 
 On the test laptop the hover's numbers took 369 to 494 ms, about 3.5 times this workstation's calculation; the same ratio puts them near 150 ms, the budget. Measuring it there is the maintainer's (with RV-09's run).
 
+### The full DPS pass and the nested calculations (full coverage F16, 2026-12-03)
+
+Before the skill ports grow the full DPS pass (F7, F8), the calculation was profiled again: the same method (temporary timers in a local build, never committed), the 3.30 evidence bundle `local/dr30/r4-3_25`, and the largest public fixture, `forged-frostbearer-spectre-necromancer.xml` (`loom-bench wall`, release build, this workstation). It took 54.6 ms; with its "Include in Full DPS" groups turned off, 17.4 ms. The full DPS pass ran three nested calculations, and each cost more than its phases:
+
+- **Each nested calculation copied the build** (`with_main_skill`, about 2 ms a copy on this build), only to change its main group and active skill. The engine now picks the skill in the options: `CalcOptions::skill` (it existed, read by nothing) is honoured by `poe1::skill::main_skill_of` and `states::main_skill_slot`, and every main-skill question in the engine goes through them. The full DPS pass, the triggers, and the enemy's hit calculate the build itself with `skill::nested_options`. A test holds each pick equal to the copy's main skill.
+- **The minion settled the character's conditions twice more** (`minion_actor`), although the engine had settled them before collecting: `Ruleset::minion` now receives them.
+- **"No Life Modifiers on Equipped Body Armour" cloned every life-tagged mod** (2,215 of 41,336) and scanned every mod on each settle, four times per calculation. The bundle answers a question about a few stats with only the tagged mods that have one of them (no other answers it), and finds the mods by an index by stat (`Bundle::mods_with_any_stat`, built on first use like the key indexes; a table that grew since is scanned; a test holds it equal to the scan).
+
+**No result changes:** every public calc-run document (781) and corpus document (22) is byte-identical to batch 21's (`local/dr30/ev/f3b21` against `local/dr30/ev/f16a`); the coverage probe is unchanged.
+
+| | Before | After |
+|---|---|---|
+| `calculate`, the largest fixture (median of 30) | 54.6 ms | 25.5 ms |
+| The same build without its full DPS groups | 17.4 ms | 14.1 ms |
+| Each nested full DPS calculation | about 12 ms | about 3.8 ms |
+
+**Step 2 (2026-12-03): the per-calculation cache.** A profile with in-memory timers (stderr per call had inflated the first numbers) counted, per calculation of this fixture with its three nested calculations, 98 main skill resolutions and 129 socket matchings: about 2.7 ms, of which the socket matching (`sockets::socket_matches`, about 15 µs a call) was 2 ms. The matching depends on the build and the data alone, so the engine now works it out once per calculation:
+
+- `CalcInput` carries a private reference to a `CalcCache` that `calculate_with` (and `item_values`) attach; a nested calculation keeps its parent's (`CalcInput::with_options`: the same build and data, other options). Outside the engine an input has none (`CalcInput::new`, now the only way to make one outside the crate), and `sockets::active_matches` then works the matches out at once, as before.
+- Every question about the active skill set's socket matches (`main_skill_of`, `active_skills`, the twelve helpers in `gems`) goes through `active_matches`.
+- The config's checks (about 540) read the inputs from one map built per settle (`conditions::last_inputs`, the last input of each name, as `config::last_input` reads it) instead of a scan of the set each.
+
+The skill resolution left (`skill_at`, about 5 µs a call) is not worth a cache of `MainSkill` values, which would make `CalcInput` invariant in its lifetime. **No result changes:** every public and corpus document byte-identical to step 1's (`local/f16/f16b` against `local/dr30/ev/f16a`); 0 unexpected; the probe unchanged.
+
+| | Step 1 | Step 2 |
+|---|---|---|
+| `calculate`, the largest fixture (median of 30) | 25.5 ms | 23.1 ms |
+| The same build without its full DPS groups | 14.1 ms | 13.5 ms |
+
+**What is left** (not in F16): per calculation of this fixture, settling the conditions is about 0.7 ms in each of the four calculations, spread over dozens of helpers with no single cost; collecting is about 0.9 ms each; the enemy's hit about 0.4 ms each. A nested full DPS calculation also runs every defence phase although the pass reads only its damage fields; skipping them needs the phases to declare what they read first (the agent list).
+
 ## Accessibility (WCAG 2.2 AA)
 - **axe** (`expectAccessible`, `ui/src/test/render.tsx`) runs the WCAG 2.0, 2.1, and 2.2 A and AA rules.
   - `a11y.test.tsx` checks every screen; eight other test files check their own dialogs and panels.

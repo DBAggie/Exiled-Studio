@@ -150,10 +150,11 @@ pub trait CalcData {
     }
 
     /// [`Self::mods_by_tag`] for a question about `stats` alone: the mods
-    /// that carry the tag, and of the stats of the other mods only those
-    /// among `stats` (the full set is every stat of tens of thousands of
-    /// mods, and one item's lines ask about a handful). The default asks
-    /// for the full set.
+    /// that carry the tag and have a stat among `stats`, and of the stats
+    /// of the other mods only those among `stats` (the full set is every
+    /// stat of tens of thousands of mods, and one item's lines ask about a
+    /// handful; full coverage F16: a tagged mod without one of them answers
+    /// nothing about the item). The default asks for the full set.
     fn mods_by_tag_among(
         &self,
         tag: &str,
@@ -395,7 +396,14 @@ impl CalcData for Bundle {
     }
 
     fn item_base(&self, name: &str) -> Option<ItemBase> {
-        let rows: Vec<_> = self.base_items.iter().filter(|b| b.name == name).collect();
+        // PoB's base export skips the Battle Royale bases (`Export/Scripts/
+        // bases.lua` 343, `Royale` in the ID; full coverage F3): Driftwood
+        // Wand's Royale twin made the name ambiguous.
+        let rows: Vec<_> = self
+            .base_items
+            .iter()
+            .filter(|b| b.name == name && !b.id.contains("Royale"))
+            .collect();
         // Without the property tables (format 1) no base's properties are
         // known: `None`, so the calculation reports missing data rather
         // than calling an armour piece something else.
@@ -610,10 +618,9 @@ impl CalcData for Bundle {
             return None;
         }
         let mut out = ModsByTag::default();
-        for m in &self.mods {
-            if m.stats.is_empty() {
-                continue;
-            }
+        // A mod without an asked stat answers nothing (full coverage F16:
+        // the bundle's index by stat gives the few that have one).
+        for m in self.mods_with_any_stat(stats) {
             if m.implicit_tags.iter().any(|t| t == tag) {
                 out.tagged.push(TaggedMod {
                     id: m.id.clone(),
@@ -659,10 +666,9 @@ impl CalcData for Bundle {
             .flat_map(|b| b.implicits.iter().map(String::as_str))
             .collect();
         let mut out = ModsByTag::default();
-        for m in &self.mods {
-            if m.stats.is_empty() {
-                continue;
-            }
+        // A mod without an asked stat answers nothing (full coverage F16:
+        // the bundle's index by stat gives the few that have one).
+        for m in self.mods_with_any_stat(stats) {
             if m.implicit_tags.iter().any(|t| t == tag) {
                 out.tagged.push(TaggedMod {
                     id: m.id.clone(),
@@ -709,19 +715,22 @@ fn template_stat(bundle: &Bundle, template: &str, stat: &str) -> Option<i64> {
         .map(|s| s.value)
 }
 
-/// A skill picked by position.
+/// A skill picked by position, as PoB's `mainSocketGroup` and
+/// `mainActiveSkill` pick it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SkillChoice {
-    /// The socket group's index.
+    /// The socket group's index in the active skill set, 1-based.
     pub group: usize,
-    /// The active skill's index within the group.
+    /// The active skill's index within the group, 1-based.
     pub active: usize,
 }
 
 /// What to calculate. `None` takes the build's own choice.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct CalcOptions {
-    /// The skill (else the build's main skill).
+    /// The skill (else the build's main skill): the engine's nested
+    /// calculations pick theirs here (full coverage F16:
+    /// `poe1::skill::nested_options`, on the build itself, not a copy).
     pub skill: Option<SkillChoice>,
     /// The passive spec (else the active one).
     pub spec: Option<SpecId>,
@@ -945,7 +954,8 @@ impl Scaling {
     }
 }
 
-/// A calculation's input: an immutable snapshot.
+/// A calculation's input: an immutable snapshot. Made with
+/// [`CalcInput::new`]; the engine attaches its per-calculation cache.
 #[derive(Clone, Copy)]
 pub struct CalcInput<'a> {
     /// The resolved build.
@@ -954,6 +964,72 @@ pub struct CalcInput<'a> {
     pub data: &'a dyn CalcData,
     /// The options.
     pub options: &'a CalcOptions,
+    /// What one calculation and its nested calculations (on the same build
+    /// and data) work out once (full coverage F16, step 2); `None` outside
+    /// the engine.
+    cache: Option<&'a CalcCache>,
+}
+
+/// What depends on the build and the data alone, worked out once per
+/// calculation and shared by its nested calculations, which change only
+/// the options (full coverage F16, step 2).
+#[derive(Debug, Default)]
+pub(crate) struct CalcCache {
+    /// PoE1: the active skill set's socket matches
+    /// (`poe1::sockets::active_matches`).
+    pub(crate) socket_matches: std::sync::OnceLock<Vec<Vec<crate::poe1::sockets::SocketMatch>>>,
+}
+
+impl<'a> CalcInput<'a> {
+    /// An input of `build` with `data` and `options`.
+    #[must_use]
+    pub const fn new(build: &'a Build, data: &'a dyn CalcData, options: &'a CalcOptions) -> Self {
+        Self {
+            build,
+            data,
+            options,
+            cache: None,
+        }
+    }
+
+    /// This input with `options`: a nested calculation's, sharing the
+    /// cache (the build and the data are the same).
+    #[must_use]
+    pub(crate) const fn with_options<'b>(&self, options: &'b CalcOptions) -> CalcInput<'b>
+    where
+        'a: 'b,
+    {
+        CalcInput {
+            build: self.build,
+            data: self.data,
+            options,
+            cache: self.cache,
+        }
+    }
+
+    /// This input with `cache`, unless it has one already (a nested
+    /// calculation keeps its parent's).
+    #[must_use]
+    pub(crate) const fn with_cache<'b>(&self, cache: &'b CalcCache) -> CalcInput<'b>
+    where
+        'a: 'b,
+    {
+        CalcInput {
+            build: self.build,
+            data: self.data,
+            options: self.options,
+            cache: match self.cache {
+                Some(c) => Some(c),
+                None => Some(cache),
+            },
+        }
+    }
+
+    /// The calculation's cache, if the engine attached one.
+    #[must_use]
+    pub(crate) const fn cache(&self) -> Option<&'a CalcCache> {
+        self.cache
+    }
 }
 
 impl core::fmt::Debug for CalcInput<'_> {

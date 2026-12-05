@@ -158,6 +158,9 @@ pub enum StackKind {
     /// chilled, frozen, shocked, scorched, brittle, sapped,
     /// [`enemy_elemental_ailments`]).
     EnemyElementalAilments,
+    /// A count the config sets as a named multiplier alone (full coverage
+    /// F3): PoB's `Multiplier:<name>`, from [`NAMED_COUNTS`].
+    Named(&'static str),
 }
 
 impl StackKind {
@@ -192,6 +195,8 @@ impl StackKind {
             Self::EnemyPresenceSeconds => "enemy-presence-seconds",
             Self::Defiance => "defiance",
             Self::EnemyElementalAilments => "enemy-elemental-ailments",
+            // PoB's multiplier name.
+            Self::Named(name) => name,
         }
     }
 }
@@ -968,8 +973,17 @@ pub const DEFIANCE_INPUT: &str = "multiplierDefiance";
 /// The most Defiance the config counts (`ConfigOptions.lua` 1060).
 const DEFIANCE_MAX: f64 = 10.0;
 
+/// The config's count of Rampage kills (`ConfigOptions.lua` 1017; full
+/// coverage F3).
+pub const RAMPAGE_INPUT: &str = "multiplierRampage";
+
+/// Rampage's stacks per step of its damage and movement speed (PoB's `div
+/// = 20`, `CalcSetup.lua` 637 and 638).
+pub const RAMPAGE_STACKS_PER_STEP: f64 = 20.0;
+
 /// The inputs this module reads.
-pub const INPUTS: [&str; 16] = [
+pub const INPUTS: [&str; 17] = [
+    RAMPAGE_INPUT,
     DEFIANCE_INPUT,
     RAGE_INPUT,
     INSPIRATION_INPUT,
@@ -1031,7 +1045,158 @@ pub const TOTEMS_INPUT: &str = "TotemsSummoned";
 #[must_use]
 pub fn is_input(input: &str) -> bool {
     INPUTS.contains(&input)
+        || NAMED_COUNTS.iter().any(|(i, _)| *i == input)
+        || CAPPED_COUNTS.iter().any(|(i, ..)| *i == input)
 }
+
+/// The counts PoB caps or offsets before they set `Multiplier:<name>`
+/// (full coverage F3 batch 7; `ConfigOptions.lua` 676, 736, 769, 773, 855,
+/// 1691): the input, the name, the offset, and the least and most value,
+/// sorted by input (a test). Only parsed lines and skill data read them.
+pub const CAPPED_COUNTS: &[(&str, &str, f64, f64, f64)] = &[
+    (
+        "configUnholyResonanceCount",
+        "UnholyResonanceCount",
+        0.0,
+        0.0,
+        50.0,
+    ),
+    (
+        "multiplierFragileRegrowth",
+        "FragileRegrowthCount",
+        0.0,
+        f64::NEG_INFINITY,
+        10.0,
+    ),
+    ("multiplierSextant", "Sextant", 0.0, f64::NEG_INFINITY, 5.0),
+    (
+        "multiplierWoCExpiredDuration",
+        "WoCDurationExpired",
+        0.0,
+        f64::NEG_INFINITY,
+        100.0,
+    ),
+    (
+        "shardsConsumed",
+        "SteelShardConsumed",
+        0.0,
+        f64::NEG_INFINITY,
+        12.0,
+    ),
+    (
+        "witchhuntersPyreBurningDebuffs",
+        "WitchhuntersPyreAdditionalBurningDebuff",
+        -1.0,
+        0.0,
+        f64::INFINITY,
+    ),
+];
+
+/// Config counts whose PoB `apply` only sets `Multiplier:<name>` BASE to the
+/// count (tagged at most `Combat` or `Effective`, both on in PoB's main
+/// view), read only by parsed lines and skill data (full coverage F3), sorted
+/// by input: `(input, name)`. A row per stack of [`StackKind::Named`]
+/// takes the count; a value that is not a number is a reason. Five also
+/// set a condition (`conditions::COUNTS_SETTING`) and Siphoning Trap's
+/// its own (batch 7). A name starting `Enemy:` is the enemy's multiplier
+/// (PoB's `enemyModList`, batch 13).
+pub const NAMED_COUNTS: &[(&str, &str)] = &[
+    ("BlockedPast10Sec", "BlockedPast10Sec"),
+    // Full coverage F3, batch 10: a banner's valour (`ConfigOptions.lua`
+    // 306; tagged `IgnoreCond` and `Combat`).
+    ("bannerValour", "ValourStacks"),
+    ("cinderflameStacks", "CinderflameStacks"),
+    // Batch 10: Snipe's stages (653) and Doom Blast's curse overlaps (425).
+    ("configSnipeStages", "SnipeStage"),
+    ("curseOverlaps", "CurseOverlaps"),
+    ("heraldOfAgonyVirulenceStack", "VirulenceStack"),
+    ("inventionMineTrapPlacedDuration", "PlacedDuration"),
+    // Batch 10: the damageable minion's life for the pacts (544).
+    ("minionPactLife", "MinionLife"),
+    (
+        "multiplierAffectedByWarcryBuffDuration",
+        "AffectedByWarcryBuffDuration",
+    ),
+    (
+        "multiplierAppliedAilmentsRecently",
+        "AppliedAilmentsRecently",
+    ),
+    ("multiplierCastLast8Seconds", "CastLast8Seconds"),
+    ("multiplierCritRecently", "CritRecently"),
+    // Batch 13: the share of the curse's duration expired and the curse
+    // duration expired on the enemy (`ConfigOptions.lua` 1863, 1866; read
+    // by hex lines, `ModParser.lua` 2015, 4123 to 4132).
+    (
+        "multiplierCurseDurationExpiredOnEnemy",
+        "Enemy:CurseDurationExpired",
+    ),
+    ("multiplierCurseExpiredOnEnemy", "Enemy:CurseExpired"),
+    (
+        "multiplierEnduranceChargesLostRecently",
+        "EnduranceChargesLostRecently",
+    ),
+    (
+        "multiplierEnemyAffectedByGraspingVines",
+        "GraspingVinesAffectingEnemy",
+    ),
+    (
+        "multiplierFreezeShockIgniteOnEnemy",
+        "FreezeShockIgniteOnEnemy",
+    ),
+    // Batch 10: doom on a hex (491).
+    // Batch 13: the seconds the enemy has been frozen by you (1957, which
+    // also sets the enemy's `FrozenByYou`; read only by "for each second
+    // they've ever been Frozen by you", `ModParser.lua` 3930).
+    ("multiplierFrozenByYouSeconds", "Enemy:FrozenByYouSeconds"),
+    ("multiplierHexDoom", "HexDoomStack"),
+    ("multiplierHitsSuppressedRecently", "HitsSuppressedRecently"),
+    ("multiplierIgniteAppliedRecently", "IgniteAppliedRecently"),
+    ("multiplierLifeSpentRecently", "LifeSpentRecently"),
+    ("multiplierLinkedTargets", "LinkedTargets"),
+    (
+        "multiplierMinionsKilledRecently",
+        "EnemyKilledByMinionsRecently",
+    ),
+    ("multiplierPoisonAppliedRecently", "PoisonAppliedRecently"),
+    // Full coverage F3: poisons on you (`ConfigOptions.lua` 1252).
+    ("multiplierPoisonOnSelf", "PoisonStack"),
+    // Batch 13: Rupture's stacks on the enemy (1851; read only by the
+    // Rupture support's stats, `sup_dex.lua` 3586, 3589).
+    ("multiplierRuptureStacks", "Enemy:RuptureStack"),
+    (
+        "multiplierShockedEnemyKilledRecently",
+        "ShockedEnemyKilledRecently",
+    ),
+    (
+        "multiplierShockedNonShockedEnemyRecently",
+        "ShockedNonShockedEnemyRecently",
+    ),
+    ("multiplierSkillUsedRecently", "SkillUsedRecently"),
+    (
+        "multiplierTotemsKilledRecently",
+        "EnemyKilledByTotemsRecently",
+    ),
+    ("multiplierTrapTriggeredRecently", "TrapTriggeredRecently"),
+    // Batch 10: Vaal skills used in the past 8 seconds (1590).
+    (
+        "multiplierUsedVaalSkillInPast8Seconds",
+        "VaalSkillsUsedInPast8Seconds",
+    ),
+    ("nearbyBleedingEnemies", "NearbyBleedingEnemies"),
+    (
+        "raiseSpectreKaomFireBeamTotemStage",
+        "KaomFireBeamTotemStage",
+    ),
+    ("sacrificedRageCount", "RageSacrificedStacks"),
+    (
+        "siphoningTrapAffectedEnemies",
+        "EnemyAffectedBySiphoningTrap",
+    ),
+    ("steelWards", "SteelWardCount"),
+    // Batch 10: Voltaxic Burst's waiting casts (748).
+    ("voltaxicBurstSpellsQueued", "VoltaxicWaitingStages"),
+    ("weepingBlackStacks", "WeepingBlackStacks"),
+];
 
 /// A count option (`BuildModList`: the input, else the placeholder; a
 /// count applies when not 0, a `countAllowZero` also when 0): `Ok(None)`
@@ -1252,6 +1417,69 @@ pub fn stacks(set: Option<&ConfigSet>, data: &dyn CalcData, ingest: &mut Ingest<
             Err(()) => ingest.reason(reason(SPELLS_INPUT)),
             Ok(None) => {}
             Ok(Some(n)) => apply(ingest, &effects, multiplier(n), None),
+        }
+    }
+
+    // Rampage (full coverage F3; `CalcSetup.lua` 637 and 638): `Damage` INC
+    // and `MovementSpeed` INC, each its character constant per 20 stacks,
+    // at most `max_rampage_stacks / 20` steps.
+    match count(set, RAMPAGE_INPUT, false) {
+        Err(()) => ingest.reason(reason(RAMPAGE_INPUT)),
+        Ok(None) => {}
+        Ok(Some(n)) => {
+            let max = constant(ingest, "max_rampage_stacks");
+            let damage = constant(ingest, "damage_+%_per_10_rampage_stacks");
+            let speed = constant(ingest, "movement_velocity_+%_per_10_rampage_stacks");
+            if let (Some(max), Some(damage), Some(speed)) = (max, damage, speed) {
+                let steps = multiplier(n / RAMPAGE_STACKS_PER_STEP)
+                    .min(max / RAMPAGE_STACKS_PER_STEP)
+                    .max(0.0);
+                for (quantity, per) in [
+                    (Quantity::Damage, damage),
+                    (Quantity::Poe1(Poe1Quantity::MovementSpeed), speed),
+                ] {
+                    if per * steps != 0.0 {
+                        ingest.effect(Effect {
+                            quantity,
+                            op: Op::Increased,
+                            value: per * steps,
+                            conditions: Conditions::none(),
+                            source: config(RAMPAGE_INPUT),
+                        });
+                    }
+                }
+            }
+        }
+    }
+
+    // Full coverage F3 batch 7: the capped and offset counts, the same.
+    for &(input, name, offset, least, most) in CAPPED_COUNTS {
+        let effects = per(ingest, StackKind::Named(name));
+        if effects.is_empty() {
+            continue;
+        }
+        match count(set, input, false) {
+            Err(()) => ingest.reason(reason(input)),
+            Ok(None) => {}
+            Ok(Some(n)) => apply(
+                ingest,
+                &effects,
+                multiplier((n + offset).clamp(least, most)),
+                Some(&config(input)),
+            ),
+        }
+    }
+
+    // Full coverage F3: the named counts, each to its rows per stack.
+    for &(input, name) in NAMED_COUNTS {
+        let effects = per(ingest, StackKind::Named(name));
+        if effects.is_empty() {
+            continue;
+        }
+        match count(set, input, false) {
+            Err(()) => ingest.reason(reason(input)),
+            Ok(None) => {}
+            Ok(Some(n)) => apply(ingest, &effects, multiplier(n), Some(&config(input))),
         }
     }
 
@@ -1586,7 +1814,7 @@ pub fn totems(
             #[expect(clippy::cast_precision_loss, reason = "a small integer, exact as f64")]
             let mut limit = base as f64 + sum(ingest, StackKind::Totems, StackValue::Maximum).0;
             let levels = super::gem_levels::GemLevels::none();
-            if let Ok(main) = super::skill::main_skill(input.build, input.data, &levels)
+            if let Ok(main) = super::skill::main_skill_of(input, &levels)
                 && main.types.contains("TotemsAreBallistae")
                 && main.types.contains("Attack")
             {
@@ -1873,22 +2101,11 @@ pub fn enemy_elemental_ailments(
             }
         }
     }
-    // Chilled: the config's check (even at no configured effect, PoB's
-    // condition), else a guaranteed chill.
-    let chill_checked = set.is_some_and(|s| {
-        matches!(
-            last(
-                s,
-                super::damage_taken::CHILLED_INPUT,
-                ConfigInputKind::Input
-            ),
-            Some(ConfigValue::Boolean(true))
-        )
-    });
-    match super::damage_taken::chill(set, ingest) {
-        Ok(Some(_)) => n += 1.0,
-        Ok(None) if chill_checked => n += 1.0,
-        Ok(None) => {}
+    // Chilled: PoB's condition (the config's checks, even at no configured
+    // effect, or a guaranteed chill).
+    match super::damage_taken::chilled(set, ingest) {
+        Ok(true) => n += 1.0,
+        Ok(false) => {}
         Err(input) => {
             ingest.reason(reason(input));
             return;
@@ -1966,6 +2183,27 @@ mod tests {
             modifier("maximum_rage"),
             Some((StackKind::Rage, StackValue::Maximum))
         );
+    }
+
+    /// Full coverage F3: the named counts are sorted, read, apart from the
+    /// other count inputs and the named-only ones, and none is a condition
+    /// the config also settles.
+    #[test]
+    fn the_named_counts_should_be_sorted_read_and_apart() {
+        assert!(NAMED_COUNTS.windows(2).all(|w| w[0].0 < w[1].0));
+        assert!(CAPPED_COUNTS.windows(2).all(|w| w[0].0 < w[1].0));
+        for (input, name, ..) in CAPPED_COUNTS {
+            assert!(!NAMED_COUNTS.iter().any(|(i, _)| i == input), "{input}");
+            assert!(!INPUTS.contains(input), "{input}");
+            assert!(!super::super::config::named_only(input), "{input}");
+            assert_eq!(StackKind::Named(name).name(), *name);
+        }
+        for (input, name) in NAMED_COUNTS {
+            assert!(is_input(input), "{input}");
+            assert!(!INPUTS.contains(input), "{input}");
+            assert!(!super::super::config::named_only(input), "{input}");
+            assert_eq!(StackKind::Named(name).name(), *name);
+        }
     }
 
     #[test]

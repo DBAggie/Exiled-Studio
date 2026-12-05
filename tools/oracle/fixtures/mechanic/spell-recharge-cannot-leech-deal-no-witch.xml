@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 8): Ice Nova with energy shield recharge, recharge start, less
+     recharge rate, "Cannot Leech when on Low Life", and "Deal no" lines: a flask, focused, and low life on.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items/>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionUsingFlask" boolean="true"/>
+			<Input name="conditionFocused" boolean="true"/>
+			<Input name="conditionLowLife" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				+200 to maximum Energy Shield
+200% increased Energy Shield Recharge Rate during any Flask Effect
+50% slower start of Energy Shield Recharge during any Flask Effect
+40% less Energy Shield Recharge Rate
+10% of Damage Leeched as Life while Focused
+Cannot Leech when on Low Life
+Deal no Physical Damage
+Deal no Fire Damage
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

@@ -207,12 +207,20 @@ fn real_mods_should_carry_implicit_tags() {
     // PoB's affix record settles the condition (`poe1::states`).
     assert!(by_tag.untagged.contains("base_maximum_life"));
     // Asked about a few stats, the answer holds those of them the full
-    // set holds, and the same tagged mods (RV-21).
+    // set holds (RV-21), and the tagged mods with one of them (full
+    // coverage F16).
     let asked: std::collections::BTreeSet<String> = ["base_maximum_life", "no_such_stat"]
         .map(str::to_owned)
         .into();
     let among = data.mods_by_tag_among("life", &asked).expect("tags");
-    assert_eq!(among.tagged, by_tag.tagged);
+    let sharing: Vec<_> = by_tag
+        .tagged
+        .iter()
+        .filter(|m| m.stats.iter().any(|s| asked.contains(s)))
+        .cloned()
+        .collect();
+    assert!(!sharing.is_empty());
+    assert_eq!(among.tagged, sharing);
     assert_eq!(
         among.untagged,
         asked.intersection(&by_tag.untagged).cloned().collect()

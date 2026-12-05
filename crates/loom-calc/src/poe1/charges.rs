@@ -1036,6 +1036,13 @@ mod tests {
     /// `NoEffect` rows that name a charge, each checked: none scales a
     /// slice field per charge or changes a count PoB's calc reads.
     const NO_EFFECT_CHARGE_ROWS: &[&str] = &[
+        // Full coverage F2: a Brine Charge in place of an Endurance Charge;
+        // PoB's `BrineChargeGainChance` and `CanGainBrineCharges` feed no slice
+        // field, and the charge counts are the config's.
+        "chance_%_to_gain_brine_charge_instead_of_endurance_charge",
+        // Full coverage F2: flask charges on low life (PoB's
+        // `LifeFlaskChargesGenerated`), no character charge, no slice field.
+        "life_flask_charges_recovered_per_3_seconds_on_low_life",
         // Close-out N: an unparsed line, no slice field.
         "local_display_nearby_enemies_flask_charges_granted_+%",
         // Close-out N: an unparsed line, no slice field.
@@ -1149,10 +1156,21 @@ mod tests {
             .map(|r| r.0)
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
-            .chain(WEAPON_ROWS.iter().map(|r| r.0));
+            .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0));
         // P6-11gr: the curse limit from the maximum power charges, which
         // `power_maximum` gives `poe1::gems`; it changes no charge count.
-        let reads_maximum = ["has_curse_limit_equal_to_maximum_power_charges"];
+        // Full coverage F4: attack speed if you have not gained a frenzy
+        // charge recently, the config's check
+        // (`GainedFrenzyChargeRecently`); it reads no charge count. Batch 2:
+        // crit chance and multiplier by whether you have gained a power
+        // charge recently (`GainedPowerChargeRecently`), the same kind.
+        let reads_maximum = [
+            "has_curse_limit_equal_to_maximum_power_charges",
+            "attack_speed_+%_if_not_gained_frenzy_charge_recently",
+            "critical_strike_chance_+%_if_not_gained_power_charge_recently",
+            "critical_strike_multiplier_+_if_gained_power_charge_recently",
+        ];
         for id in ids {
             assert!(
                 !names_a_charge(id) || reads_maximum.contains(&id),

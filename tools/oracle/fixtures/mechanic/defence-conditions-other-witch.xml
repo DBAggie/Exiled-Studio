@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 4): Ice Nova in a Scale Vest with the other conditional armour and
+     evasion lines: moving, low life, Sand Stance, a tincture, killed recently, and not hit recently; the stationary
+     and not killed recently lines stay off. A global critical strike chance line too.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: NORMAL
+Scale Vest
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Body Armour" itemId="1"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionMoving" boolean="true"/>
+			<Input name="conditionLowLife" boolean="true"/>
+			<Input name="bloodSandStance" string="SAND"/>
+			<Input name="conditionUsingTincture" boolean="true"/>
+			<Input name="conditionKilledRecently" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				+138 to Global Evasion Rating while moving
++100 to Evasion Rating while on Low Life
+150% increased Global Evasion Rating when on Low Life
++1000 to Evasion Rating while in Sand Stance
+30% increased Evasion Rating while you have an active Tincture
+30% increased Evasion Rating if you haven't been Hit Recently
+30% increased Armour if you haven't Killed Recently
++138 Armour while stationary
+50% increased Global Critical Strike Chance
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

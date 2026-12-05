@@ -110,4 +110,5 @@ Each check lets an agent map the line with a `game-truth` register entry. Backgr
 - [ ] H6. **F13:** the in-game check list it issues joins section F.
 - [ ] H7. **F15:** approve the mockups for item making, the unique list, the slots, and the new fields.
 - [ ] H8. **Review and merge each milestone PR** (M1 to M6, or their parts) into `dev`.
+- [ ] H10. **ADR-019, derived configuration** (proposed 2026-12-01, `docs/adr/019-derived-configuration.md`): accept or amend. Its timing, scope, and export follow your answers of 2026-12-01; then its mockups (Configuration page) for approval.
 - [ ] H9. **The final bundle:** after F18's data run and re-pin, sign and publish it (A1's steps again), then run B2, B3, C, and D on it.

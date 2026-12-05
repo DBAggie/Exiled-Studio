@@ -18,19 +18,24 @@
 //!   at most the cap) + damage over time, DotDpsCap)`; `FullDPS = hits + impale + TotalDotDPS`,
 //!   times the largest cull multiplier.
 //!
-//! The engine computes each such skill with [`crate::calculate`] on a copy
-//! of the build with that skill as the main one
-//! ([`super::skill::with_main_skill`]), marked
-//! [`crate::input::CalcOptions::nested`] so it computes no full DPS of its
-//! own. Each field it reads carries its reasons; a skill's hit not computed
+//! The engine computes each such skill with [`crate::calculate`] on the
+//! build with that skill picked as the main one
+//! ([`super::skill::nested_options`]; full coverage F16: no copy of the
+//! build), marked [`crate::input::CalcOptions::nested`] so it computes no
+//! full DPS of its own. Each field it reads carries its reasons; a skill's hit not computed
 //! is a reason (`full-dps-skill`), counted as nothing. Not modelled, each a
 //! reason: a skill's mirage (PoB adds the mirage's own output), damage over
 //! time of a skill with a count above 1 (`DotCanStack` is not known), a
 //! skill's stacking damage over time (its DoT field's `stacking-dot`,
 //! carried; the agent list, 2026-11-27),
-//! a skill's own burning ground and caustic ground, corrupting blood, decay, and the skills
-//! PoB counts once by a config condition (Absolution, Dominating Blow,
-//! Holy Strike).
+//! a skill's own burning ground and caustic ground, corrupting blood, and
+//! decay.
+//!
+//! The skills PoB counts once by a config check (full coverage F3, batch
+//! 19; `Calcs.lua` 213 to 219, [`COUNTED_ONCE`]): for Absolution,
+//! Dominating Blow, and Holy Strike with their check on, PoB adds the
+//! minion's parts times the count and then sets the count to 1, so the
+//! skill's own hit, impale, poison, and damage over time count once.
 
 use super::Poe1Field;
 use super::combined::DOT_DPS_CAP;
@@ -41,6 +46,43 @@ use crate::graph::Term;
 use crate::result::{Field, MinionField};
 use crate::source::Source;
 use crate::state::{Reasons, UnsupportedReason};
+
+/// The config checks that count a skill's own damage once in the full DPS
+/// (`ConfigOptions.lua` 776 to 784), with the skills PoB matches by name
+/// (`grantedEffect.name:match`) that have a minion (PoB checks inside its
+/// minion block; Vaal Absolution has none).
+pub const COUNTED_ONCE: &[(&str, &[&str])] = &[
+    (
+        "absolutionSkillDamageCountedOnce",
+        &["Absolution", "AbsolutionAltX"],
+    ),
+    (
+        "dominatingBlowSkillDamageCountedOnce",
+        &["DominatingBlow", "DominatingBlowAltX"],
+    ),
+    ("holyStrikeSkillDamageCountedOnce", &["HolyStrike"]),
+];
+
+/// Whether `input` is one of [`COUNTED_ONCE`]'s checks.
+#[must_use]
+pub fn is_counted_once_input(input: &str) -> bool {
+    COUNTED_ONCE.iter().any(|(i, _)| *i == input)
+}
+
+/// Whether the skill `id`'s own damage counts once ([`COUNTED_ONCE`]):
+/// `Err` with the input when its check has another type than a boolean.
+fn counted_once(input: &crate::input::CalcInput<'_>, id: &str) -> Result<bool, &'static str> {
+    let Some(&(check, _)) = COUNTED_ONCE.iter().find(|(_, ids)| ids.contains(&id)) else {
+        return Ok(false);
+    };
+    let set = super::collect::active_config(input.build);
+    match set.and_then(|s| super::config::last_input(s, check, loom_domain::ConfigInputKind::Input))
+    {
+        None | Some(loom_domain::ConfigValue::Boolean(false)) => Ok(false),
+        Some(loom_domain::ConfigValue::Boolean(true)) => Ok(true),
+        Some(_) => Err(check),
+    }
+}
 
 /// One included skill's parts.
 #[derive(Default)]
@@ -73,7 +115,7 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
         cull: 1.0,
         ..Parts::default()
     };
-    for (g, a, skill) in super::skill::active_skills(input.build, input.data, &levels) {
+    for (g, a, skill) in super::skill::active_skills(&input, &levels) {
         let Some(group) = groups.get(g - 1) else {
             continue;
         };
@@ -115,14 +157,19 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
             }
         }
         let count = count(group, &skill);
-        let b = super::skill::with_main_skill(input.build, g, a);
-        let mut options = input.options.clone();
-        options.nested = true;
-        let sub = crate::input::CalcInput {
-            build: &b,
-            data: input.data,
-            options: &options,
+        // The skill's own count ([`COUNTED_ONCE`]).
+        let own = match counted_once(&input, &skill.active_gem.effect.id) {
+            Ok(true) => 1.0,
+            Ok(false) => count,
+            Err(check) => {
+                reasons.partial.insert(UnsupportedReason::UnmodelledConfig {
+                    input: check.to_owned(),
+                });
+                count
+            }
         };
+        let options = super::skill::nested_options(input.options, g, a);
+        let sub = input.with_options(&options);
         let Ok(result) = crate::calculate(&sub) else {
             reasons.partial.insert(unmodelled("full-dps-skill"));
             continue;
@@ -166,12 +213,12 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
         let m_poison = read(Field::Minion(MinionField::PoisonDps), &mut reasons);
         let m_ignite = read(Field::Minion(MinionField::IgniteDps), &mut reasons);
         let m_bleed = read(Field::Minion(MinionField::BleedDps), &mut reasons);
-        if dot > 0.0 && count > 1.0 {
+        if dot > 0.0 && own > 1.0 {
             reasons.partial.insert(unmodelled("full-dps-dot-stack"));
         }
-        parts.hits += hit * count + m_hit * count;
-        parts.impale += impale * count + m_impale * count;
-        parts.poison += poison * count + m_poison * count;
+        parts.hits += hit * own + m_hit * count;
+        parts.impale += impale * own + m_impale * count;
+        parts.poison += poison * own + m_poison * count;
         parts.dot += dot;
         parts.ignite = parts.ignite.max(ignite).max(m_ignite);
         parts.ground = parts.ground.max(ground);
@@ -221,4 +268,27 @@ fn count(group: &loom_domain::SocketGroup, skill: &super::skill::MainSkill<'_>) 
                 .and_then(|g| number(super::skill::attribute(&g.attributes, "count")))
         })
         .unwrap_or(1.0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// PoB checks the counted-once flags inside its minion block
+    /// (`Calcs.lua` 213 to 219): each listed skill is PoB's, with a minion.
+    #[test]
+    fn the_counted_once_skills_should_have_a_minion() {
+        assert!(COUNTED_ONCE.windows(2).all(|w| w[0].0 < w[1].0));
+        for (input, ids) in COUNTED_ONCE {
+            assert!(is_counted_once_input(input));
+            for id in *ids {
+                let skill = super::super::pob_skill::skill(id);
+                assert!(skill.is_some_and(|s| !s.minions.is_empty()), "{id}");
+            }
+        }
+        // Vaal Absolution has no minion, so PoB never counts it once.
+        assert!(
+            super::super::pob_skill::skill("VaalAbsolution").is_some_and(|s| s.minions.is_empty())
+        );
+    }
 }

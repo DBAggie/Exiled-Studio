@@ -1052,11 +1052,7 @@ pub fn calculate(
     options: &CalcOptions,
     cancel: &dyn Fn() -> bool,
 ) -> Result<CalcResult, Error> {
-    let input = CalcInput {
-        build,
-        data,
-        options,
-    };
+    let input = CalcInput::new(build, data, options);
     loom_calc::calculate_cancellable(&input, cancel)
         .map_err(|e| Error::new(Step::Calculate, e.code(), &e))
 }
@@ -1071,11 +1067,7 @@ pub fn item_values(
     data: &dyn CalcData,
     options: &CalcOptions,
 ) -> Result<loom_calc::ItemValues, Error> {
-    let input = CalcInput {
-        build,
-        data,
-        options,
-    };
+    let input = CalcInput::new(build, data, options);
     loom_calc::item_values(&input).map_err(|e| Error::new(Step::Calculate, e.code(), &e))
 }
 

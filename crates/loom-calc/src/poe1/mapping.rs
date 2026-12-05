@@ -35,6 +35,22 @@ pub type HitEffect = (Quantity, Op, f64, Flags, Flags);
 /// One mapped hit stat.
 type HitRow = (&'static str, &'static [HitEffect]);
 
+/// A generated W2 effect (full coverage F4, `super::mapping_w2`): what,
+/// how, the divisor of the stat's value, the flags it needs (all of the
+/// first, one of the second when not empty), and the state it needs
+/// (PoB's condition name and its value).
+pub type W2Effect = (
+    Quantity,
+    Op,
+    f64,
+    Flags,
+    Flags,
+    Option<(&'static str, bool)>,
+);
+
+/// One generated W2 stat.
+pub type W2Row = (&'static str, &'static [W2Effect]);
+
 const NONE: Flags = Flags::NONE;
 const fn skill_base(t: DamageType, b: Bound) -> Quantity {
     Quantity::Poe1(Poe1Quantity::SkillBaseDamage(t, b))
@@ -10521,7 +10537,8 @@ pub struct Poe1Mapping;
 ///   (`ConfigOptions.lua` 846 to 885, `CalcPerform.lua` 3114);
 /// - "#% reduced Effect of Chill on you": only chill on you
 ///   (`conditionChilled`, `conditionChilledEffect`), which slows action
-///   speed.
+///   speed; since full coverage F3 `poe1::ailments_on_you` applies it,
+///   a reason while the build has this stat (`CHILL_DEPENDS_ON`).
 ///
 /// "+#% Chaos Resistance against Damage Over Time" is `ChaosResist` BASE
 /// with `ModFlag.Dot` (`ModParser.lua` 1001): PoB's shown resistance
@@ -10837,6 +10854,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     // and travel skills per frenzy charge (`CooldownRecovery` INC with their
     // names or type): skills whose rate no slice field reads.
     ("blink_and_mirror_arrow_cooldown_speed_+%", "no-slice"),
+    // Full coverage F2: PoB parses it to `StunRecovery`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("block_and_stun_+%_recovery_per_fortification", "stun"),
     // P6-11f: "#% increased Block Recovery" (`BlockRecovery` INC): no slice field.
     ("block_recovery_+%", "block-recovery"),
     // The agent list (2026-11-27): Perforate's spears (PoB's
@@ -10856,9 +10876,30 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     // Close-out N: a line PoB leaves unparsed (so applies nothing) that changes no
     // slice field in the game either (`docs/phase-6/stat-mop-up.md`, "Close-out N").
     ("boots_implicit_ground_sapping_duration_ms", "no-slice"),
+    // Full coverage F2: PoB parses it to `EnemyStunDuration`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("bow_stun_duration_+%", "stun"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    ("breach_ring_chayula_implicit", "item-crafting"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    ("breach_ring_esh_implicit", "item-crafting"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    ("breach_ring_tul_implicit", "item-crafting"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    ("breach_ring_uulnetol_implicit", "item-crafting"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    ("breach_ring_xoph_implicit", "item-crafting"),
     // Close-out N: a line PoB leaves unparsed (so applies nothing) that changes no
     // slice field in the game either (`docs/phase-6/stat-mop-up.md`, "Close-out N").
     ("buff_time_passed_+%_only_buff_category", "no-slice"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    ("can_be_ghostflame_crafted_as_though_rare", "item-crafting"),
     ("can_have_active_mercenary_follower", "no-slice"),
     ("cannot_be_blinded", "blind-on-self"),
     // P6-11f: "Corrupted Blood cannot be inflicted on you" (`CorruptedBloodImmune`): no slice field.
@@ -10947,6 +10988,12 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
         "area",
     ),
     ("chaining_range_+%", "no-slice"),
+    // Full coverage F2: PoB parses it to `BrineChargeGainChance,CanGainBrineCharges`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    (
+        "chance_%_to_gain_brine_charge_instead_of_endurance_charge",
+        "charge-gain-chance",
+    ),
     ("chance_to_be_frozen_shocked_ignited_%", "ailment-on-self"),
     (
         "chance_to_create_consecrated_ground_on_melee_kill_%",
@@ -10955,6 +11002,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     // Close-out N: a line PoB leaves unparsed (so applies nothing) that changes no
     // slice field in the game either (`docs/phase-6/stat-mop-up.md`, "Close-out N").
     ("chance_to_crush_on_hit_%", "no-slice"),
+    // Full coverage F2: PoB parses it to `DoubleEnemyStunDurationChance`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("chance_to_double_stun_duration_%", "stun"),
     // P6-11eb: "Projectiles have #% chance for an additional Projectile when
     // Forking" (PoB: `ProjectileCount` BASE): as the projectile count, read
     // only with `SequentialProjectiles` (Barrage's, a guard).
@@ -11018,8 +11068,8 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     ("chill_duration_+%", "no-slice"),
     // Close-out M1: "The Effect of Chill on you is reversed"
     // (`SelfChillEffectIsReversed` FLAG): a chill on you, which only the
-    // config's checks give (`conditionChilled` guards
-    // `chill_effectiveness_on_self_+%`, so stays a reason).
+    // config's checks give (`poe1::ailments_on_you::CHILL_DEPENDS_ON`
+    // makes the chill a reason with it).
     ("chill_effect_is_reversed", "ailment-on-self"),
     ("chill_effectiveness_on_self_+%", "ailment-on-self"),
     // Close-out M1: "You are Chilled while you are Bleeding"
@@ -11067,6 +11117,11 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
         "damage_taken_+%_final_from_enemies_near_marked_enemy",
         "no-slice",
     ),
+    // Full coverage F4, batch 13: Death's Oath's "You take 450 Chaos Damage per
+    // second for 3 seconds on Kill" is two stats; PoB reads the line whole as
+    // `ChaosDegen` while `KilledLast3Seconds`, the damage stat's W2 row. The
+    // duration changes no field.
+    ("deaths_oath_debuff_on_kill_duration_ms", "no-slice"),
     ("debuff_time_passed_+%", "ailment-on-self"),
     ("desecrate_maximum_number_of_corpses", "no-slice"),
     // P6-11cy: a support that cannot support melee attacks (which supports apply is the skill's types').
@@ -11079,6 +11134,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     ("dispel_corrupted_blood_on_guard_skill_use", "no-slice"),
     // P3-8n: Intensify's text; PoB maps no modifier.
     ("display_base_intensity_loss", "display"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    ("display_can_take_character_start_point", "tree-allocation"),
     // Close-out N: a line PoB leaves unparsed (so applies nothing) that changes no
     // slice field in the game either (`docs/phase-6/stat-mop-up.md`, "Close-out N").
     ("display_cast_commandment_of_frost_on_kill_%", "no-slice"),
@@ -11140,6 +11198,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
         "enemies_that_hit_you_with_attack_recently_attack_speed_+%",
         "enemy-speed",
     ),
+    // Full coverage F2: PoB parses it to `EnemyKnockbackDistance`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("enemy_knockback_direction_is_reversed", "knockback"),
     (
         "enemy_life_regeneration_rate_+%_for_4_seconds_on_hit",
         "enemy-regeneration",
@@ -11292,6 +11353,12 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     ("gem_experience_gain_+%", "display"),
     ("global_chance_to_blind_on_hit_%", "on-hit-debuff"),
     ("global_item_attribute_requirements_+%", "no-slice"),
+    // Full coverage F2: PoB parses it to `MeleeWeaponRangeMetre,UnarmedRangeMetre`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    (
+        "global_melee_range_+_per_white_socket_on_item",
+        "weapon-range",
+    ),
     ("gloves_freeze_proliferation_radius", "freeze"),
     // P6-11g: "Ignites you inflict spread to other Enemies within # metre": PoB does not parse it.
     ("gloves_ignite_proliferation_radius", "area"),
@@ -11435,6 +11502,12 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     // P3-8n: the stats that add damage from a mana cost stay unmapped
     // ([`NO_EFFECT_DEPENDS_ON`]); the costs are rows since P6-10b.
     ("item_generation_can_have_multiple_crafted_mods", "crafting"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    (
+        "item_generation_cannot_roll_attack_affixes",
+        "item-crafting",
+    ),
     // The agent list (2026-11-27): Kinetic Blast of Clustering's "Modifiers to number
     // of Projectiles instead apply to the number of Explosions" (PoB's
     // `NoAdditionalProjectiles`: `ProjectileCount` 1, CalcOffence.lua 1054).
@@ -11449,8 +11522,20 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
         "kinetic_wand_implicit_cannot_roll_caster_modifiers",
         "display",
     ),
+    // Full coverage F2: PoB parses it to `EnemyKnockbackDistance`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("knockback_distance_+%", "knockback"),
+    // Full coverage F2: PoB parses it to `EnemyKnockbackChance`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("knockback_on_crit_with_staff", "knockback"),
     // Close-out M3: life flask charges every 3 seconds: no slice field.
     ("life_flask_charges_recovered_per_3_seconds", "flask"),
+    // Full coverage F2: PoB parses it to `LifeFlaskChargesGenerated`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    (
+        "life_flask_charges_recovered_per_3_seconds_on_low_life",
+        "flask",
+    ),
     // Close-out N: a line PoB leaves unparsed (so applies nothing) that changes no
     // slice field in the game either (`docs/phase-6/stat-mop-up.md`, "Close-out N").
     ("life_flask_effects_are_not_removed_at_full_life", "flask"),
@@ -11497,6 +11582,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     ("local_can_socket_gems_ignoring_colour", "sockets"),
     // P6-11id: a local chance to blind on hit (PoB leaves text over; the enemy's blind is the config's).
     ("local_chance_to_blind_on_hit_%", "on-hit-debuff"),
+    // Full coverage F2: PoB parses it to `DexRequirement`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("local_dexterity_requirement_+", "requirement"),
     // Close-out N: a line PoB leaves unparsed (so applies nothing) that changes no
     // slice field in the game either (`docs/phase-6/stat-mop-up.md`, "Close-out N").
     (
@@ -11585,6 +11673,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     ("local_has_X_sockets", "sockets"),
     // Close-out M3: "Has no Sockets" (`NoSockets`): no slice field.
     ("local_has_no_sockets", "sockets"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    ("local_implicit_mod_cannot_be_changed", "item-crafting"),
     (
         "local_implicit_modifier_magnitudes_doubled",
         "modifier-magnitude",
@@ -11595,7 +11686,19 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     ),
     ("local_implicit_stat_magnitude_+%", "modifier-magnitude"),
     ("local_intelligence_requirement_+", "no-slice"),
+    // Full coverage F2: PoB parses it to `IntRequirement`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("local_intelligence_requirement_+%", "requirement"),
     ("local_item_allow_modification_while_corrupted", "display"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    (
+        "local_item_can_have_x_additional_enchantments",
+        "item-crafting",
+    ),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    ("local_item_can_roll_all_influences", "item-crafting"),
     ("local_item_implicit_modifier_limit", "display"),
     ("local_item_sell_price_doubled", "display"),
     // P6-11gv: a radius jewel's own line, which the host applies to the
@@ -11639,11 +11742,41 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     // P6-11gi: the parent's "#% increased Effect of Socketed Abyss Jewels":
     // `collect` scales its abyss jewels' modifiers by it.
     ("local_socketed_abyss_jewel_effect_+%", "abyss-jewel-effect"),
+    // Full coverage F2: PoB parses it to `IntRequirement,StrRequirement`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    (
+        "local_strength_and_intelligence_requirement_+",
+        "requirement",
+    ),
+    // Full coverage F2: PoB parses it to `StrRequirement`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("local_strength_requirement_+", "requirement"),
+    // Full coverage F2: PoB parses it to `StrRequirement`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("local_strength_requirement_+%", "requirement"),
     ("local_suffix_mod_effect_+%", "modifier-magnitude"),
     // P6-8a: the gems a trigger support supports; PoB has no row.
     (
         "local_support_gem_max_skill_level_requirement_to_support",
         "support-limit",
+    ),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    (
+        "local_unique_can_have_crucible_unique_staff_passive_tree_mods",
+        "item-crafting",
+    ),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    (
+        "local_unique_can_have_shield_weapon_passive_tree",
+        "item-crafting",
+    ),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    (
+        "local_unique_can_have_two_handed_sword_weapon_passive_tree",
+        "item-crafting",
     ),
     // The agent list (S8): a flask's death explosions, as
     // `enemies_explode_on_death_by_attack_for_10%_life_as_physical_damage`.
@@ -11722,6 +11855,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
         "local_unique_jewel_passives_in_radius_grant_physical_damage_reduction_rating_+%",
         "radius-jewel",
     ),
+    // Full coverage F2: PoB parses it to `WeaponRangeMetre`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("local_weapon_range_+", "weapon-range"),
     // Close-out N: a line PoB leaves unparsed (so applies nothing) that changes no
     // slice field in the game either (`docs/phase-6/stat-mop-up.md`, "Close-out N").
     ("lose_X_bark_on_enemy_spell_hit", "no-slice"),
@@ -11777,6 +11913,18 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     ("melee_attack_number_of_spirit_strikes", "targeting"),
     // P6-11f: "+# metres to Melee Strike Range" (`MeleeWeaponRangeMetre`, `UnarmedRangeMetre`): no slice field.
     ("melee_range_+", "range"),
+    // Full coverage F2: PoB parses it to `MeleeWeaponRangeMetre,UnarmedRangeMetre`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    (
+        "melee_range_+_while_at_least_5_enemies_nearby",
+        "weapon-range",
+    ),
+    // Full coverage F2: PoB parses it to `MeleeWeaponRangeMetre,UnarmedRangeMetre`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("melee_range_+_while_unarmed", "weapon-range"),
+    // Full coverage F2: PoB parses it to `MeleeWeaponRangeMetre,UnarmedRangeMetre`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("melee_range_+_with_sword", "weapon-range"),
     // P6-11ef: area of effect for melee skills, warcries, while wielding a two
     // handed melee weapon, and per power charge (`AreaOfEffect` INC): no slice
     // field reads area.
@@ -11785,6 +11933,12 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     // slice field in the game either (`docs/phase-6/stat-mop-up.md`, "Close-out N").
     ("melee_splash", "no-slice"),
     ("melee_strike_skill_strike_previous_location", "no-slice"),
+    // Full coverage F2: PoB parses it to `MeleeWeaponRangeMetre,UnarmedRangeMetre`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    (
+        "melee_weapon_range_+_if_you_have_killed_recently",
+        "weapon-range",
+    ),
     ("mercenary_can_use_unique_amulet", "no-slice"),
     ("mercenary_can_use_unique_belt", "no-slice"),
     ("mercenary_can_use_unique_gloves", "no-slice"),
@@ -11861,6 +12015,12 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     // Bleeding on you while moving (`NoExtraBleedDamageWhileMoving`): only
     // PoB's damage over time estimate reads it, no field here.
     ("no_extra_bleed_damage_while_moving", "damage-taken"),
+    // Full coverage F2: PoB parses its line to no modifier, and it can reach no
+    // calculation (an item-crafting, tree-allocation, or ally-targeting rule).
+    (
+        "non_curse_auras_only_apply_to_you_and_linked_targets",
+        "targeting",
+    ),
     // Mageblood (the agent list): read by `poe1::flasks` from the items.
     ("num_magic_utility_flasks_always_apply", "flask"),
     ("num_magic_utility_flasks_always_apply_rightmost", "flask"),
@@ -11893,6 +12053,12 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     (
         "pantheon_shakari_self_poison_duration_+%_final",
         "ailment-on-self",
+    ),
+    // Full coverage F2: PoB parses it to `EnemyStunDuration`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    (
+        "passive_mastery_stun_duration_+%_final_with_two_hand_weapon",
+        "stun",
     ),
     // Close-out M3: life recovered from flasks (`FlaskLifeRecovery` MORE): no
     // slice field.
@@ -12053,6 +12219,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
         "restore_energy_shield_and_mana_when_you_focus_%",
         "recovery",
     ),
+    // Full coverage F2: PoB parses it to `EnemyStunDuration`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("retaliation_skill_stun_duration_+%", "stun"),
     // Close-out N: a line PoB leaves unparsed (so applies nothing) that changes no
     // slice field in the game either (`docs/phase-6/stat-mop-up.md`, "Close-out N").
     ("returning_projectiles_always_pierce", "no-slice"),
@@ -12079,6 +12248,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     ("show_number_of_projectiles", "display"),
     // P6-11u: brands are not computed (`hit`).
     ("sigil_duration_+%", "skill-duration"),
+    // Full coverage F2: PoB parses it to `BrandAttachmentRange`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("sigil_target_search_range_+%", "brand-range"),
     // The agent list (2026-11-27): "#% more Area of Effect in Sand Stance"
     // (`AreaOfEffect` MORE, `Condition:SandStance`): radius outputs alone, as
     // `base_skill_area_of_effect_+%`.
@@ -12143,6 +12315,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     ("spells_chance_to_hinder_on_hit_%", "on-hit-debuff"),
     // Open items S3: PoB's `triggeredBySpellSlinger`, which `poe1::triggers` decides.
     ("spellslinger_trigger_on_wand_attack_%", "trigger"),
+    // Full coverage F2: PoB parses it to `EnemyStunDuration`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("staff_stun_duration_+%", "stun"),
     // Agent list: Static Strike's beams (its part 2): the zap period and speed
     // (PoB's `repeatFrequency` and `StaticStrikeFrequency` INC, read only by
     // its part 2's `preDamageFunc`) and the beams' less damage (`Damage` MORE
@@ -12153,6 +12328,12 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
     // P6-11as: "#% increased Stun Duration on Enemies per Endurance
     // Charge" (`EnemyStunDuration` INC): no slice field.
     ("stun_duration_+%_per_endurance_charge", "stun"),
+    // Full coverage F2: PoB parses it to `EnemyStunDuration`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("stun_duration_+%_vs_enemies_that_are_on_full_life", "stun"),
+    // Full coverage F2: PoB parses it to `StunDuration`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("stun_duration_on_self_+%", "stun"),
     // P6-11f: "#% increased Stun Threshold" (`StunThreshold` INC): no slice field.
     ("stun_threshold_+%", "stun"),
     ("summon_2_totems", "skill type marker"),
@@ -12330,6 +12511,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
         "totems_taunt_enemies_around_them_for_x_seconds_when_summoned",
         "no-slice",
     ),
+    // Full coverage F2: PoB parses it to `TrapDuration`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("trap_duration_+%", "skill-duration"),
     ("trap_trigger_radius_+%", "area"),
     // P6-11da: a trap skill's visual variant (PoB's skill data lists it with no stat map entry).
     ("trap_variation", "display"),
@@ -12383,6 +12567,9 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
         "unaffected_by_vulnerability_while_affected_by_determination",
         "curse-on-self",
     ),
+    // Full coverage F2: PoB parses it to `EnemyKnockbackChance`, which feeds no slice
+    // field and no output of the planned set (`tools/coverage/tables/outputs.tsv`).
+    ("unique_chin_sol_close_range_knockback", "knockback"),
     ("unique_cospris_malice_cold_spells_triggered", "trigger"),
     ("unique_mjolner_lightning_spells_triggered", "trigger"),
     // Close-out N: a line PoB leaves unparsed (so applies nothing) that changes no
@@ -12515,10 +12702,13 @@ pub const NO_EFFECT_DEPENDS_ON: &[(&str, &str)] = &[
 /// while these stay config reasons, so a build that sets one is `Partial`;
 /// modelling one must revisit the row (a test checks no step handles them).
 pub const NO_EFFECT_DEPENDS_ON_INPUTS: &[(&str, &str)] = &[
-    ("conditionBleeding", "chilled_while_bleeding"),
+    // Full coverage F3, batch 18: `conditionBleeding` left this list;
+    // `poe1::ailments_on_you::BLEEDING_DEPENDS_ON` keeps it a reason while
+    // the build has `chilled_while_bleeding`.
     ("conditionBlinded", "cannot_be_blinded"),
-    ("conditionChilled", "chill_effectiveness_on_self_+%"),
-    ("conditionChilledEffect", "chill_effectiveness_on_self_+%"),
+    // Full coverage F3: the chill inputs left this list; their rows are
+    // `poe1::ailments_on_you::CHILL_DEPENDS_ON`, reasons while the build
+    // has one.
     (
         "conditionOnShockedGround",
         "unaffected_by_shock_if_cast_conductivity_in_past_10_seconds",
@@ -12975,6 +13165,32 @@ impl StatMapping for Poe1Mapping {
                 conditions: Conditions::none(),
             }]);
         }
+        // Full coverage F4: the reviewed W2 rows, generated from
+        // `tools/coverage/rows/w2.tsv`; no stat is in both tables (tests).
+        if let Ok(i) = super::mapping_w2::ROWS.binary_search_by(|(id, _)| (*id).cmp(stat.as_str()))
+        {
+            return StatMap::Effects(
+                super::mapping_w2::ROWS[i]
+                    .1
+                    .iter()
+                    .map(|&(quantity, op, divisor, all, any, state)| {
+                        let conditions = Conditions::none().with_all(all).with_any(any);
+                        EffectTemplate {
+                            quantity,
+                            op,
+                            scale: 1.0,
+                            divisor,
+                            conditions: match state {
+                                Some((name, value)) => {
+                                    conditions.with_state(ConditionKey::new(name), value)
+                                }
+                                None => conditions,
+                            },
+                        }
+                    })
+                    .collect(),
+            );
+        }
         ROWS.binary_search_by(|(id, _)| (*id).cmp(stat.as_str()))
             .map_or(StatMap::Unmapped, |i| {
                 StatMap::Effects(
@@ -13038,7 +13254,12 @@ impl StatMapping for Poe1Mapping {
                     super::stacks::StackValue::Per(super::stacks::PerStack::MovementSpeed),
                 )
                 | Poe1Quantity::MovementReason(_)
-                | Poe1Quantity::CostReason(_),
+                | Poe1Quantity::CostReason(_)
+                // A degeneration's unsettled value: the degeneration and
+                // net regeneration fields' reason only (full coverage F4,
+                // batch 13, [`super::degen`]).
+                | Poe1Quantity::Degen(..)
+                | Poe1Quantity::PoolDegen(..),
             ) => true,
             _ => false,
         }
@@ -13461,6 +13682,46 @@ mod tests {
             );
             assert!(ROWS.iter().all(|r| r.0 != *stat), "{stat}");
             assert!(NO_EFFECT.iter().all(|r| r.0 != *stat), "{stat}");
+        }
+    }
+
+    /// Full coverage F4: the generated W2 rows are sorted, in no other
+    /// table, and each maps to exactly its effects (no earlier rule in
+    /// `map` shadows it).
+    #[test]
+    fn w2_rows_should_be_their_own_and_map_whole() {
+        use super::super::mapping_w2::ROWS as W2;
+        assert!(W2.windows(2).all(|w| w[0].0 < w[1].0));
+        for (stat, effects) in W2 {
+            let elsewhere = HIT_ROWS.iter().any(|r| r.0 == *stat)
+                || ROWS.iter().any(|r| r.0 == *stat)
+                || STATE_ROWS.iter().any(|r| r.0 == *stat)
+                || STATE_ANY_ROWS.iter().any(|r| r.0 == *stat)
+                || STATE_DIVIDED_ROWS.iter().any(|r| r.0 == *stat)
+                || LOCAL_ROWS.iter().any(|r| r.0 == *stat)
+                || WEAPON_ROWS.iter().any(|r| r.0 == *stat)
+                || NO_EFFECT.iter().any(|r| r.0 == *stat);
+            assert!(!elsewhere, "{stat}: in a hand-written table too");
+            match Poe1Mapping.map(&StatId::new(*stat)) {
+                StatMap::Effects(e) => {
+                    assert_eq!(e.len(), effects.len(), "{stat}");
+                    for (t, &(quantity, op, divisor, _, _, state)) in e.iter().zip(*effects) {
+                        assert_eq!(
+                            (t.quantity, t.op, t.divisor),
+                            (quantity, op, divisor),
+                            "{stat}"
+                        );
+                        let states: Vec<_> = t
+                            .conditions
+                            .states
+                            .iter()
+                            .map(|(k, v)| (k.as_str(), *v))
+                            .collect();
+                        assert_eq!(states, state.into_iter().collect::<Vec<_>>(), "{stat}");
+                    }
+                }
+                other => panic!("{stat}: {other:?}"),
+            }
         }
     }
 

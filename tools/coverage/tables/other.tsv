@@ -6,10 +6,10 @@ missing-data | {"key": "Shaper Item", "table": "base_items"}	0	0	0	1	0	0	0	0	0
 scaled-line | {"scaling": "modifier-magnitude"}	0	0	0	278	0	0	0	2	0
 tree-version | {"build": "3_13", "data": "3_30"}	0	0	0	0	0	0	0	5	0
 unhandled-kind | {"kind": "item-property"}	0	0	0	0	0	0	0	1	1
-unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}	12	0	0	5	16	0	0	0	1
+unmodelled-condition | {"condition": "DualWielding", "quantity": "block-chance"}	0	0	0	1	1	0	0	0	0
 unmodelled-condition | {"condition": "NoLifeModifiersOnBodyArmour", "quantity": "life"}	0	0	0	0	0	588	0	3	0
 unmodelled-item | abyssal-socket	0	0	0	0	0	0	0	3	1
-unmodelled-item | ambiguous-base	12	0	0	7	16	0	0	2	3
+unmodelled-item | ambiguous-base	0	0	0	3	1	0	0	2	2
 unmodelled-item | flask-base	0	0	0	0	0	0	0	3	0
 unmodelled-item | flask-merge	0	0	0	0	0	0	0	1	0
 unmodelled-item | granted-skill-group	0	0	0	16	16	0	0	0	0
@@ -43,15 +43,26 @@ unsettled-value | base_life_leech_from_physical_damage_permyriad	0	0	0	0	7	0	0	0
 unsettled-value | base_life_regeneration_rate_per_minute	0	0	0	22	39	0	0	5	7
 unsettled-value | base_mana_leech_from_attack_damage_permyriad	0	0	0	1	0	0	0	0	0
 unsettled-value | base_mana_regeneration_rate_per_minute	0	0	0	6	32	0	0	0	3
+unsettled-value | base_melee_critical_strike_chance_while_unarmed_%	0	0	0	2	0	0	0	0	0
 unsettled-value | critical_strike_chance_+%_while_affected_by_wrath	0	0	0	0	0	0	0	1	0
+unsettled-value | deaths_oath_debuff_on_kill_base_chaos_damage_to_deal_per_minute	0	0	0	1	0	0	0	1	0
 unsettled-value | energy_shield_leech_from_any_damage_permyriad	0	0	0	0	2	0	0	0	0
 unsettled-value | energy_shield_regeneration_rate_per_minute_if_rare_or_unique_enemy_nearby	0	0	0	1	4	0	0	0	0
 unsettled-value | life_leech_from_physical_attack_damage_permyriad	0	0	0	5	30	0	0	0	0
+unsettled-value | life_loss_%_per_minute_if_have_been_hit_recently	0	0	0	0	0	0	0	1	0
 unsettled-value | life_regen_per_minute_per_endurance_charge	0	0	0	3	0	0	0	2	0
+unsettled-value | life_regeneration_%_per_minute_if_stunned_an_enemy_recently	0	0	0	0	0	0	0	1	0
+unsettled-value | life_regeneration_per_minute_in_blood_stance	0	0	0	1	0	0	0	1	0
+unsettled-value | life_regeneration_per_minute_while_ignited	0	0	0	1	0	0	0	1	0
+unsettled-value | life_regeneration_per_minute_while_moving	0	0	0	1	1	0	0	1	0
 unsettled-value | life_regeneration_rate_per_minute_%	0	0	0	3	19	0	0	1	0
+unsettled-value | life_regeneration_rate_per_minute_%_if_crit_in_past_8_seconds	0	0	0	1	0	0	0	1	0
 unsettled-value | life_regeneration_rate_per_minute_%_per_endurance_charge	0	0	0	1	19	0	0	5	0
+unsettled-value | life_regeneration_rate_per_minute_%_when_on_low_life	0	0	0	2	0	0	0	1	0
 unsettled-value | life_regeneration_rate_per_minute_%_while_moving	0	0	0	0	1	0	0	0	0
+unsettled-value | life_regeneration_rate_per_minute_%_while_using_flask	0	0	0	0	1	0	0	1	0
 unsettled-value | life_regeneration_rate_per_minute_per_level	0	0	0	1	0	0	0	1	0
+unsettled-value | life_regeneration_rate_per_minute_while_on_low_life	0	0	0	1	0	0	0	1	0
 unsettled-value | local_flask_during_effect_enemy_damage_taken_+%_on_consecrated_ground	0	0	0	0	0	0	0	1	0
 unsettled-value | local_flask_effect_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | local_flask_enemies_ignited_during_flask_effect_damage_taken_+%	0	0	0	0	0	0	0	1	0
@@ -59,12 +70,17 @@ unsettled-value | local_flask_life_regeneration_per_minute_%_during_flask_effect
 unsettled-value | local_unique_flask_block_%_while_healing	0	0	0	0	0	0	0	2	1
 unsettled-value | local_unique_flask_critical_strike_chance_+%_vs_enemies_on_consecrated_ground_during_flask_effect	0	0	0	0	0	0	0	1	0
 unsettled-value | local_unique_flask_spell_block_%_while_healing	0	0	0	0	0	0	0	2	1
+unsettled-value | mana_degeneration_per_minute_%	0	0	0	0	0	0	0	1	0
 unsettled-value | mana_leech_from_physical_attack_damage_permyriad	0	0	0	1	13	0	0	0	0
 unsettled-value | mana_regeneration_rate_per_minute_%	0	0	0	1	12	0	0	0	0
 unsettled-value | mana_regeneration_rate_per_minute_per_10_devotion	0	0	0	0	0	0	0	1	0
+unsettled-value | mana_regeneration_rate_per_minute_while_dual_wielding	0	0	0	0	2	0	0	1	0
+unsettled-value | mana_regeneration_rate_per_minute_while_wielding_staff	0	0	0	0	2	0	0	1	0
+unsettled-value | max_fortification_+1_per_5	0	0	0	0	6	0	0	0	0
 unsettled-value | maximum_energy_shield_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | maximum_life_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | maximum_mana_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | minion_life_regeneration_rate_per_minute_%	0	0	0	0	0	0	0	1	0
 unsettled-value | reduce_enemy_lightning_resistance_%_while_affected_by_wrath	0	0	0	0	0	0	0	1	0
+unsettled-value | spell_additional_critical_strike_chance_permyriad	0	0	0	0	8	0	0	0	0
 unsettled-value | you_and_totem_life_regeneration_rate_per_minute_%_per_active_totem	0	0	0	1	0	0	0	0	0

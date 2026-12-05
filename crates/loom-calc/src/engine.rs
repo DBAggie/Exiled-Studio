@@ -64,15 +64,17 @@ pub trait Ruleset {
     fn phases(&self) -> &[Phase];
 
     /// The main skill's minion (Phase 6 P6-7b3a), built after `collect`
-    /// from the input and the character's store: its collected state, or
-    /// why it is not computed (its fields then carry the reason). The
-    /// default: no minion.
+    /// from the input, the character's store, and the character's settled
+    /// conditions ([`Ruleset::states`], settled once: full coverage F16):
+    /// its collected state, or why it is not computed (its fields then
+    /// carry the reason). The default: no minion.
     fn minion(
         &self,
         input: &CalcInput<'_>,
         player: &ModStore,
+        states: &BTreeMap<ConditionKey, bool>,
     ) -> Option<Result<ActorState, UnsupportedReason>> {
-        let _ = (input, player);
+        let _ = (input, player, states);
         None
     }
 
@@ -106,8 +108,8 @@ pub struct ActorState {
     pub store: ModStore,
     /// The reasons collecting it gave.
     pub global: Reasons,
-    /// Its settled conditions.
-    pub states: BTreeMap<ConditionKey, bool>,
+    /// Its settled conditions, shared with every context built from it.
+    pub states: std::rc::Rc<BTreeMap<ConditionKey, bool>>,
     /// The sources of its computed skill's own list
     /// ([`Calc::set_skill_sources`]; per actor, P6-7b2 review).
     pub skill_sources: std::collections::BTreeSet<Source>,
@@ -307,7 +309,9 @@ impl<'a> Calc<'a> {
     /// threshold on a field), for the later phases' contexts. A condition
     /// the rules settled before the phases keeps its value.
     pub fn settle_state(&mut self, key: ConditionKey, value: bool) {
-        self.current_mut().states.entry(key).or_insert(value);
+        std::rc::Rc::make_mut(&mut self.current_mut().states)
+            .entry(key)
+            .or_insert(value);
     }
 
     /// `base * increased * more` on `quantity` (or its override); see
@@ -415,7 +419,7 @@ pub(crate) fn collected<'a>(
         .with_states(states.clone());
     rules.collect(input, &mut ingest)?;
     let (store, global) = ingest.finish();
-    let (minion, minion_problem) = match rules.minion(input, &store) {
+    let (minion, minion_problem) = match rules.minion(input, &store, &states) {
         Some(Ok(m)) => (Some(m), None),
         Some(Err(reason)) => (None, Some(reason)),
         None => (None, None),
@@ -425,7 +429,7 @@ pub(crate) fn collected<'a>(
         player: ActorState {
             store,
             global,
-            states,
+            states: std::rc::Rc::new(states),
             skill_sources: std::collections::BTreeSet::new(),
             skill: None,
             weapon: None,
@@ -456,6 +460,10 @@ pub fn calculate_with(
         return Ok(CalcResult::game_unsupported(game));
     }
     poll(cancel)?;
+    // One cache per calculation, shared by its nested calculations (full
+    // coverage F16, step 2).
+    let cache = crate::input::CalcCache::default();
+    let input = &input.with_cache(&cache);
     let mut calc = collected(input, rules)?;
     poll(cancel)?;
     for phase in rules.phases() {
@@ -582,7 +590,7 @@ mod tests {
         ActorState {
             store: ModStore::default(),
             global,
-            states: BTreeMap::new(),
+            states: std::rc::Rc::default(),
             skill_sources: std::collections::BTreeSet::new(),
             skill: None,
             weapon: None,
@@ -611,11 +619,8 @@ mod tests {
         let build: &'static loom_domain::Build =
             Box::leak(Box::new(loom_domain::Build::new(Game::Poe1)));
         let options: &'static crate::input::CalcOptions = Box::leak(Box::default());
-        let input: &'static CalcInput<'static> = Box::leak(Box::new(CalcInput {
-            build,
-            data: &NoData,
-            options,
-        }));
+        let input: &'static CalcInput<'static> =
+            Box::leak(Box::new(CalcInput::new(build, &NoData, options)));
         let mut c = calc(input);
         assert_eq!(c.with_actor(Actor::Minion, |_| ()), None);
         assert_eq!(c.actor(), Actor::Player);
@@ -644,11 +649,8 @@ mod tests {
         let build: &'static loom_domain::Build =
             Box::leak(Box::new(loom_domain::Build::new(Game::Poe1)));
         let options: &'static crate::input::CalcOptions = Box::leak(Box::default());
-        let input: &'static CalcInput<'static> = Box::leak(Box::new(CalcInput {
-            build,
-            data: &NoData,
-            options,
-        }));
+        let input: &'static CalcInput<'static> =
+            Box::leak(Box::new(CalcInput::new(build, &NoData, options)));
         let mut c = calc(input);
         c.add_minion(state(None));
         let query = |c: &mut Calc<'_>, v: f64| {

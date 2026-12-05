@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 1): Ice Nova (level 20) with conditional cast and movement
+     speed lines, their conditions on (low life, killed recently, a flask, a corpse consumed, a Vaal skill used,
+     phasing); the staff, dual wielding, minion, and warcry lines stay off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items/>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionLowLife" boolean="true"/>
+			<Input name="conditionKilledRecently" boolean="true"/>
+			<Input name="conditionUsingFlask" boolean="true"/>
+			<Input name="conditionConsumedCorpseRecently" boolean="true"/>
+			<Input name="conditionUsedVaalSkillRecently" boolean="true"/>
+			<Input name="buffPhasing" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				20% increased Cast Speed when on Low Life
+16% increased Cast Speed if you've Killed Recently
+12% increased Cast Speed during any Flask Effect
+20% increased Attack and Cast Speed if you've Consumed a Corpse Recently
+12% increased Attack and Cast Speed if you haven't been Hit Recently
+2% increased Cast Speed while wielding a Staff
+10% increased Cast Speed while Dual Wielding
+10% increased Cast Speed if a Minion has been Killed Recently
+15% increased Movement Speed if you've Killed Recently
+10% increased Movement Speed if you have used a Vaal Skill Recently
+10% increased Movement Speed while Phasing
+12% increased Movement Speed if you haven't been Hit Recently
+3% increased Movement Speed while Dual Wielding
+15% increased Movement Speed if you've Warcried Recently
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

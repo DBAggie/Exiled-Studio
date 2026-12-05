@@ -261,11 +261,7 @@ impl Ruleset for Rules {
 fn run(b: &Build, rules: &Rules) -> Result<loom_calc::CalcResult, CalcError> {
     let data = Data(version(b.game()));
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(b, &data, &options);
     calculate_with(&input, rules, &|| false)
 }
 
@@ -299,11 +295,7 @@ fn a_build_of_other_data_should_fail() {
         version(Game::Poe2),
     ] {
         let data = Data(other);
-        let input = CalcInput {
-            build: &b,
-            data: &data,
-            options: &options,
-        };
+        let input = CalcInput::new(&b, &data, &options);
         let err = calculate(&input).unwrap_err();
         assert_eq!(err.code(), "CALC_DATA_VERSION");
     }
@@ -316,11 +308,7 @@ fn a_build_whose_game_is_not_the_datas_should_fail() {
     b.data = Some(version(Game::Poe1));
     let data = Data(version(Game::Poe1));
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(&b, &data, &options);
     assert_eq!(calculate(&input).unwrap_err().code(), "CALC_DATA_VERSION");
 }
 
@@ -331,11 +319,7 @@ fn a_poe2_build_should_be_unsupported_not_calculated() {
     let b = build(Game::Poe2);
     let data = Data(version(Game::Poe2));
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(&b, &data, &options);
     let r = calculate(&input).unwrap();
     assert_eq!(r.game, Game::Poe2);
     assert_eq!(r.state, StateKind::Unsupported);
@@ -351,11 +335,7 @@ fn a_poe1_build_without_its_class_in_the_data_should_be_indeterminate() {
     let b = build(Game::Poe1);
     let data = Data(version(Game::Poe1));
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(&b, &data, &options);
     let r = calculate(&input).unwrap();
     // The slice's 24, the regeneration and recharge fields (P6-10b: life,
     // mana, energy shield, its recharge and delay), present whenever their
@@ -464,11 +444,7 @@ fn calc_context_should_hold_the_rules_settled_conditions() {
     let b = build(Game::Poe1);
     let data = Data(version(Game::Poe1));
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(&b, &data, &options);
     struct Settled;
     impl Ruleset for Settled {
         fn game(&self) -> Game {
@@ -528,11 +504,7 @@ fn reasons_should_show_on_the_result_when_no_field_is_computed() {
     let b = build(Game::Poe1);
     let data = Data(version(Game::Poe1));
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(&b, &data, &options);
     let r = calculate_with(&input, &Nothing, &|| false).unwrap();
     assert_eq!(
         r.fields[&Field::Life].state,
@@ -590,11 +562,7 @@ fn cancellation_should_be_polled_between_steps() {
     let b = build(Game::Poe1);
     let data = Data(version(Game::Poe1));
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(&b, &data, &options);
     // Polls: before collecting, after collecting, after each of 2 phases.
     let total = 2 + PHASES.len();
     for stop_at in 0..total {

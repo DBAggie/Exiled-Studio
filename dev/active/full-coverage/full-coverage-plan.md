@@ -294,10 +294,12 @@ Each step is one commit with its evidence on the PR (ADR-012 Amendment 1). Effor
 | F12 | Tree: unconnected nodes, jewels, tree packs for 3_13, 3_15, 3_22, 3_23, and 3_26_alternate (maintainer-run fetch), with the radius check per version | The tree probe has no `unconnected-node`; the new packs pass parity | F9 | L |
 | F14 | The outputs in Q3's order: F14b the sidebar fields (in batches: damage summary, skill numbers, defences and resources, minion), then F14c onward one Calcs section per step | Each new field is `Complete` in the public run or registered; a slice revision per step | F14a; F7, F8 for the skill and minion numbers | XL |
 | F15 | The application: item making, slots, uniques, new fields shown (mockups approved first) | e2e passes; app tests pass | F0b, F14 | L |
+| F19 | Derived configuration (ADR-019, proposed 2026-12-01; maintainer: in 1.0, every build, written to exports). Part 1: the rule table, each rule with its trigger, evidence, and test. Part 2: the effective config (user value over derived) in `loom-pipeline`, derivation off in `calc-run` and the probes. Part 3: app API and calc result v1 additions (additive), PoB export writing effective values. Part 4: the Configuration page, mockups first | Each rule's test; precedence tests; parity unchanged with derivation off; the e2e sets an automatic value and overrides it | ADR-019 accepted; F3, F10 (the inputs it fills) | L |
 | F18 | The final data run and oracle re-pin (Q9): the installed game's build and PoB's latest release; the probes and allowlist re-baselined | Parity and divergence diff at 0 unexpected; the allowlist only shrinks or carries reviewed new entries | F14, F15 | M |
 | F17 | The report and the gate | The gate below | all, F18 | S |
 
 ### Milestones (one PR each, from `dev`)
+- F19, derived configuration, is its own PR after M3 (it fills the config inputs F3 and F10 model), with its mockups approved first.
 - M1, the tool and the lists: F0, F0b, F13, F14a.
 - M2, states and rows: F1, F2, F3, F16, F4, F5.
 - M3, systems and gems: F9, F6, F7, F8, F10.

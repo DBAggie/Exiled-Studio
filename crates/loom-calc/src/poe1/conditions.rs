@@ -44,8 +44,9 @@
 //! [`handles`] leaves the input to `collect`'s `unmodelled-config`.
 //!
 //! The modifiers that read these conditions are mapping rows with a state
-//! (`mapping::STATE_ROWS`). No modifier the engine maps sets one of them
-//! (PoB's other setters are unmapped stats). A condition a mapped
+//! (`mapping::STATE_ROWS`). A W2 row's `SetsCondition` sets one of them
+//! after the checks (Phasing, Fortified; full coverage F4, batches 10
+//! and 11: `poe1::states::modifier_conditions`). A condition a mapped
 //! modifier can also set (being on consecrated ground while stationary)
 //! is not settled here: its input stays in `config::NAMED_ONLY`.
 
@@ -165,6 +166,10 @@ pub const ENEMY_POISONED: &str = "Enemy:Poisoned";
 /// The count of poisons on the enemy (`ConfigOptions.lua` 1801), which
 /// also poisons it at 1 or more ([`ENEMY_POISONED`]).
 pub const POISON_ON_ENEMY_INPUT: &str = "multiplierPoisonOnEnemy";
+/// The count of bleeds on the enemy (`ConfigOptions.lua` 1687; full
+/// coverage F3), which also makes it bleed ([`ENEMY_BLEEDING`]) and takes
+/// the place of the bleed's stacks (`ailment::damaging`).
+pub const BLEEDS_ON_ENEMY_INPUT: &str = "multiplierBleedsOnEnemy";
 /// See [`ENEMY_POISONED`].
 pub const ENEMY_TAUNTED: &str = "Enemy:Taunted";
 /// "Enemies Taunted by your Warcries" (close-out M5; PoB's enemy
@@ -355,8 +360,24 @@ pub const LOW_LIFE: &str = "LowLife";
 /// Blood's life cost, PoB's `Condition` `LowLife` with `neg`).
 pub const NOT_LOW_LIFE: &str = "NotLowLife";
 /// "while Ignited" (PoB's `Ignited`, from `conditionIgnited`,
-/// `ConfigOptions.lua` 1181; P6-11ei). Its implied `Burning` is the UI's.
+/// `ConfigOptions.lua` 1181; P6-11ei). It implies `Burning`
+/// (`CalcSetup.lua` 88; full coverage F3).
 pub const IGNITED: &str = "Ignited";
+/// "while Poisoned" on you (PoB's `Poisoned`; full coverage F3): its check
+/// `conditionPoisoned`, or a count of poisons on you of at least 1
+/// (`CalcSetup.lua` 89, `PoisonStack`), [`COUNTS_SETTING`].
+pub const POISONED: &str = "Poisoned";
+/// "while you have unbroken Ward" (PoB's `UnbrokenWard`; full coverage F3):
+/// its check, which PoB also sets from an active Iron Flask that refills
+/// on Ward break (`CalcPerform.lua` 1852 to 1860) and from "Ward does not
+/// break during Flask effect" (`ModParser.lua` 5137). The engine models
+/// neither, so an active flask leaves it unsettled ([`settle`]).
+pub const UNBROKEN_WARD: &str = "UnbrokenWard";
+/// "while using a Tincture" (PoB's `UsingTincture`; full coverage F3): its
+/// check, which PoB also sets from an active tincture (`CalcPerform.lua`
+/// 1983). The engine models no tincture, so an active one leaves it
+/// unsettled ([`settle`]).
+pub const USING_TINCTURE: &str = "UsingTincture";
 /// The count of hits taken recently, which sets [`BEEN_HIT_RECENTLY`]
 /// above 0 (`ConfigOptions.lua`).
 pub const HIT_RECENTLY_COUNT_INPUT: &str = "multiplierBeenHitRecently";
@@ -406,33 +427,288 @@ pub const CHANNELLING_CYCLONE: &str = "ChannellingCyclone";
 /// (`ConfigOptions.lua` 1025; open items S3, part 8: The Hidden Blade).
 pub const PHASING: &str = "Phasing";
 
+/// PoB's `Condition:Fortified`, from its config check `buffFortification`
+/// (`ConfigOptions.lua` 1062) or a stat ("You have your maximum
+/// Fortification"); `CalcSetup.lua` 94 turns it into the `Fortified` flag
+/// that gives the stacks (`CalcPerform.lua` 668 to 696; full coverage F4,
+/// batch 11).
+pub const FORTIFIED: &str = "Fortified";
+
+/// "while Channelling" (PoB's `Channelling`; full coverage F3): its check
+/// (`ConfigOptions.lua` 1294), a channelling count above 0 (1297), or a
+/// channelled main skill (`CalcPerform.lua` 376).
+pub const CHANNELLING: &str = "Channelling";
+/// "while you have a Totem" (PoB's `HaveTotem`; F3): its check (1140) or a
+/// totem main skill (`CalcPerform.lua` 386).
+pub const HAVE_TOTEM: &str = "HaveTotem";
+/// "if your Totems have Hit Recently" (PoB's `TotemsHitRecently`; F3): its
+/// check (1326) or a totem main skill that hits (`CalcPerform.lua` 389).
+pub const TOTEMS_HIT_RECENTLY: &str = "TotemsHitRecently";
+/// "if you've Triggered a Trap Recently" (PoB's `TriggeredTrapsRecently`;
+/// F3): its check (1619) or a trap main skill (`CalcPerform.lua` 399).
+pub const TRIGGERED_TRAPS_RECENTLY: &str = "TriggeredTrapsRecently";
+/// "if you've used a Movement Skill Recently" (PoB's
+/// `UsedMovementSkillRecently`; F3): its check (1582), the travel and Dash
+/// checks (1571, 1576), or a movement main skill (`CalcPerform.lua` 367).
+pub const USED_MOVEMENT_SKILL_RECENTLY: &str = "UsedMovementSkillRecently";
+/// "if you've used a Vaal Skill Recently" (PoB's `UsedVaalSkillRecently`;
+/// F3): its check (1586) or a Vaal main skill (`CalcPerform.lua` 373).
+pub const USED_VAAL_SKILL_RECENTLY: &str = "UsedVaalSkillRecently";
+/// "if you've used a Skill Recently" (PoB's `UsedSkillRecently`; F3): its
+/// check (1519), the checks whose `apply` also adds it (cold, fire,
+/// movement, travel, Dash, Vaal, retaliation), or a count of skills or
+/// warcries used recently above 0 (1522, 1612). The main skill does not
+/// set it in PoB.
+pub const USED_SKILL_RECENTLY: &str = "UsedSkillRecently";
+/// The count of skills used recently, which sets [`USED_SKILL_RECENTLY`]
+/// above 0 (`ConfigOptions.lua` 1522).
+pub const SKILLS_USED_RECENTLY_INPUT: &str = "multiplierSkillUsedRecently";
+
+/// A list option: its input, PoB's default value, and each value with the
+/// condition it sets ([`LISTS`]).
+pub type ListOption = (
+    &'static str,
+    &'static str,
+    &'static [(&'static str, &'static str)],
+);
+
+/// PoB's list options that only set conditions (full coverage F3;
+/// `ConfigOptions.lua` 217, 224, 1474, 1481, 1498): each input, PoB's
+/// default value (an unsaved option takes it, `ConfigTab.lua` 675 to 682),
+/// and each value with the condition it sets; sorted by input (a test).
+/// Only parsed lines and skill data read the conditions.
+pub const LISTS: &[ListOption] = &[
+    // The armour calculation mode (`ConfigOptions.lua` 233; no default, so
+    // unsaved it sets nothing). Only PoB's `ArmourDefense` rows read its
+    // conditions (`ModParser.lua` 2493 to 2520, `CalcDefence.lua` 1632 to
+    // 1634), whose stats are all unmapped (reasons of their own).
+    (
+        "armourCalculationMode",
+        "MIN",
+        &[("AVERAGE", "ArmourAvg"), ("MAX", "ArmourMax")],
+    ),
+    (
+        "buffConflux",
+        "0",
+        &[
+            ("ALL", "ChillingConflux"),
+            ("ALL", "IgnitingConflux"),
+            ("ALL", "ShockingConflux"),
+            ("CHILLING", "ChillingConflux"),
+            ("IGNITING", "IgnitingConflux"),
+            ("SHOCKING", "ShockingConflux"),
+        ],
+    ),
+    (
+        "buffHeartstopper",
+        "0",
+        &[
+            ("AVERAGE", "HeartstopperAVERAGE"),
+            ("DOT", "HeartstopperDOT"),
+            ("HIT", "HeartstopperHIT"),
+        ],
+    ),
+    (
+        "buffPendulum",
+        "0",
+        &[
+            ("AREA", "PendulumOfDestructionAreaOfEffect"),
+            ("DAMAGE", "PendulumOfDestructionElementalDamage"),
+        ],
+    ),
+    (
+        "lifeRegenMode",
+        "MIN",
+        &[
+            ("AVERAGE", "LifeRegenBurstAvg"),
+            ("FULL", "LifeRegenBurstFull"),
+        ],
+    ),
+    (
+        "resourceGainMode",
+        "AVERAGE",
+        &[
+            ("AVERAGE", "AverageResourceGain"),
+            ("MAX", "MaxResourceGain"),
+        ],
+    ),
+];
+
+/// The counts that also set a condition (full coverage F3): the input, the
+/// condition, and the least count that sets it (`ConfigOptions.lua` 1284,
+/// 1336, 1346, 1555, 1665; a count of 0 is not applied, `ConfigTab.lua`
+/// 1147). Each condition has its check in [`CHECKS`], or-ed with it; the
+/// multiplier is `stacks::NAMED_COUNTS`'.
+pub const COUNTS_SETTING: &[(&str, &str, f64)] = &[
+    ("multiplierCritRecently", "SkillCritRecently", 1.0),
+    (
+        "multiplierEnduranceChargesLostRecently",
+        "LostEnduranceChargeInPast8Sec",
+        f64::MIN_POSITIVE,
+    ),
+    (
+        "multiplierHitsSuppressedRecently",
+        "SuppressedRecently",
+        f64::MIN_POSITIVE,
+    ),
+    (
+        "multiplierMinionsKilledRecently",
+        "MinionsKilledRecently",
+        f64::MIN_POSITIVE,
+    ),
+    ("multiplierPoisonOnSelf", POISONED, 1.0),
+    (
+        "multiplierTotemsKilledRecently",
+        "TotemsKilledRecently",
+        f64::MIN_POSITIVE,
+    ),
+];
+
+/// Siphoning Trap's count of affected enemies, which sets
+/// `SiphoningTrapSiphoning` whatever its value (`ConfigOptions.lua` 648,
+/// untagged); no check sets it.
+pub const SIPHONING_TRAP_INPUT: &str = "siphoningTrapAffectedEnemies";
+
 /// The check inputs and the condition each sets (module docs), sorted by
 /// input (a test checks); an input may set several, and several inputs
 /// one: the condition holds when any of its inputs is on (P6-11g).
 pub const CHECKS: &[(&str, &str)] = &[
+    // Full coverage F3: PoB's check sets `Condition:BrandLastHalf` alone; only parsed lines
+    // and skill data read it.
+    ("BrandsInLastHalf", "BrandLastHalf"),
+    // Full coverage F3: PoB's check sets `Condition:BrandLastHalf` alone; only parsed lines
+    // and skill data read it.
+    ("BrandsInLastQuarter", "BrandLastHalf"),
+    // Full coverage F3: PoB's check sets `Condition:BrandLastQuarter` alone; only parsed lines
+    // and skill data read it.
+    ("BrandsInLastQuarter", "BrandLastQuarter"),
+    // Full coverage F3: PoB's check sets `Condition:Disgorged` alone; only parsed lines
+    // and skill data read it.
+    ("Disgorged", "Disgorged"),
     // P6-11hy: Emperor's Vigilance's bypass disabled.
     ("EVBypass", EV_BYPASS),
+    // Full coverage F3: PoB's check sets `Condition:LostNonVaalBuffRecently` alone; only parsed lines
+    // and skill data read it.
+    ("LostNonVaalBuffRecently", "LostNonVaalBuffRecently"),
+    // Full coverage F3: its check, or the main skill (`settle`).
+    ("TriggeredTrapsRecently", TRIGGERED_TRAPS_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:Unbound` alone; only parsed lines
+    // and skill data read it.
+    ("Unbound", "Unbound"),
+    // Full coverage F3: PoB's check sets `Condition:AnimatingLingeringBlades` alone; only parsed lines
+    // and skill data read it.
+    ("animateWeaponLingeringBlade", "AnimatingLingeringBlades"),
+    // Full coverage F3: PoB's check sets `Condition:AviansFlightActive` alone; only parsed lines
+    // and skill data read it.
+    ("aspectOfTheAvianAviansFlight", "AviansFlightActive"),
+    // Full coverage F3: PoB's check sets `Condition:AviansMightActive` alone; only parsed lines
+    // and skill data read it.
+    ("aspectOfTheAvianAviansMight", "AviansMightActive"),
+    // Full coverage F3: PoB's check sets `Condition:CatsAgilityActive` alone; only parsed lines
+    // and skill data read it.
+    ("aspectOfTheCatCatsAgility", "CatsAgilityActive"),
+    // Full coverage F3: PoB's check sets `Condition:CatsStealthActive` alone; only parsed lines
+    // and skill data read it.
+    ("aspectOfTheCatCatsStealth", "CatsStealthActive"),
+    // Full coverage F3: PoB's check sets `Condition:BloodSacramentReservationEHP` alone; only parsed lines
+    // and skill data read it.
+    (
+        "bloodSacramentReservationEHP",
+        "BloodSacramentReservationEHP",
+    ),
     ("buffArcaneSurge", ARCANE_SURGE),
+    // Full coverage F3: PoB's check sets `Condition:BastionOfHopeActive` alone; only parsed lines
+    // and skill data read it.
+    ("buffBastionOfHope", "BastionOfHopeActive"),
+    // Full coverage F3: PoB's check sets `Condition:Divinity` alone; only parsed lines
+    // and skill data read it.
+    ("buffDivinity", "Divinity"),
+    // Full coverage F4, batch 11: Fortified, which a stat can set too
+    // (`poe1::states::modifier_conditions`); the stacks read it
+    // (`poe1::enemy_hit::fortification_stacks`).
+    ("buffFortification", FORTIFIED),
     ("buffLifetap", LIFETAP),
     // P6-11gp: Magmatic Strikes.
     ("buffNgamahuFlamesAdvance", NGAMAHU_FLAMES_ADVANCE),
     // Open items S3, part 8: phasing (The Hidden Blade's trigger,
     // `poe1::triggers`, and the "while Phasing" lines).
     ("buffPhasing", PHASING),
+    // Full coverage F3: PoB's check sets `Condition:CarrionEqualChaosGolem` alone; only parsed lines
+    // and skill data read it.
+    ("carrionGolemEqualsChaosGolem", "CarrionEqualChaosGolem"),
     // The agent list (2026-11-27): a stance changed recently.
     ("changedStance", CHANGED_STANCE_RECENTLY),
     ("channellingCycloneCheck", CHANNELLING_CYCLONE),
+    // Full coverage F3: PoB's check sets `Condition:ChaosEqualStoneGolem` alone; only parsed lines
+    // and skill data read it.
+    ("chaosGolemEqualsStoneGolem", "ChaosEqualStoneGolem"),
+    // Full coverage F3: PoB's check sets `Condition:CombatRushActive` alone; only parsed lines
+    // and skill data read it.
+    ("closeCombatCombatRush", "CombatRushActive"),
     ("conditionAtCloseRange", AT_CLOSE_RANGE),
     // P6-11em: attacked recently; the main skill too (`settle`).
     ("conditionAttackedRecently", ATTACKED_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:BeenCritRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionBeenCritRecently", "BeenCritRecently"),
+    // Full coverage F3: PoB's check sets `Condition:BeenHitByAttackRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionBeenHitByAttackRecently",
+        "BeenHitByAttackRecently",
+    ),
     ("conditionBeenHitRecently", BEEN_HIT_RECENTLY),
+    ("conditionBeenSavageHitRecently", BEEN_HIT_RECENTLY),
+    // Full coverage F3: PoB's check sets its condition and `BeenHitRecently`.
+    ("conditionBeenSavageHitRecently", "BeenSavageHitRecently"),
+    // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
+    // lines and skill data read it.
+    (
+        "conditionBetweenYouAndLinkedTarget",
+        "Enemy:BetweenYouAndLinkedTarget",
+    ),
     ("conditionBlockedAttackRecently", "BlockedAttackRecently"),
     ("conditionBlockedAttackRecently", BLOCKED_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:BlockedHitFromUniqueEnemyInPast10Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionBlockedHitFromUniqueEnemyInPast10Sec",
+        "BlockedHitFromUniqueEnemyInPast10Sec",
+    ),
     ("conditionBlockedRecently", BLOCKED_RECENTLY),
     ("conditionBlockedSpellRecently", BLOCKED_RECENTLY),
     ("conditionBlockedSpellRecently", "BlockedSpellRecently"),
+    // Full coverage F3: PoB's check sets its condition alone (`ConfigOptions.lua` 1209 to 1250);
+    // only parsed lines read it.
+    ("conditionBrittle", "Brittle"),
+    // Full coverage F3: PoB's check sets its condition alone (`ConfigOptions.lua` 1209 to 1250);
+    // only parsed lines read it.
+    ("conditionBurning", "Burning"),
+    // Full coverage F3: PoB's check sets `Condition:CastLast1Seconds` alone; only parsed lines
+    // and skill data read it.
+    ("conditionCastLast1Seconds", "CastLast1Seconds"),
+    // Full coverage F3: PoB's check sets `Condition:CastMarkRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionCastMarkRecently", "CastMarkRecently"),
     // P6-11em: cast a spell recently; the main skill too (`settle`).
     ("conditionCastSpellRecently", CAST_SPELL_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:StanceChangeLastSecond` alone; only parsed lines
+    // and skill data read it.
+    ("conditionChangedStanceLastSecond", "StanceChangeLastSecond"),
+    // Full coverage F3: its check, or the main skill (`settle`).
+    ("conditionChannelling", CHANNELLING),
+    // Full coverage F3: PoB's check sets `Condition:Consumed12SteelShardsRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionConsumed12SteelShardsRecently",
+        "Consumed12SteelShardsRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:Consumed8SteelShardsRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionConsumed8SteelShardsRecently",
+        "Consumed8SteelShardsRecently",
+    ),
     // P6-11gp: a corpse consumed recently (the past 2 seconds implies it).
     (
         "conditionConsumedCorpseInPast2Sec",
@@ -444,19 +720,44 @@ pub const CHECKS: &[(&str, &str)] = &[
     ),
     ("conditionConsumedCorpseRecently", CONSUMED_CORPSE_RECENTLY),
     ("conditionCritRecently", CRIT_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:CritWithHeraldSkillRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionCritWithHeraldSkillRecently",
+        "CritWithHeraldSkillRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:CursedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionCursedEnemyRecently", "CursedEnemyRecently"),
     ("conditionEnemyBleeding", ENEMY_BLEEDING),
     // P6-11hr: blinded, for the rows against a blinded enemy (the blind's
     // less evasion is `damage_taken`'s).
     ("conditionEnemyBlinded", ENEMY_BLINDED),
     ("conditionEnemyBurning", ENEMY_BURNING),
+    // Full coverage F3: chilled by your hits sets the enemy's chill
+    // (`super::damage_taken::chilled`) and `ChilledByYourHits`, which
+    // only parsed lines read.
+    ("conditionEnemyChilledByYourHits", "Enemy:ChilledByYourHits"),
     ("conditionEnemyCursed", ENEMY_CURSED),
     // Close-out M1: the enemy frozen.
     ("conditionEnemyFrozen", ENEMY_FROZEN),
     ("conditionEnemyFullLife", ENEMY_FULL_LIFE),
+    // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
+    // lines and skill data read it.
+    ("conditionEnemyHaveEnergyShield", "Enemy:HaveEnergyShield"),
     // P6-11dk: an ignited enemy is burning (`implyCond`).
     ("conditionEnemyIgnited", ENEMY_BURNING),
     // Close-out M1: and ignited.
     ("conditionEnemyIgnited", ENEMY_IGNITED),
+    // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
+    // lines and skill data read it.
+    ("conditionEnemyInChillingArea", "Enemy:InChillingArea"),
+    // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
+    // lines and skill data read it.
+    (
+        "conditionEnemyLifeHigherThanPlayer",
+        "Enemy:HigherLifePercentThanPlayer",
+    ),
     ("conditionEnemyLowLife", ENEMY_LOW_LIFE),
     ("conditionEnemyMaimed", ENEMY_MAIMED),
     // Close-out M1: the enemy on consecrated ground, poisoned, shocked,
@@ -465,21 +766,127 @@ pub const CHECKS: &[(&str, &str)] = &[
         "conditionEnemyOnConsecratedGround",
         ENEMY_ON_CONSECRATED_GROUND,
     ),
+    // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
+    // lines and skill data read it.
+    ("conditionEnemyOnFungalGround", "Enemy:OnFungalGround"),
+    // Full coverage F3: on shocked ground the enemy is shocked
+    // (`implyCond`; its effect `super::damage_taken::shock`'s) and
+    // `OnShockedGround`, which only parsed lines and Shock Ground's skills
+    // read (`super::buffs::SKILL_CHECKS`).
+    ("conditionEnemyOnShockedGround", "Enemy:OnShockedGround"),
+    ("conditionEnemyOnShockedGround", ENEMY_SHOCKED),
+    // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
+    // lines and skill data read it.
+    ("conditionEnemyPacified", "Enemy:Pacified"),
     ("conditionEnemyPoisoned", ENEMY_POISONED),
     ("conditionEnemyRareOrUnique", ENEMY_RARE_OR_UNIQUE),
     ("conditionEnemyShocked", ENEMY_SHOCKED),
+    // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
+    // lines and skill data read it.
+    ("conditionEnemyStunned", "Enemy:Stunned"),
     ("conditionEnemyTaunted", ENEMY_TAUNTED),
+    // Full coverage F3: PoB's check sets `Condition:EnergyShieldRechargePastTwoSec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionEnergyShieldRechargePastTwoSec",
+        "EnergyShieldRechargePastTwoSec",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:EnergyShieldRechargeRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionEnergyShieldRechargeRecently",
+        "EnergyShieldRechargeRecently",
+    ),
     // P6-11gk: focused.
     ("conditionFocused", FOCUSED),
+    // Full coverage F3: PoB's check sets `Condition:FrozenEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionFrozenEnemyRecently", "FrozenEnemyRecently"),
     // Close-out M1: on full energy shield.
     ("conditionFullEnergyShield", FULL_ENERGY_SHIELD),
     ("conditionFullLife", FULL_LIFE),
+    // Full coverage F3: PoB's check sets `Condition:FullMana` alone; only parsed lines
+    // and skill data read it.
+    ("conditionFullMana", "FullMana"),
+    // Full coverage F3: PoB's check sets `Condition:GainedFrenzyChargeRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionGainedFrenzyChargeRecently",
+        "GainedFrenzyChargeRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:GainedPowerChargeRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionGainedPowerChargeRecently",
+        "GainedPowerChargeRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:SacrificeManaForLightning` alone; only parsed lines
+    // and skill data read it.
+    ("conditionHaveManaStorm", "SacrificeManaForLightning"),
+    // Full coverage F3: its check, or the main skill (`settle`).
+    ("conditionHaveTotem", HAVE_TOTEM),
+    // Full coverage F3: PoB's check sets its condition and `BeenHitRecently`.
+    ("conditionHitByColdDamageRecently", BEEN_HIT_RECENTLY),
+    (
+        "conditionHitByColdDamageRecently",
+        "HitByColdDamageRecently",
+    ),
+    // Full coverage F3: PoB's check sets its condition and `BeenHitRecently`.
+    ("conditionHitByFireDamageRecently", BEEN_HIT_RECENTLY),
+    (
+        "conditionHitByFireDamageRecently",
+        "HitByFireDamageRecently",
+    ),
+    // Full coverage F3: PoB's check sets its condition and `BeenHitRecently`.
+    ("conditionHitByLightningDamageRecently", BEEN_HIT_RECENTLY),
+    (
+        "conditionHitByLightningDamageRecently",
+        "HitByLightningDamageRecently",
+    ),
+    // Full coverage F3: PoB's check sets its condition and `BeenHitRecently`.
+    ("conditionHitBySpellDamageRecently", BEEN_HIT_RECENTLY),
+    (
+        "conditionHitBySpellDamageRecently",
+        "HitBySpellDamageRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:HitRecentlyWithWeapon` alone; only parsed lines
+    // and skill data read it.
+    ("conditionHitRecentlyWithWeapon", "HitRecentlyWithWeapon"),
     // Close-out M1: hit with a spell recently; the main skill too
     // (`settle`).
     ("conditionHitSpellRecently", HIT_SPELL_RECENTLY),
+    // Full coverage F3: ignited implies burning (`CalcSetup.lua` 88).
+    ("conditionIgnited", "Burning"),
     // P6-11ei: being ignited.
     ("conditionIgnited", IGNITED),
+    // Full coverage F3: PoB's check sets `Condition:IgnitedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionIgnitedEnemyRecently", "IgnitedEnemyRecently"),
+    // Full coverage F3: PoB's check sets `Condition:Insane` alone; only parsed lines
+    // and skill data read it.
+    ("conditionInsane", "Insane"),
+    // Full coverage F3: PoB's check sets `Condition:KilledAffectedByDotRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionKilledAffectedByDoT",
+        "KilledAffectedByDotRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:KilledLast3Seconds` alone; only parsed lines
+    // and skill data read it.
+    ("conditionKilledLast3Seconds", "KilledLast3Seconds"),
+    // Full coverage F3: PoB's check sets `Condition:KilledPoisonedLast2Seconds` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionKilledPoisonedLast2Seconds",
+        "KilledPoisonedLast2Seconds",
+    ),
     ("conditionKilledRecently", KILLED_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:KilledTauntedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionKilledTauntedEnemyRecently",
+        "KilledTauntedEnemyRecently",
+    ),
     // P6-11if: a rare or unique enemy killed.
     ("conditionKilledUniqueEnemy", KILLED_UNIQUE_ENEMY),
     // P6-11bv: each leeching check sets `Leeching` (PoB's `implyCond`).
@@ -490,23 +897,180 @@ pub const CHECKS: &[(&str, &str)] = &[
     ("conditionLeechingLife", LEECHING_LIFE),
     ("conditionLeechingMana", LEECHING),
     ("conditionLeechingMana", "LeechingMana"),
+    // Full coverage F3: PoB's check sets `Condition:LinkedRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionLinkedRecently", "LinkedRecently"),
+    // Full coverage F3: PoB's check sets `Condition:LostEnduranceChargeInPast8Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionLostEnduranceChargeInPast8Sec",
+        "LostEnduranceChargeInPast8Sec",
+    ),
     // P6-11ei: low life (Pain Attunement, movement speed).
     ("conditionLowLife", LOW_LIFE),
+    // Full coverage F3: PoB's check sets `Condition:LowMana` alone; only parsed lines
+    // and skill data read it.
+    ("conditionLowMana", "LowMana"),
+    // Full coverage F3: PoB's check sets `Condition:MinionsDiedRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionMinionsDiedRecently", "MinionsDiedRecently"),
+    // Full coverage F3: PoB's check sets `Condition:MinionsKilledRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionMinionsKilledRecently", "MinionsKilledRecently"),
     ("conditionMoving", MOVING),
+    // Full coverage F3: PoB's check sets the enemy's condition alone (`Effective`); only parsed
+    // lines and skill data read it.
+    ("conditionNearLinkedTarget", "Enemy:NearLinkedTarget"),
+    // Full coverage F3: PoB's check sets `Condition:NonCritRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionNonCritRecently", "NonCritRecently"),
     ("conditionOnBurningGround", ON_BURNING_GROUND),
     // P6-11gp: on caustic ground.
     ("conditionOnCausticGround", ON_CAUSTIC_GROUND),
+    // Full coverage F3: PoB's check sets `Condition:OnFungalGround` alone; only parsed lines
+    // and skill data read it.
+    ("conditionOnFungalGround", "OnFungalGround"),
+    // Full coverage F3: PoB's check sets `Condition:OnProfaneGround` alone; only parsed lines
+    // and skill data read it.
+    ("conditionOnProfaneGround", "OnProfaneGround"),
+    // Full coverage F3: PoB's check sets its condition alone (`ConfigOptions.lua` 1209 to 1250);
+    // only parsed lines read it.
+    ("conditionPoisoned", POISONED),
+    // Full coverage F3: PoB's check sets `Condition:PoisonedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionPoisonedEnemyRecently", "PoisonedEnemyRecently"),
+    // Full coverage F3: PoB's check sets `Condition:RavenousCorpseConsumed` alone; only parsed lines
+    // and skill data read it.
+    ("conditionRavenousCorpseConsumed", "RavenousCorpseConsumed"),
+    // Full coverage F3: PoB's check sets its condition alone (`ConfigOptions.lua` 1209 to 1250);
+    // only parsed lines read it.
+    ("conditionSapped", "Sapped"),
+    // Full coverage F3: PoB's check sets its condition alone (`ConfigOptions.lua` 1209 to 1250);
+    // only parsed lines read it.
+    ("conditionScorched", "Scorched"),
     ("conditionShatteredEnemyRecently", SHATTERED_ENEMY_RECENTLY),
     ("conditionShockedEnemyRecently", SHOCKED_ENEMY_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:SkillCritRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionSkillCritRecently", "SkillCritRecently"),
+    // Full coverage F3: PoB's check sets `Condition:SoulGainPrevention` alone; only parsed lines
+    // and skill data read it.
+    ("conditionSoulGainPrevention", "SoulGainPrevention"),
     (
         "conditionStoppedTakingDamageOverTimeRecently",
         STOPPED_TAKING_DOT_RECENTLY,
     ),
+    // Full coverage F3: PoB's check sets `Condition:StunnedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionStunnedEnemyRecently", "StunnedEnemyRecently"),
+    // Full coverage F3: PoB's check sets `Condition:StunnedRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionStunnedRecently", "StunnedRecently"),
+    // Full coverage F3: PoB's check sets `Condition:StunnedWhileCastingRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionStunnedWhileCastingRecently",
+        "StunnedWhileCastingRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:SummonedGolemInPast10Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionSummonedGolemInPast10Sec",
+        "SummonedGolemInPast10Sec",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:SummonedGolemInPast8Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionSummonedGolemInPast8Sec",
+        "SummonedGolemInPast8Sec",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:SummonedSpectreInPast8Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionSummonedSpectreInPast8Sec",
+        "SummonedSpectreInPast8Sec",
+    ),
     // P6-11hu: summoned a totem recently; a totem main skill too (`settle`).
     ("conditionSummonedTotemRecently", SUMMONED_TOTEM_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:SummonedZombieInPast8Sec` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionSummonedZombieInPast8Sec",
+        "SummonedZombieInPast8Sec",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:SuppressedRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionSuppressedRecently", "SuppressedRecently"),
+    // Full coverage F3: PoB's check sets its condition and `BeenHitRecently`.
+    (
+        "conditionTakenFireDamageFromEnemyHitRecently",
+        BEEN_HIT_RECENTLY,
+    ),
+    (
+        "conditionTakenFireDamageFromEnemyHitRecently",
+        "TakenFireDamageFromEnemyHitRecently",
+    ),
+    // Full coverage F3: PoB's check sets `Condition:TauntedEnemyRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionTauntedEnemyRecently", "TauntedEnemyRecently"),
+    // Full coverage F3: PoB's check sets `Condition:TrapOrMineThrownRecently` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionThrownTrapOrMineRecently",
+        "TrapOrMineThrownRecently",
+    ),
+    // Full coverage F3: its check, or the main skill (`settle`).
+    ("conditionTotemsHitRecently", TOTEMS_HIT_RECENTLY),
     // Close-out M1: your totems hit with a spell recently.
     ("conditionTotemsHitSpellRecently", TOTEMS_HIT_SPELL_RECENTLY),
+    // Full coverage F3: PoB's check sets `Condition:TotemsKilledRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionTotemsKilledRecently", "TotemsKilledRecently"),
+    // Full coverage F3: PoB's check sets `Condition:NoSummonedTotemsInPastTwoSeconds` alone; only parsed lines
+    // and skill data read it.
+    (
+        "conditionTotemsNotSummonedInPastTwoSeconds",
+        "NoSummonedTotemsInPastTwoSeconds",
+    ),
+    // Full coverage F3: the check; an active flask or tincture leaves it unsettled ([`settle`]).
+    ("conditionUnbrokenWard", UNBROKEN_WARD),
+    // Full coverage F3: PoB's check sets `Condition:UsedBrandRecently` alone; only parsed lines
+    // and skill data read it.
+    ("conditionUsedBrandRecently", "UsedBrandRecently"),
+    // Full coverage F3: the skills used recently, each condition PoB's
+    // `apply` adds (`ConfigOptions.lua` 1450, 1519, 1559 to 1589); the main
+    // skill's movement and Vaal share is `settle`'s, the counts' too.
+    ("conditionUsedColdSkillRecently", "UsedColdSkillRecently"),
+    ("conditionUsedColdSkillRecently", USED_SKILL_RECENTLY),
+    ("conditionUsedDashRecently", "CastDashRecently"),
+    ("conditionUsedDashRecently", USED_MOVEMENT_SKILL_RECENTLY),
+    ("conditionUsedDashRecently", USED_SKILL_RECENTLY),
+    ("conditionUsedDashRecently", "UsedTravelSkillRecently"),
+    ("conditionUsedFireSkillRecently", "UsedFireSkillRecently"),
+    ("conditionUsedFireSkillRecently", USED_SKILL_RECENTLY),
     (USED_MINION_SKILL_INPUT, USED_MINION_SKILL_RECENTLY),
+    (
+        "conditionUsedMovementSkillRecently",
+        USED_MOVEMENT_SKILL_RECENTLY,
+    ),
+    ("conditionUsedMovementSkillRecently", USED_SKILL_RECENTLY),
+    (
+        "conditionUsedRetaliationRecently",
+        "UsedRetaliationRecently",
+    ),
+    ("conditionUsedRetaliationRecently", USED_SKILL_RECENTLY),
+    ("conditionUsedSkillRecently", USED_SKILL_RECENTLY),
+    (
+        "conditionUsedTravelSkillRecently",
+        USED_MOVEMENT_SKILL_RECENTLY,
+    ),
+    ("conditionUsedTravelSkillRecently", USED_SKILL_RECENTLY),
+    (
+        "conditionUsedTravelSkillRecently",
+        "UsedTravelSkillRecently",
+    ),
+    ("conditionUsedVaalSkillRecently", USED_SKILL_RECENTLY),
+    ("conditionUsedVaalSkillRecently", USED_VAAL_SKILL_RECENTLY),
     // P6-11hz: warcried in the past 8 seconds; implied too (`settle`).
     (
         "conditionUsedWarcryInPast8Seconds",
@@ -515,6 +1079,47 @@ pub const CHECKS: &[(&str, &str)] = &[
     // P6-11ev: used a warcry recently; a warcry count too (`settle`).
     ("conditionUsedWarcryRecently", USED_WARCRY_RECENTLY),
     ("conditionUsingFlask", USING_FLASK),
+    // Full coverage F3: the check; an active flask or tincture leaves it unsettled ([`settle`]).
+    ("conditionUsingTincture", USING_TINCTURE),
+    // Full coverage F3: PoB's check sets `Condition:WardBrokenPast2Seconds` alone; only parsed lines
+    // and skill data read it.
+    ("conditionWardBrokenPast2Seconds", "WardBrokenPast2Seconds"),
+    // Full coverage F3: PoB's check sets `Condition:EnemyHasDeathmark` alone; only parsed lines
+    // and skill data read it.
+    ("deathmarkDeathmarkActive", "EnemyHasDeathmark"),
+    // Full coverage F3: PoB's check sets `Condition:AffectedByGloriousMadness` alone; only parsed lines
+    // and skill data read it.
+    ("embraceMadnessActive", "AffectedByGloriousMadness"),
+    // Full coverage F3: PoB's check sets the enemy's condition alone (untagged); only parsed
+    // lines and skill data read it.
+    ("enemyHitMistyReflection", "Enemy:MistyReflection"),
+    // Full coverage F3: PoB's check sets `Condition:InRFOrScorchingRay` alone; only parsed lines
+    // and skill data read it.
+    ("enemyInRFOrScorchingRay", "InRFOrScorchingRay"),
+    // Full coverage F3: PoB's check sets `Condition:FreshMeatActive` alone; only parsed lines
+    // and skill data read it.
+    ("freshMeatBuffs", "FreshMeatActive"),
+    // Full coverage F3: PoB's check sets `Condition:GreaterHarbingerOfTime` alone; only parsed lines
+    // and skill data read it.
+    ("greaterHarbingerOfTimeSlipstream", "GreaterHarbingerOfTime"),
+    // Full coverage F3: PoB's check sets `Condition:HarbingerOfTime` alone; only parsed lines
+    // and skill data read it.
+    ("harbingerOfTimeSlipstream", "HarbingerOfTime"),
+    // Full coverage F3: PoB's check sets `Condition:InnervationActive` alone; only parsed lines
+    // and skill data read it.
+    ("innervateInnervation", "InnervationActive"),
+    // Full coverage F3: PoB's check sets `Condition:MinionsCreatedRecently` alone; only parsed lines
+    // and skill data read it.
+    ("minionsConditionCreatedRecently", "MinionsCreatedRecently"),
+    // Full coverage F3: PoB's check sets `Condition:PhysicalAegisDepleted` alone; only parsed lines
+    // and skill data read it.
+    ("physicalAegisDepleted", "PhysicalAegisDepleted"),
+    // Full coverage F3: PoB's check sets `Condition:StoneEqualCarrionGolem` alone; only parsed lines
+    // and skill data read it.
+    ("stoneGolemEqualsCarrionGolem", "StoneEqualCarrionGolem"),
+    // Full coverage F3: PoB's check sets `Condition:HolyRelicBoonActive` alone; only parsed lines
+    // and skill data read it.
+    ("summonHolyRelicEnableHolyRelicBoon", "HolyRelicBoonActive"),
 ];
 
 /// Whether the main skill makes the character have used a minion skill
@@ -544,6 +1149,18 @@ pub struct MainSkillRecently {
     /// `HitSpellRecently` (close-out M1): a hit that is a spell, for a
     /// skill not placed (PoB does not exclude a triggered one here).
     pub hit_spell: bool,
+    /// `UsedMovementSkillRecently` (F3): a `Movement` skill.
+    pub movement: bool,
+    /// `UsedVaalSkillRecently` (F3): a `Vaal` skill.
+    pub vaal: bool,
+    /// `Channelling` (F3): a `Channel` skill.
+    pub channelling: bool,
+    /// `HaveTotem` (F3): a totem, triggered or not.
+    pub have_totem: bool,
+    /// `TotemsHitRecently` (F3): a totem that hits.
+    pub totems_hit: bool,
+    /// `TriggeredTrapsRecently` (F3): a trap.
+    pub triggered_traps: bool,
 }
 
 /// Whether the main skill is a totem (P6-11hu; PoB's `skillFlags.totem`,
@@ -555,7 +1172,7 @@ pub struct MainSkillRecently {
 pub fn summoned_totem(input: &CalcInput<'_>) -> Option<bool> {
     use super::skill::{self, SkillProblem};
     let levels = super::gem_levels::GemLevels::none();
-    match skill::main_skill(input.build, input.data, &levels) {
+    match skill::main_skill_of(input, &levels) {
         Ok(s) => Some(s.types.contains(skill::TOTEM_TYPE)),
         Err(SkillProblem::NoActiveSkill) => Some(false),
         Err(_) => None,
@@ -573,7 +1190,7 @@ pub fn skill_used_by_you(input: &CalcInput<'_>) -> Option<bool> {
         return Some(false);
     }
     let levels = super::gem_levels::GemLevels::none();
-    match skill::main_skill(input.build, input.data, &levels) {
+    match skill::main_skill_of(input, &levels) {
         Ok(s) => Some(
             ![skill::TOTEM_TYPE, skill::MINE_TYPE, skill::TRAP_TYPE]
                 .iter()
@@ -590,7 +1207,7 @@ pub fn main_skill_recently(input: &CalcInput<'_>) -> Option<MainSkillRecently> {
     use super::skill::{self, SkillProblem};
     // Gem levels do not decide the skill's types or supports.
     let levels = super::gem_levels::GemLevels::none();
-    let skill = match skill::main_skill(input.build, input.data, &levels) {
+    let skill = match skill::main_skill_of(input, &levels) {
         Ok(s) => s,
         Err(SkillProblem::NoActiveSkill) => return Some(MainSkillRecently::default()),
         Err(_) => return None,
@@ -605,20 +1222,28 @@ pub fn main_skill_recently(input: &CalcInput<'_>) -> Option<MainSkillRecently> {
         super::triggers::kind(&skill),
         super::triggers::Kind::NotTriggered
     );
-    if placed {
-        return Some(MainSkillRecently::default());
-    }
     // PoB's `skillFlags.hit` (`CalcActiveSkill.lua` 104): the flag, or an
     // attack, damage, or projectile skill type.
     let hit = pob.flag("hit")
         || ["Attack", "Damage", "Projectile"]
             .iter()
             .any(|t| skill.types.contains(*t));
+    // A totem or a trap, placed or triggered (`CalcPerform.lua` 385 to 400).
+    let totem = skill.types.contains(skill::TOTEM_TYPE);
+    let placed_by = MainSkillRecently {
+        have_totem: totem,
+        totems_hit: totem && hit,
+        triggered_traps: skill.types.contains(skill::TRAP_TYPE),
+        ..MainSkillRecently::default()
+    };
+    if placed {
+        return Some(placed_by);
+    }
     let hit_spell = hit && pob.flag("spell");
     if triggered {
         return Some(MainSkillRecently {
             hit_spell,
-            ..MainSkillRecently::default()
+            ..placed_by
         });
     }
     let attacked = pob.flag("attack");
@@ -627,6 +1252,10 @@ pub fn main_skill_recently(input: &CalcInput<'_>) -> Option<MainSkillRecently> {
         cast_spell: !attacked && pob.flag("spell"),
         minion: pob.flag("minion") && !pob.flag("permanentMinion"),
         hit_spell,
+        movement: skill.types.contains("Movement"),
+        vaal: skill.types.contains("Vaal"),
+        channelling: skill.types.contains("Channel"),
+        ..placed_by
     })
 }
 
@@ -634,18 +1263,36 @@ pub fn main_skill_recently(input: &CalcInput<'_>) -> Option<MainSkillRecently> {
 /// that is not a boolean.
 #[must_use]
 pub fn check(set: Option<&ConfigSet>, name: &str) -> Option<bool> {
-    match set.and_then(|s| last(s, name, ConfigInputKind::Input)) {
+    check_value(set.and_then(|s| last(s, name, ConfigInputKind::Input)))
+}
+
+/// [`check`] of an input's value (`None`: unset).
+const fn check_value(value: Option<&ConfigValue>) -> Option<bool> {
+    match value {
         None | Some(ConfigValue::Boolean(false)) => Some(false),
         Some(ConfigValue::Boolean(true)) => Some(true),
         Some(ConfigValue::Number(_) | ConfigValue::String(_)) => None,
     }
 }
 
+/// Each input's value in `set`, the last one of each name as
+/// [`last`] reads it: [`settle`] reads its hundreds of checks here, not
+/// with a scan of the set each (full coverage F16, step 2).
+fn last_inputs(set: Option<&ConfigSet>) -> BTreeMap<&str, &ConfigValue> {
+    set.into_iter()
+        .flat_map(|s| s.inputs.typed())
+        .filter(|i| i.kind == ConfigInputKind::Input)
+        .map(|i| (i.name.as_str(), &i.value))
+        .collect()
+}
+
 /// Whether this module settles `input` from `value` (a check as a
 /// boolean).
 #[must_use]
 pub fn handles(input: &str, value: &ConfigValue) -> bool {
-    CHECKS.iter().any(|(name, _)| *name == input) && matches!(value, ConfigValue::Boolean(_))
+    (CHECKS.iter().any(|(name, _)| *name == input) && matches!(value, ConfigValue::Boolean(_)))
+        || (LISTS.iter().any(|(name, _, _)| *name == input)
+            && matches!(value, ConfigValue::String(_) | ConfigValue::Number(_)))
 }
 
 /// The conditions the config settles (module docs), into `out`.
@@ -676,9 +1323,10 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
         }
         Some(_) => {}
     }
+    let inputs = last_inputs(set);
     let mut seen: BTreeMap<&str, Option<bool>> = BTreeMap::new();
     for &(name, condition) in CHECKS {
-        let mut value = check(set, name);
+        let mut value = check_value(inputs.get(name).copied());
         if condition == ENEMY_RARE_OR_UNIQUE
             && enemy::enemy(input.build, input.data).kind != BossKind::None
         {
@@ -761,7 +1409,7 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
     // true, any on false; a value of another type leaves it unsettled.
     let checks: Vec<Option<bool>> = IGNITED_FROZEN_SHOCKED_INPUTS
         .iter()
-        .map(|name| check(set, name))
+        .map(|name| check_value(inputs.get(name).copied()))
         .collect();
     if checks.contains(&Some(true)) {
         out.insert(ConditionKey::new(NOT_IGNITED_FROZEN_SHOCKED), false);
@@ -777,6 +1425,16 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
         (CAST_SPELL_RECENTLY, recently.map(|r| r.cast_spell)),
         // Close-out M1: hit with a spell recently.
         (HIT_SPELL_RECENTLY, recently.map(|r| r.hit_spell)),
+        // Full coverage F3: the main skill's other conditions.
+        (USED_MOVEMENT_SKILL_RECENTLY, recently.map(|r| r.movement)),
+        (USED_VAAL_SKILL_RECENTLY, recently.map(|r| r.vaal)),
+        (CHANNELLING, recently.map(|r| r.channelling)),
+        (HAVE_TOTEM, recently.map(|r| r.have_totem)),
+        (TOTEMS_HIT_RECENTLY, recently.map(|r| r.totems_hit)),
+        (
+            TRIGGERED_TRAPS_RECENTLY,
+            recently.map(|r| r.triggered_traps),
+        ),
     ] {
         let key = ConditionKey::new(name);
         if out.get(&key).copied() == Some(false) {
@@ -817,6 +1475,21 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
                 }
             }
             Some(_) => {
+                out.remove(&key);
+            }
+        }
+    }
+    // The enemy bleeding (full coverage F3): its check, or a bleed count
+    // that applies (any but 0, `ConfigOptions.lua` 1689); a count of
+    // another type leaves it unsettled.
+    let key = ConditionKey::new(ENEMY_BLEEDING);
+    if out.get(&key).copied() == Some(false) {
+        match super::stacks::count(set, BLEEDS_ON_ENEMY_INPUT, false) {
+            Ok(None) => {}
+            Ok(Some(_)) => {
+                out.insert(key, true);
+            }
+            Err(()) => {
                 out.remove(&key);
             }
         }
@@ -888,6 +1561,17 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
             }
         }
     }
+    // Unbroken Ward and a tincture (full coverage F3): PoB also sets them
+    // from active flasks and tinctures the engine does not model, so an
+    // active one leaves an unchecked condition unsettled.
+    if super::flasks::any_active(input) {
+        for name in [UNBROKEN_WARD, USING_TINCTURE] {
+            let key = ConditionKey::new(name);
+            if out.get(&key).copied() == Some(false) {
+                out.remove(&key);
+            }
+        }
+    }
     // A rare or unique enemy nearby (P6-10b): either condition; a count of
     // another type leaves it unsettled unless the enemy is rare or unique.
     let rare = seen.get(ENEMY_RARE_OR_UNIQUE).copied().flatten();
@@ -928,6 +1612,64 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
     let auras = super::gems::affected_by(input, &levels);
     for (name, condition) in AFFECTED_BY {
         out.insert(ConditionKey::new(condition), auras.contains(name));
+    }
+    // Channelling, and a skill used recently (F3): a count above 0 sets
+    // them too.
+    or_count(
+        set,
+        out,
+        CHANNELLING,
+        super::hit::CHANNELLING_INPUT,
+        f64::MIN_POSITIVE,
+    );
+    or_count(
+        set,
+        out,
+        USED_SKILL_RECENTLY,
+        SKILLS_USED_RECENTLY_INPUT,
+        f64::MIN_POSITIVE,
+    );
+    or_count(
+        set,
+        out,
+        USED_SKILL_RECENTLY,
+        WARCRY_RECENTLY_COUNT_INPUT,
+        f64::MIN_POSITIVE,
+    );
+    // The counts that set a condition (F3 batch 7).
+    for &(input, condition, least) in COUNTS_SETTING {
+        or_count(set, out, condition, input, least);
+    }
+    // Siphoning Trap's count sets its condition (F3 batch 7): any value but
+    // 0 (a count of 0 is not applied); another type leaves it unsettled.
+    match set.and_then(|s| last(s, SIPHONING_TRAP_INPUT, ConfigInputKind::Input)) {
+        None => {
+            out.insert(ConditionKey::new("SiphoningTrapSiphoning"), false);
+        }
+        Some(ConfigValue::Number(n)) => {
+            out.insert(
+                ConditionKey::new("SiphoningTrapSiphoning"),
+                n.value().0 != 0.0,
+            );
+        }
+        Some(_) => {}
+    }
+    // The list options (F3 batch 7): each condition true when the value is
+    // one that sets it; a value of another type leaves them unsettled.
+    for &(input, default, values) in LISTS {
+        let chosen = match set.and_then(|s| last(s, input, ConfigInputKind::Input)) {
+            None => Some(default.to_owned()),
+            Some(ConfigValue::String(v)) => Some(v.clone()),
+            Some(ConfigValue::Number(n)) if n.value().0 == 0.0 => Some("0".to_owned()),
+            Some(_) => None,
+        };
+        let Some(chosen) = chosen else {
+            continue;
+        };
+        for &(_, condition) in values {
+            let on = values.iter().any(|(v, c)| *c == condition && *v == chosen);
+            out.insert(ConditionKey::new(condition), on);
+        }
     }
     // Killed recently: a kill count above 0 sets it too (PoB's
     // `multiplierKilledRecently`, `ConfigOptions.lua`; P6-11p).
@@ -1033,9 +1775,48 @@ pub fn settle(input: &CalcInput<'_>, out: &mut BTreeMap<ConditionKey, bool>) {
     }
 }
 
+/// A count of at least `least` sets `condition` too: a value of another
+/// type leaves it unsettled unless it already holds.
+fn or_count(
+    set: Option<&ConfigSet>,
+    out: &mut BTreeMap<ConditionKey, bool>,
+    condition: &str,
+    input: &str,
+    least: f64,
+) {
+    let key = ConditionKey::new(condition);
+    let count = match set.and_then(|s| last(s, input, ConfigInputKind::Input)) {
+        None => Some(false),
+        Some(ConfigValue::Number(n)) => Some(n.value().0 >= least),
+        Some(_) => None,
+    };
+    match (out.get(&key).copied(), count) {
+        (Some(true), _) | (_, Some(true)) => {
+            out.insert(key, true);
+        }
+        (Some(false), Some(false)) => {}
+        _ => {
+            out.remove(&key);
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_lists_and_counts_should_be_sorted_and_set_checked_conditions() {
+        assert!(LISTS.windows(2).all(|w| w[0].0 < w[1].0));
+        for (input, _, values) in LISTS {
+            assert!(!super::super::config::named_only(input), "{input}");
+            assert!(values.windows(2).all(|w| w[0] < w[1]), "{input}");
+        }
+        for (input, condition, _) in COUNTS_SETTING {
+            assert!(CHECKS.iter().any(|(_, c)| c == condition), "{input}");
+            assert!(super::super::stacks::is_input(input), "{input}");
+        }
+    }
 
     #[test]
     fn the_checks_should_be_sorted_and_apart_from_the_named_only_inputs() {

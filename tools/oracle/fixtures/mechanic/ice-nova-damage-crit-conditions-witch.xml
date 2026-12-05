@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 2): Ice Nova with conditional damage and critical strike lines:
+     low life, killed recently, a flask, a critical strike recently, insane, and stunned while casting on; the
+     dagger, staff, damage over time, and not killed recently lines stay off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items/>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionLowLife" boolean="true"/>
+			<Input name="conditionKilledRecently" boolean="true"/>
+			<Input name="conditionUsingFlask" boolean="true"/>
+			<Input name="conditionCritRecently" boolean="true"/>
+			<Input name="conditionInsane" boolean="true"/>
+			<Input name="conditionStunnedWhileCastingRecently" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				100% increased Damage when on Low Life
+23% increased Damage during any Flask Effect
+150% increased Elemental Damage if you've dealt a Critical Strike Recently
+150% increased Spell Damage if you've dealt a Critical Strike Recently
+25% more Spell Damage if you've been Stunned while Casting Recently
+30% less Damage
+250% increased Critical Strike Chance for Spells if you've Killed Recently
+40% increased Critical Strike Chance during any Flask Effect
+14% increased Critical Strike Chance with Elemental Skills
+60% more Critical Strike Chance while Insane
+40% less Critical Strike Chance
++0.8% to Spell Critical Strike Chance
++25% to Critical Strike Multiplier during any Flask Effect
++100% to Critical Strike Multiplier for Spells if you haven't Killed Recently
++3% to Critical Strike Multiplier for Spells while wielding a Staff
+16% increased Damage with Daggers
+12% increased Damage Over Time with Spell Skills
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

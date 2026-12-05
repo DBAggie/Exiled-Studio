@@ -426,6 +426,15 @@ impl CalcData for OverlayData<'_> {
     ) -> Option<loom_calc::input::ModsByTag> {
         self.bundle.mods_by_tag_among(tag, stats)
     }
+    fn mods_by_tag_on(
+        &self,
+        tag: &str,
+        stats: &std::collections::BTreeSet<String>,
+        base: &str,
+        unique: bool,
+    ) -> Option<loom_calc::input::ModsByTag> {
+        self.bundle.mods_by_tag_on(tag, stats, base, unique)
+    }
 
     fn passive_kind(&self, node: u32) -> Option<loom_calc::input::PassiveKind> {
         self.bundle.passive_kind(node)

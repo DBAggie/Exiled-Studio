@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 3): Smite unarmed with added damage lines: unarmed attacks and
+     unarmed melee hits, to spells and attacks, and if you have blocked recently, that condition on; the critical
+     strike recently line stays off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Templar" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="5" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Smite" skillId="Smite" variantId="Smite" gemId="Metadata/Items/Gems/SkillGemSmite" level="20" quality="0" enabled="true" enableGlobal1="true" count="1" skillPart="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items/>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionBlockedRecently" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				205 to 310 Added Cold Damage with Unarmed Attacks
+Adds 225 to 600 Lightning Damage to Unarmed Melee Hits
+Adds 1 to 12 Lightning Damage to Spells and Attacks
+Adds 45 to 75 Fire Damage if you've Blocked Recently
+Adds 12 to 16 Physical Damage if you've dealt a Critical Strike Recently
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

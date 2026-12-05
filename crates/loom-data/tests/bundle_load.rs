@@ -153,6 +153,41 @@ fn bundle_should_answer_lookups_from_its_tables() {
     );
 }
 
+/// Full coverage F16: the index by stat gives the mods a scan gives, in
+/// table order, and a table that grew since is scanned.
+#[test]
+fn mods_with_any_stat_should_be_the_scans_answer() {
+    let mut b = load(&source("bundle-poe1").unwrap()).unwrap();
+    let scan = |b: &Bundle, stats: &std::collections::BTreeSet<String>| -> Vec<String> {
+        b.mods
+            .iter()
+            .filter(|m| m.stats.iter().any(|s| stats.contains(&s.stat)))
+            .map(|m| m.id.clone())
+            .collect()
+    };
+    let ids = |found: Vec<&bundle::ModEntry>| -> Vec<String> {
+        found.into_iter().map(|m| m.id.clone()).collect()
+    };
+    let mut every: std::collections::BTreeSet<String> = b
+        .mods
+        .iter()
+        .flat_map(|m| m.stats.iter().map(|s| s.stat.clone()))
+        .collect();
+    assert!(!every.is_empty());
+    every.insert("no_such_stat".to_owned());
+    for stat in &every {
+        let one = std::iter::once(stat.clone()).collect();
+        assert_eq!(ids(b.mods_with_any_stat(&one)), scan(&b, &one), "{stat}");
+    }
+    assert_eq!(ids(b.mods_with_any_stat(&every)), scan(&b, &every));
+    // A row added after the index was built is still found.
+    let mut added = b.mods[0].clone();
+    added.id = "AddedAfterTheIndex".to_owned();
+    b.mods.push(added);
+    assert_eq!(ids(b.mods_with_any_stat(&every)), scan(&b, &every));
+    assert!(ids(b.mods_with_any_stat(&every)).contains(&"AddedAfterTheIndex".to_owned()));
+}
+
 #[test]
 fn load_should_refuse_an_unknown_format() {
     let mut src = source("bundle-poe2").unwrap();

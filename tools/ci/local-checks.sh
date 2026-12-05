@@ -38,6 +38,9 @@ check wasm cargo build --locked --target wasm32-unknown-unknown \
   -p loom-domain -p loom-data -p loom-parser -p loom-calc -p loom-serialization -p loom-pipeline -p loom-tree
 check cli cargo build --release --locked -p loom-parity-cli
 check divergence "$cli" divergence-check docs/parity/divergence-register.json
+# Full coverage F4: the generated W2 rows are the reviewed table's.
+py=$(command -v python || command -v python3)
+check w2rows "$py" tools/coverage/w2rows.py check
 
 if [ "$quick" = 0 ]; then
   round_trip() (

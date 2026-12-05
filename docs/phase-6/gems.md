@@ -530,3 +530,64 @@ S0 listed Skitterbots as a data run; the bundle `b-ct` has their monster varieti
   - The build's maximum hit per point of pool was already 24% above PoB's (its other reasons: modifiers to damage taken the engine does not read), and its old values were near PoB's only because the share below half was missing too. The build stays partial.
 - **Corpus:** 0 unexpected; no document changed.
 - **Tests:** `ehp::the_life_hit_pool_should_count_the_loss_below_half_prevented`, the workspace tests, the real-bundle tests, clippy, rustfmt, and wasm32.
+
+
+## Full coverage F1, batch 1 (2026-12-01): inert skills beside the main skill
+Plan: `dev/active/full-coverage/`, step F1. Before this batch, a gem that was not the main skill and was missing from `gems::SKILLS` raised `unmodelled-gem`. The coverage probes (`tools/coverage/`) found 391 such active gems.
+
+- **What PoB says.** For each granted effect the table lacked, PoB v2.69.0's export lists its mods. 341 effects have no `GlobalEffect` mod, so PoB gives the character nothing from them when they are not the main skill.
+- **Added:** 328 of them, as `Kind::Inert`.
+- **Held back:** 13 that chill or shock with limits of their own, or that trigger other skills. The engine's guaranteed chill and trigger rules read them, so each gets its own look later.
+- **The `gem_effects` check** (`tools/parity-cli/src/data_parity/gem_effects.rs`) compares every entry with PoB. Three of its guards needed changes:
+  - An inert skill's `SkillData` is local to it: only its own calculation reads that data, and an inert entry is used only when the skill is not the main skill. Its main-skill path is vetted separately (`hit::READ_*`).
+  - Types allowed per skill, with the reason in the code: 6 brands, as Armageddon and Penance Brand already were; 5 hex-typed spells with no `Curse` mod; 10 buff-typed skills whose buff PoB does not model as a global mod; 3 triggered parts of other skills.
+  - Minions: the Blink and Mirror Arrow clones and Animated Weapon, each checked with `tools/oracle/data/minion_skill_globals.py`. No minion skill of theirs has a `GlobalEffect` mod.
+- **Data-parity:** 0 uncategorized.
+- **Public calc-parity:** 0 unexpected on the 3.30 evidence bundle; `Complete` unchanged at 63,393, two `unmodelled-gem` reasons gone.
+- **Corpus:** 0 unexpected.
+- **Probes:** G1 391 to 70. G2 (gems that cannot be the main skill) 138 to 47: many Vaal gems failed only because their second effect had no kind. Active gems with nothing left went from 108 to 157. The allowlist went from 15,734 to 15,321 entries.
+
+**Batch 2 (2026-12-01): the golem variants.** The ten "of Hordes" and other variants of the Carrion, Chaos, Flame, Ice, Lightning, and Stone Golems have one global mod in PoB v2.69.0: the golem condition (`Condition:HaveFireGolem` and kin). Each is a `Kind::Buff` with `GOLEM_CONDITION` alone, as Summon Stone Golem of Safeguarding was. Their minion types are allowed as the golems' are (`minion_skill_globals.py`: none of their minions' skills has a `GlobalEffect` mod).
+- Data-parity: 0 uncategorized.
+- Public and corpus: 0 unexpected, `Complete` unchanged.
+- Probes: G1 70 to 60, G2 47 to 37; the allowlist 15,321 to 15,301 entries.
+
+**Batch 3 (2026-12-01): rage from a skill's buff.**
+- **The skills:** Chain Hook, Chain Hook of Trarthus, and Cleave of Rage each have one global mod in PoB v2.69.0, `Condition:CanGainRage` FLAG in a buff named "Rage". Each is a `Kind::Buff` named "Rage" whose row is `poe1::stacks`' can-gain flag for rage (`Stack(Rage, CanGain)`, `Op::Flag`). With it, the config's rage (`multiplierRage`) applies to the main skill, as in PoB; before, the gem was `unmodelled-gem` and the rage did nothing.
+- **The check:** `gem_effects` maps that quantity to PoB's `Condition:CanGainRage`. Cleave of Rage's own double hits when dual wielding is allowed as its own hits'.
+- **Fixture:** `rage-from-chain-hook-smite-templar.xml` (Smite with Chain Hook beside it and 20 rage). Its average damage equals PoB's. Its attack rate and what follows from it are the registered Q11 difference, as for every Smite fixture: DIV-1265 to DIV-1270.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 60 to 57.
+
+**Batch 4 (2026-12-01): movement speed, and buffs that reach no slice field.**
+- **Movement speed:** Bladestorm and Bladestorm of Uncertainty give `MovementSpeed` INC in their sandstorm. That is PoB's `effectCond` `BladestormInSandstorm`, the config's "Are you in a Sandstorm?" (`bladestormInSandstorm`, now a read input). Flicker Strike of Power and Smoke Mine give it unconditionally.
+- **No slice field:** Brand Recall (brand range), Shattering Steel of Ammunition (projectile block per Steel Ward), Snipe (its own stage limit), Temporal Rift (your debuffs' expiry), and Vaal Reap (maximum blood charges) are `NoSlice`, their PoB modifiers on `gem_effects`' no-slice list. Projectile block and debuff expiry are PoB outputs that F14 adds to the slice later.
+- **Allowed:** Smoke Mine's mine duration on its own buff.
+- **Fixture:** `movement-speed-from-smoke-mine-smite-templar.xml`. Its movement speed equals PoB's (1.29); its Q11 entries are DIV-1271 to DIV-1276.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 57 to 48.
+
+**Batch 5 (2026-12-01): crit buffs.**
+- **Ambush:** its buff gives melee hits additional crit chance (permyriad) and crit multiplier, `CritChance` and `CritMultiplier` BASE with PoB's melee flag.
+- **Spirit Offering:** its buff goes to minions alone, as Flesh Offering's does.
+- **Fixture:** `crit-from-ambush-smite-templar.xml`. Its crit chance (6.6%), crit multiplier (2.88), and average damage equal PoB's; its Q11 entries are DIV-1277 to DIV-1282.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 48 to 46.
+
+**Batch 6 (2026-12-01): the links.**
+- **What PoB does:** it applies a link's buff (`buff.type == "Link"`) to a linked minion, when the config's "Linked To Minion?" (`linkedToMinion`) is on and a line lets links target minions, or to a party member. It never applies it to you (`CalcPerform.lua` 2806 to 2840).
+- **The model:** Arcane, Destructive, Flame, Protective, and Soul Link are `Kind::Buff` with the new `EffectType::Link`. Each stat is `ReasonWhenInput` on `linkedToMinion`, now a read input. They give nothing on you, as in PoB, and with the input on they raise a `link-to-minion` reason, since the engine does not apply link buffs to minions.
+- **Vampiric Link waits:** its `Buff` part acts on you (no life leech, maximum leech rate).
+- **Test:** `hit.rs::a_link_should_do_nothing_on_you_and_be_a_reason_when_linked_to_a_minion`.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 46 to 41.
+
+**Batch 7 (2026-12-01): exposure debuffs.**
+- **Pyroclast Mine:** its aura's fire exposure is modelled as Pyroclast Mine of Sabotage's (an `AuraDebuff`).
+- **Hydrosphere:** a `Debuff` with cold and lightning exposure (`SkillExposure`), the strongest exposure winning as every skill's.
+- **Fixture:** `exposure-from-hydrosphere-smite-templar.xml`. Its average damage with the exposure equals PoB's (101.03); its Q11 entries are DIV-1283 to DIV-1288.
+- **Left for F7:** Icicle and Stormblast Mine. PoB scales their auras by the active mine count (`effectStackVar` `ActiveMineCount`) up to a limit, which is the mine family's port.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 41 to 39.
+
+**Base mods, and two renamed gaps (2026-12-01, the maintainer's approval).**
+- **Base mods:** a skill's base mods (PoB's `baseMods`, the table's stat `""`) now reach the buff loop as one stat at 1 when PoB's skill has a tagged one. Before, a `""` row or reason never fired. Test `hit.rs::a_base_mod_should_reach_the_buff_and_raise_its_reason`.
+- **Vaal Arc:** its buff makes your damage lucky (`Condition:CanBeLucky`), which the engine does not model, so it is a `lucky-hits` reason.
+- **Siphoning Trap of Pressure:** `Inert`, its chill the engine's `guaranteed-chill` reason.
+- **The allowlist:** both give a more exact reason for the same gap. That is a new allowlist entry, which the maintainer approved; each carries the approval tag.
+- **Evidence:** data-parity 0 uncategorized; public and corpus 0 unexpected; G1 39 to 37.

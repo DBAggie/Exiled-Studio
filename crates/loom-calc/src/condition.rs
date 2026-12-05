@@ -383,7 +383,10 @@ pub struct QueryContext {
     /// The flags of the thing measured (for example a spell's fire hit).
     pub flags: Flags,
     /// Named conditions with a settled value. One not listed is unknown.
-    pub states: BTreeMap<ConditionKey, bool>,
+    /// Shared, not copied, by every context of a calculation (full coverage
+    /// F3: a copy per context cost a quarter of the calculation time once
+    /// the config settled more conditions).
+    pub states: std::rc::Rc<BTreeMap<ConditionKey, bool>>,
 }
 
 impl QueryContext {
@@ -392,14 +395,14 @@ impl QueryContext {
     pub fn with_flags(flags: Flags) -> Self {
         Self {
             flags,
-            states: BTreeMap::new(),
+            states: std::rc::Rc::default(),
         }
     }
 
     /// Settles a named condition.
     #[must_use]
     pub fn with_state(mut self, key: ConditionKey, value: bool) -> Self {
-        self.states.insert(key, value);
+        std::rc::Rc::make_mut(&mut self.states).insert(key, value);
         self
     }
 }

@@ -57,6 +57,8 @@ pub fn item_values(input: &CalcInput<'_>) -> Result<ItemValues, CalcError> {
     if rules.game() != input.build.game() {
         return Ok(ItemValues::default());
     }
+    let cache = crate::input::CalcCache::default();
+    let input = &input.with_cache(&cache);
     let mut calc = engine::collected(input, &rules)?;
     let mut out = ItemValues::default();
     let mut reasons = Reasons::new();

@@ -150,7 +150,14 @@ pub fn collect(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) {
     super::buffs::buffs(active_config(build), &settled, ingest);
     // Elusive (the agent list): after the charges (its effect per power
     // charge).
-    super::buffs::elusive(input, ingest);
+    super::buffs::elusive(input, &settled, ingest);
+    // The warcry mode (full coverage F3): a reason with a warcry.
+    super::buffs::warcry_mode(input, ingest);
+    // Full coverage F3, batch 14: the checks PoB gives named skills.
+    super::buffs::skill_checks(input, ingest);
+    // Chill and Freeze on you (full coverage F3): after every
+    // stat line, flasks included, whose `NoEffect` stats make them reasons.
+    super::ailments_on_you::ailments_on_you(active_config(build), ingest);
     // After every source of minion modifiers (P3-8j).
     super::minions::minions(ingest);
     // After every source of exposure chances and extras, and of the shock
@@ -1399,7 +1406,7 @@ fn ramp(distance: f64) -> f64 {
 /// without a main skill, or with a distance of another type (a reason).
 fn skill_distance(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) -> Option<f64> {
     let build = input.build;
-    let main = skill::main_skill(build, input.data, &GemLevels::none()).ok()?;
+    let main = skill::main_skill_of(input, &GemLevels::none()).ok()?;
     let (name, default) = if main.types.contains("Melee") {
         DISTANCES[0]
     } else {
@@ -2729,12 +2736,12 @@ fn gems(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) {
     // the build picks it.
     let main = hit::hit_skill(input, &levels)
         .map(|h| (h.group(), h.skill().clone()))
-        .or_else(|| super::dot::dot_skill(input.build, input.data, &levels))
+        .or_else(|| super::dot::dot_skill(input, &levels))
         .or_else(|| {
             input
                 .options
                 .own_skill_context
-                .then(|| skill::main_skill(input.build, input.data, &levels).ok())
+                .then(|| skill::main_skill_of(input, &levels).ok())
                 .flatten()
                 .and_then(|m| m.group.checked_sub(1).map(|g| (g, m)))
         });
@@ -2769,7 +2776,7 @@ fn gems(input: &CalcInput<'_>, ingest: &mut Ingest<'_>) {
     let (group, main, mapping): (usize, skill::MainSkill<'_>, &dyn StatMapping) = match main {
         Some((g, m)) => (g, m, &SkillMapping),
         None => {
-            let Some((g, m)) = skill::main_skill(input.build, input.data, &levels)
+            let Some((g, m)) = skill::main_skill_of(input, &levels)
                 .ok()
                 .and_then(|m| m.group.checked_sub(1).map(|g| (g, m)))
             else {
@@ -2980,6 +2987,35 @@ pub fn input_use(input: &ConfigInput) -> InputUse {
         || super::exposure::handles(&input.name)
         // Mana Burn on you (the agent list, 2026-11-27).
         || super::degen::handles(&input.name, &input.value)
+        // Chill and Freeze on you (full coverage F3).
+        || super::ailments_on_you::handles(&input.name, &input.value)
+        // The warcry mode: its step gives the reason (full coverage F3).
+        || input.name == super::buffs::WARCRY_MODE_INPUT
+        // The checks PoB gives named skills: their step gives the reason
+        // (full coverage F3, batch 14).
+        || super::buffs::is_skill_check(&input.name)
+        // Sacrificial Zeal: the spell hit reads it (full coverage F3,
+        // batch 15).
+        || input.name == super::hit::SACRIFICIAL_ZEAL_INPUT
+        // Targeting the branded enemy: Arcanist Brand's triggered damage
+        // reads it; another type is the state row's reason (full coverage
+        // F3, batch 16).
+        || input.name == super::triggers::TARGET_BRANDED_INPUT
+        // Blood Shrine of Bats: its Enfeeble and curse slot (full coverage
+        // F3, batch 17).
+        || input.name == super::gems::BATS_INPUT
+        // The checks that count a skill's own damage once in the full DPS
+        // (full coverage F3, batch 19).
+        || super::full_dps::is_counted_once_input(&input.name)
+        // The impales on the enemy: the impale step reads it (full coverage
+        // F3).
+        || input.name == super::ailment::IMPALES_ON_ENEMY_INPUT
+        // The bleeds on the enemy: the enemy bleeding and the bleed's
+        // stacks; the poisons on the enemy: the enemy poisoned, its only
+        // effect the engine reads (full coverage F3).
+        || input.name == super::conditions::BLEEDS_ON_ENEMY_INPUT
+        || input.name == super::ailment::NON_POISONED_ONLY_INPUT
+        || input.name == super::conditions::POISON_ON_ENEMY_INPUT
         || super::buffs::is_buff_input(&input.name)
         || input.name == BANDIT_INPUT
         || super::pantheon::is_input(&input.name)

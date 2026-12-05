@@ -140,7 +140,9 @@ use loom_domain::{ConfigInputKind, ConfigSet, ConfigValue};
 ///
 /// Added in P3-12e:
 ///
-/// - `buffFortification`, `overrideFortification`: `Condition:Fortified`
+/// - `overrideFortification` (and until full coverage F4 batch 11, when
+///   it became a settled check, `poe1::conditions::FORTIFIED`,
+///   `buffFortification`): `Condition:Fortified`
 ///   and `FortificationStacks` OVERRIDE in combat (lines 1039, 1042).
 ///   `CalcSetup.lua` (94) turns the condition into the `Fortified` flag;
 ///   `CalcPerform.lua` (659 to 680) then sets the stacks (the override or
@@ -289,6 +291,78 @@ use loom_domain::{ConfigInputKind, ConfigSet, ConfigValue};
 ///   `damage_removed_from_spectres_before_life_or_es_%`, is unmapped and in
 ///   [`DEPENDS_ON`].
 ///
+/// Added in full coverage F3, batch 14:
+///
+/// - `buffFanaticism`: `Condition:Fanaticism`, only while
+///   `Condition:CanGainFanaticism` (`ConfigOptions.lua` 1721 to 1723).
+///   `CalcSetup.lua` (96) makes it the `Fanaticism` flag and
+///   `CalcPerform.lua` (751 to 756) gives a self-cast main skill more cast
+///   speed, less cost, and area; but only a modifier sets
+///   `CanGainFanaticism` ("Gain Fanaticism for # seconds on reaching
+///   Maximum Fanatic Charges", `ModParser.lua` 2959 to 2961: the stat
+///   `gain_fanaticism_for_4_seconds_on_reaching_maximum_fanatic_charges`,
+///   in [`DEPENDS_ON`]). Without it the input does nothing.
+/// - `buffWildSavagery`: `Condition:WildSavagery` in combat (1099 to
+///   1101), read only with the `WildSavagery` flag (`CalcPerform.lua` 799
+///   to 804), which only "Lose all Rage on reaching Maximum Rage and gain
+///   Wild Savagery for 1 second per 10 Rage lost this way" sets
+///   (`ModParser.lua` 3173). No stat of the 3.30 bundle has that text (no
+///   stat ID names Wild Savagery), so such a line is unresolved, a reason
+///   of its own.
+///
+/// Added in full coverage F3, batch 21:
+///
+/// - `conditionSingleBleed` (`ConfigOptions.lua` 1848 to 1850): read only
+///   by Blood Sap Tincture's "Bleeding you inflict on non-Bleeding Enemies
+///   deals #% more Damage" (`ModParser.lua` 3960 to 3962; the stat in
+///   [`DEPENDS_ON`]). PoB's bleed reads no other `SingleBleed`; it sets
+///   the condition itself below one bleed (`CalcOffence.lua` 4509).
+///
+/// Added in full coverage F3, batch 19:
+///
+/// - `multiplierNonVaalSummonedMinion`, `multiplierPermanentMinion`
+///   (`ConfigOptions.lua` 1165 to 1170): OVERRIDEs of the counts PoB sets
+///   from the minion skills (`CalcPerform.lua` 1530 to 1541), read only by
+///   "per Minion from your Non-Vaal Skills" (`ModParser.lua` 1433: the
+///   resistance and defence lines) and by Minion Pact's added spell damage
+///   per permanent minion (`sup_int.lua` 4995 to 5000; the support is
+///   inert here, its two stats unmapped reasons on the skill it supports).
+///   Those four stats are in [`DEPENDS_ON`].
+///
+/// Added in full coverage F3, batch 18:
+///
+/// - `conditionEnemyExcommunicated`: the enemy's `Condition:Excommunicated`,
+///   only while you have `Condition:CanExcommunicate` (`ConfigOptions.lua`
+///   1887 to 1889); `CalcSetup.lua` (95) makes it the enemy's
+///   `Excommunicated` flag, whose `ChaosDamage` MORE -100
+///   (`CalcPerform.lua` 870 to 872) would reach the enemy's hit. Only
+///   Excommunicate's support (`sup_str.lua` 2146, not modelled: an applied
+///   support is its own reason) and "Excommunicate enemies on Melee Hit"
+///   (`ModParser.lua` 4134) set `CanExcommunicate`, and only "against
+///   Excommunicated Enemies" (1989) reads the name: those stats are in
+///   [`DEPENDS_ON`].
+/// - `conditionEnemyHallowingFlame`: the enemy's `Condition:HallowingFlame`
+///   (2018 to 2020), read by the Hallowing Flame aura PoB adds only with
+///   `Condition:CanInflictHallowingFlame` (`CalcPerform.lua` 3509 to 3514)
+///   and by "for each of your Hallowing Flames removed by an allied Hit"
+///   (`ModParser.lua` 2935). Only Hallow's support (`sup_str.lua` 2959) and
+///   the "inflict Hallowing Flame" lines (4474 to 4477) set the flag: those
+///   stats are in [`DEPENDS_ON`].
+///
+/// Added in full coverage F3, batch 16:
+///
+/// - `conditionUsedAmethystFlaskRecently`, `conditionUsedRubyFlaskRecently`,
+///   `conditionUsedSapphireFlaskRecently`, `conditionUsedTopazFlaskRecently`:
+///   `Condition:Used<Gem>FlaskRecently` in combat, while a flask of that
+///   base is equipped (`ConfigOptions.lua` 1124 to 1135, `CalcSetup.lua`
+///   1062). PoB's calc modules do not read them; only the tag "if you've
+///   used a <gem> Flask recently" does (`ModParser.lua` 1912 to 1915),
+///   and the game's only lines with it are the four "Gain #% of Physical
+///   Damage as Extra <type> Damage if you've used a <gem> Flask Recently"
+///   (the Chalices), whose stats are unmapped and in [`DEPENDS_ON`].
+///   Flask Throw's own damage reads its parts, not these names
+///   (`act_dex.lua` 6925 to 6939).
+///
 /// `conditionChampionIntimidate` and `conditionSacrificeMinion` are
 /// `defaultState = true` options: PoB saves such an input only when it
 /// differs from the default (`ConfigTab.lua` 895, 919), so an absent one
@@ -333,9 +407,10 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
         &["Condition:AlchemistsGenius if Condition:CanHaveAlchemistGenius"],
     ),
     (
-        "buffFortification",
-        &["Condition:Fortified", "Fortified", "FortificationStacks"],
+        "buffFanaticism",
+        &["Condition:Fanaticism if Condition:CanGainFanaticism"],
     ),
+    ("buffWildSavagery", &["Condition:WildSavagery"]),
     (
         "carrionGolemNearbyMinion",
         &["Multiplier:NearbyNonGolemMinion"],
@@ -351,6 +426,14 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
     (
         "conditionChilledEnemyRecently",
         &["Condition:ChilledEnemyRecently"],
+    ),
+    (
+        "conditionEnemyExcommunicated",
+        &["enemy Condition:Excommunicated if Condition:CanExcommunicate"],
+    ),
+    (
+        "conditionEnemyHallowingFlame",
+        &["enemy Condition:HallowingFlame"],
     ),
     ("conditionEnemyHindered", &["enemy Condition:Hindered"]),
     (
@@ -376,9 +459,26 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
         "conditionSacrificeMinion",
         &["Condition:SacrificeMinionOnAttack"],
     ),
+    ("conditionSingleBleed", &["Condition:SingleBleed"]),
     (
         "conditionSpawnedCorpseRecently",
         &["Condition:SpawnedCorpseRecently"],
+    ),
+    (
+        "conditionUsedAmethystFlaskRecently",
+        &["Condition:UsedAmethystFlaskRecently if Condition:HaveAmethystFlask"],
+    ),
+    (
+        "conditionUsedRubyFlaskRecently",
+        &["Condition:UsedRubyFlaskRecently if Condition:HaveRubyFlask"],
+    ),
+    (
+        "conditionUsedSapphireFlaskRecently",
+        &["Condition:UsedSapphireFlaskRecently if Condition:HaveSapphireFlask"],
+    ),
+    (
+        "conditionUsedTopazFlaskRecently",
+        &["Condition:UsedTopazFlaskRecently if Condition:HaveTopazFlask"],
     ),
     (
         "configSpectralTigerCount",
@@ -416,7 +516,9 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
     ),
     (
         "multiplierChannelling",
-        &["Multiplier:ChannellingTime", "Condition:Channelling"],
+        // Its `Channelling` is settled with the check's (full coverage F3,
+        // `poe1::conditions`).
+        &["Multiplier:ChannellingTime"],
     ),
     (
         "multiplierCorpseConsumedRecently",
@@ -451,16 +553,19 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
             "enemy Condition:NearbyRareOrUniqueEnemy",
         ],
     ),
+    (
+        "multiplierNonVaalSummonedMinion",
+        &["Multiplier:NonVaalSummonedMinion"],
+    ),
+    ("multiplierPermanentMinion", &["Multiplier:PermanentMinion"]),
     ("multiplierSummonedMinion", &["Multiplier:SummonedMinion"]),
     (
         "multiplierWarcryUsedRecently",
         // Its `UsedWarcryRecently` is settled with the check's (P6-11ev,
         // `poe1::conditions`), and with it `UsedWarcryInPast8Seconds`
-        // (P6-11hz); the others are no row's.
-        &[
-            "Multiplier:WarcryUsedRecently",
-            "Condition:UsedSkillRecently",
-        ],
+        // (P6-11hz), and `UsedSkillRecently` too (full coverage F3); the
+        // multiplier is no row's.
+        &["Multiplier:WarcryUsedRecently"],
     ),
     (
         "multiplierWitheredStackCountSelf",
@@ -517,10 +622,12 @@ pub const ENEMY_DAMAGE: &[&str] = &[
 /// is a reason. PoB's own text for each (`ModParser.lua`) or skill data:
 ///
 /// - `additional_spell_block_%_if_havent_blocked_recently`,
-///   `chance_to_block_attack_damage_if_not_blocked_recently_%`,
 ///   `max_chance_to_block_attacks_if_not_blocked_recently`,
 ///   `spell_block_is_maximum_if_not_blocked_recently`: block conditioned
 ///   on not `BlockedRecently` (4146, 4147; `CalcDefence.lua` 707, 723).
+///   (`chance_to_block_attack_damage_if_not_blocked_recently_%`, a plain
+///   block chance on the condition, which [`super::conditions`] settles
+///   since P6-11g, is mapped since full coverage F4 batch 5.)
 /// - `your_consecrated_ground_grants_accuracy_rating_+%`:
 ///   `ConsecratedGroundAlsoAccuracy` (4176), read with
 ///   `conditionOnConsecratedGround`. (The enemy's consecrated ground and
@@ -594,13 +701,27 @@ pub const ENEMY_DAMAGE: &[&str] = &[
 /// `guardian_with_nearby_ally_damage_+%_final_for_you_and_allies`), and
 /// Rallying Cry's `rallying_cry_damage_+%_final_from_osm_per_nearby_ally`;
 /// `damage_removed_from_spectres_before_life_or_es_%`, the only source of
-/// the spectres' redirect (`TotalSpectreLife`).
+/// the spectres' redirect (`TotalSpectreLife`). In full coverage F3, batch
+/// 14: `gain_fanaticism_for_4_seconds_on_reaching_maximum_fanatic_charges`,
+/// the only source of `CanGainFanaticism`. In batch 16: the four
+/// `physical_damage_%_to_add_as_<type>_if_have_used_<gem>_flask_recently`,
+/// the only lines that read the gem flasks' checks. In batch 18: the
+/// sources of `CanExcommunicate` and `CanInflictHallowingFlame`, and the
+/// lines against Excommunicated enemies. In batch 19: the lines that read
+/// the non-Vaal and permanent minion counts. In batch 20: "Enemies Chilled
+/// by your Hits are Shocked" and the boots that drop shocked ground, which
+/// read the enemy's `ChilledByYourHits` and `OnShockedGround`
+/// (`super::conditions`). In batch 21: Blood Sap Tincture's line, and the
+/// lines and supports that read the non-poisoned check
+/// (`super::ailment::NON_POISONED_ONLY_INPUT`).
 ///
 /// Each is a stat of the real bundle (a maintainer-run test,
 /// `tests/enemy.rs`), so a misspelt ID cannot pass as `Unmapped`.
 pub const DEPENDS_ON: &[&str] = &[
     "accuracy_rating_+%_with_ally_nearby",
+    "additional_poisons_+_to_apply_vs_non_poisoned_enemies",
     "additional_spell_block_%_if_havent_blocked_recently",
+    "all_resistances_%_per_active_minion_not_from_vaal_skills",
     "ancestral_buff_base_rage_regeneration_per_minute",
     "arrow_critical_strike_chance_+%_max_as_distance_travelled_increases",
     "arrow_damage_+%_max_as_distance_travelled_increases",
@@ -608,17 +729,19 @@ pub const DEPENDS_ON: &[&str] = &[
     "berserker_gain_rage_on_attack_hit_cooldown_ms",
     "berserker_warcry_grant_X_rage_per_5_power_while_less_than_25_rage",
     "can_apply_additional_scorch",
+    "cannot_poison_poisoned_enemies",
     "chain_hook_attachment_rage_to_gain_per_hit",
     "chain_strike_gain_x_rage_if_attack_hits",
-    "chance_to_block_attack_damage_if_not_blocked_recently_%",
     "cooldown_speed_+%_per_brand_up_to_40%",
     "critical_strike_chance_+%_per_brand",
     "damage_+%_final_with_at_least_1_nearby_ally",
     "damage_removed_from_spectres_before_life_or_es_%",
+    "enemies_chilled_by_your_hits_are_shocked",
     "enemy_grant_X_rage_on_stun",
     "enemy_rage_regeneration_on_stun",
     "gain_1_rage_on_use_%_chance",
     "gain_alchemists_genius_on_flask_use_%",
+    "gain_fanaticism_for_4_seconds_on_reaching_maximum_fanatic_charges",
     "gain_player_far_shot_while_do_not_have_iron_reflexes",
     "gain_rage_on_hit",
     "gain_rage_on_hit_%_chance",
@@ -630,18 +753,31 @@ pub const DEPENDS_ON: &[&str] = &[
     "gain_x_rage_on_bow_hit",
     "gain_x_rage_on_hit_with_axes_swords_1s_cooldown",
     "gain_x_rage_on_melee_crit",
+    "global_defences_+%_per_active_minion_not_from_vaal_skills",
     "glove_implicit_gain_rage_on_attack_hit_cooldown_ms",
+    "ground_slam_and_sunder_poison_on_non_poisoned_enemies_damage_+%",
     "guardian_damage_+%_final_to_you_and_nearby_allies_per_nearby_ally_up_to_15%",
     "guardian_with_5_nearby_allies_you_and_allies_have_onslaught",
     "guardian_with_nearby_ally_damage_+%_final_for_you_and_allies",
     "impale_effect_+%_max_as_distance_travelled_increases",
+    "inflict_hallowing_flame_on_hit_while_on_consecrated_ground",
+    "inflict_hallowing_flame_on_melee_hit_chance_%",
     "kaoms_primacy_gain_rage_on_attack_crit_cooldown_ms",
     "lancing_steel_damage_+%_at_close_range",
     "local_display_socketed_gems_supported_by_level_x_point_blank",
     "local_display_tattoo_trigger_level_x_akoya",
     "local_gain_X_rage_on_attack_hit_with_melee_abyss_jewel_socketed",
+    "local_inflict_hallowing_flame_on_hit",
+    "main_hand_inflict_hallowing_flame_on_hit",
     "max_chance_to_block_attacks_if_not_blocked_recently",
+    "melee_attack_critical_strike_chance_against_enemies_that_are_excommunicated_%",
+    "off_hand_inflict_hallowing_flame_on_hit",
+    "physical_damage_%_to_add_as_chaos_if_have_used_amethyst_flask_recently",
+    "physical_damage_%_to_add_as_cold_if_have_used_sapphire_flask_recently",
+    "physical_damage_%_to_add_as_fire_if_have_used_ruby_flask_recently",
     "physical_damage_%_to_add_as_lightning_damage_per_hallowing_flame_consumed_by_ally_up_to_80%",
+    "physical_damage_%_to_add_as_lightning_if_have_used_topaz_flask_recently",
+    "poison_on_non_poisoned_enemies_damage_+%",
     "projectile_damage_+%_max_before_distance_increase",
     "rage_warcry_gain_X_rage_per_minute_per_5_monster_power_max_25_power",
     "rage_warcry_maximum_rage_+",
@@ -653,8 +789,16 @@ pub const DEPENDS_ON: &[&str] = &[
     "shattering_steel_hit_damage_+%_final_scaled_by_projectile_distance_per_ammo_consumed",
     "sigil_recall_cooldown_speed_+%_per_brand_up_to_40%",
     "spell_block_is_maximum_if_not_blocked_recently",
+    "spell_maximum_added_physical_damage_per_active_permanent_minion",
+    "spell_minimum_added_physical_damage_per_active_permanent_minion",
+    "support_excommunicate_on_melee_attack_hit_for_duration_ms",
+    "support_hallow_inflict_hallowing_flame_on_melee_hit",
     "support_rage_gain_rage_on_melee_hit_cooldown_ms",
+    "tincture_bleeding_damage_+%_final_vs_non_bleeding_enemies",
+    "tinctured_weapon_attack_poison_on_non_poisoned_enemies_damage_+%",
     "virtual_life_leech_does_not_stop_at_full_life",
+    "wake_of_destruction_ground_lightning_duration_ms",
+    "warcries_inflict_hallowing_flame",
     "warcry_grant_X_rage_per_5_power",
     "you_and_nearby_party_members_gain_x_rage_when_you_warcry",
     "your_consecrated_ground_grants_accuracy_rating_+%",
@@ -922,6 +1066,28 @@ mod tests {
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
             .chain(WEAPON_ROWS.iter().map(|r| r.0));
+        // Full coverage F4, batch 11: a W2 row naming fortification reads
+        // the settled `Fortified`, sets it, or adds to the maximum, which
+        // the stacks read (`poe1::enemy_hit::fortification_stacks`).
+        for (id, effects) in crate::poe1::mapping_w2::ROWS {
+            if !id.contains("fortif") {
+                continue;
+            }
+            for &(q, _, _, _, _, state) in *effects {
+                assert!(
+                    state.is_some_and(|(s, _)| s == super::super::conditions::FORTIFIED)
+                        || q == crate::quantity::Quantity::Poe1(
+                            crate::poe1::Poe1Quantity::SetsCondition(
+                                super::super::conditions::FORTIFIED
+                            )
+                        )
+                        || q == crate::quantity::Quantity::Poe1(
+                            crate::poe1::Poe1Quantity::MaximumFortification
+                        ),
+                    "{id}: revisit fortification"
+                );
+            }
+        }
         // P6-10b part 12: the maximum, which the enemy's hit reads while
         // Fortified (`poe1::enemy_hit`, reading the check itself); P6-11bu:
         // life regeneration per stack, which `poe1::regen` reads with the
@@ -940,7 +1106,13 @@ mod tests {
         }
         // `NoEffect` rows naming fortification, each checked: a chance to
         // fortify, its duration; none reaches a slice field.
-        let checked = ["chance_to_fortify_on_melee_hit_+%", "fortify_duration_+%"];
+        // Full coverage F2: stun and block recovery per fortification
+        // (PoB's `StunRecovery`, no slice field).
+        let checked = [
+            "chance_to_fortify_on_melee_hit_+%",
+            "fortify_duration_+%",
+            "block_and_stun_+%_recovery_per_fortification",
+        ];
         for (id, _) in crate::poe1::mapping::NO_EFFECT {
             assert!(
                 !id.contains("fortif") || checked.contains(id),
@@ -966,7 +1138,8 @@ mod tests {
             .map(|r| r.0)
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
-            .chain(WEAPON_ROWS.iter().map(|r| r.0));
+            .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0));
         for id in ids {
             assert!(!names(id), "{id}: revisit NAMED_ONLY");
         }

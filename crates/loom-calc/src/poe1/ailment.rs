@@ -106,6 +106,13 @@ impl Ailment {
     }
 }
 
+/// "Is the enemy non-Poisoned?" (full coverage F3): the poisons on the
+/// enemy capped at one hit's (step 4 of the ailment's DPS). The lines it
+/// lets apply ("Poisons you inflict on non-Poisoned Enemies deal #%
+/// increased Damage", Low Tolerance's additional poisons) are reasons
+/// (`super::config::DEPENDS_ON`, Low Tolerance an unmodelled support).
+pub const NON_POISONED_ONLY_INPUT: &str = "conditionNonPoisonedOnly";
+
 /// PoB's `data.misc.IgnitePercentBase` (`Modules/Data.lua` 260): an ignite
 /// deals 90% of its source damage per second.
 pub const IGNITE_PERCENT_BASE: f64 = 0.9;
@@ -278,11 +285,17 @@ const fn spec(ailment: Ailment) -> Spec {
                 "bleedBasePercent",
             ],
         },
-        // PoB sums chaos first, then the other types that can poison
-        // (physical always; lightning, cold, and fire with their flags, not
-        // modelled).
+        // PoB sums chaos first, then lightning, cold, and fire with their
+        // flags ("Your Cold Damage can Poison"; full coverage F4, batch 10),
+        // then physical always (`CalcOffence.lua` 4829 to 4869).
         Ailment::Poison => Spec {
-            sources: &[(DamageType::Chaos, false), (DamageType::Physical, false)],
+            sources: &[
+                (DamageType::Chaos, false),
+                (DamageType::Lightning, true),
+                (DamageType::Cold, true),
+                (DamageType::Fire, true),
+                (DamageType::Physical, false),
+            ],
             gate: DamageType::Chaos,
             dot_type: DamageType::Chaos,
             duration_base: POISON_DURATION_BASE,
@@ -557,6 +570,7 @@ pub(super) fn damaging(
     // `CalcOffence.lua` 4596 to 4599): `1 + min(AdditionalPoisonChance /
     // 100, 1)` poisons per poisoning hit.
     let additional = Quantity::Poe1(Poe1Quantity::AdditionalPoisonChance);
+    let mut per_hit = one;
     let stacks = if ailment == Ailment::Poison && phases::has(calc, additional) {
         let chance = hit::sum_of(
             calc,
@@ -575,6 +589,7 @@ pub(super) fn damaging(
             true,
         )?;
         let poisons = phases::total(calc, &[one, share], Term::Step("poisons-per-hit"))?;
+        per_hit = poisons;
         phases::product(
             calc,
             &[stacks, poisons],
@@ -588,6 +603,52 @@ pub(super) fn damaging(
         &[stacks, duration, hit.rate],
         Term::Step("ailment-stacks"),
     )?;
+    // A configured number of bleeds on the enemy above 0 takes the place of
+    // the bleed's stacks (full coverage F3; `CalcOffence.lua` 4483, 4505,
+    // before the roll, the crit over the stacks, and the active bleeds;
+    // the engine's maximum is PoB's 1 without Crimson Dance).
+    let stacks = if ailment == Ailment::Bleed {
+        let set = super::collect::active_config(calc.input().build);
+        match super::stacks::count(set, super::conditions::BLEEDS_ON_ENEMY_INPUT, false) {
+            Err(()) => {
+                reasons.partial.insert(UnsupportedReason::UnmodelledConfig {
+                    input: super::conditions::BLEEDS_ON_ENEMY_INPUT.to_owned(),
+                });
+                stacks
+            }
+            Ok(Some(n)) if n > 0.0 => phases::constant(calc, "bleeds-on-enemy", n)?,
+            Ok(_) => stacks,
+        }
+    } else {
+        stacks
+    };
+    // "Is the enemy non-Poisoned?" (full coverage F3; `ConfigOptions.lua`
+    // 1860, `CalcOffence.lua` 4911): the poisons on the enemy at most one
+    // hit's, `min(poisonsPerHit, stacks)`. Nothing between reads the stacks
+    // (the poison's roll is the midpoint, its crit not over the stacks).
+    let stacks = if ailment == Ailment::Poison {
+        let set = super::collect::active_config(calc.input().build);
+        match set.and_then(|s| {
+            super::config::last_input(
+                s,
+                NON_POISONED_ONLY_INPUT,
+                loom_domain::ConfigInputKind::Input,
+            )
+        }) {
+            None | Some(loom_domain::ConfigValue::Boolean(false)) => stacks,
+            Some(loom_domain::ConfigValue::Boolean(true)) => {
+                phases::pair(calc, stacks, per_hit, Term::Step("non-poisoned-only"), true)?
+            }
+            Some(_) => {
+                reasons.partial.insert(UnsupportedReason::UnmodelledConfig {
+                    input: NON_POISONED_ONLY_INPUT.to_owned(),
+                });
+                stacks
+            }
+        }
+    } else {
+        stacks
+    };
     let roll = if spec.roll != Roll::Midpoint && stacks.value > 1.0 {
         // `(stacks - (maxStacks - 1) / 2) / (stacks + 1) x 100`, one stack.
         let plus_one = phases::total(calc, &[stacks, one], Term::Step("ailment-stacks-plus-one"))?;
@@ -875,6 +936,56 @@ pub const IMPALE_STORED_DAMAGE_BASE: f64 = 0.1;
 /// `CalcSetup.lua` 48).
 pub const IMPALE_STACKS_STAT: &str = "impaled_debuff_number_of_reflected_hits";
 
+/// The config's number of impales on the enemy (`ConfigOptions.lua` 1681).
+pub const IMPALES_ON_ENEMY_INPUT: &str = "multiplierImpalesOnEnemy";
+
+/// The step names of [`impale_stacks_max`] for the skill's maximum.
+const SKILL_TERMS: [&str; 5] = [
+    "impale-stacks-added",
+    "impale-stacks",
+    "impale-additional-duration-chance",
+    "impale-additional-duration",
+    "impale-stacks-lasting",
+];
+
+/// The step names of [`impale_stacks_max`] for the character's maximum.
+const CHARACTER_TERMS: [&str; 5] = [
+    "impale-stacks-added-character",
+    "impale-stacks-character",
+    "impale-additional-duration-chance-character",
+    "impale-additional-duration-character",
+    "impale-stacks-lasting-character",
+];
+
+/// The maximum impales on the enemy in `cx`: the template's `base` plus
+/// `ImpaleStacksMax` BASE, times `1 + ImpaleAdditionalDurationChance / 100`
+/// (the chance since P6-11dp, `CalcOffence.lua` 5477), its steps named by
+/// `terms`.
+fn impale_stacks_max(
+    calc: &mut Calc<'_>,
+    base: Valued,
+    cx: &QueryContext,
+    terms: [&'static str; 5],
+    reasons: &mut Reasons,
+) -> Result<Valued, CalcError> {
+    let more_stacks = hit::sum_of(
+        calc,
+        Quantity::Poe1(Poe1Quantity::ImpaleStacksMax),
+        Op::Base,
+        cx,
+        Term::Step(terms[0]),
+        reasons,
+    )?;
+    let stacks = phases::total(calc, &[base, more_stacks], Term::Step(terms[1]))?;
+    let chance_q = Quantity::Poe1(Poe1Quantity::ImpaleAdditionalDurationChance);
+    if !phases::has(calc, chance_q) {
+        return Ok(stacks);
+    }
+    let chance = hit::sum_of(calc, chance_q, Op::Base, cx, Term::Step(terms[2]), reasons)?;
+    let factor = phases::factor(calc, chance, Term::Step(terms[3]))?;
+    phases::product(calc, &[stacks, factor], Term::Step(terms[4]))
+}
+
 /// The main skill's impale (P6-2d; PoB v2.67.2 `CalcOffence.lua` 5472 to
 /// 5520 and 6027 to 6047): its DPS with the reasons of what it read, or
 /// `None` when the hit cannot impale. Every impale on the enemy (PoB's
@@ -883,9 +994,9 @@ pub const IMPALE_STACKS_STAT: &str = "impaled_debuff_number_of_reflected_hits";
 /// hit's physical average before the enemy, reduced by the enemy's armour
 /// against the stored damage, times the chance to impale and the enemy's
 /// damage taken from hits: `stored hit x ((1 + modifier) - 1) x hit chance
-/// / 100 x rate`. A configured number of impales on the enemy is an
-/// unmodelled config input (a reason); so are the additional duration
-/// chance and the impale's own physical damage reduction stats. This part
+/// / 100 x rate`. A configured number of impales on the enemy takes the
+/// place of the maximum when smaller (full coverage F3); the impale's own
+/// physical damage reduction stats are a reason. This part
 /// is the pass's, before its rate ([`ImpaleParts`]); [`impale`] and the
 /// dual-wield path finish it.
 ///
@@ -981,33 +1092,40 @@ pub(super) fn impale_parts(
         }
     };
     let base_stacks = phases::constant(calc, "impale-stacks-base", base_stacks)?;
-    let more_stacks = hit::sum_of(
-        calc,
-        Quantity::Poe1(Poe1Quantity::ImpaleStacksMax),
-        Op::Base,
-        &hit_cx,
-        Term::Step("impale-stacks-added"),
-        &mut reasons,
-    )?;
-    let stacks = phases::total(
-        calc,
-        &[base_stacks, more_stacks],
-        Term::Step("impale-stacks"),
-    )?;
-    let chance_q = Quantity::Poe1(Poe1Quantity::ImpaleAdditionalDurationChance);
-    let stacks = if phases::has(calc, chance_q) {
-        let chance = hit::sum_of(
-            calc,
-            chance_q,
-            Op::Base,
-            &hit_cx,
-            Term::Step("impale-additional-duration-chance"),
-            &mut reasons,
-        )?;
-        let factor = phases::factor(calc, chance, Term::Step("impale-additional-duration"))?;
-        phases::product(calc, &[stacks, factor], Term::Step("impale-stacks-lasting"))?
-    } else {
-        stacks
+    let stacks = impale_stacks_max(calc, base_stacks, &hit_cx, SKILL_TERMS, &mut reasons)?;
+    // A configured number of impales on the enemy (full coverage F3;
+    // `ConfigOptions.lua` 1681, a `countAllowZero`): PoB caps it at the
+    // character's maximum (`CalcPerform.lua` 3485 to 3491) and takes the
+    // smaller of it and the skill's (`CalcOffence.lua` 5653,
+    // `impaleStacks = min(maxStacks, configStacks)`).
+    let set = super::collect::active_config(calc.input().build);
+    let stacks = match super::stacks::count(set, IMPALES_ON_ENEMY_INPUT, true) {
+        Err(()) => {
+            reasons.partial.insert(UnsupportedReason::UnmodelledConfig {
+                input: IMPALES_ON_ENEMY_INPUT.to_owned(),
+            });
+            stacks
+        }
+        Ok(None) => stacks,
+        Ok(Some(n)) => {
+            let character_cx = calc.context(Flags::NONE);
+            let character = impale_stacks_max(
+                calc,
+                base_stacks,
+                &character_cx,
+                CHARACTER_TERMS,
+                &mut reasons,
+            )?;
+            let n = phases::constant(calc, "impale-stacks-configured", n)?;
+            let n = phases::pair(
+                calc,
+                n,
+                character,
+                Term::Step("impale-stacks-on-enemy"),
+                true,
+            )?;
+            phases::pair(calc, stacks, n, Term::Step("impale-stacks-used"), true)?
+        }
     };
     let stored_hit = stored_from(calc, stored_hit, stored_crit, crit, non_crit)?;
     // `storedExpectedDamageModifier = (1 + inc / 100) x round(more, 2)`.
@@ -1195,6 +1313,16 @@ mod tests {
             ]
         );
         assert!(spec(Ailment::Bleed).sources.iter().all(|(_, f)| !f));
-        assert!(spec(Ailment::Poison).sources.iter().all(|(_, f)| !f));
+        // Poison: chaos, the flagged elements, then physical (batch 10).
+        assert_eq!(
+            spec(Ailment::Poison).sources,
+            &[
+                (Chaos, false),
+                (Lightning, true),
+                (Cold, true),
+                (Fire, true),
+                (Physical, false)
+            ]
+        );
     }
 }

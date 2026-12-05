@@ -413,6 +413,8 @@ struct Index {
     active_skills: KeyIndex<String>,
     stat_sets: KeyIndex<String>,
     passives: KeyIndex<i64>,
+    /// The mods' rows by each of their stats (full coverage F16).
+    mod_stats: std::sync::OnceLock<(usize, std::collections::BTreeMap<String, Vec<usize>>)>,
 }
 
 /// The first row of `rows` whose key is `key`, as `rows.iter().find` gives
@@ -482,6 +484,45 @@ impl Bundle {
     pub fn passive(&self, node: i64) -> Option<&passives::Passive> {
         let rows = &self.passives.as_ref()?.passives;
         indexed(rows, &self.index.passives, &node, |r| &r.node)
+    }
+
+    /// The mods with at least one stat among `stats`, in table order, as
+    /// a scan of `mods` gives them (full coverage F16: one item's lines ask
+    /// about a handful of stats, and the table has tens of thousands of
+    /// mods). The index by stat is built on first use; a table whose length
+    /// changed since (the tables are public) is scanned, and each row the
+    /// index gives is checked against `stats`.
+    #[must_use]
+    pub fn mods_with_any_stat(&self, stats: &std::collections::BTreeSet<String>) -> Vec<&ModEntry> {
+        let has = |m: &ModEntry| m.stats.iter().any(|s| stats.contains(&s.stat));
+        let (len, map) = self.index.mod_stats.get_or_init(|| {
+            let mut map: std::collections::BTreeMap<String, Vec<usize>> =
+                std::collections::BTreeMap::new();
+            for (i, m) in self.mods.iter().enumerate() {
+                for s in &m.stats {
+                    let rows = map.entry(s.stat.clone()).or_default();
+                    if rows.last() != Some(&i) {
+                        rows.push(i);
+                    }
+                }
+            }
+            (self.mods.len(), map)
+        });
+        if *len != self.mods.len() {
+            return self.mods.iter().filter(|m| has(m)).collect();
+        }
+        let mut rows: Vec<usize> = stats
+            .iter()
+            .filter_map(|s| map.get(s))
+            .flatten()
+            .copied()
+            .collect();
+        rows.sort_unstable();
+        rows.dedup();
+        rows.into_iter()
+            .filter_map(|i| self.mods.get(i))
+            .filter(|m| has(m))
+            .collect()
     }
 }
 

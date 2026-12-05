@@ -27,7 +27,9 @@
 //!   is scaled by the character's `EnemyShockEffect` (`calcLib.mod`, no
 //!   `cfg`) and the enemy's `SelfShockEffect`, and the minimums add up;
 //!   unlike `ShockOverride` it does not shock the enemy on its own, so it
-//!   counts only with the check on. The enemy takes `DamageTaken` INC
+//!   counts only with the check on, or with the enemy on shocked ground
+//!   ([`SHOCKED_GROUND_INPUT`], full coverage F3: `Shocked` without
+//!   `ShockedConfig`, so the configured effect is not read). The enemy takes `DamageTaken` INC
 //!   equal to the shock while shocked (with `ShockCanStack`, per stack: a
 //!   modifier's flag). Nothing happens when the enemy is already shocked,
 //!   immune, or avoids shock (enemy modifiers only). The guard `ShockVal >
@@ -127,6 +129,25 @@ use crate::store::{Conditions, Effect};
 pub const SHOCKED_INPUT: &str = "conditionEnemyShocked";
 /// The count of the shock's effect.
 pub const SHOCK_EFFECT_INPUT: &str = "conditionShockEffect";
+/// "Is the enemy on Shocked Ground?" (`ConfigOptions.lua` 1984 to 1987;
+/// full coverage F3): the enemy's `Shocked` and `OnShockedGround`, not
+/// `ShockedConfig`, so the configured effect stays 0 and only a guaranteed
+/// shock gives an effect ([`shock`]).
+pub const SHOCKED_GROUND_INPUT: &str = "conditionEnemyOnShockedGround";
+/// "Is the enemy Chilled by your Hits?" (`ConfigOptions.lua` 1941 to 1944;
+/// full coverage F3): the enemy's `Chilled` and `ChilledByYourHits`, not
+/// `ChilledConfig`, so only a guaranteed chill gives an effect ([`chill`]).
+pub const CHILLED_BY_HITS_INPUT: &str = "conditionEnemyChilledByYourHits";
+
+/// Whether a check is on: `Ok(false)` without it, `Err` with its name for
+/// a value that is not a boolean (PoB reads any other value as on).
+fn checked(set: Option<&ConfigSet>, input: &'static str) -> Result<bool, &'static str> {
+    match set.and_then(|s| last(s, input, ConfigInputKind::Input)) {
+        None | Some(ConfigValue::Boolean(false)) => Ok(false),
+        Some(ConfigValue::Boolean(true)) => Ok(true),
+        Some(ConfigValue::Number(_) | ConfigValue::String(_)) => Err(input),
+    }
+}
 /// The delirium list.
 pub const DELIRIUM_INPUT: &str = "deliriousPercentage";
 /// The config checks that set the enemy's `Debilitated` and
@@ -680,7 +701,9 @@ pub fn handles(input: &str, value: &ConfigValue) -> bool {
         | BRITTLE_EFFECT_INPUT
         | SHOCKED_INPUT
         | SHOCK_EFFECT_INPUT
+        | SHOCKED_GROUND_INPUT
         | CHILLED_INPUT
+        | CHILLED_BY_HITS_INPUT
         | CHILL_EFFECT_INPUT
         | DELIRIUM_INPUT
         | INTIMIDATED_INPUT
@@ -878,22 +901,26 @@ pub fn shock(set: &ConfigSet, ingest: &Ingest<'_>) -> Result<Option<(f64, Source
             Some((b, _)) if b >= v => best,
             _ => Some((v, s)),
         });
-    match last(set, SHOCKED_INPUT, ConfigInputKind::Input) {
-        None | Some(ConfigValue::Boolean(false)) => {
-            return Ok(skill_override.and_then(|(v, source)| {
-                let shock = crate::math::floor(crate::math::min(v, shock_maximum(ingest)));
-                (shock > 0.0).then_some((shock, source))
-            }));
-        }
-        Some(ConfigValue::Boolean(true)) => {}
-        // PoB reads any other value as on, and a string effect as a
-        // string: not modelled, a reason.
-        Some(ConfigValue::Number(_) | ConfigValue::String(_)) => return Err(SHOCKED_INPUT),
+    // PoB reads a check's other value as on, and a string effect as a
+    // string: not modelled, a reason.
+    let configured_check = checked(Some(set), SHOCKED_INPUT)?;
+    // The enemy on shocked ground is shocked too (full coverage F3), with
+    // no `ShockedConfig`: no configured effect.
+    if !configured_check && !checked(Some(set), SHOCKED_GROUND_INPUT)? {
+        return Ok(skill_override.and_then(|(v, source)| {
+            let shock = crate::math::floor(crate::math::min(v, shock_maximum(ingest)));
+            (shock > 0.0).then_some((shock, source))
+        }));
     }
-    // `ShockVal` BASE: the configured effect, 0 without one.
-    let configured = count(set, SHOCK_EFFECT_INPUT)
-        .map_err(|()| SHOCK_EFFECT_INPUT)?
-        .unwrap_or(0.0);
+    // `ShockVal` BASE: the configured effect, 0 without one or without the
+    // check's `ShockedConfig`.
+    let configured = if configured_check {
+        count(set, SHOCK_EFFECT_INPUT)
+            .map_err(|()| SHOCK_EFFECT_INPUT)?
+            .unwrap_or(0.0)
+    } else {
+        0.0
+    };
     // The guaranteed shocks (`CalcPerform.lua` 3503 to 3530): each
     // `ShockMinimum` times `calcLib.mod(modDB, nil, "EnemyShockEffect")`,
     // `(1 + inc / 100) x round(more, 2)` (no row is `More`: 1), times the
@@ -964,6 +991,8 @@ pub fn chill(
             Some(ConfigValue::Number(_) | ConfigValue::String(_)) => return Err(CHILLED_INPUT),
         }
     }
+    // Chilled by your hits (full coverage F3): chilled, no `ChillVal`.
+    chilled |= checked(set, CHILLED_BY_HITS_INPUT)?;
     // The skills' guaranteed chills (`CalcPerform.lua` 1393 to 1396): each
     // `ChillOverride` is the default chill times `calcLib.mod(skillModList,
     // skillCfg, "EnemyChillEffect")`, `(1 + inc / 100) x round(more, 2)`
@@ -1032,16 +1061,15 @@ pub fn chill(
 }
 
 /// Whether the enemy is chilled (PoB's `Condition:Chilled` on the enemy):
-/// the config's check (`ConfigOptions.lua` 1873) or a skill's guaranteed
-/// chill (`CalcPerform.lua` 1396), whatever its effect. `Err` with the
-/// check's name for a value that is not a boolean.
-fn chilled(set: Option<&ConfigSet>, ingest: &Ingest<'_>) -> Result<bool, &'static str> {
-    let configured = match set.and_then(|s| last(s, CHILLED_INPUT, ConfigInputKind::Input)) {
-        None | Some(ConfigValue::Boolean(false)) => false,
-        Some(ConfigValue::Boolean(true)) => true,
-        Some(ConfigValue::Number(_) | ConfigValue::String(_)) => return Err(CHILLED_INPUT),
-    };
+/// the config's check (`ConfigOptions.lua` 1873) or chilled by your hits
+/// (1941, full coverage F3), or a skill's guaranteed chill
+/// (`CalcPerform.lua` 1396), whatever its effect. `Err` with the check's
+/// name for a value that is not a boolean.
+pub fn chilled(set: Option<&ConfigSet>, ingest: &Ingest<'_>) -> Result<bool, &'static str> {
+    let configured = checked(set, CHILLED_INPUT)?;
+    let by_hits = checked(set, CHILLED_BY_HITS_INPUT)?;
     Ok(configured
+        || by_hits
         || unconditional(ingest, Poe1Quantity::SkillChillOverride, Op::Base)
             .next()
             .is_some()
@@ -1585,7 +1613,8 @@ mod tests {
             .map(|r| r.0)
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
-            .chain(WEAPON_ROWS.iter().map(|r| r.0));
+            .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0));
         // The rows this module reads (P3-8n): consecrated ground's damage
         // taken, applied with the enemy on it (`enemy_states`).
         // P6-2b: "#% chance to Freeze, Shock and Ignite" sets only the
@@ -1600,6 +1629,10 @@ mod tests {
             // damage taken from traps and mines that a trap's or a mine's
             // hit reads (`hit`, as another group's Bear Trap in `poe1::gems`).
             "bear_trap_damage_taken_+%_from_traps_and_mines",
+            // Full coverage F4: attack speed if you have taken a savage hit
+            // recently, the config's check (`BeenSavageHitRecently`); "taken"
+            // names the hit you took, not the enemy's damage taken.
+            "gain_attack_speed_+%_for_4_seconds_if_taken_savage_hit",
             // P6-11as: damage you take recouped as mana (`poe1::enemy_hit`).
             "damage_taken_goes_to_mana_%",
             // P6-10a: and as life, the same way.
@@ -1652,6 +1685,15 @@ mod tests {
             "physical_damage_taken_+",
             "physical_hit_and_dot_damage_%_taken_as_fire",
             "physical_ranged_attack_damage_taken_+",
+            // Full coverage F4 batch 7: the character's damage taken on a
+            // state (`SelfDamageTaken`, `poe1::taken`), not the enemy's.
+            "damage_taken_+%_if_not_hit_recently_final",
+            "damage_taken_+%_on_full_life",
+            "damage_taken_+%_while_es_full",
+            "damage_taken_+%_while_phasing",
+            "elemental_damage_taken_+%_while_stationary",
+            "passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield",
+            "physical_and_chaos_damage_taken_+%_final_while_not_unhinged",
         ];
         for id in ids {
             assert!(
@@ -1717,7 +1759,8 @@ mod tests {
             .map(|r| r.0)
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
-            .chain(WEAPON_ROWS.iter().map(|r| r.0));
+            .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0));
         for id in ids {
             // P6-11gq: Blind's effect, which this module reads.
             // Close-out M5: "Nearby Enemies are Intimidated", read here.

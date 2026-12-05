@@ -175,6 +175,9 @@ pub struct Ingest<'m> {
     /// The calculation's settled conditions, when the engine settled them
     /// before collecting ([`Ingest::with_states`]).
     settled: Option<BTreeMap<crate::condition::ConditionKey, bool>>,
+    /// The `NoEffect` stats ingested with a value other than 0, or one not
+    /// settled ([`Ingest::has_no_effect_stat`]; full coverage F3).
+    no_effect: std::collections::BTreeSet<StatId>,
 }
 
 impl core::fmt::Debug for Ingest<'_> {
@@ -202,6 +205,7 @@ impl<'m> Ingest<'m> {
             store: ModStore::new(),
             reasons: Reasons::new(),
             settled: None,
+            no_effect: std::collections::BTreeSet::new(),
         }
     }
 
@@ -218,6 +222,15 @@ impl<'m> Ingest<'m> {
     #[must_use]
     pub const fn states(&self) -> Option<&BTreeMap<crate::condition::ConditionKey, bool>> {
         self.settled.as_ref()
+    }
+
+    /// Whether a `NoEffect` stat was ingested with a value other than 0 (or
+    /// an unsettled one): a rule whose effect such a stat would change, as
+    /// PoB reads it, makes its input a reason instead (full coverage F3,
+    /// `poe1::ailments_on_you`).
+    #[must_use]
+    pub fn has_no_effect_stat(&self, stat: &str) -> bool {
+        self.no_effect.iter().any(|s| s.as_str() == stat)
     }
 
     /// Takes the host's settled values of item lines ([`ItemLines`]):
@@ -292,7 +305,12 @@ impl<'m> Ingest<'m> {
 
     fn stat_with(&mut self, mapping: &dyn StatMapping, source: &Source, line: &StatLine) {
         let templates = match mapping.map(&line.stat) {
-            StatMap::NoEffect => return,
+            StatMap::NoEffect => {
+                if settle(&line.value) != Some(0.0) {
+                    self.no_effect.insert(line.stat.clone());
+                }
+                return;
+            }
             StatMap::Unmapped => {
                 self.reasons
                     .partial

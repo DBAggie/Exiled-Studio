@@ -275,6 +275,7 @@ impl Data {
                 active("herald", &["Spell", "Buff", "Herald", "Fire"]),
                 active("stance", &["Spell", "Buff", "Aura", "Physical"]),
                 active("golem", &["Spell", "Minion", "Golem", "CreatesMinion"]),
+                active("link", &["Spell", "Buff", "Link"]),
             ],
             gems,
             gem_effects,
@@ -314,7 +315,7 @@ impl Data {
 /// - `FleshAndStone`: Blood Stance, 10% more physical damage taken by the
 ///   enemy from hits;
 /// - `SummonFlameGolem`: a golem's buff, 20% increased damage.
-const OTHER_GEMS: [&str; 11] = [
+const OTHER_GEMS: [&str; 13] = [
     "Precision",
     "Haste",
     "Discipline",
@@ -326,6 +327,8 @@ const OTHER_GEMS: [&str; 11] = [
     "HeraldOfAsh",
     "FleshAndStone",
     "SummonFlameGolem",
+    "SoulLink",
+    "VaalArc",
 ];
 
 fn other_gems(sets: &mut Vec<StatSet>) -> Vec<GrantedEffect> {
@@ -388,6 +391,12 @@ fn other_gems(sets: &mut Vec<StatSet>) -> Vec<GrantedEffect> {
         Vec::new(),
         vec![int("fire_golem_grants_damage_+%", 20)],
     ));
+    sets.push(stat_set("VaalArc", Vec::new(), Vec::new()));
+    sets.push(stat_set(
+        "SoulLink",
+        Vec::new(),
+        vec![int("soul_link_grants_mana_regeneration_+%", 10)],
+    ));
     let mut support = effect("SupportFasterAttacks", None, true, 0);
     support.allowed_types = Vec::new();
     support.levels[0].cost_multiplier = 150;
@@ -410,6 +419,8 @@ fn other_gems(sets: &mut Vec<StatSet>) -> Vec<GrantedEffect> {
         effect("HeraldOfAsh", Some("herald"), false, 0),
         effect("FleshAndStone", Some("stance"), false, 0),
         effect("SummonFlameGolem", Some("golem"), false, 0),
+        effect("SoulLink", Some("link"), false, 0),
+        effect("VaalArc", Some("nova"), false, 0),
     ]
 }
 
@@ -561,11 +572,7 @@ fn with_config(mut b: Build, inputs: &[(&str, f64)]) -> Build {
 fn run(b: &Build) -> CalcResult {
     let data = Data::new();
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(b, &data, &options);
     let r = calculate(&input).unwrap();
     r.graph.check().unwrap();
     r
@@ -700,12 +707,14 @@ fn a_spells_cooldown_should_cap_its_rate() {
 
 #[test]
 fn only_a_self_cast_spell_should_be_computed() {
+    let (data, options) = (Data::new(), CalcOptions::default());
+    let not_cast = |b: &Build| {
+        let input = CalcInput::new(b, &data, &options);
+        spell_skill(&input, &GemLevels::none()).is_none()
+    };
     for main in ["TestStrike"] {
         let b = build(vec![group(&[main])]);
-        assert!(
-            spell_skill(&b, &Data::new(), &GemLevels::none()).is_none(),
-            "{main}"
-        );
+        assert!(not_cast(&b), "{main}");
         let r = run(&b);
         for f in HIT {
             assert_eq!(
@@ -720,7 +729,7 @@ fn only_a_self_cast_spell_should_be_computed() {
     // A disabled main group is not cast.
     let mut g = group(&["IceNova"]);
     g.enabled = false;
-    assert!(spell_skill(&build(vec![g]), &Data::new(), &GemLevels::none()).is_none());
+    assert!(not_cast(&build(vec![g])));
 }
 
 #[test]
@@ -780,12 +789,7 @@ fn base_damage_should_be_the_games_resolved_value() {
     set.levels[0].float_stats[0].resolved = 1;
     let b = build(vec![group(&["IceNova"])]);
     let options = CalcOptions::default();
-    let r = calculate(&CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    })
-    .unwrap();
+    let r = calculate(&CalcInput::new(&b, &data, &options)).unwrap();
     let expected = average(1.0, 200.0, 5.0, 1.5, 50.0);
     assert_eq!(
         value(&r, Field::AverageDamage).to_bits(),
@@ -848,6 +852,64 @@ fn more_and_increased_damage_should_combine_as_pob_does() {
     );
 }
 
+/// Full coverage F1, batch 6: a link (`SoulLink`, made-up rows) gives the
+/// character nothing, as in PoB; linked to a minion (the config's
+/// `linkedToMinion`), its buff would go to the minion, which the engine does
+/// not model: a reason, never a silent nothing.
+#[test]
+fn a_link_should_do_nothing_on_you_and_be_a_reason_when_linked_to_a_minion() {
+    let groups = || vec![group(&["IceNova"]), group(&["SoulLink"])];
+    let alone = run(&build(vec![group(&["IceNova"])]));
+    let r = run(&build(groups()));
+    for f in [Field::Life, Field::AverageDamage] {
+        assert_eq!(r.fields[&f], alone.fields[&f], "{f}");
+    }
+    let mut b = build(groups());
+    let mut set = ConfigSet {
+        id: ConfigSetId(1),
+        title: None,
+        inputs: Ordered::new(),
+        custom_modifiers: Vec::new(),
+        attributes: Vec::new(),
+    };
+    set.inputs.push(ConfigInput {
+        name: "linkedToMinion".to_owned(),
+        value: ConfigValue::Boolean(true),
+        kind: loom_domain::ConfigInputKind::Input,
+        lines: Vec::new(),
+        attributes: Vec::new(),
+    });
+    b.config.sets.push(set);
+    let r = run(&b);
+    let link = UnsupportedReason::UnmodelledSkill {
+        source: Source::Gem { group: 1, gem: 0 },
+        what: "link-to-minion",
+    };
+    assert!(
+        matches!(&r.fields[&Field::Life].state, FieldState::Partial(p) if p.contains(&link)),
+        "{:?}",
+        r.fields[&Field::Life].state
+    );
+}
+
+/// Full coverage F1: a skill's base mod (PoB's `baseMods`, the table's
+/// stat `""`) reaches the buff loop: Vaal Arc beside the main skill (its
+/// stat set empty here, its base mod PoB's) raises its `lucky-hits`
+/// reason, which before the fix never fired.
+#[test]
+fn a_base_mod_should_reach_the_buff_and_raise_its_reason() {
+    let r = run(&build(vec![group(&["IceNova"]), group(&["VaalArc"])]));
+    let lucky = UnsupportedReason::UnmodelledSkill {
+        source: Source::Gem { group: 1, gem: 0 },
+        what: "lucky-hits",
+    };
+    assert!(
+        matches!(&r.fields[&Field::AverageDamage].state, FieldState::Partial(p) if p.contains(&lucky)),
+        "{:?}",
+        r.fields[&Field::AverageDamage].state
+    );
+}
+
 #[test]
 fn enemy_inputs_of_another_type_and_missing_constants_should_be_reasons() {
     let mut b = build(vec![group(&["IceNova"])]);
@@ -878,12 +940,7 @@ fn enemy_inputs_of_another_type_and_missing_constants_should_be_reasons() {
     data.constants = false;
     let b = build(vec![group(&["IceNova"])]);
     let options = CalcOptions::default();
-    let r = calculate(&CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    })
-    .unwrap();
+    let r = calculate(&CalcInput::new(&b, &data, &options)).unwrap();
     for f in [Field::CritMultiplier, Field::AverageDamage, Field::HitDps] {
         assert_eq!(r.fields[&f].state.kind(), StateKind::Indeterminate, "{f}");
     }
@@ -2032,11 +2089,7 @@ fn a_main_skill_that_reserves_should_reserve() {
     }
     let b = build(vec![group(&["IceNova"])]);
     let options = CalcOptions::default();
-    let input = CalcInput {
-        build: &b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(&b, &data, &options);
     let r = calculate(&input).unwrap_or_else(|e| panic!("{e}"));
     assert!(gem_reasons(&r).is_empty(), "{:?}", gem_reasons(&r));
     assert_eq!(value(&r, Field::ManaUnreserved), mana(&r) - 5.0);
@@ -2056,11 +2109,7 @@ fn cooldown_recovery_should_shorten_the_cooldown_cap() {
     }
     let speed = |b: &Build| {
         let options = CalcOptions::default();
-        let input = CalcInput {
-            build: b,
-            data: &data,
-            options: &options,
-        };
+        let input = CalcInput::new(b, &data, &options);
         let r = calculate(&input).unwrap_or_else(|e| panic!("{e}"));
         value(&r, Field::Speed)
     };
@@ -3169,4 +3218,31 @@ fn a_heralds_gain_as_extra_should_add_fire() {
     // 15% of 100 to 200: 15 to 30 fire, at the boss's 50% fire resistance.
     let fire = average(15.0, 30.0, 5.0, 1.5, 50.0);
     assert!((gained - fire).abs() < 1e-9, "{gained} {fire}");
+}
+
+/// Lucky crit chance (full coverage F4, batch 15; `CalcOffence.lua` 3147
+/// to 3162): rolled twice, `(1 - (1 - c / 100)^2) x 100`; the low life
+/// line only on low life.
+#[test]
+fn a_lucky_crit_chance_should_be_rolled_twice() {
+    let close = |a: f64, b: f64| (a - b).abs() < 1e-9;
+    let bare = ice_nova_with(&[], &[]);
+    assert!(close(value(&bare, Field::CritChance), 5.0));
+    // 5%: 1 - 0.95^2 = 9.75%.
+    let r = ice_nova_with(&[("extra_critical_rolls", 1)], &[]);
+    assert_eq!(r.fields[&Field::CritChance].state, FieldState::Complete);
+    assert!(
+        close(value(&r, Field::CritChance), 9.75),
+        "{}",
+        value(&r, Field::CritChance)
+    );
+    let low = [("extra_critical_rolls_while_on_low_life", 1)];
+    let r = ice_nova_with(&low, &[]);
+    assert!(close(value(&r, Field::CritChance), 5.0));
+    let r = ice_nova_with(&low, &[("conditionLowLife", ConfigValue::Boolean(true))]);
+    assert!(
+        close(value(&r, Field::CritChance), 9.75),
+        "{}",
+        value(&r, Field::CritChance)
+    );
 }

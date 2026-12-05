@@ -264,10 +264,15 @@ const ALLOWED_TYPES: &[(&str, &str)] = &[
     // every kind); the non-curse aura effect makes it a reason.
     ("PyroclastMineAltX", "Aura"),
     ("PyroclastMineAltX", "HasReservation"),
+    // Full coverage F1, batch 7: as its variant.
+    ("PyroclastMine", "Aura"),
+    ("PyroclastMine", "HasReservation"),
     // The offerings buff minions alone (P6-9e).
     ("BoneOffering", "Minion"),
     ("Convocation", "Minion"),
     ("FleshOffering", "Minion"),
+    // Full coverage F1, batch 5: as the offerings above.
+    ("SpiritOffering", "Minion"),
     ("HeraldOfPurity", "CreatesMinion"),
     ("HeraldOfPurity", "Minion"),
     // P6-9e: their minions' skills have no `GlobalEffect` mod
@@ -291,6 +296,61 @@ const ALLOWED_TYPES: &[(&str, &str)] = &[
     ("SummonSkitterbots", "CreatesMinion"),
     ("SummonSkitterbots", "Minion"),
     ("SupportBluntWeaponShockwave", "Triggered"),
+    // Full coverage F1 (2026-12-01): skills beside the main skill that PoB's
+    // export gives no `GlobalEffect` mod, so their type gives the character
+    // nothing. Brands, as Armageddon and Penance Brand above (the brands
+    // attached are the config's); Wintertide Brand, which chills, is not
+    // here.
+    ("ArmageddonBrandAltX", "Brand"),
+    ("ArmageddonBrandAltY", "Brand"),
+    ("PenanceBrandAltX", "Brand"),
+    ("PenanceBrandAltY", "Brand"),
+    ("StormBrand", "Brand"),
+    ("StormBrandAltX", "Brand"),
+    // Hex-typed spells with no `Curse` mod: Bane's curses are its linked
+    // hexes' (each its own gem's entry), Hexblast consumes hexes.
+    ("Bane", "Hex"),
+    ("BaneAltX", "Hex"),
+    ("Hexblast", "Hex"),
+    ("HexblastAltX", "Hex"),
+    ("HexblastAltY", "Hex"),
+    // Buff-typed skills whose buff PoB does not model as a global mod.
+    ("CorruptingFever", "Buff"),
+    ("IntuitiveLink", "Buff"),
+    ("PactOfBeidat", "Buff"),
+    ("PactOfGhorr", "Buff"),
+    ("PactOfKtash", "Buff"),
+    ("PactOfLycia", "Buff"),
+    ("RejuvenationTotem", "Aura"),
+    ("RejuvenationTotem", "Buff"),
+    ("StaticStrikeAltX", "Buff"),
+    ("VigilantStrike", "Buff"),
+    // Triggered parts of other skills, as the triggered skills above.
+    ("KineticRainKineticInstability", "Triggered"),
+    ("ThunderstormMiniTornados", "Triggered"),
+    ("TriggeredHeavensScourge", "Triggered"),
+    // Full coverage F1, batch 2: the golem variants, as the golems above
+    // (their minions' skills have no `GlobalEffect` mod).
+    ("SummonCarrionGolemAltX", "CreatesMinion"),
+    ("SummonCarrionGolemAltX", "Minion"),
+    ("SummonCarrionGolemAltY", "CreatesMinion"),
+    ("SummonCarrionGolemAltY", "Minion"),
+    ("SummonChaosGolemAltX", "CreatesMinion"),
+    ("SummonChaosGolemAltX", "Minion"),
+    ("SummonChaosGolemAltY", "CreatesMinion"),
+    ("SummonChaosGolemAltY", "Minion"),
+    ("SummonFlameGolemAltX", "CreatesMinion"),
+    ("SummonFlameGolemAltX", "Minion"),
+    ("SummonFlameGolemAltY", "CreatesMinion"),
+    ("SummonFlameGolemAltY", "Minion"),
+    ("SummonIceGolemAltX", "CreatesMinion"),
+    ("SummonIceGolemAltX", "Minion"),
+    ("SummonIceGolemAltY", "CreatesMinion"),
+    ("SummonIceGolemAltY", "Minion"),
+    ("SummonLightningGolemAltX", "CreatesMinion"),
+    ("SummonLightningGolemAltX", "Minion"),
+    ("SummonStoneGolemAltX", "CreatesMinion"),
+    ("SummonStoneGolemAltX", "Minion"),
 ];
 
 /// Active skills whose minions the engine knows (their skills give the
@@ -333,6 +393,28 @@ const ALLOWED_MINIONS: &[&str] = &[
     "SummonStoneGolemAltY",
     "SummonVoidSpawn",
     "VaalSummonSkeletons",
+    // Full coverage F1 (2026-12-01): checked with
+    // `tools/oracle/data/minion_skill_globals.py` on PoB v2.69.0's export,
+    // no minion skill of theirs has a `GlobalEffect` mod.
+    "AnimateWeaponAltX",
+    "BlinkArrow",
+    "BlinkArrowAltX",
+    "BlinkArrowAltY",
+    "MirrorArrow",
+    "MirrorArrowAltX",
+    "MirrorArrowAltY",
+    "VaalAnimateWeapon",
+    // Full coverage F1, batch 2: the golem variants (same check).
+    "SummonCarrionGolemAltX",
+    "SummonCarrionGolemAltY",
+    "SummonChaosGolemAltX",
+    "SummonChaosGolemAltY",
+    "SummonFlameGolemAltX",
+    "SummonFlameGolemAltY",
+    "SummonIceGolemAltX",
+    "SummonIceGolemAltY",
+    "SummonLightningGolemAltX",
+    "SummonStoneGolemAltX",
 ];
 
 /// A skill's buff identities besides its kind's, with why: Flesh and
@@ -380,6 +462,8 @@ const EXTRA_BUFFS: &[(&str, &str)] = &[
         "PyroclastMineAltX",
         "AuraDebuff Pyroclast Mine Fire Exposure",
     ),
+    // Full coverage F1, batch 7: as its variant.
+    ("PyroclastMine", "AuraDebuff Pyroclast Mine Fire Exposure"),
     ("AncestralCry", "Buff Ancestral Cry"),
     ("AncestralCry", "Warcry Ancestral Cry"),
     ("InfernalCry", "Buff Infernal Cry"),
@@ -403,6 +487,11 @@ const POB_ROW_COMPANIONS: &[(&str, &str)] = &[
 ];
 
 const ALLOWED_BLOCKED: &[(&str, &str)] = &[
+    // Full coverage F1, batch 4: Smoke Mine's mine duration on its own buff.
+    ("SmokeMine", "mineDurationAppliesToSkill"),
+    // Full coverage F1, batch 3: Cleave of Rage's double hits when dual
+    // wielding are its own hits' (its main-skill path is vetted on its own).
+    ("CleaveAltX", "doubleHitsWhenDualWielding"),
     // P6-11fw: a banner's `AuraEffect` MORE, -100 unless planted and per
     // Valour when planted: its rows are reasons when planted
     // (`gems::BANNER_PLANTED_INPUT`), nothing otherwise.
@@ -637,6 +726,14 @@ const SUPPORT_FORBIDDEN: &[&str] = &[
 /// field (regeneration, recharge, movement, degeneration, leech, freeze,
 /// damage taken by you).
 const NO_SLICE_NAMES: &[&str] = &[
+    // Full coverage F1, batch 4: brand range, a skill's own stage limit,
+    // blood charges, and two outputs the slice does not have yet (projectile
+    // block, your debuffs' expiry; F14 adds the outputs).
+    "BloodChargesMax",
+    "BrandAttachmentRange",
+    "Multiplier:SnipeStagesMax",
+    "ProjectileBlockChance",
+    "SelfDebuffExpirationRate",
     // P6-11fx: Sigil of Power's stage limit, read only with its stages.
     "Multiplier:SigilOfPowerMaxStages",
     // P6-11fk: Frost Shield's stage limit, read only with its stages.
@@ -1071,6 +1168,11 @@ fn pob_name(q: Quantity) -> String {
             loom_calc::poe1::stacks::StackKind::Rage,
             loom_calc::poe1::stacks::StackValue::Effect,
         )) => "RageEffect".into(),
+        // Full coverage F1, batch 3: a skill's buff that lets you gain rage.
+        Quantity::Poe1(Poe1Quantity::Stack(
+            loom_calc::poe1::stacks::StackKind::Rage,
+            loom_calc::poe1::stacks::StackValue::CanGain,
+        )) => "Condition:CanGainRage".into(),
         // P6-10b part 9: leech.
         Quantity::Poe1(Poe1Quantity::DamageLeech(p, source)) => {
             let pool = match p {
@@ -1279,6 +1381,15 @@ fn variant_form(b: &BuffStat, enemy: bool) -> Vec<String> {
                 } else {
                     String::new()
                 }
+            ),
+        ),
+        // Full coverage F3, batch 17: PoB's condition negated (Enfeeble's
+        // damage against an enemy that is not rare or unique).
+        BuffStat::UnlessState { var, rows, .. } => (
+            rows,
+            format!(
+                " tags {}",
+                json!({ "neg": true, "type": "Condition", "var": var })
             ),
         ),
         BuffStat::ConfigIs {
@@ -1552,15 +1663,25 @@ enum Role {
     OnEnemy,
 }
 
+/// What a table entry's kind allows: the PoB types it may not have, and
+/// whether its own `SkillData` is local to it (an inert entry, full coverage
+/// F1: it is used only when the skill is not the main skill).
+#[derive(Clone, Copy)]
+struct KindRules {
+    forbidden: &'static [&'static str],
+    inert: bool,
+}
+
 fn check_one(
     out: &mut Comparison,
     id: &str,
     skill: &Skill,
     stats: &[(&str, BuffStat)],
     buff: Option<(&str, &str)>,
-    forbidden: &[&str],
+    rules: KindRules,
     role: Role,
 ) {
+    let KindRules { forbidden, inert } = rules;
     let support = role == Role::Support;
     let enemy = role == Role::OnEnemy;
     let own_effect: Vec<&str> = gems::OWN_EFFECT_STATS.iter().map(|(s, _)| *s).collect();
@@ -1682,6 +1803,7 @@ fn check_one(
             | BuffStat::Threshold(_)
             | BuffStat::LifeThreshold(_)
             | BuffStat::WhenState { .. }
+            | BuffStat::UnlessState { .. }
             | BuffStat::MinionOnly(_)
             | BuffStat::PerPower { .. }
             | BuffStat::EnemyCheck { .. }
@@ -1735,9 +1857,15 @@ fn check_one(
             {
                 continue;
             }
+            // Full coverage F1 (2026-12-01): an inert skill's `SkillData`
+            // sets its own skill data, which only its own calculation reads,
+            // and an inert entry is used only when the skill is not the main
+            // skill (its main-skill path is vetted on its own: `hit::READ_*`).
             let bad = BLOCKED_NAMES.contains(&m.name.as_str())
                 || ailment_max(&m.name)
-                || (m.name == "SkillData" && !key.is_some_and(|k| DISPLAY_KEYS.contains(&k)));
+                || (m.name == "SkillData"
+                    && !inert
+                    && !key.is_some_and(|k| DISPLAY_KEYS.contains(&k)));
             if bad {
                 blocked.push(format!(
                     "{}:{} {}{}",
@@ -1839,7 +1967,11 @@ pub fn compare_gem_effects(out: &mut Comparison, export: &Export, effects: &BTre
         } else {
             Role::OnCharacter
         };
-        check_one(out, id, skill, kind.stats(), buff, forbidden, role);
+        let rules = KindRules {
+            forbidden,
+            inert: matches!(kind, Kind::Inert),
+        };
+        check_one(out, id, skill, kind.stats(), buff, rules, role);
     }
     for (id, stats) in gems::SUPPORTS {
         if !effects.contains(id) {
@@ -1861,7 +1993,10 @@ pub fn compare_gem_effects(out: &mut Comparison, export: &Export, effects: &BTre
             skill,
             stats,
             None,
-            SUPPORT_FORBIDDEN,
+            KindRules {
+                forbidden: SUPPORT_FORBIDDEN,
+                inert: false,
+            },
             Role::Support,
         );
     }

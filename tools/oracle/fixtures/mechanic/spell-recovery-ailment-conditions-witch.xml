@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 5): Ice Nova with spell ailment chance, regeneration, mana
+     regeneration, and spell suppression lines: stationary, a critical strike recently, Dash used recently, and full
+     energy shield on, in Blood Stance by default; the channelling, dual wielding, and low life lines stay off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items/>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionStationary" number="1"/>
+			<Input name="conditionCritRecently" boolean="true"/>
+			<Input name="conditionUsedDashRecently" boolean="true"/>
+			<Input name="conditionFullEnergyShield" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				10% chance to Poison on Hit with Spell Damage
+Cold Skills have 20% chance to Poison on Hit
+Fire Skills have 20% chance to Poison on Hit
+Chaos Skills have 20% chance to Ignite
+2.5% of Life Regenerated per Second if you've dealt a Critical Strike in the past 8 seconds
+Regenerate 200 Life per Second while in Blood Stance
+Regenerate 100 Life per Second while on Low Life
+20% increased Mana Regeneration Rate while stationary
+40% increased Mana Regeneration if you've used a Movement Skill Recently
+Regenerate 0.7 Mana per Second while Dual Wielding
++10% chance to Suppress Spell Damage while on Full Energy Shield
++20% chance to Suppress Spell Damage while Channelling
+13% increased Accuracy Rating if you've dealt a Critical Strike in the past 8 seconds
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

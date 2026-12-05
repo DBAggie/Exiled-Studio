@@ -65,6 +65,12 @@
 //! sources of Unholy Might ("Unholy Might during Flask effect", on block)
 //! are unmapped stats, reasons.
 //!
+//! **Chaotic Might** (full coverage F3). `buffChaoticMight`
+//! (`ConfigOptions.lua` 1050) sets `Condition:ChaoticMight` in combat;
+//! `CalcSetup.lua` (99) makes it the `ChaoticMight` flag, and
+//! `CalcPerform.lua` (779 to 782) gives `PhysicalDamageGainAsChaos` BASE
+//! `floor(30 x (1 + BuffEffectOnSelf / 100))`, here 30.
+//!
 //! "Gain Adrenaline for # seconds on Kill" grants Adrenaline while killed
 //! recently is settled true (P6-11ih).
 //!
@@ -79,8 +85,11 @@
 use loom_domain::{ConfigInputKind, ConfigSet, ConfigValue};
 
 use super::Poe1Quantity;
+use super::charges::{ChargeKind, ChargeValue};
+use super::{TakenOf, TakenWhen};
 use crate::condition::Flags;
 use crate::ingest::Ingest;
+use crate::quantity::DamageType;
 use crate::quantity::{Op, Quantity};
 use crate::source::Source;
 use crate::state::UnsupportedReason;
@@ -124,6 +133,15 @@ pub const CONVERGENCE_INPUT: &str = "conditionConvergence";
 
 /// Convergence's more elemental damage (`CalcPerform.lua` 756).
 pub const CONVERGENCE_MORE: f64 = 30.0;
+
+/// The check that grants Chaotic Might (`ConfigOptions.lua` 1050; full
+/// coverage F3).
+pub const CHAOTIC_MIGHT_INPUT: &str = "buffChaoticMight";
+
+/// Chaotic Might's physical damage gained as extra chaos damage
+/// (`CalcPerform.lua` 779 to 782: `floor(30 x (1 + BuffEffectOnSelf /
+/// 100))`, here 30, its effect stat in [`DEPENDS_ON`]).
+pub const CHAOTIC_MIGHT_GAIN: f64 = 30.0;
 
 /// The check that grants Tailwind.
 pub const TAILWIND_INPUT: &str = "buffTailwind";
@@ -198,7 +216,11 @@ pub const ELUSIVE_SKILLS: [&str; 2] = ["SupportNightblade", "WitheringStep"];
 /// stats, reasons), or the override input at most the full effect; then
 /// `AvoidAllDamageFromHitsChance` BASE `floor(15 x effect)` and
 /// `MovementSpeed` INC `floor(30 x effect)`.
-pub fn elusive(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>) {
+pub fn elusive(
+    input: &crate::input::CalcInput<'_>,
+    settled: &std::collections::BTreeMap<crate::condition::ConditionKey, bool>,
+    ingest: &mut Ingest<'_>,
+) {
     let set = super::collect::active_config(input.build);
     match check(set, ELUSIVE_INPUT) {
         Ok(false) => return,
@@ -239,7 +261,8 @@ pub fn elusive(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>) {
         let unconditional = e.conditions == Conditions::none();
         match e.quantity {
             Quantity::Poe1(Poe1Quantity::CanBeElusive) if e.op == Op::Flag && e.value != 0.0 => {
-                if unconditional {
+                // Under settled states too (F4, batch 9).
+                if holds(settled, &e.conditions) {
                     can = true;
                 } else {
                     conditional = Some(e.source.clone());
@@ -292,6 +315,426 @@ pub fn elusive(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>) {
     });
 }
 
+/// A buff's modifier: quantity, op, value, and the flags it needs.
+pub type BuffRow = (Quantity, Op, f64, Flags);
+
+/// The map shrines the config turns on (full coverage F3; `CalcPerform.lua`
+/// 138 to 260, `doActorShrineBuffs`): each check's modifiers, each value
+/// `floor(base x effect)`, the effect `1 + (BuffEffectOnSelf +
+/// ShrineBuffEffect) / 100`, here 1: the effect stats are reasons
+/// ([`SHRINE_DEPENDS_ON`]). What reaches no slice field is left out (area,
+/// stun duration, knockback). A lesser shrine applies only without its
+/// greater one ([`LESSER_SHRINES`]). Blood Shrine of Toads (its exploding
+/// toads' trigger chance) is a [`SKILL_CHECKS`] row; Blood Shrine of Bats
+/// (an extra Enfeeble curse and slot) is [`super::gems`]' (batch 17).
+pub const SHRINES: &[(&str, &[BuffRow])] = &[
+    (
+        "buffAccelerationShrine",
+        &[
+            (
+                Quantity::Poe1(Poe1Quantity::ActionSpeed),
+                Op::Increased,
+                50.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::ProjectileSpeed),
+                Op::Increased,
+                80.0,
+                Flags::NONE,
+            ),
+        ],
+    ),
+    (
+        "buffBloodShrineOfCrows",
+        &[
+            (
+                Quantity::Resistance(DamageType::Chaos),
+                Op::Base,
+                50.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::DamageTakenAs(
+                    TakenOf::Elemental,
+                    DamageType::Chaos,
+                    true,
+                )),
+                Op::Base,
+                10.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::DamageTakenAs(
+                    TakenOf::Type(DamageType::Physical),
+                    DamageType::Chaos,
+                    true,
+                )),
+                Op::Base,
+                10.0,
+                Flags::NONE,
+            ),
+        ],
+    ),
+    (
+        "buffBloodShrineOfLocusts",
+        &[(Quantity::DotMultiplier, Op::Base, 30.0, Flags::NONE)],
+    ),
+    (
+        "buffBloodShrineOfRats",
+        &[
+            (
+                Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Fire, DamageType::Chaos)),
+                Op::Base,
+                30.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Cold, DamageType::Chaos)),
+                Op::Base,
+                30.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::GainAs(
+                    DamageType::Lightning,
+                    DamageType::Chaos,
+                )),
+                Op::Base,
+                30.0,
+                Flags::NONE,
+            ),
+        ],
+    ),
+    (
+        "buffBrutalShrine",
+        &[(Quantity::Damage, Op::Increased, 50.0, Flags::NONE)],
+    ),
+    (
+        "buffDiamondShrine",
+        &[(Quantity::CritChance, Op::Override, 100.0, Flags::NONE)],
+    ),
+    (
+        "buffDivineShrine",
+        &[(
+            Quantity::Poe1(Poe1Quantity::SelfDamageTaken(
+                TakenWhen::Always,
+                TakenOf::All,
+            )),
+            Op::More,
+            -100.0,
+            Flags::NONE,
+        )],
+    ),
+    (
+        "buffEchoingShrine",
+        &[
+            (Quantity::Speed, Op::More, 100.0, Flags::ATTACK),
+            (Quantity::Speed, Op::More, 100.0, Flags::CAST),
+            (
+                Quantity::Poe1(Poe1Quantity::RepeatCount),
+                Op::Base,
+                1.0,
+                Flags::NONE,
+            ),
+        ],
+    ),
+    (
+        "buffGloomShrine",
+        &[
+            (
+                Quantity::Poe1(Poe1Quantity::GainAs(
+                    DamageType::Physical,
+                    DamageType::Chaos,
+                )),
+                Op::Base,
+                10.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Fire, DamageType::Chaos)),
+                Op::Base,
+                10.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Cold, DamageType::Chaos)),
+                Op::Base,
+                10.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::GainAs(
+                    DamageType::Lightning,
+                    DamageType::Chaos,
+                )),
+                Op::Base,
+                10.0,
+                Flags::NONE,
+            ),
+        ],
+    ),
+    (
+        "buffGreaterFreezingShrine",
+        &[(
+            Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Cold)),
+            Op::Base,
+            30.0,
+            Flags::NONE,
+        )],
+    ),
+    (
+        "buffGreaterShockingShrine",
+        &[(
+            Quantity::Poe1(Poe1Quantity::GainAs(
+                DamageType::Physical,
+                DamageType::Lightning,
+            )),
+            Op::Base,
+            30.0,
+            Flags::NONE,
+        )],
+    ),
+    (
+        "buffGreaterSkeletalShrine",
+        &[(
+            Quantity::Poe1(Poe1Quantity::GainAs(
+                DamageType::Physical,
+                DamageType::Chaos,
+            )),
+            Op::Base,
+            30.0,
+            Flags::NONE,
+        )],
+    ),
+    (
+        "buffImpenetrableShrine",
+        &[
+            (Quantity::Armour, Op::Increased, 100.0, Flags::NONE),
+            (Quantity::Evasion, Op::Increased, 100.0, Flags::NONE),
+            (Quantity::EnergyShield, Op::Increased, 100.0, Flags::NONE),
+        ],
+    ),
+    (
+        "buffLesserAccelerationShrine",
+        &[
+            (
+                Quantity::Poe1(Poe1Quantity::ActionSpeed),
+                Op::Increased,
+                10.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::ProjectileSpeed),
+                Op::Increased,
+                30.0,
+                Flags::NONE,
+            ),
+        ],
+    ),
+    (
+        "buffLesserBrutalShrine",
+        &[(Quantity::Damage, Op::Increased, 20.0, Flags::NONE)],
+    ),
+    (
+        "buffLesserImpenetrableShrine",
+        &[
+            (Quantity::Armour, Op::Increased, 50.0, Flags::NONE),
+            (Quantity::Evasion, Op::Increased, 50.0, Flags::NONE),
+            (Quantity::EnergyShield, Op::Increased, 50.0, Flags::NONE),
+        ],
+    ),
+    (
+        "buffLesserMassiveShrine",
+        &[(Quantity::Life, Op::Increased, 20.0, Flags::NONE)],
+    ),
+    (
+        "buffLesserReplenishingShrine",
+        &[
+            (
+                Quantity::Poe1(Poe1Quantity::Regen(super::Pool::Mana)),
+                Op::Increased,
+                100.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::RegenPercent(super::Pool::Life)),
+                Op::Base,
+                3.3,
+                Flags::NONE,
+            ),
+        ],
+    ),
+    (
+        "buffLesserResistanceShrine",
+        &[
+            (
+                Quantity::Resistance(DamageType::Fire),
+                Op::Base,
+                25.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Resistance(DamageType::Cold),
+                Op::Base,
+                25.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Resistance(DamageType::Lightning),
+                Op::Base,
+                25.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::MaximumResistance(DamageType::Fire),
+                Op::Base,
+                2.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::MaximumResistance(DamageType::Cold),
+                Op::Base,
+                2.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::MaximumResistance(DamageType::Lightning),
+                Op::Base,
+                2.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::MaximumResistance(DamageType::Chaos),
+                Op::Base,
+                2.0,
+                Flags::NONE,
+            ),
+        ],
+    ),
+    (
+        "buffMassiveShrine",
+        &[(Quantity::Life, Op::Increased, 40.0, Flags::NONE)],
+    ),
+    (
+        "buffReplenishingShrine",
+        &[
+            (
+                Quantity::Poe1(Poe1Quantity::Regen(super::Pool::Mana)),
+                Op::Increased,
+                200.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::RegenPercent(super::Pool::Life)),
+                Op::Base,
+                6.7,
+                Flags::NONE,
+            ),
+        ],
+    ),
+    (
+        "buffResistanceShrine",
+        &[
+            (
+                Quantity::Resistance(DamageType::Fire),
+                Op::Base,
+                50.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Resistance(DamageType::Cold),
+                Op::Base,
+                50.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Resistance(DamageType::Lightning),
+                Op::Base,
+                50.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::MaximumResistance(DamageType::Fire),
+                Op::Base,
+                10.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::MaximumResistance(DamageType::Cold),
+                Op::Base,
+                10.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::MaximumResistance(DamageType::Lightning),
+                Op::Base,
+                10.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::MaximumResistance(DamageType::Chaos),
+                Op::Base,
+                10.0,
+                Flags::NONE,
+            ),
+        ],
+    ),
+    (
+        "buffResonatingShrine",
+        &[
+            (
+                Quantity::Poe1(Poe1Quantity::Charge(
+                    ChargeKind::Power,
+                    ChargeValue::Maximum,
+                )),
+                Op::Base,
+                1.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::Charge(
+                    ChargeKind::Frenzy,
+                    ChargeValue::Maximum,
+                )),
+                Op::Base,
+                1.0,
+                Flags::NONE,
+            ),
+            (
+                Quantity::Poe1(Poe1Quantity::Charge(
+                    ChargeKind::Endurance,
+                    ChargeValue::Maximum,
+                )),
+                Op::Base,
+                1.0,
+                Flags::NONE,
+            ),
+        ],
+    ),
+];
+
+/// The stats that change a shrine's effect (PoB's `ShrineBuffEffect` and
+/// `BuffEffectOnSelf`), sorted: they must stay reasons while the shrines
+/// apply at effect 1 (a test).
+pub const SHRINE_DEPENDS_ON: &[&str] = &[
+    "buff_effect_on_self_+%",
+    "shrine_buff_effect_on_self_+%",
+    "virtual_shrine_buff_effect_on_self_+%",
+];
+
+/// Each lesser shrine and the shrine that replaces it: a lesser shrine
+/// applies only without the other (`CalcSetup.lua` 116 to 121, its flag
+/// conditioned on the other's condition, negated).
+const LESSER_SHRINES: &[(&str, &str)] = &[
+    ("buffLesserAccelerationShrine", "buffAccelerationShrine"),
+    ("buffLesserBrutalShrine", "buffBrutalShrine"),
+    ("buffLesserImpenetrableShrine", "buffImpenetrableShrine"),
+    ("buffLesserMassiveShrine", "buffMassiveShrine"),
+    ("buffLesserReplenishingShrine", "buffReplenishingShrine"),
+    ("buffLesserResistanceShrine", "buffResistanceShrine"),
+];
+
 /// Whether this module handles `input` (Arcane Surge's check is
 /// [`super::conditions`]').
 #[must_use]
@@ -301,6 +744,7 @@ pub fn is_buff_input(input: &str) -> bool {
         CONVERGENCE_INPUT,
         TAILWIND_INPUT,
         ADRENALINE_INPUT,
+        CHAOTIC_MIGHT_INPUT,
         CONSECRATED_INPUT,
         STATIONARY_INPUT,
         UNHOLY_MIGHT_INPUT,
@@ -309,6 +753,7 @@ pub fn is_buff_input(input: &str) -> bool {
         ELUSIVE_OVERRIDE_INPUT,
     ]
     .contains(&input)
+        || SHRINES.iter().any(|(i, _)| *i == input)
 }
 
 /// The check that Feeding Frenzy is active (`ConfigOptions.lua` 436 to
@@ -491,7 +936,7 @@ fn tailwind(
             input: TAILWIND_INPUT.to_owned(),
         },
         Ok(false) => match super::stacks::grants_tailwind(ingest)
-            .or_else(|| flag_source(ingest, Poe1Quantity::HasTailwind))
+            .or_else(|| flag_holds(settled, ingest, Poe1Quantity::HasTailwind))
             .or_else(|| tailwind_on_crit(settled, ingest))
         {
             Some(source) => source,
@@ -517,8 +962,14 @@ fn tailwind(
     });
 }
 
-/// The source of an unconditional `quantity` flag that is on.
-fn flag_source(ingest: &Ingest<'_>, quantity: Poe1Quantity) -> Option<Source> {
+/// The source of a `quantity` flag that is on, with no skill flags and
+/// every state it needs settled as it needs it (PoB's `modDB:Flag(nil,
+/// ...)`: no skill, so a flag that needs one never holds).
+fn flag_holds(
+    settled: &std::collections::BTreeMap<crate::condition::ConditionKey, bool>,
+    ingest: &Ingest<'_>,
+    quantity: Poe1Quantity,
+) -> Option<Source> {
     ingest
         .effects()
         .iter()
@@ -526,9 +977,23 @@ fn flag_source(ingest: &Ingest<'_>, quantity: Poe1Quantity) -> Option<Source> {
             e.quantity == Quantity::Poe1(quantity)
                 && e.op == Op::Flag
                 && e.value != 0.0
-                && e.conditions == Conditions::none()
+                && holds(settled, &e.conditions)
         })
         .map(|e| e.source.clone())
+}
+
+/// Conditions with no skill flags whose states are all settled as they
+/// need them.
+fn holds(
+    settled: &std::collections::BTreeMap<crate::condition::ConditionKey, bool>,
+    conditions: &Conditions,
+) -> bool {
+    conditions.all == Flags::NONE
+        && conditions.any == Flags::NONE
+        && conditions
+            .states
+            .iter()
+            .all(|(k, want)| settled.get(k) == Some(want))
 }
 
 /// "You have Tailwind if you have dealt a Critical Strike Recently" (the
@@ -760,6 +1225,34 @@ pub fn buffs(
 ) {
     arcane_surge(set, settled, ingest);
     convergence(set, ingest);
+    // Full coverage F3: Chaotic Might; a stat's flag under settled states
+    // too (F4, batch 9).
+    let chaotic = flag_holds(settled, ingest, Poe1Quantity::ChaoticMight);
+    constant_buff(
+        set,
+        ingest,
+        CHAOTIC_MIGHT_INPUT,
+        chaotic,
+        &[(
+            Quantity::Poe1(Poe1Quantity::GainAs(
+                DamageType::Physical,
+                DamageType::Chaos,
+            )),
+            Op::Base,
+            CHAOTIC_MIGHT_GAIN,
+            Flags::NONE,
+        )],
+    );
+    // Full coverage F3: the map shrines.
+    for &(input, effects) in SHRINES {
+        let replaced = LESSER_SHRINES
+            .iter()
+            .any(|(lesser, other)| *lesser == input && check(set, other) == Ok(true));
+        if replaced {
+            continue;
+        }
+        constant_buff(set, ingest, input, None, effects);
+    }
     consecrated_ground(set, ingest);
     tailwind(set, settled, ingest);
     let on_kill = adrenaline_on_kill(settled, ingest);
@@ -844,12 +1337,14 @@ pub fn buffs(
         );
     }
     // Unholy Might (module docs): the conversion and `CanWither`, which
-    // `super::damage_taken`'s Withered (run after the buffs) reads.
+    // `super::damage_taken`'s Withered (run after the buffs) reads; a
+    // stat's flag under settled states too (F4, batch 9).
+    let unholy = flag_holds(settled, ingest, Poe1Quantity::UnholyMight);
     constant_buff(
         set,
         ingest,
         UNHOLY_MIGHT_INPUT,
-        None,
+        unholy,
         &[
             (
                 Quantity::Poe1(Poe1Quantity::Conversion(
@@ -887,21 +1382,7 @@ pub fn buffs(
     // "Onslaught"), or under settled conditions that all hold (P6-11p: on
     // kill, with `KilledRecently`).
     if source.is_none() {
-        source = ingest
-            .effects()
-            .iter()
-            .find(|e| {
-                e.quantity == Quantity::Poe1(Poe1Quantity::Onslaught)
-                    && e.op == Op::Flag
-                    && e.value != 0.0
-                    && e.conditions.all == Flags::NONE
-                    && e.conditions.any == Flags::NONE
-                    && e.conditions
-                        .states
-                        .iter()
-                        .all(|(k, want)| settled.get(k) == Some(want))
-            })
-            .map(|e| e.source.clone());
+        source = flag_holds(settled, ingest, Poe1Quantity::Onslaught);
     }
     let Some(source) = source else { return };
     for flags in [Flags::ATTACK, Flags::CAST] {
@@ -921,6 +1402,142 @@ pub fn buffs(
         conditions: Conditions::none(),
         source,
     });
+}
+
+/// PoB's warcry calculation mode (`ConfigOptions.lua` 240; full coverage
+/// F3): "Average" (unsaved, the engine's way) or "Max Hit", which sets
+/// `Condition:WarcryMaxHit`. Max Hit gives every warcry full uptime
+/// (`CalcPerform.lua` 2486, `CalcOffence.lua` 1230), exerted attacks their
+/// whole effect (2862 to 2900), Intimidating Cry's double damage (3329),
+/// and shows average hits (2864); the engine models none of it.
+pub const WARCRY_MODE_INPUT: &str = "warcryMode";
+
+/// The warcry mode's value that is the engine's way.
+const WARCRY_MODE_AVERAGE: &str = "AVERAGE";
+
+/// The warcry mode (full coverage F3, [`WARCRY_MODE_INPUT`]): any value but
+/// "Average" is a reason while an active skill is a warcry, and changes
+/// nothing otherwise (only warcries read `WarcryMaxHit`; Fist of War, which
+/// also does, is an `unmodelled-gem`).
+pub fn warcry_mode(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>) {
+    let set = super::collect::active_config(input.build);
+    let average = match set
+        .and_then(|s| super::config::last_input(s, WARCRY_MODE_INPUT, ConfigInputKind::Input))
+    {
+        None => true,
+        Some(ConfigValue::String(v)) => v == WARCRY_MODE_AVERAGE,
+        Some(_) => false,
+    };
+    if !average && super::gems::any_skill_of_type(input, "Warcry") {
+        ingest.reason(UnsupportedReason::UnmodelledConfig {
+            input: WARCRY_MODE_INPUT.to_owned(),
+        });
+    }
+}
+
+/// Config checks and counts PoB gives only named skills (a `SkillName`
+/// tag), or that only named skills' and supports' own stats read, with
+/// those granted effects' IDs, sorted by input (full coverage F3, batch
+/// 14). PoB v2.69.0 (`ConfigOptions.lua`):
+/// - `barkskinStacks` (310 to 313): `Multiplier:BarkskinStacks` and
+///   `Multiplier:MissingBarkskinStacks`, read by Barkskin's buff
+///   (`other.lua` 174, 177; an item-granted skill the engine does not
+///   model) and by the "per Bark" lines ([`SKILL_CHECK_DEPENDS_ON`]);
+/// - `bladestormInBloodstorm` (319 to 321): `Condition:BladestormInBloodstorm`
+///   for Bladestorm and its transfigured gem, read only by their more
+///   attack speed in a Bloodstorm (`act_str.lua` 1034, 1142);
+/// - `bloodsoakedBannerStages` (326 to 330) and
+///   `conditionCorruptingCryStages` (381 to 385): the stages after the
+///   first, read only by those supports' more physical damage over time
+///   (`sup_str.lua` 585, 1462);
+/// - `iceNovaCastOnFrostbolt` (511 to 513) and `vortexCastOnFrostbolt` (752
+///   to 754): `Condition:CastOnFrostbolt` for Ice Nova of Frostbolts and
+///   Vortex of Projection, read by their own stats (`act_int.lua` 9649,
+///   20717; `SkillStatMap.lua` 582, 900) and, negated, by Spell Echo's
+///   repeats (`sup_int.lua` 6333, 6336, 6390), which the engine maps.
+///
+/// Added in batch 16, each read only by its item-granted or secondary
+/// skill's own buff or debuff:
+/// - `configSpectralWolfCount` (662 to 665): the wolves' count, read only
+///   by Summon Spectral Wolf's added attack damage (`other.lua` 5227, 5230);
+/// - `fleshrendStacks` (575 to 577): `Multiplier:FleshrendCount`, read only
+///   by Fleshrend's damage taken over time (`other.lua` 3388), the secondary
+///   skill of Pact of Ghorr (`Gems.lua` 16379);
+/// - `goreblossomBlooms` (479 to 481): `Multiplier:GoreblossomBloom`, read
+///   only by Goreblossom's physical damage over time multiplier
+///   (`other.lua` 6542).
+///
+/// Added in batch 17: `buffBloodShrineOfToads` (1799 to 1801), read only by
+/// the item-granted exploding toad's trigger chance (`CalcPerform.lua`
+/// 236 to 238, `CalcTriggers.lua` 1576).
+///
+/// With the input on and one of its effects among the active skills or
+/// their supports ([`super::gems::any_effect`]) it is a reason; otherwise it
+/// changes nothing.
+pub const SKILL_CHECKS: &[(&str, &[&str])] = &[
+    ("barkskinStacks", &["Barkskin"]),
+    ("bladestormInBloodstorm", &["Bladestorm", "BladestormAltX"]),
+    ("bloodsoakedBannerStages", &["SupportBloodsoakedBanner"]),
+    (
+        "buffBloodShrineOfToads",
+        &["BloodShrineUniqueTriggeredExplodingToad"],
+    ),
+    ("conditionCorruptingCryStages", &["SupportCorruptingCry"]),
+    // Full coverage F3: on shocked ground, Vaal Lightning Trap's and Shock
+    // Ground's `ShockOverride` (`CalcPerform.lua` 1428 to 1432), not
+    // modelled.
+    (
+        "conditionEnemyOnShockedGround",
+        &["TriggeredShockedGround", "VaalLightningTrap"],
+    ),
+    ("configSpectralWolfCount", &["SummonSpectralWolf"]),
+    ("fleshrendStacks", &["PactOfGhorr", "TriggeredBloodrend"]),
+    ("goreblossomBlooms", &["BloodFlower"]),
+    ("iceNovaCastOnFrostbolt", &["IceNovaAltX"]),
+    ("vortexCastOnFrostbolt", &["VortexAltX"]),
+];
+
+/// The stats that read Barkskin's multipliers outside its skill ("per
+/// Bark", "per Bark below maximum": `ModParser.lua` 1470, 1471, 3083),
+/// found by "bark" in the bundle's stat IDs, sorted: they must stay
+/// reasons while [`SKILL_CHECKS`] gives `barkskinStacks` no effect without
+/// Barkskin.
+pub const SKILL_CHECK_DEPENDS_ON: &[&str] = &[
+    "armour_+%_per_barkskin_stack",
+    "avoid_non_damaging_ailments_%_per_missing_barkskin_stack",
+    "chance_to_evade_attacks_+%_final_per_missing_barkskin_stack",
+    "physical_attack_damage_taken_+_per_barkskin_stack",
+    "self_damaging_ailment_duration_+%_per_barkskin_stack",
+    "spell_damage_%_suppressed_per_bark_below_max",
+    "spell_damage_taken_+_per_barkskin_stack",
+];
+
+/// Whether `input` is one of [`SKILL_CHECKS`].
+#[must_use]
+pub fn is_skill_check(input: &str) -> bool {
+    SKILL_CHECKS
+        .binary_search_by(|(name, _)| (*name).cmp(input))
+        .is_ok()
+}
+
+/// The skill checks ([`SKILL_CHECKS`]): a reason for each input that is
+/// set (any value but `false`) while one of its skills or supports is
+/// active.
+pub fn skill_checks(input: &crate::input::CalcInput<'_>, ingest: &mut Ingest<'_>) {
+    let Some(set) = super::collect::active_config(input.build) else {
+        return;
+    };
+    for &(name, ids) in SKILL_CHECKS {
+        let on = !matches!(
+            super::config::last_input(set, name, ConfigInputKind::Input),
+            None | Some(ConfigValue::Boolean(false))
+        );
+        if on && super::gems::any_effect(input, ids) {
+            ingest.reason(UnsupportedReason::UnmodelledConfig {
+                input: name.to_owned(),
+            });
+        }
+    }
 }
 
 #[cfg(test)]
@@ -966,6 +1583,23 @@ mod tests {
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
             .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            // The generated rows of the flags read here (F4, batch 9).
+            .chain(
+                crate::poe1::mapping_w2::ROWS
+                    .iter()
+                    .filter(|r| {
+                        !r.1.iter().all(|e| {
+                            e.1 == Op::Flag
+                                && matches!(
+                                    e.0,
+                                    Quantity::Poe1(
+                                        Poe1Quantity::Onslaught | Poe1Quantity::HasTailwind
+                                    )
+                                )
+                        })
+                    })
+                    .map(|r| r.0),
+            )
             .chain(NO_EFFECT.iter().map(|r| r.0));
         for id in ids {
             assert!(!names(id), "{id}: revisit poe1::buffs");
@@ -974,7 +1608,12 @@ mod tests {
             slot: ArmourSlot::Helmet,
         };
         let mappings: [&dyn StatMapping; 4] = [&Poe1Mapping, &SkillMapping, &piece, &WeaponMapping];
-        for stat in DEPENDS_ON.iter().chain(ARCANE_SURGE_DEPENDS_ON) {
+        for stat in DEPENDS_ON
+            .iter()
+            .chain(ARCANE_SURGE_DEPENDS_ON)
+            .chain(SHRINE_DEPENDS_ON)
+            .chain(SKILL_CHECK_DEPENDS_ON)
+        {
             for m in mappings {
                 assert_eq!(m.map(&StatId::new(*stat)), StatMap::Unmapped, "{stat}");
             }
@@ -984,6 +1623,13 @@ mod tests {
     #[test]
     fn the_inputs_should_be_apart_from_the_other_tables() {
         assert!(ARCANE_SURGE_DEPENDS_ON.windows(2).all(|w| w[0] < w[1]));
+        // Full coverage F3: the shrines' table and their effect stats.
+        assert!(SHRINES.windows(2).all(|w| w[0].0 < w[1].0));
+        assert!(SHRINE_DEPENDS_ON.windows(2).all(|w| w[0] < w[1]));
+        for (input, _) in SHRINES {
+            assert!(is_buff_input(input), "{input}");
+            assert!(!super::super::config::named_only(input), "{input}");
+        }
         assert!(!super::super::config::named_only(CONVERGENCE_INPUT));
         assert!(!super::super::config::named_only(ARCANE_SURGE_INPUT));
         assert!(!super::super::config::named_only(ONSLAUGHT_INPUT));
@@ -992,6 +1638,20 @@ mod tests {
         assert!(!super::super::config::named_only(UNHOLY_MIGHT_INPUT));
         assert!(is_buff_input(UNHOLY_MIGHT_INPUT));
         assert!(!super::super::charges::is_charge_input(ONSLAUGHT_INPUT));
+        // Full coverage F3, batch 14: the skill checks, each skill in PoB's
+        // data.
+        assert!(SKILL_CHECKS.windows(2).all(|w| w[0].0 < w[1].0));
+        assert!(SKILL_CHECK_DEPENDS_ON.windows(2).all(|w| w[0] < w[1]));
+        for (input, ids) in SKILL_CHECKS {
+            assert!(is_skill_check(input), "{input}");
+            assert!(!is_buff_input(input), "{input}");
+            assert!(!super::super::config::named_only(input), "{input}");
+            assert!(!super::super::config::skill_data_only(input), "{input}");
+            assert!(!super::super::gems::is_input(input), "{input}");
+            for id in *ids {
+                assert!(super::super::pob_skill::skill(id).is_some(), "{id}");
+            }
+        }
     }
 
     fn set(inputs: &[(&str, ConfigValue)]) -> ConfigSet {

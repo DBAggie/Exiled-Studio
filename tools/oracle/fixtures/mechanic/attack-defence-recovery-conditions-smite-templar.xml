@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 5): Smite with a Siege Axe and conditional accuracy, block, spell
+     block, resistance, spell suppression, regeneration, and ailment chance lines: low life, a flask, stunned an
+     enemy recently, blocked a spell recently, suppressed recently, moving, phasing, and ignited on; the claw, dual
+     wielding, blocked an attack, not blocked recently, and staff lines stay off.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Templar" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="5" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Smite" skillId="Smite" variantId="Smite" gemId="Metadata/Items/Gems/SkillGemSmite" level="20" quality="0" enabled="true" enableGlobal1="true" count="1" skillPart="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: NORMAL
+Siege Axe
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionLowLife" boolean="true"/>
+			<Input name="conditionUsingFlask" boolean="true"/>
+			<Input name="conditionStunnedEnemyRecently" boolean="true"/>
+			<Input name="conditionBlockedSpellRecently" boolean="true"/>
+			<Input name="conditionSuppressedRecently" boolean="true"/>
+			<Input name="conditionMoving" boolean="true"/>
+			<Input name="buffPhasing" boolean="true"/>
+			<Input name="conditionIgnited" boolean="true"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				30% increased Accuracy Rating if you haven't Killed Recently
+100% increased Accuracy Rating when on Low Life
++200 to Accuracy Rating with Axes
+10% increased Accuracy Rating with Axes
+12% increased Accuracy Rating with Claws
+12% increased Accuracy Rating while Dual Wielding
++8% Chance to Block Attack Damage if you've Stunned an Enemy Recently
++6% Chance to Block Attack Damage if you have Blocked Attack Damage Recently
++15% Chance to Block Attack Damage if you have not Blocked Recently
++12% Chance to Block Spell Damage if you have Blocked Spell Damage Recently
++15% Chance to Block Spell Damage while on Low Life
++40% to Cold Resistance
+55% reduced Cold Resistance
++25% to Chaos Resistance when on Low Life
++50% to Chaos Resistance during any Flask Effect
++25% to Fire Resistance while on Low Life
++30% chance to Suppress Spell Damage if you've Suppressed Spell Damage Recently
++10% chance to Suppress Spell Damage while moving
++8% chance to Suppress Spell Damage while Phasing
+Regenerate 1% of Life per second while on Low Life
+Regenerate 100 Life per second while moving
+Regenerate 125 Life per second while Ignited
+Regenerate 3% of Life per second during any Flask Effect
+Regenerate 1% of Life per second if you have Stunned an Enemy Recently
+50% increased Mana Regeneration Rate during any Flask Effect
+Regenerate 0.7 Mana per second while wielding a Staff
+Melee Attacks have 40% chance to Poison on Hit
+Attacks have 10% chance to Ignite
+10% chance to Ignite during any Flask Effect
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

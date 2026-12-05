@@ -203,6 +203,10 @@ pub enum EffectType {
     /// A guard (`buff.type == "Guard"`, P6-9e): a buff in PoB's guard slots
     /// (module docs).
     Guard,
+    /// A link (`buff.type == "Link"`, full coverage F1): PoB applies it to a
+    /// linked minion (the config's `linkedToMinion`) or party member, never
+    /// to you (`CalcPerform.lua` 2806 to 2840).
+    Link,
 }
 
 impl EffectType {
@@ -213,6 +217,7 @@ impl EffectType {
             Self::Aura => "Aura",
             Self::Buff => "Buff",
             Self::Guard => "Guard",
+            Self::Link => "Link",
         }
     }
 }
@@ -408,6 +413,18 @@ pub enum BuffStat {
         /// The rows.
         rows: &'static [HitEffect],
     },
+    /// Applies while a named condition does not hold (PoB's `Condition`
+    /// tag with `neg = true`; Enfeeble's damage against an enemy that is
+    /// not rare or unique, full coverage F3, batch 17): the rows carry the
+    /// state `state` false.
+    UnlessState {
+        /// The state's key.
+        state: &'static str,
+        /// PoB's condition name (`var`).
+        var: &'static str,
+        /// The rows.
+        rows: &'static [HitEffect],
+    },
     /// Applies only when the config list `input` is `value` (`equal`) or
     /// is not (PoB's `modCond`, a condition the config alone sets: Pride's
     /// `PrideMaxEffect` from `prideEffect`, `ConfigOptions.lua` 566, and
@@ -448,6 +465,31 @@ const GOLEM_CONDITION: BuffStat = BuffStat::NoSlice("golem-condition");
 pub const SKILLS: &[(&str, Kind)] = &[
     ("Absolution", Kind::Inert),
     ("AbsolutionAltX", Kind::Inert),
+    // Full coverage F1, batch 5: Ambush's buff (PoB v2.69.0): additional
+    // crit chance (permyriad) and crit multiplier with melee hits.
+    (
+        "Ambush",
+        Kind::Buff {
+            name: "Ambush",
+            effect: EffectType::Buff,
+            stats: &[
+                (
+                    "ambush_additional_critical_strike_chance_permyriad",
+                    BuffStat::Rows(&[(Quantity::CritChance, Op::Base, 100.0, Flags::MELEE, NONE)]),
+                ),
+                (
+                    "vanishing_ambush_critical_strike_multiplier_+",
+                    BuffStat::Rows(&[(
+                        Quantity::CritMultiplier,
+                        Op::Base,
+                        1.0,
+                        Flags::MELEE,
+                        NONE,
+                    )]),
+                ),
+            ],
+        },
+    ),
     // P6-11fd: Ancestral Cry (`act_str.lua` 281): elemental resistances per
     // 5 warcry power up to 30 (`ElementalResist` BASE) and their maxima per
     // 10 power up to 30 (`ElementalResistMax` BASE), `Warcry` effects. Its
@@ -576,9 +618,44 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("AnimateGuardian", Kind::Inert),
     ("AnimateGuardianAltX", Kind::Inert),
     ("AnimateWeapon", Kind::Inert),
+    ("AnimateWeaponAltX", Kind::Inert),
     ("AnimateWeaponAltY", Kind::Inert),
     // P6-8a: Cast On Critical Strike's second spell
     ("Arc", Kind::Inert),
+    ("ArcAltX", Kind::Inert),
+    ("ArcAltY", Kind::Inert),
+    // Full coverage F1, batch 6: a link (PoB v2.69.0, \`Link\`): nothing on you;
+    // with "Linked To Minion?" its buff goes to the minion, a reason.
+    (
+        "ArcaneLink",
+        Kind::Buff {
+            name: "Arcane Link",
+            effect: EffectType::Link,
+            stats: &[
+                (
+                    "arcane_link_added_lightning_damage_from_mana_%",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "arcane_link_maximum_lightning_damage",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "arcane_link_minimum_lightning_damage",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+            ],
+        },
+    ),
     (
         "ArcticArmour",
         Kind::Buff {
@@ -631,6 +708,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // `SelfCritMultiplier` BASE on the enemy, which a hit adds to its crit
     // chance's base and its extra damage (`CalcOffence.lua` 3015, 3125): the
     // character's sums, as Despair's added damage.
+    ("ArmageddonBrandAltX", Kind::Inert),
+    ("ArmageddonBrandAltY", Kind::Inert),
+    ("ArtilleryBallista", Kind::Inert),
+    ("ArtilleryBallistaAltX", Kind::Inert),
+    ("ArtilleryBallistaAltY", Kind::Inert),
     (
         "AssassinsMark",
         Kind::Curse {
@@ -658,6 +740,13 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // per 5 warcry power up to 25 (`CritChance` BASE, `div = 100`, a
     // `Warcry` effect). Its exerted attacks (the skill's own stat, not
     // global) trigger the spells it supports, which no slice field reads.
+    ("BallLightning", Kind::Inert),
+    ("BallLightningAltX", Kind::Inert),
+    ("BallLightningAltY", Kind::Inert),
+    ("Bane", Kind::Inert),
+    ("BaneAltX", Kind::Inert),
+    ("Barrage", Kind::Inert),
+    ("BarrageAltX", Kind::Inert),
     (
         "BattlemagesCry",
         Kind::Warcry {
@@ -700,6 +789,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // P6-11dt: Berserk's buff (`act_str.lua` 934): `RageEffect` INC, a
     // `GlobalEffect` buff marked unscalable, read by the rage
     // (`poe1::stacks`). Its minimum rage and rage loss PoB does not map.
+    ("BearTrapAltX", Kind::Inert),
     (
         "Berserk",
         Kind::Buff {
@@ -720,14 +810,81 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("BladeBlast", Kind::Inert),
+    ("BladeBlastAltX", Kind::Inert),
+    ("BladeBlastAltY", Kind::Inert),
+    ("BladeFlurry", Kind::Inert),
+    ("BladeFlurryAltX", Kind::Inert),
+    ("BladeTrap", Kind::Inert),
+    ("BladeTrapAltX", Kind::Inert),
+    ("BladeTrapAltY", Kind::Inert),
+    ("BladeVortex", Kind::Inert),
+    ("BladeVortexAltX", Kind::Inert),
+    ("Bladefall", Kind::Inert),
+    ("BladefallAltX", Kind::Inert),
+    ("BladefallAltY", Kind::Inert),
+    ("BladefallAltZ", Kind::Inert),
+    // Full coverage F1, batch 4: its sandstorm's movement speed (PoB v2.69.0:
+    // `MovementSpeed` INC with `effectCond` `BladestormInSandstorm`, the
+    // config's "Are you in a Sandstorm?").
+    (
+        "Bladestorm",
+        Kind::Buff {
+            name: "Sandstorm",
+            effect: EffectType::Buff,
+            stats: &[(
+                "bladestorm_movement_speed_+%_while_in_sandstorm",
+                BuffStat::WhenInput {
+                    input: "bladestormInSandstorm",
+                    condition: "BladestormInSandstorm",
+                    rows: &[(
+                        Quantity::Poe1(Poe1Quantity::MovementSpeed),
+                        Op::Increased,
+                        1.0,
+                        NONE,
+                        NONE,
+                    )],
+                },
+            )],
+        },
+    ),
+    // Full coverage F1, batch 4: as Bladestorm's.
+    (
+        "BladestormAltX",
+        Kind::Buff {
+            name: "Sandstorm",
+            effect: EffectType::Buff,
+            stats: &[(
+                "bladestorm_movement_speed_+%_while_in_sandstorm",
+                BuffStat::WhenInput {
+                    input: "bladestormInSandstorm",
+                    condition: "BladestormInSandstorm",
+                    rows: &[(
+                        Quantity::Poe1(Poe1Quantity::MovementSpeed),
+                        Op::Increased,
+                        1.0,
+                        NONE,
+                        NONE,
+                    )],
+                },
+            )],
+        },
+    ),
     ("BlastRain", Kind::Inert),
     // P6-11fr: the base skills a Vaal gem also grants, with no global
     // effect in PoB (Blight, Earthquake); Flicker Strike's buff below.
+    ("BlastRainAltX", Kind::Inert),
+    ("BlazingSalvo", Kind::Inert),
     ("Blight", Kind::Inert),
     // P6-11dw: Blood and Sand (`act_str.lua` 1227): melee skills' more area
     // damage in each stance (`Damage` MORE with `ModFlag.Area` and the
     // `Melee` skill type, the stance PoB's `effectCond`); their area of
     // effect reaches no slice field. Its reservation is the skill's.
+    ("BlightAltX", Kind::Inert),
+    ("BlightAltY", Kind::Inert),
+    ("BlinkArrow", Kind::Inert),
+    ("BlinkArrowAltX", Kind::Inert),
+    ("BlinkArrowAltY", Kind::Inert),
     (
         "BloodAndSand",
         Kind::Buff {
@@ -821,6 +978,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // Open items S3, part 7: a skill an item grants and triggers (PoB's
     // export: no global effect).
+    ("Bodyswap", Kind::Inert),
+    ("BodyswapAltX", Kind::Inert),
     ("BoneNova", Kind::Inert),
     // Bone Offering (P6-9e): its buff goes to minions alone (`buffNotPlayer`).
     (
@@ -849,8 +1008,73 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // Open items S3: Arcanist Brand: no global effect in PoB's data
     // (`act_int.lua` 545, its base mod the skill's own `debuff`); the spells
     // it triggers read its activation in its own context (`poe1::triggers`).
+    ("Boneshatter", Kind::Inert),
+    ("BoneshatterAltX", Kind::Inert),
+    ("BoneshatterAltY", Kind::Inert),
+    // Full coverage F1, batch 4: its one global mod reaches no slice field.
+    (
+        "BrandRecall",
+        Kind::Buff {
+            name: "Brand Recall",
+            effect: EffectType::Buff,
+            stats: &[(
+                "recall_sigil_target_search_range_+%",
+                BuffStat::NoSlice("brand-range"),
+            )],
+        },
+    ),
     ("BrandSupport", Kind::Inert),
     ("BurningArrow", Kind::Inert),
+    ("BurningArrowAltX", Kind::Inert),
+    ("CausticArrow", Kind::Inert),
+    ("CausticArrowAltX", Kind::Inert),
+    // Full coverage F1: its buff "Rage" lets you gain rage (PoB v2.69.0:
+    // `Condition:CanGainRage` FLAG on `gain_x_rage_on_attack_hit`), `poe1::stacks`' can-gain.
+    (
+        "ChainHook",
+        Kind::Buff {
+            name: "Rage",
+            effect: EffectType::Buff,
+            stats: &[(
+                "gain_x_rage_on_attack_hit",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::Stack(
+                        super::stacks::StackKind::Rage,
+                        super::stacks::StackValue::CanGain,
+                    )),
+                    Op::Flag,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
+    ("ChainHookAltX", Kind::Inert),
+    // Full coverage F1: its buff "Rage" lets you gain rage (PoB v2.69.0:
+    // `Condition:CanGainRage` FLAG on `chain_hook_attachment_rage_to_gain_per_hit`), `poe1::stacks`' can-gain.
+    (
+        "ChainHookAltY",
+        Kind::Buff {
+            name: "Rage",
+            effect: EffectType::Buff,
+            stats: &[(
+                "chain_hook_attachment_rage_to_gain_per_hit",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::Stack(
+                        super::stacks::StackKind::Rage,
+                        super::stacks::StackValue::CanGain,
+                    )),
+                    Op::Flag,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
+    ("ChargedDash", Kind::Inert),
+    ("ChargedDashAltX", Kind::Inert),
     (
         "Clarity",
         Kind::Buff {
@@ -868,6 +1092,31 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("Cleave", Kind::Inert),
+    // Full coverage F1: its buff "Rage" lets you gain rage (PoB v2.69.0:
+    // `Condition:CanGainRage` FLAG on `gain_x_rage_on_attack_hit`), `poe1::stacks`' can-gain.
+    (
+        "CleaveAltX",
+        Kind::Buff {
+            name: "Rage",
+            effect: EffectType::Buff,
+            stats: &[(
+                "gain_x_rage_on_attack_hit",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::Stack(
+                        super::stacks::StackKind::Rage,
+                        super::stacks::StackValue::CanGain,
+                    )),
+                    Op::Flag,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
+    ("CobraLash", Kind::Inert),
+    ("ColdSnapAltX", Kind::Inert),
     ("Combust", Kind::Inert),
     (
         "Conductivity",
@@ -895,9 +1144,15 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("Conflagration", Kind::Inert),
+    ("ConsecratedPath", Kind::Inert),
+    ("ConsecratedPathAltX", Kind::Inert),
     ("Contagion", Kind::Inert),
     // Convocation's buff goes to minions only (`buffNotPlayer`,
     // `Data/Skills/other.lua` 907): nothing reaches the character.
+    ("ContagionAltX", Kind::Inert),
+    ("ContagionAltY", Kind::Inert),
+    ("ConversionTrap", Kind::Inert),
     (
         "Convocation",
         Kind::Buff {
@@ -909,11 +1164,19 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("CorruptingFever", Kind::Inert),
+    ("CracklingLance", Kind::Inert),
+    ("CracklingLanceAltX", Kind::Inert),
+    ("CreepingFrost", Kind::Inert),
+    ("CreepingFrostAltX", Kind::Inert),
     ("Cremation", Kind::Inert),
     // Cyclone (P6-8a, Cast while Channelling's source): its movement speed
     // buff, `MovementSpeed` MORE with `Condition:ChannellingCyclone` (the
     // config's check) as an `unscalable` buff (`Data/Skills/act_dex.lua`
     // 4719 to 4721; [`UNSCALABLE`]).
+    ("CremationAltX", Kind::Inert),
+    ("CremationAltY", Kind::Inert),
+    ("CrushingFist", Kind::Inert),
     (
         "Cyclone",
         Kind::Buff {
@@ -935,7 +1198,9 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("CycloneAltX", Kind::Inert),
     ("DarkPact", Kind::Inert),
+    ("DarkPactAltX", Kind::Inert),
     ("Dash", Kind::Inert),
     // P6-11fw: the banners (`act_str.lua`): an aura at `AuraEffect` MORE
     // -100 unless planted (the config's `bannerPlanted`), so nothing
@@ -943,6 +1208,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // (`banner_buff_effect_+%_final_per_resource`, the config's
     // `bannerValour` up to `MaximumValour`, `CalcPerform.lua` 1299 to 1302),
     // which the engine does not model: a reason (`""`: its base mods).
+    ("DecoyTotem", Kind::Inert),
     (
         "DefianceBanner",
         Kind::Buff {
@@ -1009,6 +1275,38 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1, batch 6: a link (PoB v2.69.0, \`Link\`): nothing on you;
+    // with "Linked To Minion?" its buff goes to the minion, a reason.
+    (
+        "DestructiveLink",
+        Kind::Buff {
+            name: "Destructive Link",
+            effect: EffectType::Link,
+            stats: &[
+                (
+                    "critical_link_grants_accuracy_rating_+%",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "critical_link_grants_base_critical_strike_multiplier_+",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "display_critical_link_overrides_main_hand_critical_strike_chance",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+            ],
+        },
+    ),
     (
         "Determination",
         Kind::Buff {
@@ -1027,6 +1325,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     ("DetonateDead", Kind::Inert),
+    ("DetonateDeadAltX", Kind::Inert),
+    ("DetonateDeadAltY", Kind::Inert),
+    ("DevouringTotem", Kind::Inert),
+    ("Discharge", Kind::Inert),
+    ("DischargeAltX", Kind::Inert),
     (
         "Discipline",
         Kind::Buff {
@@ -1051,13 +1354,26 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("DivineBlast", Kind::Inert),
+    ("DivineBlastAltX", Kind::Inert),
     ("DivineIre", Kind::Inert),
+    ("DivineIreAltX", Kind::Inert),
+    ("DivineIreAltY", Kind::Inert),
+    ("DivineRetribution", Kind::Inert),
     ("DominatingBlow", Kind::Inert),
     ("DominatingBlowAltX", Kind::Inert),
     ("DoubleStrike", Kind::Inert),
+    ("DoubleStrikeAltX", Kind::Inert),
+    ("DoubleStrikeAltY", Kind::Inert),
+    ("DualStrike", Kind::Inert),
+    ("DualStrikeAltX", Kind::Inert),
     ("Earthquake", Kind::Inert),
+    ("EarthquakeAltX", Kind::Inert),
     ("Earthshatter", Kind::Inert),
     // P6-11au: no global effect in PoB's skill data (`gem_effects`).
+    ("EarthshatterAltX", Kind::Inert),
+    ("EarthshatterAltY", Kind::Inert),
+    ("ElementalHit", Kind::Inert),
     ("ElementalHitAltX", Kind::Inert),
     (
         "ElementalWeakness",
@@ -1135,13 +1451,36 @@ pub const SKILLS: &[(&str, Kind)] = &[
                         NONE,
                     )]),
                 ),
+                // Full coverage F3, batch 17: its damage on the enemy's hit
+                // (`act_int.lua` 5181 to 5186, `Damage` MORE by the enemy's
+                // `RareOrUnique`), which [`super::enemy_hit`] reads.
                 (
                     "enfeeble_damage_+%_final",
-                    BuffStat::Defence("enemy-offence"),
+                    BuffStat::UnlessState {
+                        state: super::conditions::ENEMY_RARE_OR_UNIQUE,
+                        var: "RareOrUnique",
+                        rows: &[(
+                            Quantity::Poe1(Poe1Quantity::EnemyDamage),
+                            Op::More,
+                            1.0,
+                            NONE,
+                            NONE,
+                        )],
+                    },
                 ),
                 (
                     "enfeeble_damage_+%_vs_rare_or_unique_final",
-                    BuffStat::Defence("enemy-offence"),
+                    BuffStat::WhenState {
+                        state: super::conditions::ENEMY_RARE_OR_UNIQUE,
+                        var: "RareOrUnique",
+                        rows: &[(
+                            Quantity::Poe1(Poe1Quantity::EnemyDamage),
+                            Op::More,
+                            1.0,
+                            NONE,
+                            NONE,
+                        )],
+                    },
                 ),
             ],
         },
@@ -1173,15 +1512,70 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     ("EssenceDrain", Kind::Inert),
+    ("EssenceDrainAltX", Kind::Inert),
+    ("EssenceDrainAltY", Kind::Inert),
+    ("EtherealKnives", Kind::Inert),
+    ("EtherealKnivesAltX", Kind::Inert),
+    ("EtherealKnivesAltY", Kind::Inert),
+    ("Eviscerate", Kind::Inert),
+    ("ExplosiveArrow", Kind::Inert),
+    ("ExplosiveConcoction", Kind::Inert),
+    ("ExplosiveConcoctionAltX", Kind::Inert),
+    ("ExplosiveTrap", Kind::Inert),
+    ("ExplosiveTrapAltX", Kind::Inert),
+    ("ExplosiveTrapAltY", Kind::Inert),
+    ("Exsanguinate", Kind::Inert),
+    ("ExsanguinateAltX", Kind::Inert),
+    ("EyeOfWinter", Kind::Inert),
+    ("EyeOfWinterAltX", Kind::Inert),
+    ("EyeOfWinterAltY", Kind::Inert),
     ("FireTrap", Kind::Inert),
     // Open items S3: no global effect in PoB's data (`act_int.lua` 5795).
+    ("FireTrapAltX", Kind::Inert),
     ("Fireball", Kind::Inert),
+    ("FireballAltX", Kind::Inert),
+    ("Firestorm", Kind::Inert),
+    ("FirestormAltX", Kind::Inert),
+    ("FirestormAltY", Kind::Inert),
     ("FlameDash", Kind::Inert),
     // P6-11ga: Flame Surge's buff (`act_int.lua` 6620): the share of the
     // ignite's damage per second dealt as burning ground
     // (`IgniteDpsAsBurningGround` MAX, an unscalable `GlobalEffect` buff),
     // read by the main skill's ignite. Its more damage against burning
     // enemies is its own hit.
+    ("FlameDashAltY", Kind::Inert),
+    // Full coverage F1, batch 6: a link (PoB v2.69.0, \`Link\`): nothing on you;
+    // with "Linked To Minion?" its buff goes to the minion, a reason.
+    (
+        "FlameLink",
+        Kind::Buff {
+            name: "Flame Link",
+            effect: EffectType::Link,
+            stats: &[
+                (
+                    "flame_link_added_fire_damage_from_life_%",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "flame_link_maximum_fire_damage",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "flame_link_minimum_fire_damage",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+            ],
+        },
+    ),
     (
         "FlameSurge",
         Kind::Buff {
@@ -1199,6 +1593,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("FlameSurgeAltX", Kind::Inert),
     (
         "FlameWall",
         Kind::Buff {
@@ -1236,6 +1631,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("Flameblast", Kind::Inert),
+    ("FlameblastAltX", Kind::Inert),
+    ("FlameblastAltY", Kind::Inert),
+    ("FlamethrowerTrap", Kind::Inert),
+    ("FlamethrowerTrapAltX", Kind::Inert),
     (
         "Flammability",
         Kind::Curse {
@@ -1364,6 +1764,25 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    // Full coverage F1, batch 4: its buff's movement speed (PoB v2.69.0:
+    // `MovementSpeed` INC, a slice field since P6-10b).
+    (
+        "FlickerStrikeAltX",
+        Kind::Buff {
+            name: "Flick Strike",
+            effect: EffectType::Buff,
+            stats: &[(
+                "flicker_strike_buff_movement_speed_+%",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::MovementSpeed),
+                    Op::Increased,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
     // P6-9f: no global effect and no reservation in PoB's skill data (the
     // skill is inert when it is not the main skill).
     ("ForbiddenRite", Kind::Inert),
@@ -1372,6 +1791,10 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("ForbiddenRiteAltX", Kind::Inert),
     ("FreezingPulse", Kind::Inert),
     ("Frenzy", Kind::Inert),
+    ("FrenzyAltX", Kind::Inert),
+    ("FrostBlades", Kind::Inert),
+    ("FrostBladesAltX", Kind::Inert),
+    ("FrostBolt", Kind::Inert),
     (
         "FrostBomb",
         Kind::Debuff {
@@ -1404,6 +1827,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // else 60%. The energy shield drain (`EnergyShieldDegen` from one
     // stage) changes only the net regeneration (`CalcDefence.lua` 1288 to
     // 1292, 3397): a reason on those fields (open items S7, part 8).
+    ("FrostBombAltX", Kind::Inert),
+    ("FrostBombAltY", Kind::Inert),
     (
         "FrostShield",
         Kind::Buff {
@@ -1485,6 +1910,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("FrostWall", Kind::Inert),
     (
         "Frostbite",
         Kind::Curse {
@@ -1504,6 +1930,13 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     ("Frostblink", Kind::Inert),
     ("FrostblinkAltX", Kind::Inert),
+    ("FrozenLegion", Kind::Inert),
+    ("FrozenLegionAltX", Kind::Inert),
+    ("FrozenSweep", Kind::Inert),
+    ("FrozenSweepAltX", Kind::Inert),
+    ("GalvanicArrow", Kind::Inert),
+    ("GalvanicArrowAltX", Kind::Inert),
+    ("GalvanicArrowAltY", Kind::Inert),
     ("GemDetonateMines", Kind::Inert),
     // General's Cry (P6-9e): its mirage warriors act only for a skill it
     // triggers (P6-8b); as another skill only its warcry power flag.
@@ -1517,6 +1950,10 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("GlacialCascade", Kind::Inert),
+    ("GlacialCascadeAltX", Kind::Inert),
+    ("GlacialHammerAltX", Kind::Inert),
+    ("GlacialShieldSwipe", Kind::Inert),
     ("GoreShockwave", Kind::Inert),
     (
         "Grace",
@@ -1536,6 +1973,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     ("GroundSlam", Kind::Inert),
+    ("GroundSlamAltX", Kind::Inert),
     (
         "Haste",
         Kind::Buff {
@@ -1581,6 +2019,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("HeavyStrike", Kind::Inert),
+    ("HeavyStrikeAltY", Kind::Inert),
     (
         "HeraldOfAsh",
         Kind::Buff {
@@ -1734,10 +2174,53 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("Hexblast", Kind::Inert),
+    ("HexblastAltX", Kind::Inert),
+    ("HexblastAltY", Kind::Inert),
     ("HolyFlameTotem", Kind::Inert),
+    ("HolyFlameTotemAltX", Kind::Inert),
+    ("HolyHammers", Kind::Inert),
+    ("HolyHammersAltX", Kind::Inert),
     ("HolyStrike", Kind::Inert),
+    // Full coverage F1, batch 7: Hydrosphere's cold and lightning exposure
+    // (PoB v2.69.0, a \`Debuff\`: \`ColdExposure\` and \`LightningExposure\`
+    // BASE), the strongest exposure winning as every skill's.
+    (
+        "Hydrosphere",
+        Kind::Debuff {
+            name: "Hydrosphere",
+            stats: &[(
+                "water_sphere_cold_lightning_exposure_%",
+                BuffStat::Rows(&[
+                    (
+                        Quantity::Poe1(Poe1Quantity::SkillExposure(DamageType::Cold)),
+                        Op::Base,
+                        1.0,
+                        NONE,
+                        NONE,
+                    ),
+                    (
+                        Quantity::Poe1(Poe1Quantity::SkillExposure(DamageType::Lightning)),
+                        Op::Base,
+                        1.0,
+                        NONE,
+                        NONE,
+                    ),
+                ]),
+            )],
+        },
+    ),
+    ("IceCrash", Kind::Inert),
+    ("IceCrashAltX", Kind::Inert),
     ("IceNova", Kind::Inert),
+    ("IceNovaAltX", Kind::Inert),
+    ("IceNovaAltY", Kind::Inert),
+    ("IceShot", Kind::Inert),
+    ("IceShotAltX", Kind::Inert),
     ("IceSpear", Kind::Inert),
+    ("IceSpearAltX", Kind::Inert),
+    ("IceTrap", Kind::Inert),
+    ("IceTrapAltX", Kind::Inert),
     ("IcicleBurst", Kind::Inert),
     // P6-11dv: Immortal Call (`act_str.lua` 6700 to 6716), a guard: less
     // elemental and physical damage taken (`ElementalDamageTaken`,
@@ -1790,6 +2273,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // fire per 5 warcry power up to 25 (`PhysicalDamageGainAsFire` BASE, a
     // `Warcry` effect). Its exerted attacks' Combust and its explosion on
     // death reach no slice field.
+    ("Incinerate", Kind::Inert),
+    ("IncinerateAltX", Kind::Inert),
+    ("IncinerateAltY", Kind::Inert),
+    ("InfernalBlow", Kind::Inert),
+    ("InfernalBlowAltX", Kind::Inert),
     (
         "InfernalCry",
         Kind::Warcry {
@@ -1849,8 +2337,36 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // Open items S3: a wand attack with no global effect in PoB's data
     // (`act_int.lua`, `KineticBlast`).
+    ("IntuitiveLink", Kind::Inert),
     ("KineticBlast", Kind::Inert),
+    ("KineticBlastAltX", Kind::Inert),
+    ("KineticBolt", Kind::Inert),
+    ("KineticBoltAltX", Kind::Inert),
+    ("KineticFusillade", Kind::Inert),
+    ("KineticFusilladeAltX", Kind::Inert),
+    ("KineticRain", Kind::Inert),
+    ("KineticRainAltX", Kind::Inert),
+    ("KineticRainKineticInstability", Kind::Inert),
+    ("Lacerate", Kind::Inert),
+    ("LacerateAltX", Kind::Inert),
+    ("LacerateAltY", Kind::Inert),
+    ("LancingSteel", Kind::Inert),
+    ("LancingSteelAltX", Kind::Inert),
     ("LeapSlam", Kind::Inert),
+    ("LeapSlamAltX", Kind::Inert),
+    ("LightningArrow", Kind::Inert),
+    ("LightningArrowAltX", Kind::Inert),
+    ("LightningConduit", Kind::Inert),
+    ("LightningConduitAltX", Kind::Inert),
+    ("LightningSpireTrap", Kind::Inert),
+    ("LightningSpireTrapAltX", Kind::Inert),
+    ("LightningSpireTrapAltY", Kind::Inert),
+    ("LightningStrike", Kind::Inert),
+    ("LightningStrikeAltX", Kind::Inert),
+    ("LightningTendrils", Kind::Inert),
+    ("LightningTendrilsAltX", Kind::Inert),
+    ("LightningTrap", Kind::Inert),
+    ("LightningTrapAltX", Kind::Inert),
     ("LightningWarp", Kind::Inert),
     (
         "Malevolence",
@@ -1871,6 +2387,10 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     // Molten Shell (P6-9e): a guard (module docs).
+    ("Manabond", Kind::Inert),
+    ("MirrorArrow", Kind::Inert),
+    ("MirrorArrowAltX", Kind::Inert),
+    ("MirrorArrowAltY", Kind::Inert),
     (
         "MoltenShell",
         Kind::Buff {
@@ -1915,7 +2435,14 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("MoltenStrike", Kind::Inert),
+    ("MoltenStrikeAltX", Kind::Inert),
     ("OrbOfStorms", Kind::Inert),
+    ("OrbOfStormsAltX", Kind::Inert),
+    ("PactOfBeidat", Kind::Inert),
+    ("PactOfGhorr", Kind::Inert),
+    ("PactOfKtash", Kind::Inert),
+    ("PactOfLycia", Kind::Inert),
     ("PenanceBrand", Kind::Inert),
     // Open items S2: Petrified Blood (`act_str.lua` 8519 to 8580), a buff that
     // reserves 35% of mana ([`reservation`]): its skills' mana cost also as
@@ -1925,6 +2452,12 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // `CalcDefence.lua` 177 to 181 and 2235 to 2245; `enemy_hit` and `ehp`
     // read it). The share lost over time (`LifeLossBelowHalfLost`) no PoB
     // module reads.
+    ("PenanceBrandAltX", Kind::Inert),
+    ("PenanceBrandAltY", Kind::Inert),
+    ("Perforate", Kind::Inert),
+    ("PerforateAltX", Kind::Inert),
+    ("PerforateAltY", Kind::Inert),
+    ("PestilentStrike", Kind::Inert),
     (
         "PetrifiedBlood",
         Kind::Buff {
@@ -2068,11 +2601,13 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("PoisonousConcoction", Kind::Inert),
     ("PoisonousConcoctionAltX", Kind::Inert),
     ("Portal", Kind::Inert),
     // Open items S3: Power Siphon's stats are its own (crit per power
     // charge); no global effect in PoB's data (`act_int.lua` 14102).
     ("PowerSiphon", Kind::Inert),
+    ("PowerSiphonAltX", Kind::Inert),
     (
         "Precision",
         Kind::Buff {
@@ -2141,8 +2676,35 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // P6-11fr: Primal Aegis (an item's triggered spell): no stat map in PoB
     // (its aegis is the granting modifier's).
     ("PrimalAegis", Kind::Inert),
+    // Full coverage F1, batch 6: a link (PoB v2.69.0, \`Link\`): nothing on you;
+    // with "Linked To Minion?" its buff goes to the minion, a reason.
+    (
+        "ProtectiveLink",
+        Kind::Buff {
+            name: "Protective Link",
+            effect: EffectType::Link,
+            stats: &[
+                (
+                    "bulwark_link_grants_recover_X_life_on_block",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "display_bulwark_link_overrides_attack_block_and_maximum_attack_block",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+            ],
+        },
+    ),
     // Punishment (P6-9e): the enemy's damage taken while it is on low life
     // (PoB's `Condition` `LowLife` on the enemy, from the config).
+    ("Puncture", Kind::Inert),
+    ("PunctureAltX", Kind::Inert),
     (
         "Punishment",
         Kind::Curse {
@@ -2163,6 +2725,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("PurifyingFlame", Kind::Inert),
+    ("PurifyingFlameAltX", Kind::Inert),
     (
         "PurityOfElements",
         Kind::Buff {
@@ -2289,6 +2853,24 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1, batch 7: as Pyroclast Mine of Sabotage (above), its
+    // aura's fire exposure (PoB v2.69.0, \`AuraDebuff\` \`FireExposure\` BASE).
+    (
+        "PyroclastMine",
+        Kind::Debuff {
+            name: "Pyroclast Mine Fire Exposure",
+            stats: &[(
+                "pyroclast_mine_aura_fire_exposure_%_to_apply",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::SkillExposure(DamageType::Fire)),
+                    Op::Base,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
     // P6-11fg: Pyroclast Mine of Sabotage (`PyroclastMineAltX`): its aura on
     // enemies near the mines applies fire exposure (PoB's `AuraDebuff`
     // `FireExposure` BASE, `effectName` "Pyroclast Mine Fire Exposure"),
@@ -2345,7 +2927,14 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("QuickstepHardMode", Kind::Inert),
+    ("RageVortex", Kind::Inert),
+    ("RageVortexAltX", Kind::Inert),
     ("RainOfArrows", Kind::Inert),
+    ("RainOfArrowsAltX", Kind::Inert),
+    ("RainOfArrowsAltY", Kind::Inert),
+    ("RaiseSpectre", Kind::Inert),
+    ("RaiseSpectreAltX", Kind::Inert),
     ("RaiseZombie", Kind::Inert),
     ("RaiseZombieAltX", Kind::Inert),
     ("RaiseZombieAltY", Kind::Inert),
@@ -2370,6 +2959,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // degeneration, `FireDegen` BASE per point of energy shield and of
     // life, the stat over 6000 (open items S7, part 8; `act_int.lua` 15439
     // to 15446), read by `poe1::degen`.
+    ("Reap", Kind::Inert),
+    ("ReapAltX", Kind::Inert),
+    ("Reave", Kind::Inert),
+    ("ReaveAltX", Kind::Inert),
+    ("RejuvenationTotem", Kind::Inert),
     (
         "RighteousFire",
         Kind::Buff {
@@ -2446,6 +3040,8 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // `MultiplierThreshold` 7 on `StageAfterFirst`), the default stage
     // count, or in its part 2 ("Maximum Stages"). Its burning is its own
     // damage over time.
+    ("RuneBlast", Kind::Inert),
+    ("RuneBlastAltX", Kind::Inert),
     (
         "ScorchingRay",
         Kind::Debuff {
@@ -2467,10 +3063,14 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("ScorchingRayAltX", Kind::Inert),
+    ("ScourgeArrow", Kind::Inert),
+    ("ScourgeArrowAltX", Kind::Inert),
     ("SearingBond", Kind::Inert),
     // P6-11fd: Seismic Cry (`act_str.lua` 9667): more armour per 5 warcry
     // power up to 25 (`Armour` MORE, a `Warcry` effect). Its stun threshold
     // and its exerted slams' area reach no slice field.
+    ("SearingBondAltX", Kind::Inert),
     (
         "SeismicCry",
         Kind::Warcry {
@@ -2495,6 +3095,21 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("SeismicTrap", Kind::Inert),
+    ("SeismicTrapAltX", Kind::Inert),
+    ("ShatteringSteel", Kind::Inert),
+    // Full coverage F1, batch 4: its one global mod reaches no slice field.
+    (
+        "ShatteringSteelAltX",
+        Kind::Buff {
+            name: "Shattering Steel of Ammunition",
+            effect: EffectType::Buff,
+            stats: &[(
+                "additional_block_chance_against_projectiles_%_per_steel_charge",
+                BuffStat::NoSlice("projectile-block"),
+            )],
+        },
+    ),
     ("ShieldCharge", Kind::Inert),
     ("ShieldCrush", Kind::Inert),
     // P6-11fx: Sigil of Power (`act_int.lua`): added lightning damage per
@@ -2505,6 +3120,16 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // `circle_of_power_max_stages` (4; PoB's `limitVar`). The less damage
     // reads, on the enemy, the character's stage multiplier
     // (`actor = "enemy"`): it applies at the maximum, unscaled.
+    ("ShieldCrushAltX", Kind::Inert),
+    ("ShieldOfLight", Kind::Inert),
+    ("ShockNovaAltX", Kind::Inert),
+    ("ShockwaveTotem", Kind::Inert),
+    ("ShockwaveTotemAltX", Kind::Inert),
+    ("ShrapnelBallista", Kind::Inert),
+    ("ShrapnelBallistaAltX", Kind::Inert),
+    ("SiegeBallista", Kind::Inert),
+    ("SiegeBallistaAltX", Kind::Inert),
+    ("SiegeBallistaAltY", Kind::Inert),
     (
         "SigilOfPower",
         Kind::Buff {
@@ -2567,6 +3192,9 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1 (maintainer approval 2026-12-01): no global mod in PoB;
+    // its guaranteed chill is the engine's reason (`guaranteed-chill`).
+    ("SiphoningTrapAltX", Kind::Inert),
     // Smite's aura (P6-8a: Smite beside the main skill, as Cast On Critical
     // Strike's source): `LightningMin` and `LightningMax` BASE as a
     // `GlobalEffect` aura without flags, and `EnemyShockChance`
@@ -2607,6 +3235,35 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     // Sniper's Mark (P6-9e): projectile hits only ([`super::hit`]).
+    ("SmiteAltX", Kind::Inert),
+    // Full coverage F1, batch 4: its buff's movement speed (PoB v2.69.0:
+    // `MovementSpeed` INC, a slice field since P6-10b).
+    (
+        "SmokeMine",
+        Kind::Buff {
+            name: "Smoke Mine",
+            effect: EffectType::Buff,
+            stats: &[(
+                "base_movement_velocity_+%",
+                BuffStat::Rows(&[(
+                    Quantity::Poe1(Poe1Quantity::MovementSpeed),
+                    Op::Increased,
+                    1.0,
+                    NONE,
+                    NONE,
+                )]),
+            )],
+        },
+    ),
+    // Full coverage F1, batch 4: its one global mod reaches no slice field.
+    (
+        "Snipe",
+        Kind::Buff {
+            name: "Snipe",
+            effect: EffectType::Buff,
+            stats: &[("snipe_max_stacks", BuffStat::NoSlice("own-stages"))],
+        },
+    ),
     (
         "SnipersMark",
         Kind::Curse {
@@ -2631,14 +3288,93 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // Open items S3, part 5: the lightning spell of Mjolner's fixture
     // (PoB's export: no global effect).
+    ("SomaticShell", Kind::Inert),
+    // Full coverage F1, batch 6: a link (PoB v2.69.0, \`Link\`): nothing on you;
+    // with "Linked To Minion?" its buff goes to the minion, a reason.
+    (
+        "SoulLink",
+        Kind::Buff {
+            name: "Soul Link",
+            effect: EffectType::Link,
+            stats: &[
+                (
+                    "soul_link_grants_damage_taken_+%_final",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "soul_link_grants_mana_regeneration_+%",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+                (
+                    "soul_link_grants_take_%_of_hit_damage_from_soul_link_source_energy_shield_before_you",
+                    BuffStat::ReasonWhenInput {
+                        input: LINKED_TO_MINION_INPUT,
+                        what: "link-to-minion",
+                    },
+                ),
+            ],
+        },
+    ),
+    ("Soulrend", Kind::Inert),
+    ("SoulrendAltX", Kind::Inert),
+    ("SoulrendAltY", Kind::Inert),
     ("Spark", Kind::Inert),
+    ("SparkAltX", Kind::Inert),
+    ("SparkAltY", Kind::Inert),
+    ("SpectralHelix", Kind::Inert),
+    ("SpectralHelixAltY", Kind::Inert),
     ("SpectralShieldThrow", Kind::Inert),
+    ("SpectralShieldThrowAltX", Kind::Inert),
+    ("SpectralShieldThrowAltY", Kind::Inert),
+    ("SpectralThrow", Kind::Inert),
+    ("SpectralThrowAltX", Kind::Inert),
+    ("SpectralThrowAltY", Kind::Inert),
     ("Spellslinger", Kind::Inert),
+    // Full coverage F1, batch 5: as Flesh Offering, its buff goes to
+    // minions alone (PoB v2.69.0: crit chance INC, crit multiplier BASE).
+    (
+        "SpiritOffering",
+        Kind::Buff {
+            name: "Spirit Offering",
+            effect: EffectType::Buff,
+            stats: &[
+                (
+                    "spirit_offering_critical_strike_chance_+%",
+                    BuffStat::MinionOnly(&[(Quantity::CritChance, Op::Increased, 1.0, NONE, NONE)]),
+                ),
+                (
+                    "spirit_offering_critical_strike_multiplier_+",
+                    BuffStat::MinionOnly(&[(Quantity::CritMultiplier, Op::Base, 1.0, NONE, NONE)]),
+                ),
+            ],
+        },
+    ),
+    ("SplitArrow", Kind::Inert),
+    ("SplitArrowAltX", Kind::Inert),
+    ("SplittingSteel", Kind::Inert),
+    ("SplittingSteelAltX", Kind::Inert),
     ("StaticStrike", Kind::Inert),
+    ("StaticStrikeAltX", Kind::Inert),
+    ("StormBrand", Kind::Inert),
+    ("StormBrandAltX", Kind::Inert),
+    ("StormBurst", Kind::Inert),
+    ("StormBurstAltX", Kind::Inert),
+    ("StormCall", Kind::Inert),
+    ("StormCallAltX", Kind::Inert),
     ("StormRain", Kind::Inert),
     // Summon Carrion Golem (P6-9e): its buff's added damage goes to your
     // other minions (`MinionModifier`); no minion hit is computed yet
     // (P6-7c).
+    ("StormRainAltX", Kind::Inert),
+    ("StormRainAltY", Kind::Inert),
+    ("Stormbind", Kind::Inert),
+    ("StormbindAltX", Kind::Inert),
     (
         "SummonCarrionGolem",
         Kind::Buff {
@@ -2655,6 +3391,26 @@ pub const SKILLS: &[(&str, Kind)] = &[
                     BuffStat::NoSlice("minion-buff"),
                 ),
             ],
+        },
+    ),
+    // Full coverage F1: Summon Carrion Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonCarrionGolemAltX",
+        Kind::Buff {
+            name: "Summon Carrion Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
+    // Full coverage F1: Summon Carrion Golem of Scavenging; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonCarrionGolemAltY",
+        Kind::Buff {
+            name: "Summon Carrion Golem of Scavenging",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
         },
     ),
     (
@@ -2681,6 +3437,26 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1: Summon Chaos Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonChaosGolemAltX",
+        Kind::Buff {
+            name: "Summon Chaos Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
+    // Full coverage F1: Summon Chaos Golem of the Maelstrom; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonChaosGolemAltY",
+        Kind::Buff {
+            name: "Summon Chaos Golem of the Maelstrom",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
     (
         "SummonFlameGolem",
         Kind::Buff {
@@ -2697,6 +3473,26 @@ pub const SKILLS: &[(&str, Kind)] = &[
                     BuffStat::Rows(&[(Quantity::Damage, Op::Increased, 1.0, NONE, NONE)]),
                 ),
             ],
+        },
+    ),
+    // Full coverage F1: Summon Flame Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonFlameGolemAltX",
+        Kind::Buff {
+            name: "Summon Flame Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
+    // Full coverage F1: Summon Flame Golem of the Meteor; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonFlameGolemAltY",
+        Kind::Buff {
+            name: "Summon Flame Golem of the Meteor",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
         },
     ),
     ("SummonHolyRelicAltX", Kind::Inert),
@@ -2716,6 +3512,26 @@ pub const SKILLS: &[(&str, Kind)] = &[
                     BuffStat::Rows(&[(Quantity::CritChance, Op::Increased, 1.0, NONE, NONE)]),
                 ),
             ],
+        },
+    ),
+    // Full coverage F1: Summon Ice Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonIceGolemAltX",
+        Kind::Buff {
+            name: "Summon Ice Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
+    // Full coverage F1: Summon Ice Golem of Shattering; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonIceGolemAltY",
+        Kind::Buff {
+            name: "Summon Ice Golem of Shattering",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
         },
     ),
     (
@@ -2740,6 +3556,16 @@ pub const SKILLS: &[(&str, Kind)] = &[
                     )]),
                 ),
             ],
+        },
+    ),
+    // Full coverage F1: Summon Lightning Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonLightningGolemAltX",
+        Kind::Buff {
+            name: "Summon Lightning Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
         },
     ),
     ("SummonRagingSpirit", Kind::Inert),
@@ -2808,6 +3634,16 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1: Summon Stone Golem of Hordes; its only global mod is the golem
+    // condition (PoB v2.69.0).
+    (
+        "SummonStoneGolemAltX",
+        Kind::Buff {
+            name: "Summon Stone Golem of Hordes",
+            effect: EffectType::Buff,
+            stats: &[("", GOLEM_CONDITION)],
+        },
+    ),
     // Summon Stone Golem of Safeguarding: its golem takes part of your
     // allies' melee damage; its only global mod is the golem condition.
     (
@@ -2837,8 +3673,15 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ("Sunder", Kind::Inert),
     // Shockwave Support's own attack (`SupportBluntWeaponShockwave`): it
     // hits on its own when triggered; nothing reaches the character.
+    ("SunderAltX", Kind::Inert),
+    ("SunderAltY", Kind::Inert),
     ("SupportBluntWeaponShockwave", Kind::Inert),
     // Tempest Shield (P6-9e): disabled without a shield ([`one_skill`]).
+    ("Sweep", Kind::Inert),
+    ("SweepAltX", Kind::Inert),
+    ("Swordstorm", Kind::Inert),
+    ("TectonicSlam", Kind::Inert),
+    ("TectonicSlamAltX", Kind::Inert),
     (
         "TempestShield",
         Kind::Buff {
@@ -2892,14 +3735,30 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    // Full coverage F1, batch 4: its one global mod reaches no slice field.
+    (
+        "TemporalRift",
+        Kind::Buff {
+            name: "Temporal Rift",
+            effect: EffectType::Buff,
+            stats: &[("debuff_time_passed_+%", BuffStat::NoSlice("debuff-expiry"))],
+        },
+    ),
     ("TentacleSmash", Kind::Inert),
+    ("Thunderstorm", Kind::Inert),
+    ("ThunderstormMiniTornados", Kind::Inert),
     ("Tornado", Kind::Inert),
+    ("TornadoAltY", Kind::Inert),
+    ("TornadoShot", Kind::Inert),
+    ("TornadoShotAltX", Kind::Inert),
     ("ToxicRain", Kind::Inert),
     // The 1.0 data run: Bloodrend's Fleshrend debuff (PoB v2.69.0,
     // `other.lua` 3386 to 3388): the enemy's `DamageTakenOverTime` INC per
     // Fleshrend stack, at most 3 (`effectStackVar = "FleshrendCount"`, the
     // stacks the config's `fleshrendStacks`), read by damage over time
     // ([`super::hit`]'s `dot_enemy_effect`). v2.67.2 had no stat map.
+    ("ToxicRainAltX", Kind::Inert),
+    ("ToxicRainAltY", Kind::Inert),
     (
         "TriggeredBloodrend",
         Kind::Debuff {
@@ -2921,10 +3780,12 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("TriggeredHeavensScourge", Kind::Inert),
     ("TriggeredMoltenStrike", Kind::Inert),
     ("TriggeredStarfall", Kind::Inert),
     // P6-9f: no global effect and no reservation in PoB's skill data (the
     // skill is inert when it is not the main skill).
+    ("Unearth", Kind::Inert),
     ("UniqueMirageWarriors", Kind::Inert),
     // Open items S3, part 8: The Hidden Blade's skill (PoB's export: no global
     // effect).
@@ -2932,6 +3793,20 @@ pub const SKILLS: &[(&str, Kind)] = &[
     // P6-11fr: Vaal Blight's Hinder (`act_int.lua`, `VaalBlight`): the
     // enemy's `ChaosDamageTaken` INC, a `Debuff` named "Hinder". Its damage
     // over time acts on Vaal Blight alone.
+    ("VaalAbsolution", Kind::Inert),
+    ("VaalAnimateWeapon", Kind::Inert),
+    // Full coverage F1 (maintainer approval 2026-12-01): Vaal Arc's buff makes
+    // your damage lucky (PoB v2.69.0: a base mod, `Condition:CanBeLucky`),
+    // which the engine does not model: a reason.
+    (
+        "VaalArc",
+        Kind::Buff {
+            name: "Vaal Arc",
+            effect: EffectType::Buff,
+            stats: &[("", BuffStat::Reason("lucky-hits"))],
+        },
+    ),
+    ("VaalBladeVortex", Kind::Inert),
     (
         "VaalBlight",
         Kind::Debuff {
@@ -2948,6 +3823,10 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("VaalBreach", Kind::Inert),
+    ("VaalBurningArrow", Kind::Inert),
+    ("VaalCausticArrow", Kind::Inert),
+    ("VaalCyclone", Kind::Inert),
     ("VaalDetonateDead", Kind::Inert),
     // P6-11du: Vaal Discipline's buff (`act_int.lua`): energy shield
     // recharge not delayed by damage, a `DUMMY` mod PoB's calculation never
@@ -2964,7 +3843,12 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     // P6-11fr: Vaal attacks with no global effect in PoB.
+    ("VaalDomination", Kind::Inert),
+    ("VaalDoubleStrike", Kind::Inert),
     ("VaalEarthquake", Kind::Inert),
+    ("VaalFireball", Kind::Inert),
+    ("VaalFirestorm", Kind::Inert),
+    ("VaalFlameblast", Kind::Inert),
     ("VaalFlickerStrike", Kind::Inert),
     // Open items S2: Vaal Grace's aura (`act_dex.lua` 8998 to 9040): its one
     // global stat, "+15% chance to Evade Attack Hits" (`EvadeChance` BASE,
@@ -2997,6 +3881,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // P6-11du: Vaal Haste's aura (`act_dex.lua` 9171), Haste's stats; PoB
     // merges buffs by name, so it stacks with Haste.
+    ("VaalGroundSlam", Kind::Inert),
     (
         "VaalHaste",
         Kind::Buff {
@@ -3026,6 +3911,11 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     ("VaalIceNova", Kind::Inert),
     // Vaal Molten Shell (P6-9e): a guard that takes every guard slot.
+    ("VaalIceShot", Kind::Inert),
+    ("VaalLightningArrow", Kind::Inert),
+    ("VaalLightningStrike", Kind::Inert),
+    ("VaalLightningTrap", Kind::Inert),
+    ("VaalLightningWarpInstant", Kind::Inert),
     (
         "VaalMoltenShell",
         Kind::Buff {
@@ -3072,6 +3962,22 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // P6-11fs: Vaal Righteous Fire's buff (`act_str.lua`): spell damage MORE.
     // Its burning and the life it takes act on the skill alone.
+    ("VaalMoltenStrike", Kind::Inert),
+    ("VaalPowerSiphon", Kind::Inert),
+    ("VaalRainOfArrows", Kind::Inert),
+    // Full coverage F1, batch 4: its one global mod reaches no slice field.
+    (
+        "VaalReap",
+        Kind::Buff {
+            name: "Vaal Reap",
+            effect: EffectType::Buff,
+            stats: &[(
+                "vaal_reap_additional_maximum_blood_charges",
+                BuffStat::NoSlice("blood-charges"),
+            )],
+        },
+    ),
+    ("VaalReave", Kind::Inert),
     (
         "VaalRighteousFire",
         Kind::Buff {
@@ -3119,7 +4025,16 @@ pub const SKILLS: &[(&str, Kind)] = &[
             ],
         },
     ),
+    ("VaalSpark", Kind::Inert),
+    ("VaalSpectralThrow", Kind::Inert),
+    ("VaalStormCall", Kind::Inert),
     ("VaalSummonSkeletons", Kind::Inert),
+    ("VaalVenomGyre", Kind::Inert),
+    ("VaalVolcanicFissure", Kind::Inert),
+    ("VenomGyre", Kind::Inert),
+    ("VigilantStrike", Kind::Inert),
+    ("ViperStrike", Kind::Inert),
+    ("ViperStrikeAltX", Kind::Inert),
     (
         "Vitality",
         Kind::Buff {
@@ -3137,7 +4052,16 @@ pub const SKILLS: &[(&str, Kind)] = &[
             )],
         },
     ),
+    ("VoidSphere", Kind::Inert),
+    ("VoidSphereAltX", Kind::Inert),
     ("VolatileDead", Kind::Inert),
+    ("VolatileDeadAltX", Kind::Inert),
+    ("VolatileDeadAltY", Kind::Inert),
+    ("VolcanicFissure", Kind::Inert),
+    ("VolcanicFissureAltX", Kind::Inert),
+    ("VoltaxicBurst", Kind::Inert),
+    ("Vortex", Kind::Inert),
+    ("VortexAltX", Kind::Inert),
     (
         "Vulnerability",
         Kind::Curse {
@@ -3179,6 +4103,7 @@ pub const SKILLS: &[(&str, Kind)] = &[
         },
     ),
     // P6-11fw: as Defiance Banner.
+    ("WallOfForce", Kind::Inert),
     (
         "WarBanner",
         Kind::Buff {
@@ -3228,9 +4153,13 @@ pub const SKILLS: &[(&str, Kind)] = &[
     ),
     // P6-9f: no global effect and no reservation in PoB's skill data (the
     // skill is inert when it is not the main skill).
+    ("WaveOfConvictionAltY", Kind::Inert),
     ("WhirlingBlades", Kind::Inert),
     // P6-11fs: Wither's debuff slows the enemy ("Withered", reaching no
     // slice field); its withered stacks are the config's (P6-11aq).
+    ("WildStrike", Kind::Inert),
+    ("WildStrikeAltX", Kind::Inert),
+    ("WinterOrb", Kind::Inert),
     (
         "Wither",
         Kind::Debuff {
@@ -4254,12 +5183,19 @@ pub const SIGIL_OF_POWER_STAGES_INPUT: &str = "sigilOfPowerStages";
 /// gem's constant).
 const SIGIL_OF_POWER_MAX_STAGES: u32 = 4;
 
+/// The config's "Linked To Minion?" (`ConfigOptions.lua` 533): a link's buff
+/// goes to your minion, which the engine does not model (full coverage F1).
+pub const LINKED_TO_MINION_INPUT: &str = "linkedToMinion";
+
 /// The config inputs this module reads.
 #[must_use]
 pub fn is_input(name: &str) -> bool {
     [
         WRATH_INPUT,
         "flameWallAddedDamage",
+        LINKED_TO_MINION_INPUT,
+        // Full coverage F1, batch 4: Bladestorm's sandstorm.
+        "bladestormInSandstorm",
         STANCE_INPUT,
         PRIDE_INPUT,
         MOMENTUM_REMOVED_INPUT,
@@ -4291,10 +5227,10 @@ pub fn arcane_surge_support(input: &CalcInput<'_>, levels: &GemLevels) -> bool {
     let Ok(groups) = skill::active_groups(build) else {
         return false;
     };
-    let main_group = skill::main_skill(build, input.data, levels)
+    let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     groups.iter().enumerate().any(|(g, group)| {
         let slot = group.slot.as_ref().map(|s| s.as_str());
         if main_group != Some(g) && !(group.enabled && slot_enabled(build, slot)) {
@@ -4351,10 +5287,10 @@ fn applied_curses(input: &CalcInput<'_>, levels: &GemLevels) -> Vec<bool> {
     let Ok(groups) = skill::active_groups(build) else {
         return Vec::new();
     };
-    let main_group = skill::main_skill(build, input.data, levels)
+    let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut out = Vec::new();
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -4384,10 +5320,10 @@ pub fn self_cast_curses(input: &CalcInput<'_>) -> Option<BTreeSet<&'static str>>
     let build = input.build;
     let levels = GemLevels::none();
     let groups = skill::active_groups(build).ok()?;
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut out = BTreeSet::new();
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -4432,10 +5368,10 @@ pub fn affected_by(input: &CalcInput<'_>, levels: &GemLevels) -> BTreeSet<&'stat
     let Ok(groups) = skill::active_groups(build) else {
         return out;
     };
-    let main_group = skill::main_skill(build, input.data, levels)
+    let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
         if main_group != Some(g) && !(group.enabled && slot_enabled(build, slot)) {
@@ -4482,10 +5418,10 @@ pub fn herald_and_aura_counts(input: &CalcInput<'_>) -> (usize, usize) {
     let Ok(groups) = skill::active_groups(build) else {
         return (0, 0);
     };
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let (mut heralds, mut auras) = (BTreeSet::new(), BTreeSet::new());
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -4518,15 +5454,22 @@ pub fn herald_and_aura_counts(input: &CalcInput<'_>) -> (usize, usize) {
 /// included) hold `SummonsTotem`.
 #[must_use]
 pub fn any_totem_skill(input: &CalcInput<'_>) -> bool {
+    any_skill_of_type(input, skill::TOTEM_TYPE)
+}
+
+/// Whether any active skill has the skill type `ty` (full coverage F3), over
+/// the skills [`any_totem_skill`] reads, the supports' added types included.
+#[must_use]
+pub fn any_skill_of_type(input: &CalcInput<'_>, ty: &str) -> bool {
     let build = input.build;
     let levels = GemLevels::none();
     let Ok(groups) = skill::active_groups(build) else {
         return false;
     };
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     groups.iter().enumerate().any(|(g, group)| {
         let slot = group.slot.as_ref().map(|s| s.as_str());
         if main_group != Some(g) && !(group.enabled && slot_enabled(build, slot)) {
@@ -4535,7 +5478,37 @@ pub fn any_totem_skill(input: &CalcInput<'_>) -> bool {
         let group_matches = matches.get(g).map_or(&[][..], Vec::as_slice);
         skill::group_skills(group, group_matches, input.data, &levels)
             .iter()
-            .any(|s| s.types.contains(skill::TOTEM_TYPE))
+            .any(|s| s.types.contains(ty))
+    })
+}
+
+/// Whether any active skill, or a support that applies to one, is one of
+/// the granted effects `ids` (full coverage F3, batch 14), over the skills
+/// [`any_skill_of_type`] reads.
+#[must_use]
+pub fn any_effect(input: &CalcInput<'_>, ids: &[&str]) -> bool {
+    let build = input.build;
+    let levels = GemLevels::none();
+    let Ok(groups) = skill::active_groups(build) else {
+        return false;
+    };
+    let main_group = skill::main_skill_of(input, &levels)
+        .ok()
+        .map(|m| m.group - 1);
+    let matches = sockets::active_matches(input, &groups);
+    groups.iter().enumerate().any(|(g, group)| {
+        let slot = group.slot.as_ref().map(|s| s.as_str());
+        if main_group != Some(g) && !(group.enabled && slot_enabled(build, slot)) {
+            return false;
+        }
+        let group_matches = matches.get(g).map_or(&[][..], Vec::as_slice);
+        skill::group_skills(group, group_matches, input.data, &levels)
+            .iter()
+            .any(|s| {
+                std::iter::once(&s.active_gem)
+                    .chain(&s.supports)
+                    .any(|r| ids.contains(&r.effect.id.as_str()))
+            })
     })
 }
 
@@ -4551,10 +5524,10 @@ pub fn brand_attach_limit(input: &CalcInput<'_>) -> Option<f64> {
     let build = input.build;
     let levels = GemLevels::none();
     let groups = skill::active_groups(build).ok()?;
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut best: Option<f64> = None;
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -4611,10 +5584,10 @@ pub fn minion_limit(input: &CalcInput<'_>, limit: &str, stat: &str, extra: f64) 
     let Ok(groups) = skill::active_groups(build) else {
         return 0.0;
     };
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut best: f64 = 0.0;
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -4735,10 +5708,10 @@ pub fn can_wither(input: &CalcInput<'_>, everyone: bool) -> Option<(bool, bool)>
     let build = input.build;
     let levels = GemLevels::none();
     let groups = skill::active_groups(build).ok()?;
-    let main_group = skill::main_skill(build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let (mut player, mut minion) = (false, false);
     for (g, group) in groups.iter().enumerate() {
         let slot = group.slot.as_ref().map(|s| s.as_str());
@@ -4800,17 +5773,114 @@ type MergedRow = (f64, Source, HitEffect, Option<(&'static str, bool)>);
 
 type Merged = BTreeMap<(&'static str, &'static str, usize), MergedRow>;
 
+/// A curse's scaled row: its value, row, and the state it needs with its
+/// polarity (P6-9e; negated in full coverage F3, batch 17).
+type CurseRow = (f64, HitEffect, Option<(&'static str, bool)>);
+
 /// One curse of the skill list: its name, its source, and its scaled rows.
 struct CurseApplied {
     name: &'static str,
     source: Source,
     /// Each row's value, row, and the state it needs (P6-9e).
-    rows: Vec<(f64, HitEffect, Option<&'static str>)>,
+    rows: Vec<CurseRow>,
     /// PoB's `determineCursePriority` ([`curse_priority`]).
     priority: i64,
     /// PoB's `isMark`: the skill is typed `Mark` (P6-9e).
     mark: bool,
+    /// The curse's stats that change the enemy's hit on you
+    /// ([`BuffStat::Defence`], Enfeeble's damage): while the curse holds a
+    /// slot, each is a [`Poe1Quantity::EnemyHitReason`] (full coverage F3,
+    /// batch 17; before, a held Enfeeble's damage was dropped).
+    hit_reasons: Vec<&'static str>,
 }
+
+/// A curse's rows from its instance's stats, each scaled by `scale`, into
+/// `rows`; returns the stats that change the enemy's hit
+/// ([`CurseApplied::hit_reasons`]). Other kinds of buff stat reach no
+/// slice field through a curse.
+fn curse_stat_rows(
+    stats: &'static [(&'static str, BuffStat)],
+    instance: &[(String, i64)],
+    scale: f64,
+    rows: &mut Vec<CurseRow>,
+) -> Vec<&'static str> {
+    let mut hit = Vec::new();
+    for (stat, value) in instance {
+        let (effects, state) = match stats.iter().find(|(id, _)| id == stat) {
+            Some(&(_, BuffStat::Rows(effects))) => (effects, None),
+            Some(&(_, BuffStat::WhenState { state, rows, .. })) => (rows, Some((state, true))),
+            Some(&(_, BuffStat::UnlessState { state, rows, .. })) => (rows, Some((state, false))),
+            Some(&(id, BuffStat::Defence(_))) => {
+                if *value != 0 {
+                    hit.push(id);
+                }
+                continue;
+            }
+            _ => continue,
+        };
+        #[expect(
+            clippy::cast_precision_loss,
+            reason = "stat values are small integers, exact as f64"
+        )]
+        let value = *value as f64;
+        for &row in effects {
+            let (quantity, op, divisor, ..) = row;
+            rows.push((
+                skill_modifiers::scale(quantity, op, value / divisor, scale),
+                row,
+                state,
+            ));
+        }
+    }
+    hit
+}
+
+/// The config's Blood Shrine of Bats (full coverage F3, batch 17).
+pub const BATS_INPUT: &str = "buffBloodShrineOfBats";
+
+/// Blood Shrine of Bats' extra curse (`CalcPerform.lua` 244 to 247, 3247
+/// to 3287): Enfeeble at level 1 and one more curse slot, each `floor(1 x
+/// shrine effect)` with the effect 1 here (its stats are reasons,
+/// [`super::buffs::SHRINE_DEPENDS_ON`]). PoB's `ExtraCurse` scales the
+/// curse by the enemy's `CurseEffectOnSelf` alone, which nothing the
+/// engine reads gives, and adds it after the skills' curses with its base
+/// priority. `None` with the check off; `Some(None)` when Enfeeble's data
+/// is missing or a problem (the caller's reason).
+fn bats_curse(input: &CalcInput<'_>, config: Option<&ConfigSet>) -> Option<Option<CurseApplied>> {
+    match config.and_then(|set| last_input(set, BATS_INPUT, ConfigInputKind::Input)) {
+        Some(ConfigValue::Boolean(true)) => {}
+        None | Some(ConfigValue::Boolean(false)) => return None,
+        Some(_) => return Some(None),
+    }
+    let Some((name, Kind::Curse { name: cname, stats })) =
+        SKILLS.iter().find(|(id, _)| *id == BATS_CURSE)
+    else {
+        return Some(None);
+    };
+    let Some(effect) = input.data.granted_effect(name) else {
+        return Some(None);
+    };
+    let instance = skill::instance(effect, 1, 0, input.data);
+    if !instance.problems.is_empty() {
+        return Some(None);
+    }
+    let mut rows = Vec::new();
+    let hit_reasons = curse_stat_rows(stats, &instance.stats, 1.0, &mut rows);
+    Some(Some(CurseApplied {
+        name: cname,
+        source: Source::Config {
+            input: BATS_INPUT.to_owned(),
+        },
+        rows,
+        // PoB's socket 1 with no group (`CalcPerform.lua` 605).
+        priority: curse_priority(cname, 0, None, false),
+        mark: false,
+        hit_reasons,
+    }))
+}
+
+/// The curse Blood Shrine of Bats applies.
+const BATS_CURSE: &str = "Enfeeble";
 
 /// PoB's base curse priorities (`Modules/Data.lua` 322 to 335,
 /// `data.cursePriority`), by curse name: a later hex replaces an earlier
@@ -4949,10 +6019,10 @@ pub fn gems(
         return;
     };
     let config = super::collect::active_config(build);
-    let main_group = skill::main_skill(build, input.data, levels)
+    let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut collected = Collected {
         main_slot: main_group
             .and_then(|g| groups.get(g))
@@ -5287,8 +6357,8 @@ fn apply(
         merged.retain(|(name, ..), _| *name != SMITE_AURA);
         // Smite as the main skill gives its aura through the hit's mapping
         // (P3-8l), which that condition would turn off: not modelled.
-        let main_is_smite = skill::main_skill(input.build, input.data, &GemLevels::none())
-            .is_ok_and(|m| m.effect().id == "Smite");
+        let main_is_smite =
+            skill::main_skill_of(input, &GemLevels::none()).is_ok_and(|m| m.effect().id == "Smite");
         if main_is_smite {
             ingest.reason(UnsupportedReason::UnmodelledSkill {
                 source: vaal,
@@ -5323,6 +6393,19 @@ fn apply(
     // Curses: PoB's slots (module docs). The limit is 1 and the character's
     // unconditional `CurseLimit` effects; a conditional one is a reason.
     let mut limit = 1.0;
+    // Blood Shrine of Bats (full coverage F3, batch 17): its Enfeeble after
+    // the skills' curses, and one more slot.
+    let mut curses = curses;
+    match bats_curse(input, config) {
+        None => {}
+        Some(Some(c)) => {
+            curses.push(c);
+            limit += 1.0;
+        }
+        Some(None) => ingest.reason(UnsupportedReason::UnmodelledConfig {
+            input: BATS_INPUT.to_owned(),
+        }),
+    }
     // Close-out M1: "while affected by Malevolence", settled from the
     // auras affecting the character.
     let malevolence = Conditions::none().with_state(
@@ -5380,10 +6463,19 @@ fn apply(
             if !held.contains(&i) {
                 continue;
             }
+            for id in c.hit_reasons {
+                ingest.effect(Effect {
+                    quantity: Quantity::Poe1(Poe1Quantity::EnemyHitReason(id)),
+                    op: Op::Flag,
+                    value: 1.0,
+                    conditions: Conditions::none(),
+                    source: c.source.clone(),
+                });
+            }
             for (value, (quantity, op, _, all, any), state) in c.rows {
                 let mut conditions = Conditions::none().with_all(all).with_any(any);
-                if let Some(key) = state {
-                    conditions = conditions.with_state(ConditionKey::new(key), true);
+                if let Some((key, on)) = state {
+                    conditions = conditions.with_state(ConditionKey::new(key), on);
                 }
                 ingest.effect(Effect {
                     quantity,
@@ -5541,10 +6633,10 @@ pub fn minion_buffs(
         return;
     };
     let config = super::collect::active_config(build);
-    let main_group = skill::main_skill(build, input.data, levels)
+    let main_group = skill::main_skill_of(input, levels)
         .ok()
         .map(|m| m.group - 1);
-    let matches = sockets::socket_matches(build, &groups, input.data);
+    let matches = sockets::active_matches(input, &groups);
     let mut merged = Merged::new();
     let reason = |source: Source| UnsupportedReason::UnmodelledSkill {
         source,
@@ -6118,30 +7210,12 @@ fn one_skill(
                         }
                     }
                 }
-                for (stat, value) in &instance.stats {
-                    let (effects, state) = match stats.iter().find(|(id, _)| id == stat) {
-                        Some(&(_, BuffStat::Rows(effects))) => (effects, None),
-                        Some(&(_, BuffStat::WhenState { state, rows, .. })) => (rows, Some(state)),
-                        _ => continue,
-                    };
-                    #[expect(
-                        clippy::cast_precision_loss,
-                        reason = "stat values are small integers, exact as f64"
-                    )]
-                    let value = *value as f64;
-                    for &row in effects {
-                        let (quantity, op, divisor, ..) = row;
-                        rows.push((
-                            skill_modifiers::scale(quantity, op, value / divisor, scale),
-                            row,
-                            state,
-                        ));
-                    }
-                }
+                let hit_reasons = curse_stat_rows(stats, &instance.stats, scale, &mut rows);
                 collected.curses.push(CurseApplied {
                     name,
                     source: active_source.clone(),
                     rows,
+                    hit_reasons,
                     priority: curse_priority(
                         name,
                         s.active_gem.gem,
@@ -6273,7 +7347,14 @@ fn add_rows(
         config.and_then(|set| last_input(set, STANCE_INPUT, ConfigInputKind::Input)),
         Some(ConfigValue::String(s)) if s == "SAND"
     );
-    for (stat, value) in &instance.stats {
+    // Full coverage F1: a skill's base mods (PoB's `baseMods` with tags,
+    // the table's stat `""`) are no stat of the game's, so they count as one
+    // stat at 1 when PoB's skill has any; before, a `""` row or reason never
+    // fired.
+    let base = super::pob_skill::skill(&r.effect.id)
+        .is_some_and(|s| s.base_mods.iter().any(|m| m.tagged))
+        .then(|| (String::new(), 1_i64));
+    for (stat, value) in instance.stats.iter().chain(base.iter()) {
         let Some(&(id, b)) = table.iter().find(|(id, _)| id == stat) else {
             continue;
         };
@@ -6491,6 +7572,7 @@ fn add_rows(
                 }
                 (rows, Some((state, true)))
             }
+            BuffStat::UnlessState { state, rows, .. } => (rows, Some((state, false))),
             BuffStat::MinionOnly(rows) => {
                 if !for_minion && !minion_only_on_you {
                     continue;
@@ -6844,7 +7926,7 @@ fn skitterbots(input: &CalcInput<'_>, s: &GroupSkill<'_>, source: Source, ingest
 pub fn skitterbots_shock(input: &CalcInput<'_>) -> Option<bool> {
     let levels = super::gem_levels::GemLevels::none();
     let groups = skill::active_groups(input.build).ok()?;
-    let main_group = skill::main_skill(input.build, input.data, &levels)
+    let main_group = skill::main_skill_of(input, &levels)
         .ok()
         .map(|m| m.group - 1);
     Some(groups.iter().enumerate().any(|(g, group)| {
@@ -7339,6 +8421,7 @@ mod tests {
                 | BuffStat::Threshold(e)
                 | BuffStat::LifeThreshold(e)
                 | BuffStat::WhenState { rows: e, .. }
+                | BuffStat::UnlessState { rows: e, .. }
                 | BuffStat::MinionOnly(e)
                 | BuffStat::PerPower { rows: e, .. }
                 | BuffStat::EnemyCheck { rows: e, .. }
@@ -7451,6 +8534,7 @@ mod tests {
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
             .chain(WEAPON_ROWS.iter().map(|r| r.0))
+            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0))
             .chain(NO_EFFECT.iter().map(|r| r.0));
         // Checked rows: curses on you (`curse_effect_on_self_+%`, P3-8n) are
         // not the curses this module casts.
@@ -7581,6 +8665,7 @@ mod tests {
             rows: Vec::new(),
             priority,
             mark,
+            hit_reasons: Vec::new(),
         }
     }
 

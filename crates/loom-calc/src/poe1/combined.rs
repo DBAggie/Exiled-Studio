@@ -150,11 +150,7 @@ fn mirage(
         speed_more: speed,
     });
     options.nested = true;
-    let sub = crate::input::CalcInput {
-        build: input.build,
-        data: input.data,
-        options: &options,
-    };
+    let sub = input.with_options(&options);
     let result = crate::calculate(&sub).map_err(|_| unsupported("mirage"))?;
     let mut reasons = Reasons::new();
     let mut read = |f: Field| -> Result<Option<f64>, UnsupportedReason> {
@@ -197,7 +193,7 @@ fn mirage(
 pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
     let input = *calc.input();
     let levels = super::gem_levels::GemLevels::from_effects(calc.store().effects());
-    let Ok(skill) = super::skill::main_skill(input.build, input.data, &levels) else {
+    let Ok(skill) = super::skill::main_skill_of(&input, &levels) else {
         return Ok(());
     };
     match mirage(calc, &skill) {

@@ -118,7 +118,7 @@
 
 use std::collections::BTreeMap;
 
-use loom_domain::{Build, ItemId, SocketGroup};
+use loom_domain::{ItemId, SocketGroup};
 
 use super::collect;
 use super::enemy::{self, Enemy, EnemyProblem};
@@ -1040,12 +1040,9 @@ impl<'d> HitSkill<'d> {
 /// The build's main skill when the engine computes its hit as a self-cast
 /// spell (module docs), else `None`.
 #[must_use]
-pub fn spell_skill<'d>(
-    build: &Build,
-    data: &'d dyn CalcData,
-    levels: &GemLevels,
-) -> Option<SpellSkill<'d>> {
-    let skill = skill::main_skill(build, data, levels).ok()?;
+pub fn spell_skill<'d>(input: &CalcInput<'d>, levels: &GemLevels) -> Option<SpellSkill<'d>> {
+    let (build, data) = (input.build, input.data);
+    let skill = skill::main_skill_of(input, levels).ok()?;
     let group = skill.group.checked_sub(1)?;
     if !skill::active_groups(build).ok()?.get(group)?.enabled {
         return None;
@@ -1134,7 +1131,7 @@ fn is_area_damage(skill: &MainSkill<'_>, data: &dyn CalcData) -> bool {
 #[must_use]
 pub fn attack_skill<'d>(input: &CalcInput<'d>, levels: &GemLevels) -> Option<AttackSkill<'d>> {
     let (build, data) = (input.build, input.data);
-    let skill = skill::main_skill(build, data, levels).ok()?;
+    let skill = skill::main_skill_of(input, levels).ok()?;
     let group = skill.group.checked_sub(1)?;
     let groups = skill::active_groups(build).ok()?;
     let main_group = groups.get(group)?;
@@ -1291,7 +1288,7 @@ fn attack_part(
 /// (P3-8i).
 #[must_use]
 pub fn hit_skill<'d>(input: &CalcInput<'d>, levels: &GemLevels) -> Option<HitSkill<'d>> {
-    spell_skill(input.build, input.data, levels)
+    spell_skill(input, levels)
         .map(HitSkill::Spell)
         .or_else(|| attack_skill(input, levels).map(HitSkill::Attack))
 }
@@ -1716,6 +1713,8 @@ pub(super) fn spell_hit(calc: &mut Calc<'_>, spell: &SpellSkill<'_>) -> Result<(
     let mut unvetted = wand_reasons;
     // The repeats, before the damage and the rate (P6-11aj).
     super::repeats::apply(calc, &spell.skill.types, &cx, &mut unvetted);
+    // Sacrificial Zeal's added damage, after the cost (full coverage F3).
+    sacrificial_zeal(calc, &mut unvetted);
     // A trigger's rate clears the skill's own `showAverage` (open items,
     // S1); Cast on Death's keeps it.
     let read = spell.vetted
@@ -3753,6 +3752,69 @@ fn shield_weapon_data(
 /// list, 2026-11-27; PoB's `PercentStat` `Mana`, `ModStore.lua` 487 to
 /// 530: each mod `ceil(value x mana x percent / 100)`), both ends; `None`
 /// when no effect gives any.
+/// The config's Sacrificial Zeal check (full coverage F3).
+pub const SACRIFICIAL_ZEAL_INPUT: &str = "buffSacrificialZeal";
+
+/// Sacrificial Zeal's added spell physical damage (full coverage F3; PoB's
+/// `CalcOffence.lua` 1910 to 1916): with the config's check, the
+/// character's skill with a mana cost gains `floor(0.25 * ManaCost)` as
+/// both bounds of added physical damage to spells. PoB reads the check
+/// alone (`ConfigOptions.lua` 1053, its `ifFlag` only shows it), so the
+/// line that grants the buff is not needed. A minion's skill reads its own
+/// modifiers, which the config does not reach. A cost the engine cannot
+/// compute, or a check of another type, is a reason.
+fn sacrificial_zeal(calc: &mut Calc<'_>, reasons: &mut Reasons) {
+    if calc.actor() != crate::engine::Actor::Player {
+        return;
+    }
+    let input = *calc.input();
+    let set = collect::active_config(input.build);
+    let value = set.and_then(|s| {
+        super::config::last_input(
+            s,
+            SACRIFICIAL_ZEAL_INPUT,
+            loom_domain::ConfigInputKind::Input,
+        )
+    });
+    let reason = || UnsupportedReason::UnmodelledConfig {
+        input: SACRIFICIAL_ZEAL_INPUT.to_owned(),
+    };
+    match value {
+        None | Some(loom_domain::ConfigValue::Boolean(false)) => return,
+        Some(loom_domain::ConfigValue::Boolean(true)) => {}
+        Some(_) => {
+            reasons.partial.insert(reason());
+            return;
+        }
+    }
+    let cost = calc
+        .field(Field::Poe1(super::Poe1Field::ManaCost))
+        .and_then(|f| f.value.map(|v| (v, f.state.clone())));
+    let added = match cost {
+        Some((cost, state)) if super::triggers::carry(&state, reasons) => {
+            crate::math::floor(cost * 0.25)
+        }
+        _ => {
+            reasons.partial.insert(reason());
+            return;
+        }
+    };
+    if added <= 0.0 {
+        return;
+    }
+    for b in [Bound::Min, Bound::Max] {
+        calc.add_effect(Effect {
+            quantity: Quantity::AddedDamage(DamageType::Physical, b),
+            op: Op::Base,
+            value: added,
+            conditions: crate::condition::Conditions::none().with_all(Flags::SPELL),
+            source: Source::Config {
+                input: SACRIFICIAL_ZEAL_INPUT.to_owned(),
+            },
+        });
+    }
+}
+
 fn mana_added(
     calc: &mut Calc<'_>,
     ty: DamageType,
@@ -4316,22 +4378,49 @@ fn crit_chance(
     if let Some(flag) = flag_on(calc, never, cx, &mut reasons)? {
         return Ok((by_flag(calc, flag, "never-crit", 0.0)?, reasons));
     }
-    let added = sum_in(
-        calc,
-        Quantity::CritChance,
-        Op::Base,
-        cx,
-        Term::Step("crit-base-effects"),
-        &mut reasons,
-    )?;
-    let added = match per_shield_energy_shield(calc, false, cx, &mut reasons)? {
-        Some(extra) => phases::total(calc, &[added, extra], Term::Step("crit-base-with-shield"))?,
-        None => added,
+    // An override (`CalcOffence.lua` 3109 to 3130; Diamond Shrine, full
+    // coverage F3): 100 is the chance outright, not scaled by the hit chance;
+    // another value is the base, with no base, increase, or more added.
+    let over = {
+        let (store, graph) = calc.parts();
+        store.override_value(graph, Quantity::CritChance, cx)?
     };
-    // `(baseCrit + base)`.
-    let base = phases::total(calc, &[skill_base, added], Term::Base)?;
-    let (inc, more) = modifiers(calc, Quantity::CritChance, cx, &mut reasons)?;
-    let raw = phases::product(calc, &[base, inc, more], Term::Step("unrounded"))?;
+    if let Some(q) = &over {
+        reasons.extend(&q.reasons);
+        if q.value == 100.0 {
+            let full = Valued {
+                node: q.node,
+                value: q.value,
+            };
+            return Ok((full, reasons));
+        }
+    }
+    let raw = if let Some(q) = over {
+        Valued {
+            node: q.node,
+            value: q.value,
+        }
+    } else {
+        let added = sum_in(
+            calc,
+            Quantity::CritChance,
+            Op::Base,
+            cx,
+            Term::Step("crit-base-effects"),
+            &mut reasons,
+        )?;
+        let added = match per_shield_energy_shield(calc, false, cx, &mut reasons)? {
+            Some(extra) => {
+                phases::total(calc, &[added, extra], Term::Step("crit-base-with-shield"))?
+            }
+            None => added,
+        };
+        // `(baseCrit + base)`.
+        let base = phases::total(calc, &[skill_base, added], Term::Base)?;
+        let (inc, more) = modifiers(calc, Quantity::CritChance, cx, &mut reasons)?;
+        phases::product(calc, &[base, inc, more], Term::Step("unrounded"))?
+    };
+    let base = raw;
     // The game rolls each critical strike against an integer permyriad
     // chance: `round(x * 100) / 100` (PoB v2.69.0, `CalcOffence.lua` 3138
     // to 3140; v2.67.2 kept the product).
@@ -4341,6 +4430,18 @@ fn crit_chance(
     if base.value > 0.0 {
         let zero = phases::constant(calc, "no-negative-crit-chance", 0.0)?;
         chance = phases::pair(calc, chance, zero, Term::Step("at-least-zero"), false)?;
+    }
+    // Lucky (`CalcOffence.lua` 3147 to 3162; full coverage F4, batch 15):
+    // rolled twice, `(1 - (1 - c / 100)^2) x 100`, as `c x (2 - c / 100)`
+    // with the flag (1) in the product. Extreme luck and Unexciting are
+    // unmapped stats, so reasons.
+    let lucky = Quantity::Poe1(Poe1Quantity::CritChanceLucky);
+    if let Some(flag) = flag_on(calc, lucky, cx, &mut reasons)? {
+        let step = phases::constant(calc, "lucky-step", -0.01)?;
+        let less = phases::product(calc, &[chance, step], Term::Step("lucky-miss"))?;
+        let two = phases::constant(calc, "two-rolls", 2.0)?;
+        let factor = phases::total(calc, &[two, less], Term::Step("lucky-factor"))?;
+        chance = phases::product(calc, &[chance, factor, flag], Term::Step("lucky"))?;
     }
     // `CritChance x AccuracyHitChance / 100`.
     let hit_chance = match hit_chance {
@@ -6176,7 +6277,8 @@ pub(super) struct HitSources {
 /// PoB's `buildConversionTable` (v2.69.0, `CalcOffence.lua` 1965 to 2017; each destination a whole percent) over
 /// the skill's own conversion and, since P3-8n, the other conversion of a
 /// type to a later one (`<From>DamageConvertTo<To>`; the elemental and
-/// non-chaos sums of its other names are not mapped): `None` when the
+/// non-chaos names, which PoB sums with it, as each type's rows since full
+/// coverage F4, batch 12): `None` when the
 /// store has neither, so a hit without conversion has no conversion nodes.
 /// A type with only the skill's own conversion keeps P3-10's nodes.
 fn conversion(

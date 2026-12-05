@@ -501,11 +501,7 @@ fn run(b: &Build, slots: &[(&str, &str)]) -> CalcResult {
             },
         );
     }
-    let input = CalcInput {
-        build: b,
-        data: &data,
-        options: &options,
-    };
+    let input = CalcInput::new(b, &data, &options);
     let r = calculate(&input).unwrap();
     r.graph.check().unwrap();
     r

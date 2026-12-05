@@ -12,7 +12,7 @@ use loom_calc::poe1::gem_levels::{GemLevels, LEVEL_STATS, SOCKETED_STATS};
 use loom_calc::poe1::skill::{
     InstanceProblem, KEYWORD_TYPES, MINE_TYPE, RANGED_ATTACK_TYPE, SkillProblem, TOTEM_TYPE,
     TRAP_TYPE, active_skills, group_skills, instance, instances, keyword_flags, main_skill,
-    type_expression, unknown_gems, with_main_skill,
+    main_skill_of, nested_options, type_expression, unknown_gems, with_main_skill,
 };
 use loom_calc::{Conditions, Effect, Flags, Source, StatMap, StatMapping};
 use loom_data::bundle::skills::{LevelStat, QualityStat};
@@ -914,7 +914,8 @@ fn every_active_skill_should_be_the_main_skill_of_the_build_that_picks_it() {
         2,
     );
     let levels = GemLevels::default();
-    let all = active_skills(&b, &data, &levels);
+    let options = loom_calc::CalcOptions::default();
+    let all = active_skills(&loom_calc::CalcInput::new(&b, &data, &options), &levels);
     assert_eq!(
         all.iter().map(|(g, a, _)| (*g, *a)).collect::<Vec<_>>(),
         [(1, 1), (2, 1), (2, 2)],
@@ -923,6 +924,13 @@ fn every_active_skill_should_be_the_main_skill_of_the_build_that_picks_it() {
     for (g, a, skill) in &all {
         let picked = main_skill(&with_main_skill(&b, *g, *a), &data, &levels).unwrap();
         assert_eq!(format!("{skill:?}"), format!("{picked:?}"));
+        // Full coverage F16: the nested calculations pick it by the
+        // options, on the build itself.
+        let nested = nested_options(&options, *g, *a);
+        assert!(nested.nested);
+        let input = loom_calc::CalcInput::new(&b, &data, &nested);
+        let by_options = main_skill_of(&input, &levels).unwrap();
+        assert_eq!(format!("{skill:?}"), format!("{by_options:?}"));
     }
     // The build's own pick is untouched.
     assert_eq!(
