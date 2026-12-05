@@ -171,6 +171,10 @@ for _t in ('Lightning', 'Cold', 'Fire'):
 # A type's own damage avoidance, read by the effective health pool (batch 14).
 for _t in ('Physical', 'Lightning', 'Cold', 'Fire', 'Chaos'):
     QUANTITIES[f'Avoid{_t}DamageChance'] = (f'Poe1:AvoidDamage(DamageType::{_t})', [], [])
+# The enemy's penetration ignored in its hit, and lucky crit chance (batch 15).
+for _t in ('Lightning', 'Cold', 'Fire', 'Chaos'):
+    QUANTITIES[f'EnemyCannotPen{_t}Resistance'] = (f'Poe1:EnemyCannotPen(DamageType::{_t})', [], [])
+QUANTITIES['CritChanceLucky'] = ('Poe1:CritChanceLucky', [], [])
 # Conditions a stat sets, settled once for the character (batch 10): one with skill flags is the
 # skill's in PoB (`GetCondition(var, cfg)`), not a settled state.
 SETS_CONDITION = {'Condition:Phasing', 'Condition:Fortified'}

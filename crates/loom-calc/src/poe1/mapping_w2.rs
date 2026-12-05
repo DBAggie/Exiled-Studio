@@ -518,6 +518,10 @@ pub const ROWS: &[W2Row] = &[
     ("cold_damage_resistance_+%", &[
         (Quantity::Resistance(DamageType::Cold), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
+    // Cold Resistance cannot be Penetrated
+    ("cold_resistance_cannot_be_penetrated", &[
+        (Quantity::Poe1(Poe1Quantity::EnemyCannotPen(DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // Cold Skills have 20% chance to Poison on Hit
     ("cold_skills_chance_to_poison_on_hit_%", &[
         (Quantity::Poe1(Poe1Quantity::AilmentChance(Ailment::Poison)), Op::Base, 1.0, Flags::SKILL_COLD, Flags::NONE, None),
@@ -750,6 +754,12 @@ pub const ROWS: &[W2Row] = &[
     ("elemental_damage_with_attack_skills_+%_while_using_flask", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::KEYWORD_ATTACK, Flags::FIRE.union(Flags::COLD).union(Flags::LIGHTNING), Some(("UsingFlask", true))),
     ]),
+    // Elemental Resistances cannot be Penetrated
+    ("elemental_resistance_cannot_be_penetrated", &[
+        (Quantity::Poe1(Poe1Quantity::EnemyCannotPen(DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::EnemyCannotPen(DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::EnemyCannotPen(DamageType::Lightning)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // 50% less Duration of Ignites you inflict
     ("emberglow_ignite_duration_+%_final", &[
         (Quantity::Poe1(Poe1Quantity::AilmentDuration), Op::More, 1.0, Flags::IGNITE, Flags::NONE, None),
@@ -830,6 +840,18 @@ pub const ROWS: &[W2Row] = &[
     ("evasion_rating_plus_in_sand_stance", &[
         (Quantity::Evasion, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("SandStance", true))),
     ]),
+    // Your Critical Strike Chance is Lucky
+    ("extra_critical_rolls", &[
+        (Quantity::Poe1(Poe1Quantity::CritChanceLucky), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Your Critical Strike Chance is Lucky while Focused
+    ("extra_critical_rolls_during_focus", &[
+        (Quantity::Poe1(Poe1Quantity::CritChanceLucky), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("Focused", true))),
+    ]),
+    // Your Critical Strike Chance is Lucky while on Low Life
+    ("extra_critical_rolls_while_on_low_life", &[
+        (Quantity::Poe1(Poe1Quantity::CritChanceLucky), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
+    ]),
     // Ignites you inflict with Attacks deal Damage 35% Faster
     ("faster_burn_from_attacks_%", &[
         (Quantity::Poe1(Poe1Quantity::AilmentFaster), Op::Increased, 1.0, Flags::IGNITE.union(Flags::ATTACK), Flags::NONE, None),
@@ -849,6 +871,10 @@ pub const ROWS: &[W2Row] = &[
     // Damage Penetrates 15% of Fire Resistance if you have Blocked Recently
     ("fire_penetration_%_if_you_have_blocked_recently", &[
         (Quantity::Penetration(DamageType::Fire), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("BlockedRecently", true))),
+    ]),
+    // Fire Resistance cannot be Penetrated
+    ("fire_resistance_cannot_be_penetrated", &[
+        (Quantity::Poe1(Poe1Quantity::EnemyCannotPen(DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
     // Fire Skills have 20% chance to Poison on Hit
     ("fire_skills_chance_to_poison_on_hit_%", &[
@@ -1006,6 +1032,10 @@ pub const ROWS: &[W2Row] = &[
     // 55% reduced Lightning Resistance
     ("lightning_damage_resistance_+%", &[
         (Quantity::Resistance(DamageType::Lightning), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Lightning Resistance cannot be Penetrated
+    ("lightning_resistance_cannot_be_penetrated", &[
+        (Quantity::Poe1(Poe1Quantity::EnemyCannotPen(DamageType::Lightning)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
     // Lightning Skills have 20% chance to Poison on Hit
     ("lightning_skills_chance_to_poison_on_hit_%", &[

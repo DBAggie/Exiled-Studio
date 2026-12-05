@@ -871,6 +871,10 @@ pub enum Poe1Quantity {
     /// "Never deal Critical Strikes" (PoB's `NeverCrit`, P3-8m): a `Flag`;
     /// the hit's crit chance and crit multiplier are then 0 ([`hit`]).
     NeverCrit,
+    /// "Your Critical Strike Chance is Lucky" (PoB's `CritChanceLucky`;
+    /// full coverage F4, batch 15): a `Flag`; the hit's crit chance is
+    /// then rolled twice, `(1 - (1 - c / 100)^2) x 100` ([`hit`]).
+    CritChanceLucky,
     /// "Your Critical Strikes do not deal extra Damage" (PoB's
     /// `NoCritMultiplier`, P3-8m): a `Flag`; the crit multiplier is then 1
     /// ([`hit`]).
@@ -1088,6 +1092,11 @@ pub enum Poe1Quantity {
     /// `Avoid<Type>DamageChance` BASE; full coverage F4, batch 14), read by
     /// [`ehp`].
     AvoidDamage(DamageType),
+    /// "<Type> Resistance cannot be Penetrated" (PoB's
+    /// `EnemyCannotPen<Type>Resistance`; full coverage F4, batch 15): a
+    /// `Flag`; the enemy's hit of that type then has no penetration
+    /// ([`enemy_hit`]).
+    EnemyCannotPen(DamageType),
     /// A stat that changes the effective health pool alone in a way the
     /// engine does not model (P6-10b part 14): a `Flag` only [`ehp`]'s
     /// fields read.
@@ -1916,6 +1925,7 @@ impl core::fmt::Display for Poe1Quantity {
             Self::BlockEffect => f.write_str("block-effect"),
             Self::AvoidProjectiles => f.write_str("avoid-projectiles"),
             Self::AvoidDamage(t) => write!(f, "avoid-damage.{}", t.name()),
+            Self::EnemyCannotPen(t) => write!(f, "enemy-cannot-pen.{}", t.name()),
             Self::EhpReason(stat) => write!(f, "ehp-reason.{stat}"),
             Self::Degen(t, of) => write!(f, "degen.{}.{}", t.name(), of.name()),
             Self::PoolDegen(p, percent) => write!(
@@ -2061,6 +2071,7 @@ impl core::fmt::Display for Poe1Quantity {
             Self::SlotIncreased(s, d) => write!(f, "slot-increased.{}.{}", s.row(), d.name()),
             Self::CannotBeEvaded => f.write_str("cannot-be-evaded"),
             Self::NeverCrit => f.write_str("never-crit"),
+            Self::CritChanceLucky => f.write_str("crit-chance-lucky"),
             Self::NoCritMultiplier => f.write_str("no-crit-multiplier"),
             Self::DealNo(t) => write!(f, "deal-no.{}", t.name()),
             Self::EnemyTypeDamageTaken(t) => write!(f, "enemy-damage-taken.{}", t.name()),

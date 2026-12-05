@@ -3219,3 +3219,30 @@ fn a_heralds_gain_as_extra_should_add_fire() {
     let fire = average(15.0, 30.0, 5.0, 1.5, 50.0);
     assert!((gained - fire).abs() < 1e-9, "{gained} {fire}");
 }
+
+/// Lucky crit chance (full coverage F4, batch 15; `CalcOffence.lua` 3147
+/// to 3162): rolled twice, `(1 - (1 - c / 100)^2) x 100`; the low life
+/// line only on low life.
+#[test]
+fn a_lucky_crit_chance_should_be_rolled_twice() {
+    let close = |a: f64, b: f64| (a - b).abs() < 1e-9;
+    let bare = ice_nova_with(&[], &[]);
+    assert!(close(value(&bare, Field::CritChance), 5.0));
+    // 5%: 1 - 0.95^2 = 9.75%.
+    let r = ice_nova_with(&[("extra_critical_rolls", 1)], &[]);
+    assert_eq!(r.fields[&Field::CritChance].state, FieldState::Complete);
+    assert!(
+        close(value(&r, Field::CritChance), 9.75),
+        "{}",
+        value(&r, Field::CritChance)
+    );
+    let low = [("extra_critical_rolls_while_on_low_life", 1)];
+    let r = ice_nova_with(&low, &[]);
+    assert!(close(value(&r, Field::CritChance), 5.0));
+    let r = ice_nova_with(&low, &[("conditionLowLife", ConfigValue::Boolean(true))]);
+    assert!(
+        close(value(&r, Field::CritChance), 9.75),
+        "{}",
+        value(&r, Field::CritChance)
+    );
+}

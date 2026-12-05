@@ -8106,7 +8106,6 @@ mod	ModMaster:	unmapped-stat | base_spell_suppression_chance_150%_of_value	W2 ro
 mod	ModMaster:	unmapped-stat | chaos_skill_effect_duration_+%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | damage_+%_with_non_vaal_skills_during_soul_gain_prevention	W2 row	F4	
 mod	ModMaster:	unmapped-stat | evasion_rating_%_as_life_regeneration_per_minute_during_focus	W3 row+state	F5	
-mod	ModMaster:	unmapped-stat | extra_critical_rolls_during_focus	W2 row	F4	
 mod	ModMaster:	unmapped-stat | focus_cooldown_speed_+%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | gain_frenzy_charge_on_critical_strike_%	W6 pob-none	GC:gain_frenzy_charge_on_critical_strike_%	
 mod	ModMaster:	unmapped-stat | gain_vaal_pact_while_focused	W4 system	F9	
@@ -8144,10 +8143,7 @@ mod	ModNecropolis:NecropolisCraftingAccuracyPer2Dexterity	unmapped-stat | accura
 mod	ModNecropolis:NecropolisCraftingArcaneSurgeOnSpendingMana	unmapped-stat | hierophant_gain_arcane_surge_on_mana_use_threshold	W4 system	F9	
 mod	ModNecropolis:NecropolisCraftingCannotBeKnockedBack	unmapped-stat | cannot_be_knocked_back	W2 row	F4	
 mod	ModNecropolis:NecropolisCraftingChilledGroundEffectEffectiveness	unmapped-stat | unaffected_by_chilled_ground	W6 pob-none	GC:unaffected_by_chilled_ground	
-mod	ModNecropolis:NecropolisCraftingColdResistanceCannotBePenetrated	unmapped-stat | cold_resistance_cannot_be_penetrated	W2 row	F4	
 mod	ModNecropolis:NecropolisCraftingDesecratedGroundEffectEffectiveness	unmapped-stat | unaffected_by_desecrated_ground	W6 pob-none	GC:unaffected_by_desecrated_ground	
-mod	ModNecropolis:NecropolisCraftingFireResistanceCannotBePenetrated	unmapped-stat | fire_resistance_cannot_be_penetrated	W2 row	F4	
-mod	ModNecropolis:NecropolisCraftingLightningResistanceCannotBePenetrated	unmapped-stat | lightning_resistance_cannot_be_penetrated	W2 row	F4	
 mod	ModNecropolis:NecropolisCraftingLocalNoAttributeRequirements	unmapped-stat | local_no_attribute_requirements	W2 row	F4	
 mod	ModNecropolis:NecropolisCraftingManaPer2Intelligence	unmapped-stat | maximum_mana_+_per_2_intelligence	W3 row+state	F5	
 mod	ModNecropolis:NecropolisCraftingMeleeKnockback	unmapped-stat | melee_knockback	W6 pob-none	GC:melee_knockback	
@@ -8742,7 +8738,6 @@ mod	ModVeiled:JunMasterVeiledLocalFlaskIgniteProlif	unmapped-stat | local_flask_
 mod	ModVeiled:JunMasterVeiledLocalFlaskPhysicalDamageCanIgnite	unmapped-stat | local_flask_physical_damage_can_ignite_during_effect	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLocalIncreaseSocketedSupportGemLevel	unmapped-stat | local_socketed_support_gem_quality_+	W4 system	F9	
 mod	ModVeiled:JunMasterVeiledLocalIncreasedPhysicalDamageAndBleedChanceCrafted_	unmapped-stat | local_chance_to_bleed_on_hit_%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledLuckyCriticalsDuringFocus	unmapped-stat | extra_critical_rolls_during_focus	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledLuckyCriticalsDuringFocus	unmapped-stat | focus_cooldown_speed_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledMinimumEnduranceChargesInverted	unmapped-stat | lose_endurance_charge_on_kill_%	W7 pob-partial	GC:lose_endurance_charge_on_kill_%	
 mod	ModVeiled:JunMasterVeiledMinimumFrenzyChargesInverted	unmapped-stat | lose_frenzy_charge_on_kill_%	W7 pob-partial	GC:lose_frenzy_charge_on_kill_%	
@@ -9172,7 +9167,6 @@ tree	node 13965	unmapped-stat | tincture_toxicity_rate_+%	W2 row	F4
 tree	node 14001	unmapped-stat | damage_taken_%_recovered_as_life_from_stunning_hits	W7 pob-partial	GC:damage_taken_%_recovered_as_life_from_stunning_hits	
 tree	node 14103	unmapped-stat | base_enemy_extra_damage_rolls	W6 pob-none	GC:base_enemy_extra_damage_rolls	
 tree	node 14103	unmapped-stat | base_extra_damage_rolls	W2 row	F4	
-tree	node 14103	unmapped-stat | extra_critical_rolls	W2 row	F4	
 tree	node 14113	unmapped-stat | final_repeat_of_spells_area_of_effect_+%	W3 row+state	F5	
 tree	node 14113	unmapped-stat | open_nearby_chests_on_cast_chance_%	W6 pob-none	GC:open_nearby_chests_on_cast_chance_%	
 tree	node 14113	unmapped-stat | support_anticipation_rapid_fire_count	W2 row	F4	
@@ -11703,7 +11697,6 @@ unique	Hyperboreus (Lightning and Chaos Resistances (Current))	unmapped-stat | c
 unique	Hyperboreus (Lightning and Chaos Resistances (Current))	unmapped-stat | focus_cooldown_speed_+%	W2 row	F4	
 unique	Hyperboreus (Lightning and Chaos Resistances (Current))	unmapped-stat | hit_and_ailment_damage_+%_vs_chilled_enemies	W3 row+state	F5	
 unique	Hyperboreus (Lucky Crit Chance while Focused (Current))	unmapped-stat | chill_nearby_enemies_when_you_focus	W6 pob-none	GC:chill_nearby_enemies_when_you_focus	
-unique	Hyperboreus (Lucky Crit Chance while Focused (Current))	unmapped-stat | extra_critical_rolls_during_focus	W2 row	F4	
 unique	Hyperboreus (Lucky Crit Chance while Focused (Current))	unmapped-stat | focus_cooldown_speed_+%	W2 row	F4	
 unique	Hyperboreus (Lucky Crit Chance while Focused (Current))	unmapped-stat | hit_and_ailment_damage_+%_vs_chilled_enemies	W3 row+state	F5	
 unique	Hyperboreus (Strength and Dexterity (Current))	unmapped-stat | chill_nearby_enemies_when_you_focus	W6 pob-none	GC:chill_nearby_enemies_when_you_focus	
@@ -12229,7 +12222,6 @@ unique	Refuge in Isolation	unmapped-stat | enemies_extra_damage_rolls_with_physi
 unique	Relentless Fury (Current)	unmapped-stat | base_avoid_chill_%_while_have_onslaught	W2 row	F4	
 unique	Relentless Fury (Current)	unmapped-stat | local_life_leech_from_physical_damage_permyriad	W2 row	F4	
 unique	Relentless Fury (Current)	unmapped-stat | onslaught_buff_duration_on_culling_strike_ms	W7 pob-partial	GC:onslaught_buff_duration_on_culling_strike_ms	
-unique	Relic of the Pact (Current)	unmapped-stat | extra_critical_rolls_while_on_low_life	W2 row	F4	
 unique	Relic of the Pact (Current)	unmapped-stat | local_display_grants_skill_blood_sacrament_level	W4 system	F9	
 unique	Repentance (Current)	unmapped-stat | strong_casting	W4 system	F9	
 unique	Replica Alberon's Warpath (Current)	unmapped-stat | maximum_added_chaos_damage_to_attacks_per_50_strength	W3 row+state	F5	
@@ -13565,7 +13557,6 @@ unique	Zana's Ingenuity (Enemies Cannot Leech Life)	unresolved-line | {"reason":
 unique	Zana's Ingenuity (Energy Shield)	unresolved-line | {"reason": "ambiguous"}		F11	
 unique	Zana's Ingenuity (Life)	unresolved-line | {"reason": "ambiguous"}		F11	
 unique	Zana's Ingenuity (Mana)	unresolved-line | {"reason": "ambiguous"}		F11	
-unique	Zana's Ingenuity (No Enemy Pen)	unmapped-stat | elemental_resistance_cannot_be_penetrated	W2 row	F4	
 unique	Zana's Ingenuity (No Enemy Pen)	unresolved-line | {"reason": "ambiguous"}		F11	
 unique	Zana's Ingenuity (No Monster Suppress)	unmapped-stat | your_spells_cannot_be_suppressed	W6 pob-none	GC:your_spells_cannot_be_suppressed	
 unique	Zana's Ingenuity (No Monster Suppress)	unresolved-line | {"reason": "ambiguous"}		F11	

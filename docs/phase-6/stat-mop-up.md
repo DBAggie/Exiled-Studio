@@ -6322,3 +6322,10 @@ Options whose conditions PoB's calc modules set or read only through parsed line
 - **Batch 14:** 7 stats applied: physical, fire, cold, and lightning damage avoided, each element while Phasing or during Soul Gain Prevention, and physical while Phasing.
 - Mechanic fixtures: `spell-avoid-fire-physical-projectiles-witch.xml` (`Average`: 86%) and `spell-avoid-elements-phasing-projectile-witch.xml` (a projectile hit while Phasing: 71%) match PoB exactly, every field complete.
 - Public and corpus 0 unexpected, every existing document byte-identical; the allowlist 13,622 to 13,579, none added.
+
+## Full coverage F4, batch 15 (2026-12-05): unpenetrable resistances and lucky crit chance
+- **The engine:** two new flags. `EnemyCannotPen(type)`, PoB's `EnemyCannotPen<Type>Resistance`: the enemy's hit of that type has no penetration (`CalcDefence.lua` 2035), so its resistance multiplier is `1 - resist / 100`, read by every field the hit feeds. `CritChanceLucky`, PoB's `CritChanceLucky`: the hit's crit chance, after its cap, is rolled twice, `(1 - (1 - c / 100)^2) x 100` (`CalcOffence.lua` 3147 to 3162), computed as `c x (2 - c / 100)` with the flag in the product; extreme luck and Unexciting stay unmapped stats, so reasons. Each is queried only when the store has it, so other builds keep their graphs.
+- **The generator:** `EnemyCannotPen<Type>Resistance` as `EnemyCannotPen`, `CritChanceLucky` as itself.
+- **Batch 15:** 7 stats applied: fire, cold, lightning, and elemental resistances that cannot be penetrated; a lucky crit chance, while Focused, and on low life.
+- Mechanic fixtures: `spell-lucky-crit-fire-cannot-pen-uber-witch.xml` (18.75% rolled twice: 33.98%; fire's hit without the 30 penetration, cold's with it) and `spell-elemental-cannot-pen-uber-witch.xml` (the Uber boss's placeholder penetration ignored) match PoB exactly, every field complete. Test `a_lucky_crit_chance_should_be_rolled_twice`.
+- Public and corpus 0 unexpected, every existing document byte-identical; the allowlist 13,579 to 13,570, none added.

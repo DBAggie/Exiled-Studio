@@ -190,6 +190,7 @@ cold_damage_can_ignite	10	ok	Poe1:CanInflictWith(Ailment::Ignite, DamageType::Co
 cold_damage_over_time_multiplier_+_per_power_charge	7	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
 cold_damage_resistance_+%	5	ok	Resistance(DamageType::Cold)	Increased	1				ColdResist INC flags=0 kw=0 tags={}	line: 55% reduced Cold Resistance
 cold_damage_resistance_is_%	5	skip	Resistance(DamageType::Cold)	Override	1				ColdResist OVERRIDE flags=0 kw=0 tags={}	an OVERRIDE of the resistance, which phases::resistance_parts does not read yet
+cold_resistance_cannot_be_penetrated	15	ok	Poe1:EnemyCannotPen(DamageType::Cold)	Flag	1				EnemyCannotPenColdResistance FLAG flags=0 kw=0 tags={}	line: Cold Resistance cannot be Penetrated
 cold_skills_chance_to_poison_on_hit_%	5	ok	Poe1:AilmentChance(Ailment::Poison)	Base	1	SKILL_COLD			PoisonChance BASE flags=0 kw=64 tags={}	line: Cold Skills have 20% chance to Poison on Hit
 convert_all_elemental_damage_to_chaos	12	ok	Poe1:Conversion(DamageType::Cold, DamageType::Chaos)	Base	0.01				ColdDamageConvertToChaos BASE flags=0 kw=0 tags={}	line: All Elemental Damage Converted to Chaos Damage; a flag stat (value 1) PoB reads as 100%, so the value times 100
 convert_all_elemental_damage_to_chaos	12	ok	Poe1:Conversion(DamageType::Fire, DamageType::Chaos)	Base	0.01				FireDamageConvertToChaos BASE flags=0 kw=0 tags={}	line: All Elemental Damage Converted to Chaos Damage; a flag stat (value 1) PoB reads as 100%, so the value times 100
@@ -283,6 +284,9 @@ elemental_damage_taken_+%_while_stationary	7	ok	Poe1:SelfDamageTaken(TakenWhen::
 elemental_damage_with_attack_skills_+%_per_power_charge	2	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
 elemental_damage_with_attack_skills_+%_while_using_flask	2	ok	Damage	Increased	1	KEYWORD_ATTACK	FIRE|COLD|LIGHTNING	UsingFlask	ElementalDamage INC flags=0 kw=65536 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 30% increased Elemental Damage with Attack Skills during any Flask Effect
 elemental_overload_rotation_active	9	skip								no quantity for Condition:HaveAugyre
+elemental_resistance_cannot_be_penetrated	15	ok	Poe1:EnemyCannotPen(DamageType::Fire)	Flag	1				EnemyCannotPenFireResistance FLAG flags=0 kw=0 tags={}	line: Elemental Resistances cannot be Penetrated
+elemental_resistance_cannot_be_penetrated	15	ok	Poe1:EnemyCannotPen(DamageType::Cold)	Flag	1				EnemyCannotPenColdResistance FLAG flags=0 kw=0 tags={}	line: Elemental Resistances cannot be Penetrated
+elemental_resistance_cannot_be_penetrated	15	ok	Poe1:EnemyCannotPen(DamageType::Lightning)	Flag	1				EnemyCannotPenLightningResistance FLAG flags=0 kw=0 tags={}	line: Elemental Resistances cannot be Penetrated
 elemental_skills_deal_triple_damage	6	skip								tag {"skillTypeList": [30, 29, 31], "type": "SkillType"}
 emberglow_ignite_duration_+%_final	7	ok	Poe1:AilmentDuration	More	1	IGNITE			EnemyIgniteDuration MORE flags=0 kw=0 tags={}	line: 50% less Duration of Ignites you inflict
 enchantment_boots_movement_speed_+%_when_not_hit_for_4_seconds	1	ok	Poe1:MovementSpeed	Increased	1			!BeenHitRecently	MovementSpeed INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"BeenHitRecently"}]	line: 12% increased Movement Speed if you haven't been Hit Recently
@@ -309,6 +313,9 @@ evasion_rating_+_when_on_full_life	4	ok	Evasion	Base	1			FullLife	Evasion BASE f
 evasion_rating_+_when_on_low_life	4	ok	Evasion	Base	1			LowLife	Evasion BASE flags=0 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: +100 to Evasion Rating while on Low Life
 evasion_rating_plus_in_sand_stance	4	ok	Evasion	Base	1			SandStance	Evasion BASE flags=0 kw=0 tags=[{"type":"Condition","var":"SandStance"}]	line: +1000 to Evasion Rating while in Sand Stance
 excommunicate_on_melee_attack_hit_for_X_ms	9	skip								no quantity for Condition:CanExcommunicate
+extra_critical_rolls	15	ok	Poe1:CritChanceLucky	Flag	1				CritChanceLucky FLAG flags=0 kw=0 tags={}	line: Your Critical Strike Chance is Lucky
+extra_critical_rolls_during_focus	15	ok	Poe1:CritChanceLucky	Flag	1			Focused	CritChanceLucky FLAG flags=0 kw=0 tags=[{"type":"Condition","var":"Focused"}]	line: Your Critical Strike Chance is Lucky while Focused
+extra_critical_rolls_while_on_low_life	15	ok	Poe1:CritChanceLucky	Flag	1			LowLife	CritChanceLucky FLAG flags=0 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: Your Critical Strike Chance is Lucky while on Low Life
 extra_damage_taken_from_crit_+%_from_poisoned_enemy	8	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Poisoned"}
 faster_burn_from_attacks_%	8	ok	Poe1:AilmentFaster	Increased	1	IGNITE|ATTACK			IgniteBurnFaster INC flags=1 kw=0 tags={}	line: Ignites you inflict with Attacks deal Damage 35% Faster
 fire_damage_over_time_multiplier_+_with_attacks	7	ok	DotMultiplier	Base	1	FIRE|KEYWORD_ATTACK			FireDotMultiplier BASE flags=0 kw=65536 tags={}	line: +10% to Fire Damage over Time Multiplier with Attack Skills
@@ -316,6 +323,7 @@ fire_damage_resistance_%_when_on_low_life	5	ok	Resistance(DamageType::Fire)	Base
 fire_damage_resistance_+%	5	ok	Resistance(DamageType::Fire)	Increased	1				FireResist INC flags=0 kw=0 tags={}	line: 55% reduced Fire Resistance
 fire_damage_resistance_is_%	5	skip	Resistance(DamageType::Fire)	Override	1				FireResist OVERRIDE flags=0 kw=0 tags={}	an OVERRIDE of the resistance, which phases::resistance_parts does not read yet
 fire_penetration_%_if_you_have_blocked_recently	8	ok	Penetration(DamageType::Fire)	Base	1			BlockedRecently	FirePenetration BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BlockedRecently"}]	line: Damage Penetrates 15% of Fire Resistance if you have Blocked Recently
+fire_resistance_cannot_be_penetrated	15	ok	Poe1:EnemyCannotPen(DamageType::Fire)	Flag	1				EnemyCannotPenFireResistance FLAG flags=0 kw=0 tags={}	line: Fire Resistance cannot be Penetrated
 fire_skills_chance_to_poison_on_hit_%	5	ok	Poe1:AilmentChance(Ailment::Poison)	Base	1	SKILL_FIRE			PoisonChance BASE flags=0 kw=32 tags={}	line: Fire Skills have 20% chance to Poison on Hit
 gain_arcane_surge_on_crit_%_chance	9	ok	Poe1:ArcaneSurgeWhen("CritRecently")	Flag	1				Condition:ArcaneSurge FLAG flags=0 kw=0 tags=[{"type":"Condition","var":"CritRecently"}]	line: 20% chance to Gain Arcane Surge when you deal a Critical Strike
 gain_arcane_surge_on_hit_%_chance	9	ok	Poe1:ArcaneSurgeWhen("HitSpellRecently")	Flag	1				Condition:ArcaneSurge FLAG flags=0 kw=0 tags=[{"type":"Condition","var":"HitSpellRecently"}]	line: Gain Arcane Surge on Hit with Spells
@@ -393,6 +401,7 @@ life_regeneration_rate_per_minute_while_on_low_life	5	ok	Poe1:Regen(Pool::Life)	
 lightning_damage_can_ignite	10	ok	Poe1:CanInflictWith(Ailment::Ignite, DamageType::Lightning)	Flag	1				LightningCanIgnite FLAG flags=0 kw=0 tags={}	line: Your Lightning Damage can Ignite
 lightning_damage_resistance_+%	5	ok	Resistance(DamageType::Lightning)	Increased	1				LightningResist INC flags=0 kw=0 tags={}	line: 55% reduced Lightning Resistance
 lightning_damage_resistance_is_%	5	skip	Resistance(DamageType::Lightning)	Override	1				LightningResist OVERRIDE flags=0 kw=0 tags={}	an OVERRIDE of the resistance, which phases::resistance_parts does not read yet
+lightning_resistance_cannot_be_penetrated	15	ok	Poe1:EnemyCannotPen(DamageType::Lightning)	Flag	1				EnemyCannotPenLightningResistance FLAG flags=0 kw=0 tags={}	line: Lightning Resistance cannot be Penetrated
 lightning_skills_chance_to_poison_on_hit_%	5	ok	Poe1:AilmentChance(Ailment::Poison)	Base	1	SKILL_LIGHTNING			PoisonChance BASE flags=0 kw=128 tags={}	line: Lightning Skills have 20% chance to Poison on Hit
 link_skill_cast_speed_+%	1	skip								tag {"skillType": 107, "type": "SkillType"}
 link_skill_cost_+%_final	8	skip								tag {"skillType": 107, "type": "SkillType"}

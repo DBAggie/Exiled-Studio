@@ -4431,6 +4431,18 @@ fn crit_chance(
         let zero = phases::constant(calc, "no-negative-crit-chance", 0.0)?;
         chance = phases::pair(calc, chance, zero, Term::Step("at-least-zero"), false)?;
     }
+    // Lucky (`CalcOffence.lua` 3147 to 3162; full coverage F4, batch 15):
+    // rolled twice, `(1 - (1 - c / 100)^2) x 100`, as `c x (2 - c / 100)`
+    // with the flag (1) in the product. Extreme luck and Unexciting are
+    // unmapped stats, so reasons.
+    let lucky = Quantity::Poe1(Poe1Quantity::CritChanceLucky);
+    if let Some(flag) = flag_on(calc, lucky, cx, &mut reasons)? {
+        let step = phases::constant(calc, "lucky-step", -0.01)?;
+        let less = phases::product(calc, &[chance, step], Term::Step("lucky-miss"))?;
+        let two = phases::constant(calc, "two-rolls", 2.0)?;
+        let factor = phases::total(calc, &[two, less], Term::Step("lucky-factor"))?;
+        chance = phases::product(calc, &[chance, factor, flag], Term::Step("lucky"))?;
+    }
     // `CritChance x AccuracyHitChance / 100`.
     let hit_chance = match hit_chance {
         Some(h) => h,
