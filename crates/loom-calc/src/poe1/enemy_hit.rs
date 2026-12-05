@@ -1550,7 +1550,8 @@ fn smoothed(
 }
 
 /// The fortification stacks (`CalcPerform.lua` 632 to 653), `None` when
-/// not fortified: while the config's `buffFortification` is on, `min(the
+/// not fortified: while `Fortified` is settled true (the config's
+/// `buffFortification` or a stat that sets it), `min(the
 /// config's overrideFortification or the maximum, the maximum)`, the
 /// maximum `base_max_fortification` (20 without it) plus
 /// `MaximumFortification` BASE. Read by the enemy's hit and, per stack,
@@ -1564,7 +1565,12 @@ pub(super) fn fortification_stacks(
     reasons: &mut Reasons,
 ) -> Result<Option<f64>, CalcError> {
     let set = super::collect::active_config(calc.input().build);
-    if super::conditions::check(set, "buffFortification") != Some(true) {
+    // The settled `Fortified`: the config's check or a stat that sets it
+    // (full coverage F4, batch 11).
+    if cx.states.get(&crate::condition::ConditionKey::new(
+        super::conditions::FORTIFIED,
+    )) != Some(&true)
+    {
         return Ok(None);
     }
     #[expect(clippy::cast_precision_loss, reason = "a small integer")]

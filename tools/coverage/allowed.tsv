@@ -1431,7 +1431,7 @@ mod	ModDelve:DelveArmourEnergyShield1	unmapped-stat | local_energy_shield_+%	W2 
 mod	ModDelve:DelveArmourEnergyShieldRegen	unsettled-value | base_energy_shield_regeneration_rate_per_minute_%		F11	
 mod	ModDelve:DelveArmourEvasion1	unmapped-stat | local_evasion_rating_+%	W2 row	F4	
 mod	ModDelve:DelveArmourEvasionAndEnergyShield1	unmapped-stat | local_evasion_and_energy_shield_+%	W2 row	F4	
-mod	ModDelve:DelveArmourFortifyEffect	unmapped-stat | max_fortification_+1_per_5	W2 row	F4	
+mod	ModDelve:DelveArmourFortifyEffect	unsettled-value | max_fortification_+1_per_5		F11	maintainer, 2026-12-05 (F4 batch 11, decimal ranges)
 mod	ModDelve:DelveArmourQuality	unmapped-stat | local_item_quality_+	W2 row	F4	
 mod	ModDelve:DelveArmourSocketedSpellsManaCost1_	unmapped-stat | local_display_socketed_spells_mana_cost_+%	W4 system	F9	
 mod	ModDelve:DelveArmourVaalSoulsOnKill1_	unmapped-stat | chance_to_gain_vaal_soul_on_kill_%	W6 pob-none	GC:chance_to_gain_vaal_soul_on_kill_%	
@@ -5473,10 +5473,6 @@ mod	ModExplicit:ArmourPenetrationTwoHandWeaponInfluence2_	unmapped-stat | local_
 mod	ModExplicit:ArmourPenetrationWeaponInfluence1	unmapped-stat | local_hits_ignore_enemy_monster_physical_damage_reduction_%_chance	W3 row+state	F5	
 mod	ModExplicit:ArmourPenetrationWeaponInfluence2	unmapped-stat | local_hits_ignore_enemy_monster_physical_damage_reduction_%_chance	W3 row+state	F5	
 mod	ModExplicit:AttackCastSpeedPerNearbyEnemyEssence1	unmapped-stat | attack_and_cast_speed_+%_per_nearby_enemy_up_to_30%	W3 row+state	F5	
-mod	ModExplicit:AttackSpeedWithFortifyInfluence1	unmapped-stat | attack_speed_while_fortified_+%	W2 row	F4	
-mod	ModExplicit:AttackSpeedWithFortifyInfluence2	unmapped-stat | attack_speed_while_fortified_+%	W2 row	F4	
-mod	ModExplicit:AttackSpeedWithFortifyTwoHandInfluence1	unmapped-stat | attack_speed_while_fortified_+%	W2 row	F4	
-mod	ModExplicit:AttackSpeedWithFortifyTwoHandInfluence2	unmapped-stat | attack_speed_while_fortified_+%	W2 row	F4	
 mod	ModExplicit:AvoidColdDamageInfluence1_	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
 mod	ModExplicit:AvoidColdDamageInfluence2	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
 mod	ModExplicit:AvoidColdDamageInfluenceMaven_	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
@@ -5777,11 +5773,9 @@ mod	ModExplicit:FishingLineStrength	unmapped-stat | fishing_line_strength_+%	W7 
 mod	ModExplicit:FishingPoolConsumption	unmapped-stat | fishing_pool_consumption_+%	W6 pob-none	GC:fishing_pool_consumption_+%	
 mod	ModExplicit:FishingQuantity	unmapped-stat | fish_quantity_+%	W6 pob-none	GC:fish_quantity_+%	
 mod	ModExplicit:FishingRarity	unmapped-stat | fish_rarity_+%	W7 pob-partial	GC:fish_rarity_+%	
-mod	ModExplicit:FortifyEffectEssence1	unmapped-stat | max_fortification_+1_per_5	W2 row	F4	
-mod	ModExplicit:FortifyEffectInfluence1	unmapped-stat | max_fortification_+1_per_5	W2 row	F4	
-mod	ModExplicit:FortifyEffectInfluence2	unmapped-stat | max_fortification_+1_per_5	W2 row	F4	
-mod	ModExplicit:FortifyEffectInfluenceMaven_	unmapped-stat | armour_+_while_you_have_fortify	W2 row	F4	
-mod	ModExplicit:FortifyEffectInfluenceMaven_	unmapped-stat | max_fortification_+1_per_5	W2 row	F4	
+mod	ModExplicit:FortifyEffectInfluence1	unsettled-value | max_fortification_+1_per_5		F11	maintainer, 2026-12-05 (F4 batch 11, decimal ranges)
+mod	ModExplicit:FortifyEffectInfluence2	unsettled-value | max_fortification_+1_per_5		F11	maintainer, 2026-12-05 (F4 batch 11, decimal ranges)
+mod	ModExplicit:FortifyEffectInfluenceMaven_	unsettled-value | max_fortification_+1_per_5		F11	maintainer, 2026-12-05 (F4 batch 11, decimal ranges)
 mod	ModExplicit:FortifyOnMeleeStunInfluence1	unmapped-stat | chance_to_fortify_on_melee_stun_%	W6 pob-none	GC:chance_to_fortify_on_melee_stun_%	
 mod	ModExplicit:FortifyOnMeleeStunUber1	unmapped-stat | chance_to_fortify_on_melee_stun_%	W6 pob-none	GC:chance_to_fortify_on_melee_stun_%	
 mod	ModExplicit:FreezeChanceAndDurationInfluenceMaven	unmapped-stat | helmet_mod_freeze_as_though_damage_+%_final	W2 row	F4	
@@ -7541,7 +7535,7 @@ mod	ModJewel:DelveArmourEnergyShield1	unmapped-stat | local_energy_shield_+%	W2 
 mod	ModJewel:DelveArmourEnergyShieldRegen	unsettled-value | base_energy_shield_regeneration_rate_per_minute_%		F11	
 mod	ModJewel:DelveArmourEvasion1	unmapped-stat | local_evasion_rating_+%	W2 row	F4	
 mod	ModJewel:DelveArmourEvasionAndEnergyShield1	unmapped-stat | local_evasion_and_energy_shield_+%	W2 row	F4	
-mod	ModJewel:DelveArmourFortifyEffect	unmapped-stat | max_fortification_+1_per_5	W2 row	F4	
+mod	ModJewel:DelveArmourFortifyEffect	unsettled-value | max_fortification_+1_per_5		F11	maintainer, 2026-12-05 (F4 batch 11, decimal ranges)
 mod	ModJewel:DelveArmourQuality	unmapped-stat | local_item_quality_+	W2 row	F4	
 mod	ModJewel:DelveArmourSocketedSpellsManaCost1_	unmapped-stat | local_display_socketed_spells_mana_cost_+%	W4 system	F9	
 mod	ModJewel:DelveArmourVaalSoulsOnKill1_	unmapped-stat | chance_to_gain_vaal_soul_on_kill_%	W6 pob-none	GC:chance_to_gain_vaal_soul_on_kill_%	
@@ -7670,7 +7664,7 @@ mod	ModJewelAbyss:DelveArmourEnergyShield1	unmapped-stat | local_energy_shield_+
 mod	ModJewelAbyss:DelveArmourEnergyShieldRegen	unsettled-value | base_energy_shield_regeneration_rate_per_minute_%		F11	
 mod	ModJewelAbyss:DelveArmourEvasion1	unmapped-stat | local_evasion_rating_+%	W2 row	F4	
 mod	ModJewelAbyss:DelveArmourEvasionAndEnergyShield1	unmapped-stat | local_evasion_and_energy_shield_+%	W2 row	F4	
-mod	ModJewelAbyss:DelveArmourFortifyEffect	unmapped-stat | max_fortification_+1_per_5	W2 row	F4	
+mod	ModJewelAbyss:DelveArmourFortifyEffect	unsettled-value | max_fortification_+1_per_5		F11	maintainer, 2026-12-05 (F4 batch 11, decimal ranges)
 mod	ModJewelAbyss:DelveArmourQuality	unmapped-stat | local_item_quality_+	W2 row	F4	
 mod	ModJewelAbyss:DelveArmourSocketedSpellsManaCost1_	unmapped-stat | local_display_socketed_spells_mana_cost_+%	W4 system	F9	
 mod	ModJewelAbyss:DelveArmourVaalSoulsOnKill1_	unmapped-stat | chance_to_gain_vaal_soul_on_kill_%	W6 pob-none	GC:chance_to_gain_vaal_soul_on_kill_%	
@@ -8193,7 +8187,6 @@ mod	ModMaster:	unmapped-stat | local_flask_item_found_rarity_+%_during_flask_eff
 mod	ModMaster:	unmapped-stat | local_flask_life_leech_on_damage_taken_%_permyriad_during_flask_effect	W2 row	F4	
 mod	ModMaster:	unmapped-stat | local_flask_life_regeneration_per_minute_%_during_flask_effect	W2 row	F4	
 mod	ModMaster:	unmapped-stat | local_socketed_gem_quality_+	W4 system	F9	
-mod	ModMaster:	unmapped-stat | max_fortification_while_focused_+1_per_5	W2 row	F4	
 mod	ModMaster:	unmapped-stat | minions_recover_%_maximum_life_when_you_focus	W6 pob-none	GC:minions_recover_%_maximum_life_when_you_focus	
 mod	ModMaster:	unmapped-stat | non_chaos_damage_to_add_as_chaos_damage_%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | rare_or_unique_monster_dropped_item_rarity_+%	W7 pob-partial	GC:rare_or_unique_monster_dropped_item_rarity_+%	
@@ -8477,9 +8470,6 @@ mod	ModSynthesis:SynthesisImplicitAoEGemLevel1	unmapped-stat | local_socketed_ar
 mod	ModSynthesis:SynthesisImplicitAoEGemQuality1	unmapped-stat | local_socketed_area_of_effect_gem_quality_+	W4 system	F9	
 mod	ModSynthesis:SynthesisImplicitAoEGemQuality2	unmapped-stat | local_socketed_area_of_effect_gem_quality_+	W4 system	F9	
 mod	ModSynthesis:SynthesisImplicitAreaOfEffectOnStun1	unmapped-stat | area_of_effect_+%_if_have_stunned_an_enemy_recently	W2 row	F4	
-mod	ModSynthesis:SynthesisImplicitArmourEvasionWithFortify1	unmapped-stat | armour_and_evasion_rating_+_while_fortified	W2 row	F4	
-mod	ModSynthesis:SynthesisImplicitArmourEvasionWithFortify2	unmapped-stat | armour_and_evasion_rating_+_while_fortified	W2 row	F4	
-mod	ModSynthesis:SynthesisImplicitArmourEvasionWithFortify3	unmapped-stat | armour_and_evasion_rating_+_while_fortified	W2 row	F4	
 mod	ModSynthesis:SynthesisImplicitAttackAndCastSpeedCorruptedItem1___	unmapped-stat | local_attack_and_cast_speed_+%_if_item_corrupted	W3 row+state	F5	
 mod	ModSynthesis:SynthesisImplicitAttackAndCastSpeedWithOnslaught1	unmapped-stat | attack_and_cast_speed_+%_during_onslaught	W2 row	F4	
 mod	ModSynthesis:SynthesisImplicitAttackAndCastSpeedWithOnslaughtJewel1	unmapped-stat | attack_and_cast_speed_+%_during_onslaught	W2 row	F4	
@@ -8571,9 +8561,6 @@ mod	ModSynthesis:SynthesisImplicitFireGemQuality2	unmapped-stat | local_socketed
 mod	ModSynthesis:SynthesisImplicitFlatLightningDamageTaken1	unmapped-stat | lightning_damage_taken_+	W7 pob-partial	GC:lightning_damage_taken_+	
 mod	ModSynthesis:SynthesisImplicitFlatLightningDamageTaken2_	unmapped-stat | lightning_damage_taken_+	W7 pob-partial	GC:lightning_damage_taken_+	
 mod	ModSynthesis:SynthesisImplicitFlatLightningDamageTaken3	unmapped-stat | lightning_damage_taken_+	W7 pob-partial	GC:lightning_damage_taken_+	
-mod	ModSynthesis:SynthesisImplicitFortifyEffect1	unmapped-stat | max_fortification_+1_per_5	W2 row	F4	
-mod	ModSynthesis:SynthesisImplicitFortifyEffect2	unmapped-stat | max_fortification_+1_per_5	W2 row	F4	
-mod	ModSynthesis:SynthesisImplicitFortifyEffect3	unmapped-stat | max_fortification_+1_per_5	W2 row	F4	
 mod	ModSynthesis:SynthesisImplicitFrenzyChargeGeneration1	unmapped-stat | add_frenzy_charge_on_skill_hit_%	W6 pob-none	GC:add_frenzy_charge_on_skill_hit_%	
 mod	ModSynthesis:SynthesisImplicitGemLevel1_	unmapped-stat | local_socketed_gem_level_+	W4 system	F9	
 mod	ModSynthesis:SynthesisImplicitGemQuality1	unmapped-stat | local_socketed_gem_quality_+	W4 system	F9	
@@ -8789,7 +8776,6 @@ mod	ModVeiled:JunMasterVeiledDexterityAndLocalItemQuality	unmapped-stat | local_
 mod	ModVeiled:JunMasterVeiledElementalPenetrationWithAttacks_	unmapped-stat | local_elemental_penetration_%	W3 row+state	F5	
 mod	ModVeiled:JunMasterVeiledEnergyShieldRegenerationRatePerMinuteIfRareOrUniqueEnemyNearby	unsettled-value | energy_shield_regeneration_rate_per_minute_if_rare_or_unique_enemy_nearby		F11	
 mod	ModVeiled:JunMasterVeiledFocusCooldownRecovery_	unmapped-stat | focus_cooldown_speed_+%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledFortifyEffectWhileFocused_	unmapped-stat | max_fortification_while_focused_+1_per_5	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledGainVaalPactWhileFocused	unmapped-stat | gain_vaal_pact_while_focused	W4 system	F9	
 mod	ModVeiled:JunMasterVeiledImmuneToStatusAilmentsWhileFocused	unmapped-stat | focus_cooldown_speed_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledImmuneToStatusAilmentsWhileFocused	unmapped-stat | immune_to_status_ailments_while_focused	W6 pob-none	GC:immune_to_status_ailments_while_focused	
@@ -9247,7 +9233,6 @@ tree	node 13387	unmapped-stat | critical_strikes_on_you_do_not_always_inflict_el
 tree	node 13387	unmapped-stat | deal_300%_of_physical_damage_as_random_ailment_%_chance	W2 row	F4	
 tree	node 13387	unmapped-stat | exposure_effect_+%	W2 row	F4	
 tree	node 13387	unmapped-stat | exposure_you_inflict_has_minimum_resistance_%	W2 row	F4	
-tree	node 1340	unmapped-stat | armour_and_evasion_+%_while_fortified	W2 row	F4	
 tree	node 1340	unmapped-stat | fortification_gained_from_hits_+%_against_unique_enemies	W6 pob-none	GC:fortification_gained_from_hits_+%_against_unique_enemies	
 tree	node 13560	unmodelled-passive | unconnected-node		F12	
 tree	node 13703	unmapped-stat | banner_gain_X_endurance_charges_when_placed_with_max_resources	W7 pob-partial	GC:banner_gain_X_endurance_charges_when_placed_with_max_resources	
@@ -9675,7 +9660,6 @@ tree	node 31517	unmapped-stat | light_radius_additive_modifiers_apply_to_buff_ef
 tree	node 3154	unmapped-stat | base_spell_critical_chance_equal_to_the_critical_strike_chance_of_main_weapon	W2 row	F4	
 tree	node 31585	unmapped-stat | flask_charges_gained_+%_if_crit_recently	W2 row	F4	
 tree	node 31700	unmapped-stat | champion_ascendancy_nearby_allies_fortification_is_equal_to_yours	W4 system	F9	
-tree	node 31700	unmapped-stat | you_have_your_maximum_fortification	W2 row	F4	
 tree	node 31818	unmapped-stat | %_of_your_damage_cannot_be_reflected	W6 pob-none	GC:%_of_your_damage_cannot_be_reflected	
 tree	node 31818	unmapped-stat | avoid_impale_%	W2 row	F4	
 tree	node 31962	unmodelled-passive | unconnected-node		F12	
@@ -9762,7 +9746,6 @@ tree	node 35086	unmapped-stat | base_attack_skill_cost_efficiency_+%	W2 row	F4
 tree	node 35118	unmapped-stat | armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	W7 pob-partial	GC:armour_and_evasion_+%_if_red_and_green_socket_on_main_hand_weapon	
 tree	node 35118	unmapped-stat | damage_+%_to_rare_and_unique_enemies	W2 row	F4	
 tree	node 35118	unmapped-stat | ruthless_hits_intimidate_enemies_for_4_seconds	W6 pob-none	GC:ruthless_hits_intimidate_enemies_for_4_seconds	
-tree	node 35185	unmapped-stat | attack_damage_+%_while_you_have_fortify	W2 row	F4	
 tree	node 35190	unmapped-stat | curse_aura_skills_mana_reservation_efficiency_+%	W2 row	F4	
 tree	node 35221	unmapped-stat | accuracy_rating_+%_final_vs_enemies_in_close_range_from_mastery	W2 row	F4	
 tree	node 35221	unmapped-stat | accuracy_rating_+%_final_vs_unique_enemies_from_mastery	W2 row	F4	
@@ -10446,7 +10429,6 @@ tree	node 6038	unmapped-stat | pathfinder_skills_penetrate_elemental_resistances
 tree	node 6038	unmapped-stat | pathfinder_skills_physical_damage_%_to_add_as_chaos_if_charges_consumed_from_amethyst_flask	W3 row+state	F5	
 tree	node 60462	unmapped-stat | area_of_effect_+%_while_you_have_arcane_surge	W2 row	F4	
 tree	node 60462	unmapped-stat | non_damaging_ailment_effect_+%_on_self_while_you_have_arcane_surge	W2 row	F4	
-tree	node 60508	unmapped-stat | attack_damage_+%_while_you_have_fortify	W2 row	F4	
 tree	node 60511	unmapped-stat | azmeri_voodoo_shaman_wisps_found_+%	W6 pob-none	GC:azmeri_voodoo_shaman_wisps_found_+%	
 tree	node 60512	unmapped-stat | final_repeat_of_spells_area_of_effect_+%	W3 row+state	F5	
 tree	node 60512	unmapped-stat | open_nearby_chests_on_cast_chance_%	W6 pob-none	GC:open_nearby_chests_on_cast_chance_%	
@@ -10828,7 +10810,6 @@ unique	Beacon of Madness (Two-Toned Boots (Armour/Energy Shield))	unmapped-stat 
 unique	Beacon of Madness (Two-Toned Boots (Armour/Energy Shield))	unmodelled-item | ambiguous-base		F11	
 unique	Beacon of Madness (Two-Toned Boots (Armour/Energy Shield))	unresolved-line | {"reason": "no-template"}		F11	
 unique	Beacon of Madness (Two-Toned Boots (Armour/Evasion))	unmapped-stat | local_armour_and_evasion_+%	W2 row	F4	
-unique	Beacon of Madness (Two-Toned Boots (Armour/Evasion))	unmapped-stat | max_fortification_while_affected_by_glorious_madness_+1_per_4	W2 row	F4	
 unique	Beacon of Madness (Two-Toned Boots (Armour/Evasion))	unmodelled-item | ambiguous-base		F11	
 unique	Beacon of Madness (Two-Toned Boots (Armour/Evasion))	unresolved-line | {"reason": "no-template"}		F11	
 unique	Beacon of Madness (Two-Toned Boots (Evasion/Energy Shield))	unmapped-stat | all_damage_can_poison_while_affected_by_glorious_madness	W2 row	F4	
@@ -12235,7 +12216,6 @@ unique	Perquil's Toe	unmapped-stat | local_display_nearby_allies_extra_damage_ro
 unique	Perseverance (Current)	unmapped-stat | attack_damage_+1%_per_300_of_min_of_armour_or_evasion	W3 row+state	F5	
 unique	Perseverance (Current)	unmapped-stat | base_physical_damage_reduction_and_evasion_rating	W2 row	F4	
 unique	Perseverance (Current)	unmapped-stat | chance_to_fortify_on_melee_stun_%	W6 pob-none	GC:chance_to_fortify_on_melee_stun_%	
-unique	Perseverance (Current)	unmapped-stat | gain_onslaught_while_you_have_fortify	W2 row	F4	
 unique	Pillar of the Caged God (Current)	unmapped-stat | area_of_effect_+%_per_20_int	W3 row+state	F5	
 unique	Pillar of the Caged God (Current)	unmapped-stat | attack_speed_+%_per_10_dex	W3 row+state	F5	
 unique	Pillar of the Caged God (Current)	unmapped-stat | physical_weapon_damage_+%_per_10_str	W3 row+state	F5	

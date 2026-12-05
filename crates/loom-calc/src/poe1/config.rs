@@ -140,7 +140,9 @@ use loom_domain::{ConfigInputKind, ConfigSet, ConfigValue};
 ///
 /// Added in P3-12e:
 ///
-/// - `buffFortification`, `overrideFortification`: `Condition:Fortified`
+/// - `overrideFortification` (and until full coverage F4 batch 11, when
+///   it became a settled check, `poe1::conditions::FORTIFIED`,
+///   `buffFortification`): `Condition:Fortified`
 ///   and `FortificationStacks` OVERRIDE in combat (lines 1039, 1042).
 ///   `CalcSetup.lua` (94) turns the condition into the `Fortified` flag;
 ///   `CalcPerform.lua` (659 to 680) then sets the stacks (the override or
@@ -407,10 +409,6 @@ pub const NAMED_ONLY: &[(&str, &[&str])] = &[
     (
         "buffFanaticism",
         &["Condition:Fanaticism if Condition:CanGainFanaticism"],
-    ),
-    (
-        "buffFortification",
-        &["Condition:Fortified", "Fortified", "FortificationStacks"],
     ),
     ("buffWildSavagery", &["Condition:WildSavagery"]),
     (
@@ -1067,8 +1065,29 @@ mod tests {
             .map(|r| r.0)
             .chain(ROWS.iter().map(|r| r.0))
             .chain(LOCAL_ROWS.iter().map(|r| r.0))
-            .chain(WEAPON_ROWS.iter().map(|r| r.0))
-            .chain(crate::poe1::mapping_w2::ROWS.iter().map(|r| r.0));
+            .chain(WEAPON_ROWS.iter().map(|r| r.0));
+        // Full coverage F4, batch 11: a W2 row naming fortification reads
+        // the settled `Fortified`, sets it, or adds to the maximum, which
+        // the stacks read (`poe1::enemy_hit::fortification_stacks`).
+        for (id, effects) in crate::poe1::mapping_w2::ROWS {
+            if !id.contains("fortif") {
+                continue;
+            }
+            for &(q, _, _, _, _, state) in *effects {
+                assert!(
+                    state.is_some_and(|(s, _)| s == super::super::conditions::FORTIFIED)
+                        || q == crate::quantity::Quantity::Poe1(
+                            crate::poe1::Poe1Quantity::SetsCondition(
+                                super::super::conditions::FORTIFIED
+                            )
+                        )
+                        || q == crate::quantity::Quantity::Poe1(
+                            crate::poe1::Poe1Quantity::MaximumFortification
+                        ),
+                    "{id}: revisit fortification"
+                );
+            }
+        }
         // P6-10b part 12: the maximum, which the enemy's hit reads while
         // Fortified (`poe1::enemy_hit`, reading the check itself); P6-11bu:
         // life regeneration per stack, which `poe1::regen` reads with the

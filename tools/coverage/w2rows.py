@@ -146,6 +146,10 @@ QUANTITIES = {
     # Batch 10: a condition the build settles that a stat sets (`poe1::states::modifier_conditions`,
     # PoB's `GetCondition` reading `Condition:<var>`).
     'Condition:Phasing': ('Poe1:SetsCondition("Phasing")', [], []),
+    # Batch 11: Fortified, settled from the config's check or a stat; the maximum the stacks read
+    # (`poe1::enemy_hit::fortification_stacks`).
+    'Condition:Fortified': ('Poe1:SetsCondition("Fortified")', [], []),
+    'MaximumFortification': ('Poe1:MaximumFortification', [], []),
 }
 # Batch 10: "Cold Damage can Ignite", "Lightning Damage can Poison", and kin (`poe1::ailment`'s
 # sources, `CalcOffence.lua` 4843 to 4862, 5153 to 5186).
@@ -155,7 +159,7 @@ for _t in ('Lightning', 'Cold', 'Fire'):
     QUANTITIES[f'{_t}CanPoison'] = (f'Poe1:CanInflictWith(Ailment::Poison, DamageType::{_t})', [], [])
 # Conditions a stat sets, settled once for the character (batch 10): one with skill flags is the
 # skill's in PoB (`GetCondition(var, cfg)`), not a settled state.
-SETS_CONDITION = {'Condition:Phasing'}
+SETS_CONDITION = {'Condition:Phasing', 'Condition:Fortified'}
 # Buff flags PoB reads with no skill (`modDB:Flag(nil, ...)`, `CalcPerform.lua` 728 to 790): one
 # with skill flags never holds there, so it is not a row (batch 9).
 NO_SKILL_FLAGS = {'Condition:Onslaught', 'Condition:UnholyMight', 'Condition:ChaoticMight',
@@ -164,7 +168,11 @@ NO_SKILL_FLAGS = {'Condition:Onslaught', 'Condition:UnholyMight', 'Condition:Cha
 # Modifiers no reader takes, dropped with their line's others: `Condition:NeverCrit` beside
 # `NeverCrit` ("Never deal Critical Strikes"), a state no mapped row reads (`poe1::keystones`'
 # test).
-DROPPED = {('Condition:NeverCrit', 'FLAG')}
+DROPPED = {('Condition:NeverCrit', 'FLAG'),
+           # Batch 11: beside `Condition:Fortified` ("You have your maximum Fortification"), only the
+           # minimum stacks read it (`CalcPerform.lua` 678), no field of the slice; the stacks are the
+           # maximum or the config's count either way.
+           ('Condition:HaveMaxFortification', 'FLAG')}
 for _t in ('Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'):
     QUANTITIES[f'DealNo{_t}'] = (f'Poe1:DealNo(DamageType::{_t})', [], [])
     QUANTITIES[f'{_t}DamageLifeLeech'] = (f'Poe1:DamageLeech(Pool::Life, LeechSource::Type(DamageType::{_t}))', [], [])
@@ -318,7 +326,7 @@ def own_lines(bundle, parse):
 # The description's value handlers: a divisor from the stat's value to the number shown (which PoB
 # reads); a handler not here and not in SHOWN_ONLY marks the stat for review.
 DIVISOR_HANDLERS = {'per_minute_to_per_second': 60, 'per_minute_to_per_second_2dp_if_required': 60,
-                    'divide_by_one_hundred': 100}
+                    'divide_by_one_hundred': 100, 'divide_by_four': 4, 'divide_by_five': 5}
 SHOWN_ONLY = {'negate', 'reminderstring', 'canonical_line'}
 
 

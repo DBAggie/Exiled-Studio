@@ -73,6 +73,7 @@ unsettled-value | mana_regeneration_rate_per_minute_%	0	0	0	1	12	0	0	0	0
 unsettled-value | mana_regeneration_rate_per_minute_per_10_devotion	0	0	0	0	0	0	0	1	0
 unsettled-value | mana_regeneration_rate_per_minute_while_dual_wielding	0	0	0	0	2	0	0	1	0
 unsettled-value | mana_regeneration_rate_per_minute_while_wielding_staff	0	0	0	0	2	0	0	1	0
+unsettled-value | max_fortification_+1_per_5	0	0	0	0	6	0	0	0	0
 unsettled-value | maximum_energy_shield_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | maximum_life_+%	0	0	0	0	0	0	0	1	0
 unsettled-value | maximum_mana_+%	0	0	0	0	0	0	0	1	0

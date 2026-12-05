@@ -81,6 +81,21 @@ pub const ROWS: &[W2Row] = &[
     ("armour_+%_while_stationary", &[
         (Quantity::Armour, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Stationary", true))),
     ]),
+    // +500 to Armour while Fortified
+    ("armour_+_while_you_have_fortify", &[
+        (Quantity::Armour, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Fortified", true))),
+    ]),
+    // 30% increased Armour and Evasion Rating while Fortified
+    ("armour_and_evasion_+%_while_fortified", &[
+        (Quantity::Armour, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Fortified", true))),
+        (Quantity::Evasion, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Fortified", true))),
+        (Quantity::Poe1(Poe1Quantity::ArmourAndEvasionShared), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("Fortified", true))),
+    ]),
+    // +250 to Armour and Evasion Rating while Fortified
+    ("armour_and_evasion_rating_+_while_fortified", &[
+        (Quantity::Armour, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Fortified", true))),
+        (Quantity::Evasion, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Fortified", true))),
+    ]),
     // +138 Armour while stationary
     ("armour_while_stationary", &[
         (Quantity::Armour, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Stationary", true))),
@@ -116,6 +131,10 @@ pub const ROWS: &[W2Row] = &[
     // 20% increased Attack Damage while in Blood Stance
     ("attack_damage_+%_while_in_blood_stance", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("BloodStance", true))),
+    ]),
+    // 10% increased Damage with Attack Skills while Fortified
+    ("attack_damage_+%_while_you_have_fortify", &[
+        (Quantity::Damage, Op::Increased, 1.0, Flags::KEYWORD_ATTACK, Flags::NONE, Some(("Fortified", true))),
     ]),
     // Attacks have 10% chance to Ignite
     ("attack_ignite_chance_%", &[
@@ -196,6 +215,10 @@ pub const ROWS: &[W2Row] = &[
     // 30% reduced Attack Speed while Phasing
     ("attack_speed_+%_while_phasing", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("Phasing", true))),
+    ]),
+    // 12% increased Attack Speed while Fortified
+    ("attack_speed_while_fortified_+%", &[
+        (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("Fortified", true))),
     ]),
     // +200 to Accuracy Rating with Axes
     ("axe_accuracy_rating", &[
@@ -806,6 +829,10 @@ pub const ROWS: &[W2Row] = &[
     ("gain_onslaught_while_on_low_life", &[
         (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("LowLife", true))),
     ]),
+    // You have Onslaught while Fortified
+    ("gain_onslaught_while_you_have_fortify", &[
+        (Quantity::Poe1(Poe1Quantity::Onslaught), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("Fortified", true))),
+    ]),
     // You have Phasing if Energy Shield Recharge has started Recently
     ("gain_phasing_for_4_seconds_on_begin_es_recharge", &[
         (Quantity::Poe1(Poe1Quantity::SetsCondition("Phasing")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, Some(("EnergyShieldRechargeRecently", true))),
@@ -983,6 +1010,18 @@ pub const ROWS: &[W2Row] = &[
     // Regenerate 0.7 Mana per second while wielding a Staff (divisor from per_minute_to_per_second)
     ("mana_regeneration_rate_per_minute_while_wielding_staff", &[
         (Quantity::Poe1(Poe1Quantity::Regen(Pool::Mana)), Op::Base, 60.0, Flags::NONE, Flags::NONE, Some(("UsingStaff", true))),
+    ]),
+    // +1 to maximum Fortification (divisor from divide_by_five)
+    ("max_fortification_+1_per_5", &[
+        (Quantity::Poe1(Poe1Quantity::MaximumFortification), Op::Base, 5.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // +15 to maximum Fortification while affected by Glorious Madness (divisor from divide_by_four)
+    ("max_fortification_while_affected_by_glorious_madness_+1_per_4", &[
+        (Quantity::Poe1(Poe1Quantity::MaximumFortification), Op::Base, 4.0, Flags::NONE, Flags::NONE, Some(("AffectedByGloriousMadness", true))),
+    ]),
+    // +10 to maximum Fortification while Focused (divisor from divide_by_five)
+    ("max_fortification_while_focused_+1_per_5", &[
+        (Quantity::Poe1(Poe1Quantity::MaximumFortification), Op::Base, 5.0, Flags::NONE, Flags::NONE, Some(("Focused", true))),
     ]),
     // Adds 11 to 16 Chaos Damage if you've dealt a Critical Strike Recently
     ("maximum_added_chaos_damage_if_have_crit_recently", &[
@@ -1450,5 +1489,9 @@ pub const ROWS: &[W2Row] = &[
     // Gain 25% of Weapon Physical Damage as Extra Damage of a random Element
     ("weapon_physical_damage_%_to_add_as_random_element", &[
         (Quantity::Poe1(Poe1Quantity::GainAsRandom), Op::Base, 1.0, Flags::WEAPON, Flags::NONE, None),
+    ]),
+    // You have your maximum Fortification
+    ("you_have_your_maximum_fortification", &[
+        (Quantity::Poe1(Poe1Quantity::SetsCondition("Fortified")), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
 ];

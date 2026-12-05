@@ -44,8 +44,9 @@
 //! [`handles`] leaves the input to `collect`'s `unmodelled-config`.
 //!
 //! The modifiers that read these conditions are mapping rows with a state
-//! (`mapping::STATE_ROWS`). No modifier the engine maps sets one of them
-//! (PoB's other setters are unmapped stats). A condition a mapped
+//! (`mapping::STATE_ROWS`). A W2 row's `SetsCondition` sets one of them
+//! after the checks (Phasing, Fortified; full coverage F4, batches 10
+//! and 11: `poe1::states::modifier_conditions`). A condition a mapped
 //! modifier can also set (being on consecrated ground while stationary)
 //! is not settled here: its input stays in `config::NAMED_ONLY`.
 
@@ -426,6 +427,13 @@ pub const CHANNELLING_CYCLONE: &str = "ChannellingCyclone";
 /// (`ConfigOptions.lua` 1025; open items S3, part 8: The Hidden Blade).
 pub const PHASING: &str = "Phasing";
 
+/// PoB's `Condition:Fortified`, from its config check `buffFortification`
+/// (`ConfigOptions.lua` 1062) or a stat ("You have your maximum
+/// Fortification"); `CalcSetup.lua` 94 turns it into the `Fortified` flag
+/// that gives the stacks (`CalcPerform.lua` 668 to 696; full coverage F4,
+/// batch 11).
+pub const FORTIFIED: &str = "Fortified";
+
 /// "while Channelling" (PoB's `Channelling`; full coverage F3): its check
 /// (`ConfigOptions.lua` 1294), a channelling count above 0 (1297), or a
 /// channelled main skill (`CalcPerform.lua` 376).
@@ -615,6 +623,10 @@ pub const CHECKS: &[(&str, &str)] = &[
     // Full coverage F3: PoB's check sets `Condition:Divinity` alone; only parsed lines
     // and skill data read it.
     ("buffDivinity", "Divinity"),
+    // Full coverage F4, batch 11: Fortified, which a stat can set too
+    // (`poe1::states::modifier_conditions`); the stacks read it
+    // (`poe1::enemy_hit::fortification_stacks`).
+    ("buffFortification", FORTIFIED),
     ("buffLifetap", LIFETAP),
     // P6-11gp: Magmatic Strikes.
     ("buffNgamahuFlamesAdvance", NGAMAHU_FLAMES_ADVANCE),
