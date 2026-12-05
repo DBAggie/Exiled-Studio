@@ -168,6 +168,9 @@ for _t in ('Physical', 'Lightning', 'Cold', 'Chaos'):
     QUANTITIES[f'{_t}CanIgnite'] = (f'Poe1:CanInflictWith(Ailment::Ignite, DamageType::{_t})', [], [])
 for _t in ('Lightning', 'Cold', 'Fire'):
     QUANTITIES[f'{_t}CanPoison'] = (f'Poe1:CanInflictWith(Ailment::Poison, DamageType::{_t})', [], [])
+# A type's own damage avoidance, read by the effective health pool (batch 14).
+for _t in ('Physical', 'Lightning', 'Cold', 'Fire', 'Chaos'):
+    QUANTITIES[f'Avoid{_t}DamageChance'] = (f'Poe1:AvoidDamage(DamageType::{_t})', [], [])
 # Conditions a stat sets, settled once for the character (batch 10): one with skill flags is the
 # skill's in PoB (`GetCondition(var, cfg)`), not a settled state.
 SETS_CONDITION = {'Condition:Phasing', 'Condition:Fortified'}

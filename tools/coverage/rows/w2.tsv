@@ -81,6 +81,17 @@ attack_speed_+%_with_movement_skills	1	skip								KeywordFlag bits 0x8
 attack_speed_while_fortified_+%	11	ok	Speed	Increased	1	ATTACK		Fortified	Speed INC flags=1 kw=0 tags=[{"type":"Condition","var":"Fortified"}]	line: 12% increased Attack Speed while Fortified
 attacks_corrosion_on_hit_%	9	skip								no quantity for Condition:CanCorrode
 avatar_of_fire_rotation_active	9	skip								no quantity for Condition:HaveVulconus
+avoid_cold_damage_%	14	ok	Poe1:AvoidDamage(DamageType::Cold)	Base	1				AvoidColdDamageChance BASE flags=0 kw=0 tags={}	line: 10% chance to Avoid Cold Damage from Hits
+avoid_elemental_damage_chance_%_during_soul_gain_prevention	14	ok	Poe1:AvoidDamage(DamageType::Fire)	Base	1			SoulGainPrevention	AvoidFireDamageChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"SoulGainPrevention"}]	line: 12% chance to Avoid Damage of each Element from Hits during Soul Gain Prevention
+avoid_elemental_damage_chance_%_during_soul_gain_prevention	14	ok	Poe1:AvoidDamage(DamageType::Cold)	Base	1			SoulGainPrevention	AvoidColdDamageChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"SoulGainPrevention"}]	line: 12% chance to Avoid Damage of each Element from Hits during Soul Gain Prevention
+avoid_elemental_damage_chance_%_during_soul_gain_prevention	14	ok	Poe1:AvoidDamage(DamageType::Lightning)	Base	1			SoulGainPrevention	AvoidLightningDamageChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"SoulGainPrevention"}]	line: 12% chance to Avoid Damage of each Element from Hits during Soul Gain Prevention
+avoid_elemental_damage_while_phasing_%	14	ok	Poe1:AvoidDamage(DamageType::Fire)	Base	1			Phasing	AvoidFireDamageChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Phasing"}]	line: +15% chance to Avoid Damage of each Element from Hits while Phasing
+avoid_elemental_damage_while_phasing_%	14	ok	Poe1:AvoidDamage(DamageType::Cold)	Base	1			Phasing	AvoidColdDamageChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Phasing"}]	line: +15% chance to Avoid Damage of each Element from Hits while Phasing
+avoid_elemental_damage_while_phasing_%	14	ok	Poe1:AvoidDamage(DamageType::Lightning)	Base	1			Phasing	AvoidLightningDamageChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Phasing"}]	line: +15% chance to Avoid Damage of each Element from Hits while Phasing
+avoid_fire_damage_%	14	ok	Poe1:AvoidDamage(DamageType::Fire)	Base	1				AvoidFireDamageChance BASE flags=0 kw=0 tags={}	line: 10% chance to Avoid Fire Damage from Hits
+avoid_lightning_damage_%	14	ok	Poe1:AvoidDamage(DamageType::Lightning)	Base	1				AvoidLightningDamageChance BASE flags=0 kw=0 tags={}	line: 10% chance to Avoid Lightning Damage from Hits
+avoid_physical_damage_%	14	ok	Poe1:AvoidDamage(DamageType::Physical)	Base	1				AvoidPhysicalDamageChance BASE flags=0 kw=0 tags={}	line: 10% chance to Avoid Physical Damage from Hits
+avoid_physical_damage_%_while_phasing	14	ok	Poe1:AvoidDamage(DamageType::Physical)	Base	1			Phasing	AvoidPhysicalDamageChance BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Phasing"}]	line: +15% chance to Avoid Physical Damage from Hits while Phasing
 axe_accuracy_rating	5	ok	Accuracy	Base	1	HIT|AXE			Accuracy BASE flags=65540 kw=0 tags={}	line: +200 to Accuracy Rating with Axes
 axe_accuracy_rating_+%	5	ok	Accuracy	Increased	1	HIT|AXE			Accuracy INC flags=65540 kw=0 tags={}	line: 10% increased Accuracy Rating with Axes
 axe_critical_strike_chance_+%	2	ok	CritChance	Increased	1	HIT|AXE			CritChance INC flags=65540 kw=0 tags={}	line: 16% increased Critical Strike Chance with Axes

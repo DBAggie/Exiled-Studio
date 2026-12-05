@@ -227,6 +227,38 @@ pub const ROWS: &[W2Row] = &[
     ("attack_speed_while_fortified_+%", &[
         (Quantity::Speed, Op::Increased, 1.0, Flags::ATTACK, Flags::NONE, Some(("Fortified", true))),
     ]),
+    // 10% chance to Avoid Cold Damage from Hits
+    ("avoid_cold_damage_%", &[
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Cold)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 12% chance to Avoid Damage of each Element from Hits during Soul Gain Prevention
+    ("avoid_elemental_damage_chance_%_during_soul_gain_prevention", &[
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Fire)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("SoulGainPrevention", true))),
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Cold)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("SoulGainPrevention", true))),
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Lightning)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("SoulGainPrevention", true))),
+    ]),
+    // +15% chance to Avoid Damage of each Element from Hits while Phasing
+    ("avoid_elemental_damage_while_phasing_%", &[
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Fire)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Phasing", true))),
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Cold)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Phasing", true))),
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Lightning)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Phasing", true))),
+    ]),
+    // 10% chance to Avoid Fire Damage from Hits
+    ("avoid_fire_damage_%", &[
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Fire)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 10% chance to Avoid Lightning Damage from Hits
+    ("avoid_lightning_damage_%", &[
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Lightning)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 10% chance to Avoid Physical Damage from Hits
+    ("avoid_physical_damage_%", &[
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Physical)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // +15% chance to Avoid Physical Damage from Hits while Phasing
+    ("avoid_physical_damage_%_while_phasing", &[
+        (Quantity::Poe1(Poe1Quantity::AvoidDamage(DamageType::Physical)), Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("Phasing", true))),
+    ]),
     // +200 to Accuracy Rating with Axes
     ("axe_accuracy_rating", &[
         (Quantity::Accuracy, Op::Base, 1.0, Flags::HIT.union(Flags::AXE), Flags::NONE, None),

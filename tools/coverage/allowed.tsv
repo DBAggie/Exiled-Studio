@@ -1435,9 +1435,6 @@ mod	ModDelve:DelveArmourQuality	unmapped-stat | local_item_quality_+	W2 row	F4
 mod	ModDelve:DelveArmourSocketedSpellsManaCost1_	unmapped-stat | local_display_socketed_spells_mana_cost_+%	W4 system	F9	
 mod	ModDelve:DelveArmourVaalSoulsOnKill1_	unmapped-stat | chance_to_gain_vaal_soul_on_kill_%	W6 pob-none	GC:chance_to_gain_vaal_soul_on_kill_%	
 mod	ModDelve:DelveBeltChanceToGainOnslaughtOnFlaskUse1	unmapped-stat | chance_to_gain_onslaught_on_flask_use_%	W7 pob-partial	GC:chance_to_gain_onslaught_on_flask_use_%	
-mod	ModDelve:DelveBodyArmourAvoidCold1	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModDelve:DelveBodyArmourAvoidFire1_	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModDelve:DelveBodyArmourAvoidLightning1	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
 mod	ModDelve:DelveBodyArmourSocketedSkillsSupportedByMaim1	unmapped-stat | local_display_socketed_gems_supported_by_level_x_maim	W4 system	F9	
 mod	ModDelve:DelveBodyFrenzyChargeWhenHit1	unmapped-stat | add_frenzy_charge_when_hit_%	W6 pob-none	GC:add_frenzy_charge_when_hit_%	
 mod	ModDelve:DelveBootsMovementSpeedIfHitRecently1	unmapped-stat | movement_speed_+%_if_enemy_hit_recently	W3 row+state	F5	
@@ -5472,17 +5469,6 @@ mod	ModExplicit:ArmourPenetrationTwoHandWeaponInfluence2_	unmapped-stat | local_
 mod	ModExplicit:ArmourPenetrationWeaponInfluence1	unmapped-stat | local_hits_ignore_enemy_monster_physical_damage_reduction_%_chance	W3 row+state	F5	
 mod	ModExplicit:ArmourPenetrationWeaponInfluence2	unmapped-stat | local_hits_ignore_enemy_monster_physical_damage_reduction_%_chance	W3 row+state	F5	
 mod	ModExplicit:AttackCastSpeedPerNearbyEnemyEssence1	unmapped-stat | attack_and_cast_speed_+%_per_nearby_enemy_up_to_30%	W3 row+state	F5	
-mod	ModExplicit:AvoidColdDamageInfluence1_	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModExplicit:AvoidColdDamageInfluence2	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModExplicit:AvoidColdDamageInfluenceMaven_	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModExplicit:AvoidFireDamageInfluence1	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModExplicit:AvoidFireDamageInfluence2__	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModExplicit:AvoidFireDamageInfluenceMaven_____	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModExplicit:AvoidLightningDamageInfluence1	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
-mod	ModExplicit:AvoidLightningDamageInfluence2	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
-mod	ModExplicit:AvoidLightningDamageInfluenceMaven	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
-mod	ModExplicit:AvoidPhysicalDamageInfluence1	unmapped-stat | avoid_physical_damage_%	W2 row	F4	
-mod	ModExplicit:AvoidPhysicalDamageInfluence2	unmapped-stat | avoid_physical_damage_%	W2 row	F4	
 mod	ModExplicit:AvoidProjectilesInfluenceMaven_	unmapped-stat | avoid_projectiles_%_chance_if_taken_projectile_damage_recently	W7 pob-partial	GC:avoid_projectiles_%_chance_if_taken_projectile_damage_recently	
 mod	ModExplicit:BaseManaRegenerationInfluence1_____	unsettled-value | mana_regeneration_rate_per_minute_%		F11	
 mod	ModExplicit:BaseManaRegenerationInfluence2	unsettled-value | mana_regeneration_rate_per_minute_%		F11	
@@ -5544,21 +5530,6 @@ mod	ModExplicit:BurningGroundWhileMovingEssence1	unmapped-stat | essence_buff_gr
 mod	ModExplicit:BurningGroundWhileMovingEssence1	unmapped-stat | essence_buff_ground_fire_duration_ms	W2 row	F4	
 mod	ModExplicit:ChanceForBleedDamageFinalInflictedWithThisWeaponUber1	unmapped-stat | local_chance_for_bleeding_damage_+100%_final_inflicted_with_this_weapon	W3 row+state	F5	
 mod	ModExplicit:ChanceForPoisonDamageFinalInflictedWithThisWeaponUber1	unmapped-stat | local_chance_for_poison_damage_+100%_final_inflicted_with_this_weapon	W3 row+state	F5	
-mod	ModExplicit:ChanceToAvoidColdDamageEssence3	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidColdDamageEssence4	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidColdDamageEssence5	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidColdDamageEssence6	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidColdDamageEssence7	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidFireDamageEssence4	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidFireDamageEssence5	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidFireDamageEssence6	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidFireDamageEssence7	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidLightningDamageEssence2	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidLightningDamageEssence3	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidLightningDamageEssence4	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidLightningDamageEssence5	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidLightningDamageEssence6	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
-mod	ModExplicit:ChanceToAvoidLightningDamageEssence7	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
 mod	ModExplicit:ChanceToAvoidProjectilesUberMaven___	unmapped-stat | avoid_projectiles_%_chance_if_taken_projectile_damage_recently	W7 pob-partial	GC:avoid_projectiles_%_chance_if_taken_projectile_damage_recently	
 mod	ModExplicit:ChanceToBleed1	unmapped-stat | local_chance_to_bleed_on_hit_%	W2 row	F4	
 mod	ModExplicit:ChanceToBleed2_	unmapped-stat | local_chance_to_bleed_on_hit_%	W2 row	F4	
@@ -7521,9 +7492,6 @@ mod	ModJewel:DelveArmourQuality	unmapped-stat | local_item_quality_+	W2 row	F4
 mod	ModJewel:DelveArmourSocketedSpellsManaCost1_	unmapped-stat | local_display_socketed_spells_mana_cost_+%	W4 system	F9	
 mod	ModJewel:DelveArmourVaalSoulsOnKill1_	unmapped-stat | chance_to_gain_vaal_soul_on_kill_%	W6 pob-none	GC:chance_to_gain_vaal_soul_on_kill_%	
 mod	ModJewel:DelveBeltChanceToGainOnslaughtOnFlaskUse1	unmapped-stat | chance_to_gain_onslaught_on_flask_use_%	W7 pob-partial	GC:chance_to_gain_onslaught_on_flask_use_%	
-mod	ModJewel:DelveBodyArmourAvoidCold1	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModJewel:DelveBodyArmourAvoidFire1_	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModJewel:DelveBodyArmourAvoidLightning1	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
 mod	ModJewel:DelveBodyArmourSocketedSkillsSupportedByMaim1	unmapped-stat | local_display_socketed_gems_supported_by_level_x_maim	W4 system	F9	
 mod	ModJewel:DelveBodyFrenzyChargeWhenHit1	unmapped-stat | add_frenzy_charge_when_hit_%	W6 pob-none	GC:add_frenzy_charge_when_hit_%	
 mod	ModJewel:DelveBootsMovementSpeedIfHitRecently1	unmapped-stat | movement_speed_+%_if_enemy_hit_recently	W3 row+state	F5	
@@ -7650,9 +7618,6 @@ mod	ModJewelAbyss:DelveArmourQuality	unmapped-stat | local_item_quality_+	W2 row
 mod	ModJewelAbyss:DelveArmourSocketedSpellsManaCost1_	unmapped-stat | local_display_socketed_spells_mana_cost_+%	W4 system	F9	
 mod	ModJewelAbyss:DelveArmourVaalSoulsOnKill1_	unmapped-stat | chance_to_gain_vaal_soul_on_kill_%	W6 pob-none	GC:chance_to_gain_vaal_soul_on_kill_%	
 mod	ModJewelAbyss:DelveBeltChanceToGainOnslaughtOnFlaskUse1	unmapped-stat | chance_to_gain_onslaught_on_flask_use_%	W7 pob-partial	GC:chance_to_gain_onslaught_on_flask_use_%	
-mod	ModJewelAbyss:DelveBodyArmourAvoidCold1	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModJewelAbyss:DelveBodyArmourAvoidFire1_	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModJewelAbyss:DelveBodyArmourAvoidLightning1	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
 mod	ModJewelAbyss:DelveBodyArmourSocketedSkillsSupportedByMaim1	unmapped-stat | local_display_socketed_gems_supported_by_level_x_maim	W4 system	F9	
 mod	ModJewelAbyss:DelveBodyFrenzyChargeWhenHit1	unmapped-stat | add_frenzy_charge_when_hit_%	W6 pob-none	GC:add_frenzy_charge_when_hit_%	
 mod	ModJewelAbyss:DelveBootsMovementSpeedIfHitRecently1	unmapped-stat | movement_speed_+%_if_enemy_hit_recently	W3 row+state	F5	
@@ -8134,7 +8099,6 @@ mod	ModJewelCluster:V2ReducedManaReservationCorruptedEfficiency__	unresolved-lin
 mod	ModJewelCluster:V2SilenceImmunityJewelCorrupted	unmapped-stat | cannot_be_cursed_with_silence	W2 row	F4	
 mod	ModJewelCluster:VaalSkillDamageJewelCorrupted	unmapped-stat | vaal_skill_damage_+%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | attack_speed_+%_if_rare_or_unique_enemy_nearby	W7 pob-partial	GC:attack_speed_+%_if_rare_or_unique_enemy_nearby	
-mod	ModMaster:	unmapped-stat | avoid_elemental_damage_chance_%_during_soul_gain_prevention	W2 row	F4	
 mod	ModMaster:	unmapped-stat | banner_aura_effect_+%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | base_frozen_effect_on_self_+%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | base_physical_damage_reduction_and_evasion_rating	W2 row	F4	
@@ -8457,9 +8421,6 @@ mod	ModSynthesis:SynthesisImplicitAttackManaLeech1	unresolved-line | {"reason": 
 mod	ModSynthesis:SynthesisImplicitAuraGemLevel1	unmapped-stat | local_socketed_aura_gem_level_+	W4 system	F9	
 mod	ModSynthesis:SynthesisImplicitAuraGemQuality1_	unmapped-stat | local_socketed_aura_gem_quality_+	W4 system	F9	
 mod	ModSynthesis:SynthesisImplicitAuraGemQuality2	unmapped-stat | local_socketed_aura_gem_quality_+	W4 system	F9	
-mod	ModSynthesis:SynthesisImplicitAvoidCold1	unmapped-stat | avoid_cold_damage_%	W2 row	F4	
-mod	ModSynthesis:SynthesisImplicitAvoidFire1	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
-mod	ModSynthesis:SynthesisImplicitAvoidLightning1	unmapped-stat | avoid_lightning_damage_%	W2 row	F4	
 mod	ModSynthesis:SynthesisImplicitBaseManaRegeneration1	unsettled-value | mana_regeneration_rate_per_minute_%		F11	
 mod	ModSynthesis:SynthesisImplicitBaseManaRegenerationOneHand1	unsettled-value | mana_regeneration_rate_per_minute_%		F11	
 mod	ModSynthesis:SynthesisImplicitBaseManaRegenerationOneHand2_	unsettled-value | mana_regeneration_rate_per_minute_%		F11	
@@ -8724,7 +8685,6 @@ mod	ModVeiled:JunMasterVeiledAlwaysHits	unmapped-stat | local_always_hit	W3 row+
 mod	ModVeiled:JunMasterVeiledArmourAndEvasionRating	unmapped-stat | base_physical_damage_reduction_and_evasion_rating	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledAttackSpeedPercentIfRareOrUniqueEnemyNearby1h	unmapped-stat | attack_speed_+%_if_rare_or_unique_enemy_nearby	W7 pob-partial	GC:attack_speed_+%_if_rare_or_unique_enemy_nearby	
 mod	ModVeiled:JunMasterVeiledAttackSpeedPercentIfRareOrUniqueEnemyNearby2h	unmapped-stat | attack_speed_+%_if_rare_or_unique_enemy_nearby	W7 pob-partial	GC:attack_speed_+%_if_rare_or_unique_enemy_nearby	
-mod	ModVeiled:JunMasterVeiledAvoidElementalDamageChanceDuringSoulGainPrevention	unmapped-stat | avoid_elemental_damage_chance_%_during_soul_gain_prevention	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledBannerEffect	unmapped-stat | banner_aura_effect_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledBaseLifeAndManaRegen_	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
 mod	ModVeiled:JunMasterVeiledBaseManaAndLifeRegen__	unsettled-value | base_life_regeneration_rate_per_minute		F11	
@@ -11626,7 +11586,6 @@ unique	Glimpse of Chaos (Skill Effect Duration)	unmapped-stat | maximum_life_+%_
 unique	Glimpse of Chaos (Skill Effect Duration)	unmapped-stat | maximum_mana_+%_and_cold_resistance_-%	W2 row	F4	
 unique	Glimpse of Chaos (Skill Effect Duration)	unmapped-stat | zero_chaos_resistance	W2 row	F4	
 unique	Glitterdisc (Current)	unmapped-stat | always_ignite_while_burning	W2 row	F4	
-unique	Glitterdisc (Current)	unmapped-stat | avoid_fire_damage_%	W2 row	F4	
 unique	Gloomfang (Current)	unmapped-stat | base_life_gained_on_spell_hit	W2 row	F4	
 unique	Gloomfang (Current)	unmapped-stat | projectile_non_chaos_damage_to_add_as_chaos_damage_%_if_chained	W3 row+state	F5	
 unique	Glorious Vanity (Mazcotl (Immortal Ambition))	unmodelled-passive | timeless-jewel		F12	
@@ -12076,7 +12035,6 @@ unique	Mind of the Council (Current)	unmapped-stat | attack_skills_have_added_li
 unique	Mind of the Council (Current)	unmapped-stat | chance_to_be_shocked_%	W7 pob-partial	GC:chance_to_be_shocked_%	
 unique	Mind of the Council (Current)	unmapped-stat | lose_%_of_mana_when_you_use_an_attack_skill	W7 pob-partial	GC:lose_%_of_mana_when_you_use_an_attack_skill	
 unique	Mirebough (Current)	unmapped-stat | local_display_socketed_gems_supported_by_level_x_cluster_trap	W4 system	F9	
-unique	Mistwall	unmapped-stat | avoid_elemental_damage_while_phasing_%	W2 row	F4	
 unique	Mistwall	unmapped-stat | max_chance_to_block_attacks_if_not_blocked_recently	W2 row	F4	
 unique	Mokou's Embrace (Current)	unmapped-stat | all_damage_taken_can_ignite	W6 pob-none	GC:all_damage_taken_can_ignite	
 unique	Mokou's Embrace (Current)	unmapped-stat | chance_to_be_ignited_%	W7 pob-partial	GC:chance_to_be_ignited_%	
@@ -12358,7 +12316,6 @@ unique	Replica Malachai's Artifice	unresolved-line | {"reason": "ambiguous"}		F1
 unique	Replica Maloney's Mechanism	unmapped-stat | trigger_socketed_bow_skills_on_spell_cast_while_wielding_a_bow_%	W6 pob-none	GC:trigger_socketed_bow_skills_on_spell_cast_while_wielding_a_bow_%	
 unique	Replica Midnight Bargain (Current)	unmapped-stat | life_reserved_by_stat_%	W2 row	F4	
 unique	Replica Midnight Bargain (Current)	unmapped-stat | local_cannot_be_used_with_chaos_innoculation	W6 pob-none	GC:local_cannot_be_used_with_chaos_innoculation	
-unique	Replica Mistwall	unmapped-stat | avoid_physical_damage_%_while_phasing	W2 row	F4	
 unique	Replica Mistwall	unmapped-stat | spell_block_is_maximum_if_not_blocked_recently	W2 row	F4	
 unique	Replica Nebulis (Current)	scaled-line | {"scaling": "modifier-magnitude"}		F11	
 unique	Replica Oro's Sacrifice (Current)	unmapped-stat | culling_strike_on_frozen_enemies	W3 row+state	F5	

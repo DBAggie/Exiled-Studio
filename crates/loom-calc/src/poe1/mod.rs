@@ -1084,6 +1084,10 @@ pub enum Poe1Quantity {
     /// The chance to avoid projectiles (PoB's `AvoidProjectilesChance` BASE;
     /// P6-10b part 14), read by [`ehp`].
     AvoidProjectiles,
+    /// The chance to avoid a damage type's damage from hits (PoB's
+    /// `Avoid<Type>DamageChance` BASE; full coverage F4, batch 14), read by
+    /// [`ehp`].
+    AvoidDamage(DamageType),
     /// A stat that changes the effective health pool alone in a way the
     /// engine does not model (P6-10b part 14): a `Flag` only [`ehp`]'s
     /// fields read.
@@ -1911,6 +1915,7 @@ impl core::fmt::Display for Poe1Quantity {
             Self::ManaBeforeLife(o) => write!(f, "mana-before-life.{}", o.name()),
             Self::BlockEffect => f.write_str("block-effect"),
             Self::AvoidProjectiles => f.write_str("avoid-projectiles"),
+            Self::AvoidDamage(t) => write!(f, "avoid-damage.{}", t.name()),
             Self::EhpReason(stat) => write!(f, "ehp-reason.{stat}"),
             Self::Degen(t, of) => write!(f, "degen.{}.{}", t.name(), of.name()),
             Self::PoolDegen(p, percent) => write!(

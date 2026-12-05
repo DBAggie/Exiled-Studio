@@ -1292,7 +1292,12 @@ fn maximum_hit(
                 Quantity::Poe1(Poe1Quantity::EhpReason(stat)) => Some(stat),
                 _ => None,
             },
-            |q| q == Quantity::Poe1(Poe1Quantity::AvoidProjectiles),
+            |q| {
+                matches!(
+                    q,
+                    Quantity::Poe1(Poe1Quantity::AvoidProjectiles | Poe1Quantity::AvoidDamage(_))
+                )
+            },
         ));
         let mut taken_hit = [0.0; 5];
         for (i, p) in parts.iter().enumerate() {
@@ -1318,6 +1323,15 @@ fn maximum_hit(
             &mut reasons,
         )?
         .min(AVOID_CHANCE_CAP);
+        // Each type's own avoidance (`CalcDefence.lua` 1604 to 1610; full
+        // coverage F4, batch 14), queried only when the store has it.
+        let mut avoid_types = [0.0; 5];
+        for (i, ty) in TYPES.into_iter().enumerate() {
+            let q = Poe1Quantity::AvoidDamage(ty);
+            if phases::has(calc, Quantity::Poe1(q)) {
+                avoid_types[i] = sum(calc, q, Op::Base, &cx, &mut reasons)?.min(AVOID_CHANCE_CAP);
+            }
+        }
         // `BlockEffect = 100 - BlockEffect BASE` (`CalcDefence.lua` 768).
         let block_effect =
             100.0 - sum(calc, Poe1Quantity::BlockEffect, Op::Base, &cx, &mut reasons)?;
@@ -1397,6 +1411,8 @@ fn maximum_hit(
             melee_evade: field(calc, Field::Poe1(Poe1Field::MeleeEvadeChance)),
             projectile_evade: field(calc, Field::Poe1(Poe1Field::ProjectileEvadeChance)),
             avoid_projectiles,
+            avoid_types,
+            avoid_cap: AVOID_CHANCE_CAP,
             attack_dodge: 0.0,
             spell_dodge,
             // Elusive's chance (the agent list; `CalcDefence.lua` 1546).

@@ -38,8 +38,9 @@
 //! type's own guard, ward, a type's own or the shared aegis (the shared
 //! elemental one is P6-11hl's), allies taking damage, life loss
 //! prevented, recoup, life, mana, or energy shield gained on block or
-//! suppression, dodge, avoiding all damage from hits or a type's damage,
-//! lucky or unlucky block and suppression, the enemy reducing block.
+//! suppression, dodge, lucky or unlucky block and suppression, the enemy
+//! reducing block. Avoiding all damage from hits is Elusive's (the agent
+//! list); a type's own avoidance is read since full coverage F4, batch 14.
 
 use super::Poe1Field;
 use super::phases;
@@ -563,6 +564,11 @@ pub(super) struct Mitigation {
     pub(super) projectile_evade: f64,
     /// `AvoidProjectilesChance` (capped).
     pub(super) avoid_projectiles: f64,
+    /// Each type's `Avoid<Type>DamageChance` (capped), in the hit's type
+    /// order (full coverage F4, batch 14).
+    pub(super) avoid_types: [f64; 5],
+    /// PoB's `data.misc.AvoidChanceCap`.
+    pub(super) avoid_cap: f64,
     /// Life gained on block, energy shield gained on block, and energy
     /// shield gained on blocking spell damage (PoB's `LifeOnBlock`,
     /// `EnergyShieldOnBlock`, `EnergyShieldOnSpellBlock`; P6-11ak).
@@ -630,9 +636,24 @@ pub(super) fn estimate(
     } else {
         1.0
     };
-    // No type's own avoidance is modelled: `AvoidChance` is 0 and the
-    // projectile avoidance goes to the chance not to be hit.
-    let average_avoid = 0.0;
+    // A type's own avoidance (2860 to 2897; full coverage F4, batch 14):
+    // with any, each type's `min(own + extra, cap)`, the extra the
+    // projectile avoidance against a projectile (half for `Average`), and
+    // the projectile avoidance leaves the chance not to be hit; without
+    // any, `AvoidChance` is 0.
+    let specific = m.avoid_types.iter().any(|a| *a > 0.0);
+    let extra = match m.category {
+        Category::Projectile | Category::SpellProjectile => m.avoid_projectiles,
+        Category::Average => m.avoid_projectiles / 2.0,
+        Category::Melee | Category::Spell | Category::Untyped => 0.0,
+    };
+    let avoid = if specific {
+        m.avoid_types.map(|a| (a + extra).min(m.avoid_cap))
+    } else {
+        [0.0; 5]
+    };
+    let average_avoid = avoid.iter().sum::<f64>() / 5.0;
+    let not_hit_projectiles = if specific { 0.0 } else { m.avoid_projectiles };
     let damage_chance = 100.0 * (block_effect * suppression_effect * (1.0 - average_avoid / 100.0));
     // The gains on block (P6-11ak; `CalcDefence.lua` 2759 to 2766): with
     // more than one damaging hit, each times the block chance, spell
@@ -663,8 +684,10 @@ pub(super) fn estimate(
     let mitigated = if damage_chance == 100.0 && !gains.when_hit() && !gains.limit {
         damaging
     } else {
-        let damage_in = taken_hit
-            .map(|d| d * (block_effect * suppression_effect * (1.0 - average_avoid / 100.0)));
+        let mut damage_in = [0.0; 5];
+        for (i, d) in taken_hit.iter().enumerate() {
+            damage_in[i] = d * (block_effect * suppression_effect * (1.0 - avoid[i] / 100.0));
+        }
         let mut run = Run { iterations: 0 };
         hits_to_die(&damage_in, 1.0, &mut run, ch, gains, damaging > 1.0)
     };
@@ -678,13 +701,13 @@ pub(super) fn estimate(
         - (1.0 - m.projectile_evade / 100.0)
             * (1.0 - m.attack_dodge / 100.0)
             * (1.0 - m.avoid_all / 100.0)
-            * (1.0 - m.avoid_projectiles / 100.0)
+            * (1.0 - not_hit_projectiles / 100.0)
             * 100.0;
     let spell = 100.0 - (1.0 - m.spell_dodge / 100.0) * (1.0 - m.avoid_all / 100.0) * 100.0;
     let spell_projectile = 100.0
         - (1.0 - m.spell_dodge / 100.0)
             * (1.0 - m.avoid_all / 100.0)
-            * (1.0 - m.avoid_projectiles / 100.0)
+            * (1.0 - not_hit_projectiles / 100.0)
             * 100.0;
     // `ConfiguredNotHitChance`: the category's (1655); an untyped hit's
     // the chance to avoid all damage from hits alone (1652).

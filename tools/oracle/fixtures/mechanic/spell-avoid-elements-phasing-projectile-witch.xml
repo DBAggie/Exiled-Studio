@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 14): Ice Nova with a chance to avoid elemental damage from
+     hits while Phasing (Phasing on) and a chance to avoid projectiles, against a projectile hit (the projectile
+     chance added to each type's, not to the chance not to be hit). Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Loom Stride
+Sorcerer Boots
+Quality: 0
+Implicits: 0
++15% chance to Avoid Damage of each Element from Hits while Phasing
+20% chance to avoid Projectiles
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Boots" itemId="1"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="buffPhasing" boolean="true"/>
+			<Input name="enemyDamageType" string="Projectile"/>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>
