@@ -6265,7 +6265,8 @@ pub(super) struct HitSources {
 /// PoB's `buildConversionTable` (v2.69.0, `CalcOffence.lua` 1965 to 2017; each destination a whole percent) over
 /// the skill's own conversion and, since P3-8n, the other conversion of a
 /// type to a later one (`<From>DamageConvertTo<To>`; the elemental and
-/// non-chaos sums of its other names are not mapped): `None` when the
+/// non-chaos names, which PoB sums with it, as each type's rows since full
+/// coverage F4, batch 12): `None` when the
 /// store has neither, so a hit without conversion has no conversion nodes.
 /// A type with only the skill's own conversion keeps P3-10's nodes.
 fn conversion(

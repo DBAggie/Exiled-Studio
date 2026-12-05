@@ -1,5 +1,9 @@
 stat	batch	status	quantity	op	divisor	all	any	state	pob	note
 %_chance_to_deal_150%_area_damage_+%_final	2	ok	Damage	More	2	HIT|AREA			Damage MORE flags=516 kw=0 tags={}	line: Hits have 10% chance to deal 50% more Area Damage (the chance of 50% more, PoB's expected value 5 for 10)
+%_chance_to_gain_25%_non_chaos_damage_to_add_as_chaos_damage	12	ok	Poe1:GainAs(DamageType::Physical, DamageType::Chaos)	Base	4				NonChaosDamageGainAsChaos BASE flags=0 kw=0 tags={}	line: 13% chance to gain 25% of Non-Chaos Damage with Hits as Extra Chaos Damage; PoB's value is the chance's expected gain, chance x 25 / 100 (3.25), so the stat divided by 4
+%_chance_to_gain_25%_non_chaos_damage_to_add_as_chaos_damage	12	ok	Poe1:GainAs(DamageType::Lightning, DamageType::Chaos)	Base	4				NonChaosDamageGainAsChaos BASE flags=0 kw=0 tags={}	line: 13% chance to gain 25% of Non-Chaos Damage with Hits as Extra Chaos Damage; PoB's value is the chance's expected gain, chance x 25 / 100 (3.25), so the stat divided by 4
+%_chance_to_gain_25%_non_chaos_damage_to_add_as_chaos_damage	12	ok	Poe1:GainAs(DamageType::Cold, DamageType::Chaos)	Base	4				NonChaosDamageGainAsChaos BASE flags=0 kw=0 tags={}	line: 13% chance to gain 25% of Non-Chaos Damage with Hits as Extra Chaos Damage; PoB's value is the chance's expected gain, chance x 25 / 100 (3.25), so the stat divided by 4
+%_chance_to_gain_25%_non_chaos_damage_to_add_as_chaos_damage	12	ok	Poe1:GainAs(DamageType::Fire, DamageType::Chaos)	Base	4				NonChaosDamageGainAsChaos BASE flags=0 kw=0 tags={}	line: 13% chance to gain 25% of Non-Chaos Damage with Hits as Extra Chaos Damage; PoB's value is the chance's expected gain, chance x 25 / 100 (3.25), so the stat divided by 4
 accuracy_rating_+%_if_enemy_not_killed_recently	5	ok	Accuracy	Increased	1			!KilledRecently	Accuracy INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"KilledRecently"}]	line: 30% increased Accuracy Rating if you haven't Killed Recently
 accuracy_rating_+%_if_have_crit_in_past_8_seconds	5	ok	Accuracy	Increased	1			CritInPast8Sec	Accuracy INC flags=0 kw=0 tags=[{"type":"Condition","var":"CritInPast8Sec"}]	line: 13% increased Accuracy Rating if you've dealt a Critical Strike in the past 8 seconds
 accuracy_rating_+%_when_on_low_life	5	ok	Accuracy	Increased	1			LowLife	Accuracy INC flags=0 kw=0 tags=[{"type":"Condition","var":"LowLife"}]	line: 100% increased Accuracy Rating when on Low Life
@@ -86,6 +90,7 @@ axe_hit_and_ailment_damage_+%	2	ok	Damage	Increased	1	AXE	HIT|AILMENT		Damage IN
 axe_mastery_hit_and_ailment_damage_+%_final_vs_enemies_on_low_life	2	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "LowLife"}
 base_attack_skill_cost_efficiency_+%	8	skip								tag {"skillType": 1, "type": "SkillType"}
 base_chaos_damage_can_ignite	10	ok	Poe1:CanInflictWith(Ailment::Ignite, DamageType::Chaos)	Flag	1				ChaosCanIgnite FLAG flags=0 kw=0 tags={}	line: Your Chaos Damage can Ignite
+base_cold_damage_%_to_convert_to_fire	12	ok	Poe1:Conversion(DamageType::Cold, DamageType::Fire)	Base	1				ColdDamageConvertToFire BASE flags=0 kw=0 tags={}	line: 40% of Cold Damage Converted to Fire Damage
 base_cold_damage_can_poison	10	ok	Poe1:CanInflictWith(Ailment::Poison, DamageType::Cold)	Flag	1				ColdCanPoison FLAG flags=0 kw=0 tags={}	line: Your Cold Damage can Poison
 base_cost_efficiency_+%_of_retaliation_skills	8	skip								tag {"skillType": 121, "type": "SkillType"}
 base_deal_no_cold_damage	8	ok	Poe1:DealNo(DamageType::Cold)	Flag	1				DealNoCold FLAG flags=0 kw=0 tags={}	line: Deal no Cold Damage
@@ -93,6 +98,8 @@ base_deal_no_fire_damage	8	ok	Poe1:DealNo(DamageType::Fire)	Flag	1				DealNoFire
 base_deal_no_lightning_damage	8	ok	Poe1:DealNo(DamageType::Lightning)	Flag	1				DealNoLightning FLAG flags=0 kw=0 tags={}	line: Deal no Lightning Damage
 base_deal_no_physical_damage	8	ok	Poe1:DealNo(DamageType::Physical)	Flag	1				DealNoPhysical FLAG flags=0 kw=0 tags={}	line: Deal no Physical Damage
 base_fire_damage_can_poison	10	ok	Poe1:CanInflictWith(Ailment::Poison, DamageType::Fire)	Flag	1				FireCanPoison FLAG flags=0 kw=0 tags={}	line: Your Fire Damage can Poison
+base_lightning_damage_%_to_convert_to_chaos	12	ok	Poe1:Conversion(DamageType::Lightning, DamageType::Chaos)	Base	1				LightningDamageConvertToChaos BASE flags=0 kw=0 tags={}	line: 100% of Lightning Damage Converted to Chaos Damage
+base_lightning_damage_%_to_convert_to_cold	12	ok	Poe1:Conversion(DamageType::Lightning, DamageType::Cold)	Base	1				LightningDamageConvertToCold BASE flags=0 kw=0 tags={}	line: 40% of Lightning Damage Converted to Cold Damage
 base_lightning_damage_can_poison	10	ok	Poe1:CanInflictWith(Ailment::Poison, DamageType::Lightning)	Flag	1				LightningCanPoison FLAG flags=0 kw=0 tags={}	line: Your Lightning Damage can Poison
 base_mana_cost_+_with_channelling_skills	6	skip								tag {"skillType": 48, "type": "SkillType"}
 base_mana_cost_+_with_non_channelling_skills	6	skip								tag {"neg": true, "skillType": 48, "type": "SkillType"}
@@ -173,6 +180,9 @@ cold_damage_over_time_multiplier_+_per_power_charge	7	skip								tag {"type": "
 cold_damage_resistance_+%	5	ok	Resistance(DamageType::Cold)	Increased	1				ColdResist INC flags=0 kw=0 tags={}	line: 55% reduced Cold Resistance
 cold_damage_resistance_is_%	5	skip	Resistance(DamageType::Cold)	Override	1				ColdResist OVERRIDE flags=0 kw=0 tags={}	an OVERRIDE of the resistance, which phases::resistance_parts does not read yet
 cold_skills_chance_to_poison_on_hit_%	5	ok	Poe1:AilmentChance(Ailment::Poison)	Base	1	SKILL_COLD			PoisonChance BASE flags=0 kw=64 tags={}	line: Cold Skills have 20% chance to Poison on Hit
+convert_all_elemental_damage_to_chaos	12	ok	Poe1:Conversion(DamageType::Cold, DamageType::Chaos)	Base	0.01				ColdDamageConvertToChaos BASE flags=0 kw=0 tags={}	line: All Elemental Damage Converted to Chaos Damage; a flag stat (value 1) PoB reads as 100%, so the value times 100
+convert_all_elemental_damage_to_chaos	12	ok	Poe1:Conversion(DamageType::Fire, DamageType::Chaos)	Base	0.01				FireDamageConvertToChaos BASE flags=0 kw=0 tags={}	line: All Elemental Damage Converted to Chaos Damage; a flag stat (value 1) PoB reads as 100%, so the value times 100
+convert_all_elemental_damage_to_chaos	12	ok	Poe1:Conversion(DamageType::Lightning, DamageType::Chaos)	Base	0.01				LightningDamageConvertToChaos BASE flags=0 kw=0 tags={}	line: All Elemental Damage Converted to Chaos Damage; a flag stat (value 1) PoB reads as 100%, so the value times 100
 create_profane_ground_instead_of_consecrated_ground	9	skip								no quantity for Condition:CreateProfaneGround
 critical_strike_chance_+%_during_any_flask_effect	2	ok	CritChance	Increased	1			UsingFlask	CritChance INC flags=0 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 40% increased Critical Strike Chance during any Flask Effect
 critical_strike_chance_+%_final_while_unhinged	2	ok	CritChance	More	1			Insane	CritChance MORE flags=0 kw=0 tags=[{"type":"Condition","var":"Insane"}]	line: 60% more Critical Strike Chance while Insane
@@ -482,6 +492,10 @@ nightblade_elusive_grants_critical_strike_multiplier_+_to_supported_skills	2	ski
 no_energy_shield	4	skip	EnergyShield	More	1				EnergyShield MORE flags=0 kw=0 tags={}	a stat whose value is a flag: PoB's -100% more is a constant, which a row scaled by the stat's value cannot give (F5)
 no_inherent_chance_to_block_while_dual_wielding	9	skip								no quantity for Condition:NoInherentBlock
 no_physical_damage_reduction	6	skip								no quantity for ArmourDoesNotApplyToPhysicalDamageTaken
+non_chaos_damage_to_add_as_chaos_damage_%	12	ok	Poe1:GainAs(DamageType::Physical, DamageType::Chaos)	Base	1				NonChaosDamageGainAsChaos BASE flags=0 kw=0 tags={}	line: Gain 10% of Non-Chaos Damage as extra Chaos Damage
+non_chaos_damage_to_add_as_chaos_damage_%	12	ok	Poe1:GainAs(DamageType::Lightning, DamageType::Chaos)	Base	1				NonChaosDamageGainAsChaos BASE flags=0 kw=0 tags={}	line: Gain 10% of Non-Chaos Damage as extra Chaos Damage
+non_chaos_damage_to_add_as_chaos_damage_%	12	ok	Poe1:GainAs(DamageType::Cold, DamageType::Chaos)	Base	1				NonChaosDamageGainAsChaos BASE flags=0 kw=0 tags={}	line: Gain 10% of Non-Chaos Damage as extra Chaos Damage
+non_chaos_damage_to_add_as_chaos_damage_%	12	ok	Poe1:GainAs(DamageType::Fire, DamageType::Chaos)	Base	1				NonChaosDamageGainAsChaos BASE flags=0 kw=0 tags={}	line: Gain 10% of Non-Chaos Damage as extra Chaos Damage
 number_of_additional_arrows_if_havent_cast_dash_recently	6	ok	Poe1:ProjectileCount	Base	1	KEYWORD_ARROW		!CastDashRecently	ProjectileCount BASE flags=0 kw=2048 tags=[{"neg":true,"type":"Condition","var":"CastDashRecently"}]	line: Bow Attacks fire 2 additional Arrows if you haven't Cast Dash recently
 number_of_additional_chains_for_projectiles_while_phasing	6	ok	Poe1:ChainCountMax	Base	1	PROJECTILE		Phasing	ChainCountMax BASE flags=1024 kw=0 tags=[{"type":"Condition","var":"Phasing"}]	line: Projectiles Chain +1 times while you have Phasing
 number_of_additional_projectiles_if_you_have_been_hit_recently	6	ok	Poe1:ProjectileCount	Base	1			BeenHitRecently	ProjectileCount BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BeenHitRecently"}]	line: Skills fire 2 additional Projectiles if you've been Hit Recently

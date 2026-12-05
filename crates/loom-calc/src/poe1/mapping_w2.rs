@@ -15,6 +15,13 @@ pub const ROWS: &[W2Row] = &[
     ("%_chance_to_deal_150%_area_damage_+%_final", &[
         (Quantity::Damage, Op::More, 2.0, Flags::HIT.union(Flags::AREA), Flags::NONE, None),
     ]),
+    // 13% chance to gain 25% of Non-Chaos Damage with Hits as Extra Chaos Damage; PoB's value is the chance's expected gain, chance x 25 / 100 (3.25), so the stat divided by 4
+    ("%_chance_to_gain_25%_non_chaos_damage_to_add_as_chaos_damage", &[
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Chaos)), Op::Base, 4.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Lightning, DamageType::Chaos)), Op::Base, 4.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Cold, DamageType::Chaos)), Op::Base, 4.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Fire, DamageType::Chaos)), Op::Base, 4.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // 30% increased Accuracy Rating if you haven't Killed Recently
     ("accuracy_rating_+%_if_enemy_not_killed_recently", &[
         (Quantity::Accuracy, Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("KilledRecently", false))),
@@ -248,6 +255,10 @@ pub const ROWS: &[W2Row] = &[
     ("base_chaos_damage_can_ignite", &[
         (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Ignite, DamageType::Chaos)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
+    // 40% of Cold Damage Converted to Fire Damage
+    ("base_cold_damage_%_to_convert_to_fire", &[
+        (Quantity::Poe1(Poe1Quantity::Conversion(DamageType::Cold, DamageType::Fire)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // Your Cold Damage can Poison
     ("base_cold_damage_can_poison", &[
         (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Poison, DamageType::Cold)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
@@ -271,6 +282,14 @@ pub const ROWS: &[W2Row] = &[
     // Your Fire Damage can Poison
     ("base_fire_damage_can_poison", &[
         (Quantity::Poe1(Poe1Quantity::CanInflictWith(Ailment::Poison, DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 100% of Lightning Damage Converted to Chaos Damage
+    ("base_lightning_damage_%_to_convert_to_chaos", &[
+        (Quantity::Poe1(Poe1Quantity::Conversion(DamageType::Lightning, DamageType::Chaos)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // 40% of Lightning Damage Converted to Cold Damage
+    ("base_lightning_damage_%_to_convert_to_cold", &[
+        (Quantity::Poe1(Poe1Quantity::Conversion(DamageType::Lightning, DamageType::Cold)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
     // Your Lightning Damage can Poison
     ("base_lightning_damage_can_poison", &[
@@ -470,6 +489,12 @@ pub const ROWS: &[W2Row] = &[
     // Cold Skills have 20% chance to Poison on Hit
     ("cold_skills_chance_to_poison_on_hit_%", &[
         (Quantity::Poe1(Poe1Quantity::AilmentChance(Ailment::Poison)), Op::Base, 1.0, Flags::SKILL_COLD, Flags::NONE, None),
+    ]),
+    // All Elemental Damage Converted to Chaos Damage; a flag stat (value 1) PoB reads as 100%, so the value times 100
+    ("convert_all_elemental_damage_to_chaos", &[
+        (Quantity::Poe1(Poe1Quantity::Conversion(DamageType::Cold, DamageType::Chaos)), Op::Base, 0.01, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::Conversion(DamageType::Fire, DamageType::Chaos)), Op::Base, 0.01, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::Conversion(DamageType::Lightning, DamageType::Chaos)), Op::Base, 0.01, Flags::NONE, Flags::NONE, None),
     ]),
     // 40% increased Critical Strike Chance during any Flask Effect
     ("critical_strike_chance_+%_during_any_flask_effect", &[
@@ -1122,6 +1147,13 @@ pub const ROWS: &[W2Row] = &[
     // 12% increased Movement Speed if you haven't been Hit Recently
     ("movement_velocity_while_not_hit_+%", &[
         (Quantity::Poe1(Poe1Quantity::MovementSpeed), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
+    ]),
+    // Gain 10% of Non-Chaos Damage as extra Chaos Damage
+    ("non_chaos_damage_to_add_as_chaos_damage_%", &[
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Physical, DamageType::Chaos)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Lightning, DamageType::Chaos)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Cold, DamageType::Chaos)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
+        (Quantity::Poe1(Poe1Quantity::GainAs(DamageType::Fire, DamageType::Chaos)), Op::Base, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
     // Bow Attacks fire 2 additional Arrows if you haven't Cast Dash recently
     ("number_of_additional_arrows_if_havent_cast_dash_recently", &[

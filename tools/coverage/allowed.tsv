@@ -6479,7 +6479,6 @@ mod	ModExplicit:MovementSpeedPerNearbyEnemyEssence1	unmapped-stat | movement_spe
 mod	ModExplicit:NearbyEnemiesAreBlindedInfluence1_	unmapped-stat | local_display_nearby_enemies_are_blinded	W4 system	F9	
 mod	ModExplicit:NearbyEnemiesAreBlindedInfluenceMaven	unmapped-stat | local_display_nearby_enemies_are_blinded	W4 system	F9	
 mod	ModExplicit:NearbyEnemiesChilledOnBlockEssence1	unmapped-stat | nearby_enemies_chilled_on_block	W6 pob-none	GC:nearby_enemies_chilled_on_block	
-mod	ModExplicit:NonChaosAddedAsChaosUber1	unmapped-stat | non_chaos_damage_to_add_as_chaos_damage_%	W2 row	F4	
 mod	ModExplicit:OfferingEffectInfluence1_	unresolved-line | {"reason": "only-shadowed"}		F11	
 mod	ModExplicit:OfferingEffectInfluence2	unresolved-line | {"reason": "only-shadowed"}		F11	
 mod	ModExplicit:OfferingEffectInfluenceMaven	unresolved-line | {"reason": "only-shadowed"}		F11	
@@ -6694,10 +6693,6 @@ mod	ModExplicit:SocketedSpellCriticalStrikeChanceUberMaven	unmapped-stat | local
 mod	ModExplicit:SocketedSupportGemLevelInfluence1	unmapped-stat | local_socketed_support_gem_level_+	W4 system	F9	
 mod	ModExplicit:SocketedSupportGemLevelInfluenceMaven	unmapped-stat | local_socketed_support_gem_level_+	W4 system	F9	
 mod	ModExplicit:SocketedSupportGemLevelInfluenceMaven	unmapped-stat | local_socketed_support_gem_quality_+	W4 system	F9	
-mod	ModExplicit:SpellDamageOnTwoHandWeaponEnhancedLevel50Mod	unmapped-stat | non_chaos_damage_to_add_as_chaos_damage_%	W2 row	F4	
-mod	ModExplicit:SpellDamageOnTwoHandWeaponEnhancedMod	unmapped-stat | non_chaos_damage_to_add_as_chaos_damage_%	W2 row	F4	
-mod	ModExplicit:SpellDamageOnWeaponEnhancedLevel50Mod	unmapped-stat | non_chaos_damage_to_add_as_chaos_damage_%	W2 row	F4	
-mod	ModExplicit:SpellDamageOnWeaponEnhancedMod	unmapped-stat | non_chaos_damage_to_add_as_chaos_damage_%	W2 row	F4	
 mod	ModExplicit:SpellDamagePer10IntelligenceInfluence1	unmapped-stat | spell_damage_+%_per_10_int	W3 row+state	F5	
 mod	ModExplicit:SpellDamagePer10IntelligenceUber1_	unmapped-stat | spell_damage_+%_per_10_int	W3 row+state	F5	
 mod	ModExplicit:SpellDamagePer10StrengthInfluence1_	unmapped-stat | spell_damage_+%_per_10_strength	W3 row+state	F5	
@@ -6929,7 +6924,6 @@ mod	ModFoulborn:MutatedUniqueGlovesStrDex7SupportedByManaforgedArrows	unmapped-s
 mod	ModFoulborn:MutatedUniqueGlovesStrInt1SelfCurseDuration	unmapped-stat | self_curse_duration_+%	W7 pob-partial	GC:self_curse_duration_+%	
 mod	ModFoulborn:MutatedUniqueHelmStrInt7LifeRegenerationPercentAppliesToEnergyShieldWithNoCorruptedItems	unmapped-stat | x%_life_regeneration_applies_to_energy_shield_with_no_corrupted_equipped_items	W3 row+state	F5	
 mod	ModFoulborn:MutatedUniqueHelmStrInt7MaximumEnergyShieldAsPercentageOfLifeWithNoCorruptItems	unmapped-stat | maximum_life_%_to_add_as_maximum_energy_shield_with_no_corrupted_equipped_items	W3 row+state	F5	
-mod	ModFoulborn:MutatedUniqueHelmetDex2ConvertColdToFire	unmapped-stat | base_cold_damage_%_to_convert_to_fire	W2 row	F4	
 mod	ModFoulborn:MutatedUniqueHelmetDexInt3MaximumLifeConvertedToEnergyShield	unmapped-stat | maximum_life_%_to_convert_to_maximum_energy_shield	W2 row	F4	
 mod	ModFoulborn:MutatedUniqueHelmetDexInt4ChaosDamageCanFreeze	unmapped-stat | chaos_damage_can_freeze	W2 row	F4	
 mod	ModFoulborn:MutatedUniqueHelmetDexInt4ChaosDamageCanShock	unmapped-stat | chaos_damage_can_shock	W2 row	F4	
@@ -7749,8 +7743,6 @@ mod	ModJewelCharm:AnimalCharmAvoidElementalAilmentsChanceWhilePhasing2	unmapped-
 mod	ModJewelCharm:AnimalCharmBannersNoReservation	unmapped-stat | banner_skills_reserve_no_mana	W4 system	F9	
 mod	ModJewelCharm:AnimalCharmBlindOnHitVsBleedingEnemies1	unmapped-stat | attack_chance_to_blind_on_hit_%_vs_bleeding_enemies	W6 pob-none	GC:attack_chance_to_blind_on_hit_%_vs_bleeding_enemies	
 mod	ModJewelCharm:AnimalCharmBlindOnHitVsBleedingEnemies2	unmapped-stat | attack_chance_to_blind_on_hit_%_vs_bleeding_enemies	W6 pob-none	GC:attack_chance_to_blind_on_hit_%_vs_bleeding_enemies	
-mod	ModJewelCharm:AnimalCharmChanceFor25%NonChaosToAddAsChaosDamage1	unmapped-stat | %_chance_to_gain_25%_non_chaos_damage_to_add_as_chaos_damage	W2 row	F4	
-mod	ModJewelCharm:AnimalCharmChanceFor25%NonChaosToAddAsChaosDamage2	unmapped-stat | %_chance_to_gain_25%_non_chaos_damage_to_add_as_chaos_damage	W2 row	F4	
 mod	ModJewelCharm:AnimalCharmChanceForEnergyShieldRechargeOnSuppress1	unmapped-stat | energy_shield_recharges_on_suppress_%	W7 pob-partial	GC:energy_shield_recharges_on_suppress_%	
 mod	ModJewelCharm:AnimalCharmChanceForEnergyShieldRechargeOnSuppress2	unmapped-stat | energy_shield_recharges_on_suppress_%	W7 pob-partial	GC:energy_shield_recharges_on_suppress_%	
 mod	ModJewelCharm:AnimalCharmChaosResistancePerEnduranceCharge1	unmapped-stat | chaos_damage_resistance_%_per_endurance_charge	W3 row+state	F5	
@@ -8188,7 +8180,6 @@ mod	ModMaster:	unmapped-stat | local_flask_life_leech_on_damage_taken_%_permyria
 mod	ModMaster:	unmapped-stat | local_flask_life_regeneration_per_minute_%_during_flask_effect	W2 row	F4	
 mod	ModMaster:	unmapped-stat | local_socketed_gem_quality_+	W4 system	F9	
 mod	ModMaster:	unmapped-stat | minions_recover_%_maximum_life_when_you_focus	W6 pob-none	GC:minions_recover_%_maximum_life_when_you_focus	
-mod	ModMaster:	unmapped-stat | non_chaos_damage_to_add_as_chaos_damage_%	W2 row	F4	
 mod	ModMaster:	unmapped-stat | rare_or_unique_monster_dropped_item_rarity_+%	W7 pob-partial	GC:rare_or_unique_monster_dropped_item_rarity_+%	
 mod	ModMaster:	unmapped-stat | shock_nearby_enemies_for_x_ms_when_you_focus	W4 system	F9	
 mod	ModMaster:	unmapped-stat | shocked_chilled_effect_on_self_+%	W2 row	F4	
@@ -8839,8 +8830,6 @@ mod	ModVeiled:JunMasterVeiledSpectresAdditionalBaseCriticalChance	unmapped-stat 
 mod	ModVeiled:JunMasterVeiledSpectresAdditionalProjectiles	unmapped-stat | spectres_number_of_additional_projectiles	W4 system	F9	
 mod	ModVeiled:JunMasterVeiledSpectresAreaOfEffect	unmapped-stat | spectres_base_skill_area_of_effect_+%	W4 system	F9	
 mod	ModVeiled:JunMasterVeiledSpectresBaseMaximumAllResistance	unmapped-stat | spectres_base_maximum_all_resistances_%	W4 system	F9	
-mod	ModVeiled:JunMasterVeiledSpellDamageAndNonChaosDamageToAddAsChaosDamage1h	unmapped-stat | non_chaos_damage_to_add_as_chaos_damage_%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledSpellDamageAndNonChaosDamageToAddAsChaosDamage2h	unmapped-stat | non_chaos_damage_to_add_as_chaos_damage_%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledSpellDodgePercentage__	unmapped-stat | base_spell_suppression_chance_150%_of_value	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledStrengthAndLocalItemQuality	unmapped-stat | local_item_quality_+	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledSupportedByArcaneSurgeAndSpellDamage	unmapped-stat | local_display_socketed_gems_supported_by_level_x_arcane_surge	W4 system	F9	
@@ -10948,7 +10937,6 @@ unique	Bubonic Trail (Two Abyssal Sockets (Current))	unmapped-stat | reservation
 unique	Cadigan's Authority	unmapped-stat | keystone_battlemage	W2 row	F4	
 unique	Cadigan's Authority	unmapped-stat | maximum_2_of_same_totem	W6 pob-none	GC:maximum_2_of_same_totem	
 unique	Cadigan's Crown	unmapped-stat | keystone_battlemage	W2 row	F4	
-unique	Call of the Brotherhood (Current)	unmapped-stat | base_lightning_damage_%_to_convert_to_cold	W2 row	F4	
 unique	Call of the Brotherhood (Current)	unmapped-stat | spell_chance_to_shock_frozen_enemies_%	W6 pob-none	GC:spell_chance_to_shock_frozen_enemies_%	
 unique	Call of the Void	unmapped-stat | all_damage_can_chill	W2 row	F4	
 unique	Call of the Void	unmapped-stat | all_damage_taken_can_chill	W6 pob-none	GC:all_damage_taken_can_chill	
@@ -12190,7 +12178,6 @@ unique	Orbala's Stand	unmapped-stat | debilitate_enemies_for_x_milliseconds_when
 unique	Ordered Fate	unmapped-stat | critically_strike_every_sixth_spellcast	W2 row	F4	
 unique	Ordered Fate	unmapped-stat | gain_spell_cost_as_mana_every_second_cast	W2 row	F4	
 unique	Ordered Fate	unmapped-stat | lucky_hit_damage_every_fourth_spellcast	W2 row	F4	
-unique	Original Sin	unmapped-stat | convert_all_elemental_damage_to_chaos	W2 row	F4	
 unique	Original Sin	unmapped-stat | local_display_nearby_enemy_no_chaos_damage_resistance	W7 pob-partial	GC:local_display_nearby_enemy_no_chaos_damage_resistance	
 unique	Ornament of the East (Current)	unmapped-stat | local_always_hit	W3 row+state	F5	
 unique	Oro's Sacrifice (Current)	unmapped-stat | culling_strike_on_burning_enemies	W2 row	F4	
@@ -12259,7 +12246,6 @@ unique	Pure Talent (Current)	unmapped-stat | local_unique_jewel_life_leech_from_
 unique	Pure Talent (Current)	unmapped-stat | local_unique_jewel_mana_regeneration_rate_per_minute_%_with_passive_tree_connected_to_witch_start	W9 pob-empty	F2	
 unique	Pure Talent (Current)	unmapped-stat | local_unique_jewel_melee_skills_area_of_effect_+%_with_passive_tree_connected_to_marauder_start	W9 pob-empty	F2	
 unique	Pure Talent (Current)	unmapped-stat | local_unique_jewel_movement_speed_+%_with_passive_tree_connected_to_ranger_start	W9 pob-empty	F2	
-unique	Pyre (Current)	unmapped-stat | base_cold_damage_%_to_convert_to_fire	W2 row	F4	
 unique	Pyre (Current)	unmapped-stat | ignited_enemies_explode_on_kill	W6 pob-none	GC:ignited_enemies_explode_on_kill	
 unique	Qotra's Regulator	unmapped-stat | lose_%_of_es_on_crit	W2 row	F4	
 unique	Qotra's Regulator	unmapped-stat | lose_%_of_life_on_crit	W2 row	F4	
@@ -13530,7 +13516,6 @@ unique	Voll's Protector (Current)	unmapped-stat | keystone_quiet_might	W4 system
 unique	Voll's Vision (Current)	unmapped-stat | life_+%_with_no_corrupted_equipped_items	W3 row+state	F5	
 unique	Voll's Vision (Current)	unmapped-stat | life_regeneration_per_minute_with_no_corrupted_equipped_items	W3 row+state	F5	
 unique	Volley Fire (Current)	unmapped-stat | local_unique_jewel_barrage_final_volley_fires_x_additional_projectiles_simultaneously_with_50_dex_in_radius	W6 pob-none	GC:local_unique_jewel_barrage_final_volley_fires_x_additional_projectiles_simultaneously_with_50_dex_in_radius	
-unique	Voltaxic Rift (Current)	unmapped-stat | base_lightning_damage_%_to_convert_to_chaos	W2 row	F4	
 unique	Voltaxic Rift (Current)	unmapped-stat | chaos_damage_can_shock	W2 row	F4	
 unique	Voltaxic Rift (Current)	unmapped-stat | local_treat_treat_enemy_chaos_resistances_as_negated_on_hit	W3 row+state	F5	
 unique	Voltaxic Rift (Current)	unmapped-stat | unique_voltaxic_rift_shock_maximum_magnitude_override	W2 row	F4	

@@ -214,6 +214,22 @@ for _f in ('Physical', 'Fire', 'Cold', 'Lightning'):
     for _t in ('Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'):
         if _f != _t:
             QUANTITIES[f'{_f}DamageGainAs{_t}'] = (f'Poe1:GainAs(DamageType::{_f}, DamageType::{_t})', [], [])
+# Batch 12: one type's damage converted to a later one ("100% of Lightning Damage Converted to Chaos
+# Damage"): `LightningDamageConvertToChaos` BASE, the engine's `Conversion(Lightning, Chaos)`; the
+# elemental and non-chaos names as each type's, which PoB sums with them (`CalcOffence.lua` 1973 to
+# 1981, later types only).
+_ORDER = ('Physical', 'Lightning', 'Cold', 'Fire', 'Chaos')
+for _i, _f in enumerate(_ORDER[:4]):
+    for _t in _ORDER[_i + 1:]:
+        QUANTITIES[f'{_f}DamageConvertTo{_t}'] = (f'Poe1:Conversion(DamageType::{_f}, DamageType::{_t})', [], [])
+for _j, _t in enumerate(_ORDER):
+    for _kind in ('ConvertTo', 'GainAs'):
+        _elemental = [f'{f}Damage{_kind}{_t}' for f in _ORDER[1:4] if _ORDER.index(f) < _j]
+        _non_chaos = [f'{f}Damage{_kind}{_t}' for f in _ORDER[:4] if _ORDER.index(f) < _j]
+        if _elemental:
+            COMBINED[(f'ElementalDamage{_kind}{_t}', 'BASE')] = _elemental
+        if _non_chaos:
+            COMBINED[(f'NonChaosDamage{_kind}{_t}', 'BASE')] = _non_chaos
 # Added damage ("Adds # to # Fire Damage"): `FireMin` and `FireMax` BASE, the engine's
 # `AddedDamage(Fire, Min)` and `(Fire, Max)`.
 for _t in ('Physical', 'Fire', 'Cold', 'Lightning', 'Chaos'):
@@ -388,6 +404,12 @@ def cmd_propose(a):
                 break
             row.update({'stat': s['stat'], 'batch': a.batch, 'status': 'proposed',
                         'note': f'line: {line}', '_i': str(i)})
+            # A line with no number gives no value to check the stat's against: when PoB's value is
+            # not 1, the stat may be a flag PoB reads as that number ("All Elemental Damage
+            # Converted to Chaos Damage", 100; batch 12), so review the divisor.
+            if row['op'] != 'Flag' and not re.search(r'[0-9]', line) and mod.get('value') not in (1, True):
+                row['status'] = 'review'
+                row['note'] += f" (no number in the line, PoB's value {mod.get('value')}: check the divisor)"
             out.append(row)
         # A sample line can come from another description of the stat (a
         # hybrid mod's): every sample line must read alike, else review it.
