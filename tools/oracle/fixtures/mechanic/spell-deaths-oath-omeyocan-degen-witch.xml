@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mechanic fixture (loom, full coverage F4 batch 13): Ice Nova with Death's Oath's chaos degeneration on kill
+     (killed in the last 3 seconds on) and Omeyocan's mana lost in percent, taken from mana's regeneration.
+     Original; not from PoB or the corpus. -->
+<PathOfBuilding>
+	<Build level="90" targetVersion="3_0" className="Witch" ascendClassName="None" mainSocketGroup="1" bandit="None" pantheonMajorGod="None" pantheonMinorGod="None"/>
+	<Tree activeSpec="1">
+		<Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes=""/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill mainActiveSkill="1" mainActiveSkillCalcs="1" enabled="true" includeInFullDPS="true">
+				<Gem nameSpec="Ice Nova" skillId="IceNova" variantId="IceNova" gemId="Metadata/Items/Gems/SkillGemIceNova" level="20" quality="0" enabled="true" enableGlobal1="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: UNIQUE
+Death's Oath
+Astral Plate
+Quality: 0
+Implicits: 0
+You take 450 Chaos Damage per second for 3 seconds on Kill
+		</Item>
+		<Item id="2">
+Rarity: UNIQUE
+Omeyocan
+Carnal Boots
+Quality: 0
+Implicits: 0
+Lose 7% of Mana per Second
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Body Armour" itemId="1"/>
+			<Slot name="Boots" itemId="2"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionKilledLast3Seconds" boolean="true"/>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding>

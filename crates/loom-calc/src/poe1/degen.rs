@@ -28,8 +28,17 @@
 //!   mana's regeneration in `ManaRegenRecovery`, so in `NetManaRegen`
 //!   alone. PoB's `ManaBurnStacks` multiplier has no mapped reader.
 //!
-//! Not modelled, each a reason on the net fields: a pool's own degeneration
-//! (rage's life loss, Frost Shield's energy shield) and recovery (Pious
+//! - **A pool's own degeneration** (full coverage F4, batch 13): "Lose #
+//!   Life per second" and kin, [`super::Poe1Quantity::PoolDegen`] (PoB's
+//!   `<Pool>Degen` and `<Pool>DegenPercent` BASE), summed with Mana Burn's
+//!   into PoB's `baseDegen` and taken from the pool's regeneration when
+//!   above 0 (`CalcDefence.lua` 1330 to 1336); energy shield's split reads
+//!   its regeneration less that (`EnergyShieldRegenRecovery`). Its INC and
+//!   MORE (`calcLib.mod(<Pool>Degen)`) have no mapped stat.
+//!
+//! Not modelled, each a reason on the net fields: the other sources of a
+//! pool's own degeneration (rage's life loss, Frost Shield's energy
+//! shield) and recovery (Pious
 //! Path's), from [`super::Poe1Quantity::NetRegenReason`] markers; a bypass
 //! between 0 and 100, and the other sources of a type's degeneration, have
 //! no mapped stat (unmapped stats, so reasons on every field).
@@ -112,7 +121,18 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
             }
         }
     }
-    if base.iter().all(|b| *b <= 0.0) {
+    // An unsettled value of a type's degeneration (full coverage F4, batch
+    // 13; `mapping`'s `elsewhere`): these fields' reason, and the fields
+    // are written though its part is not known. A pool's own one is the net
+    // fields' reason ([`net_regen`]).
+    let unsettled = phases::marker_reasons(
+        calc,
+        |_| None,
+        |q| matches!(q, Quantity::Poe1(Poe1Quantity::Degen(..))),
+    );
+    let unknown = !unsettled.indeterminate.is_empty();
+    reasons.extend(&unsettled);
+    if base.iter().all(|b| *b <= 0.0) && !unknown {
         return Ok(());
     }
     // Each type's shift over time (`CalcDefence.lua` 1802 to 1821): the
@@ -165,7 +185,7 @@ pub fn phase(calc: &mut Calc<'_>) -> Result<(), CalcError> {
             }
         }
     }
-    if total == 0.0 {
+    if total == 0.0 && !unknown {
         return Ok(());
     }
     let node = phases::constant(calc, "build-degen", total)?;
@@ -202,19 +222,43 @@ fn net_regen(
             Quantity::Poe1(Poe1Quantity::NetRegenReason(stat)) => Some(stat),
             _ => None,
         },
-        |_| false,
+        // A pool's own degeneration's unsettled value (batch 13).
+        |q| matches!(q, Quantity::Poe1(Poe1Quantity::PoolDegen(..))),
     ));
     let cx = calc.context(Flags::NONE);
-    // Mana's own degeneration from the config's Mana Burn stacks (module
-    // docs): `ManaRegenRecovery = regen - degen` (1288 to 1295).
-    let mana_regen = match mana_burn_stacks(calc) {
-        Some(stacks) if stacks > 0.0 => {
-            let mana = value(calc, Field::Mana).unwrap_or(0.0);
-            let own = crate::math::max(mana * stacks / 100.0, stacks);
-            mana_regen - own
+    // Each pool's own degeneration (module docs): `baseDegen = <Pool>Degen
+    // + pool x <Pool>DegenPercent / 100`, with mana's Mana Burn stacks
+    // `max(mana x stacks / 100, stacks)`, taken from its regeneration when
+    // above 0: `<Pool>RegenRecovery = regen - degen` (1330 to 1336).
+    let mut own = [0.0; 3];
+    for (k, (pool, field)) in [
+        (Pool::Life, Field::Life),
+        (Pool::Mana, Field::Mana),
+        (Pool::EnergyShield, Field::EnergyShield),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let max = value(calc, field).unwrap_or(0.0);
+        let flat = pool_sum(
+            calc,
+            Poe1Quantity::PoolDegen(pool, false),
+            &cx,
+            &mut reasons,
+        )?;
+        let percent = pool_sum(calc, Poe1Quantity::PoolDegen(pool, true), &cx, &mut reasons)?;
+        own[k] = flat + max * percent / 100.0;
+        if pool == Pool::Mana
+            && let Some(stacks) = mana_burn_stacks(calc)
+            && stacks > 0.0
+        {
+            own[k] += crate::math::max(max * stacks / 100.0, stacks);
         }
-        _ => mana_regen,
-    };
+    }
+    let rate = |b: f64| if b > 0.0 { b } else { 0.0 };
+    let life_regen = life_regen - rate(own[0]);
+    let mana_regen = mana_regen - rate(own[1]);
+    let es_regen_recovery = es_regen - rate(own[2]);
     // Mind over matter's share of each type, percent (2306, 2347).
     let shared = sum(
         calc,
@@ -254,7 +298,7 @@ fn net_regen(
         } else {
             0.0
         };
-        let (life, es, mana) = if es_regen > 0.0 {
+        let (life, es, mana) = if es_regen_recovery > 0.0 {
             let mana = degen * (bypass / 100.0) * (from_mana / 100.0);
             if eb {
                 (
@@ -283,7 +327,7 @@ fn net_regen(
     let net = [
         life_regen - life_degen,
         mana_regen - mana_degen,
-        es_regen - es_degen,
+        es_regen_recovery - es_degen,
     ];
     for (k, pool) in [Pool::Life, Pool::Mana, Pool::EnergyShield]
         .into_iter()
@@ -363,6 +407,20 @@ fn sum(
 
 /// Whether `quantity`'s flag is set, read only when present (so a build
 /// without it gains no node).
+/// [`sum`] of a quantity the build may not have: 0, and no graph node,
+/// without one (a pool's own degeneration, full coverage F4, batch 13).
+fn pool_sum(
+    calc: &mut Calc<'_>,
+    quantity: Poe1Quantity,
+    cx: &crate::condition::QueryContext,
+    reasons: &mut Reasons,
+) -> Result<f64, CalcError> {
+    if !phases::has(calc, Quantity::Poe1(quantity)) {
+        return Ok(0.0);
+    }
+    sum(calc, quantity, cx, reasons)
+}
+
 fn flag(
     calc: &mut Calc<'_>,
     quantity: Poe1Quantity,

@@ -1092,6 +1092,13 @@ pub enum Poe1Quantity {
     /// `<Type>Degen` BASE; open items S7, part 8): flat, or per point of a
     /// pool (`PerStat`), read by [`degen`].
     Degen(DamageType, DegenOf),
+    /// A pool's own degeneration per second, "Lose # Life per second"
+    /// (PoB's `<Pool>Degen` BASE, flat) and "Lose #% of Life per second"
+    /// (`<Pool>DegenPercent` BASE, percent of the pool, `true`; full
+    /// coverage F4, batch 13): `Base`, read by [`degen`]'s net
+    /// regeneration, taken from the pool's regeneration as PoB's
+    /// `<Pool>RegenRecovery`.
+    PoolDegen(Pool, bool),
     /// A stat that changes a pool's net regeneration alone in a way the
     /// engine does not model (open items S7, part 8: a pool's own
     /// degeneration or recovery): a `Flag` only [`degen`]'s net fields read.
@@ -1906,6 +1913,12 @@ impl core::fmt::Display for Poe1Quantity {
             Self::AvoidProjectiles => f.write_str("avoid-projectiles"),
             Self::EhpReason(stat) => write!(f, "ehp-reason.{stat}"),
             Self::Degen(t, of) => write!(f, "degen.{}.{}", t.name(), of.name()),
+            Self::PoolDegen(p, percent) => write!(
+                f,
+                "pool-degen.{}.{}",
+                p.name(),
+                if *percent { "percent" } else { "flat" }
+            ),
             Self::NetRegenReason(stat) => write!(f, "net-regen-reason.{stat}"),
             Self::SelfDamageTaken(w, o) => write!(f, "self-damage-taken.{}.{}", w.name(), o.name()),
             Self::EnergyShieldRecharge => f.write_str("energy-shield-recharge"),

@@ -45,9 +45,11 @@ unsettled-value | base_mana_leech_from_attack_damage_permyriad	0	0	0	1	0	0	0	0	0
 unsettled-value | base_mana_regeneration_rate_per_minute	0	0	0	6	32	0	0	0	3
 unsettled-value | base_melee_critical_strike_chance_while_unarmed_%	0	0	0	2	0	0	0	0	0
 unsettled-value | critical_strike_chance_+%_while_affected_by_wrath	0	0	0	0	0	0	0	1	0
+unsettled-value | deaths_oath_debuff_on_kill_base_chaos_damage_to_deal_per_minute	0	0	0	1	0	0	0	1	0
 unsettled-value | energy_shield_leech_from_any_damage_permyriad	0	0	0	0	2	0	0	0	0
 unsettled-value | energy_shield_regeneration_rate_per_minute_if_rare_or_unique_enemy_nearby	0	0	0	1	4	0	0	0	0
 unsettled-value | life_leech_from_physical_attack_damage_permyriad	0	0	0	5	30	0	0	0	0
+unsettled-value | life_loss_%_per_minute_if_have_been_hit_recently	0	0	0	0	0	0	0	1	0
 unsettled-value | life_regen_per_minute_per_endurance_charge	0	0	0	3	0	0	0	2	0
 unsettled-value | life_regeneration_%_per_minute_if_stunned_an_enemy_recently	0	0	0	0	0	0	0	1	0
 unsettled-value | life_regeneration_per_minute_in_blood_stance	0	0	0	1	0	0	0	1	0
@@ -68,6 +70,7 @@ unsettled-value | local_flask_life_regeneration_per_minute_%_during_flask_effect
 unsettled-value | local_unique_flask_block_%_while_healing	0	0	0	0	0	0	0	2	1
 unsettled-value | local_unique_flask_critical_strike_chance_+%_vs_enemies_on_consecrated_ground_during_flask_effect	0	0	0	0	0	0	0	1	0
 unsettled-value | local_unique_flask_spell_block_%_while_healing	0	0	0	0	0	0	0	2	1
+unsettled-value | mana_degeneration_per_minute_%	0	0	0	0	0	0	0	1	0
 unsettled-value | mana_leech_from_physical_attack_damage_permyriad	0	0	0	1	13	0	0	0	0
 unsettled-value | mana_regeneration_rate_per_minute_%	0	0	0	1	12	0	0	0	0
 unsettled-value | mana_regeneration_rate_per_minute_per_10_devotion	0	0	0	0	0	0	0	1	0

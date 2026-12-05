@@ -5,7 +5,7 @@
 use super::mapping::W2Row;
 use crate::condition::Flags;
 use crate::poe1::ailment::Ailment;
-use crate::poe1::{LeechSource, Poe1Quantity, Pool, TakenOf, TakenWhen};
+use crate::poe1::{DegenOf, LeechSource, Poe1Quantity, Pool, TakenOf, TakenWhen};
 use crate::quantity::{Bound, DamageType, Op, Quantity};
 
 /// The reviewed W2 rows, sorted by stat ID.
@@ -684,6 +684,10 @@ pub const ROWS: &[W2Row] = &[
         (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Fire)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
         (Quantity::Poe1(Poe1Quantity::DealNo(DamageType::Chaos)), Op::Flag, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
+    // You take 450 Chaos Damage per second for 3 seconds on Kill (per_minute_to_per_second_0dp: divisor 60; the duration stat is NoEffect, PoB reads the line whole)
+    ("deaths_oath_debuff_on_kill_base_chaos_damage_to_deal_per_minute", &[
+        (Quantity::Poe1(Poe1Quantity::Degen(DamageType::Chaos, DegenOf::Flat)), Op::Base, 60.0, Flags::NONE, Flags::NONE, Some(("KilledLast3Seconds", true))),
+    ]),
     // +60% to Damage over Time Multiplier if you've dealt a Critical Strike in the past 8 seconds
     ("dot_multiplier_+_if_crit_in_past_8_seconds", &[
         (Quantity::DotMultiplier, Op::Base, 1.0, Flags::NONE, Flags::NONE, Some(("CritInPast8Sec", true))),
@@ -721,6 +725,10 @@ pub const ROWS: &[W2Row] = &[
     // 12% increased Movement Speed if you haven't been Hit Recently
     ("enchantment_boots_movement_speed_+%_when_not_hit_for_4_seconds", &[
         (Quantity::Poe1(Poe1Quantity::MovementSpeed), Op::Increased, 1.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", false))),
+    ]),
+    // Lose 0.4% of Energy Shield per second (divisor from per_minute_to_per_second)
+    ("energy_shield_degeneration_%_per_minute_not_in_grace", &[
+        (Quantity::Poe1(Poe1Quantity::PoolDegen(Pool::EnergyShield, true)), Op::Base, 60.0, Flags::NONE, Flags::NONE, None),
     ]),
     // 50% slower start of Energy Shield Recharge during any Flask Effect
     ("energy_shield_delay_during_flask_effect_-%", &[
@@ -899,6 +907,14 @@ pub const ROWS: &[W2Row] = &[
         (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::Life)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
         (Quantity::Poe1(Poe1Quantity::RecoveryRate(Pool::EnergyShield)), Op::Increased, 1.0, Flags::NONE, Flags::NONE, None),
     ]),
+    // Lose 0.4% of Life per second (divisor from per_minute_to_per_second_2dp_if_required)
+    ("life_degeneration_%_per_minute_not_in_grace", &[
+        (Quantity::Poe1(Poe1Quantity::PoolDegen(Pool::Life, true)), Op::Base, 60.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Lose 16 Life per second (divisor from per_minute_to_per_second)
+    ("life_degeneration_per_minute_not_in_grace", &[
+        (Quantity::Poe1(Poe1Quantity::PoolDegen(Pool::Life, false)), Op::Base, 60.0, Flags::NONE, Flags::NONE, None),
+    ]),
     // 10% of Damage Leeched as Life while Focused (divisor from divide_by_one_hundred)
     ("life_leech_from_any_damage_permyriad_while_focused", &[
         (Quantity::Poe1(Poe1Quantity::DamageLeech(Pool::Life, LeechSource::Any)), Op::Base, 100.0, Flags::NONE, Flags::NONE, Some(("Focused", true))),
@@ -910,6 +926,10 @@ pub const ROWS: &[W2Row] = &[
     // 0.5% of Spell Damage Leeched as Life while you have Arcane Surge (divisor from divide_by_one_hundred)
     ("life_leech_from_spell_damage_permyriad_while_you_have_arcane_surge", &[
         (Quantity::Poe1(Poe1Quantity::DamageLeech(Pool::Life, LeechSource::Any)), Op::Base, 100.0, Flags::SPELL, Flags::NONE, Some(("AffectedByArcaneSurge", true))),
+    ]),
+    // Lose 2% of Life per second if you have been Hit Recently (divisor from per_minute_to_per_second)
+    ("life_loss_%_per_minute_if_have_been_hit_recently", &[
+        (Quantity::Poe1(Poe1Quantity::PoolDegen(Pool::Life, true)), Op::Base, 60.0, Flags::NONE, Flags::NONE, Some(("BeenHitRecently", true))),
     ]),
     // 10% increased Life Recovery Rate if you haven't Killed Recently
     ("life_recovery_rate_+%_if_havent_killed_recently", &[
@@ -1007,6 +1027,18 @@ pub const ROWS: &[W2Row] = &[
     // Mace or Sceptre Attacks deal 10% increased Damage with Hits and Ailments
     ("mace_hit_and_ailment_damage_+%", &[
         (Quantity::Damage, Op::Increased, 1.0, Flags::MACE, Flags::HIT.union(Flags::AILMENT), None),
+    ]),
+    // Lose 10 Mana per Second (divisor from per_minute_to_per_second)
+    ("mana_degeneration_per_minute", &[
+        (Quantity::Poe1(Poe1Quantity::PoolDegen(Pool::Mana, false)), Op::Base, 60.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Lose 7% of Mana per Second (divisor from per_minute_to_per_second)
+    ("mana_degeneration_per_minute_%", &[
+        (Quantity::Poe1(Poe1Quantity::PoolDegen(Pool::Mana, true)), Op::Base, 60.0, Flags::NONE, Flags::NONE, None),
+    ]),
+    // Lose 5 Mana per second (divisor from per_minute_to_per_second)
+    ("mana_degeneration_per_minute_not_in_grace", &[
+        (Quantity::Poe1(Poe1Quantity::PoolDegen(Pool::Mana, false)), Op::Base, 60.0, Flags::NONE, Flags::NONE, None),
     ]),
     // 10% increased Mana Recovery Rate if you haven't Killed Recently
     ("mana_recovery_rate_+%_if_havent_killed_recently", &[

@@ -11117,6 +11117,11 @@ pub const NO_EFFECT: &[(&str, &str)] = &[
         "damage_taken_+%_final_from_enemies_near_marked_enemy",
         "no-slice",
     ),
+    // Full coverage F4, batch 13: Death's Oath's "You take 450 Chaos Damage per
+    // second for 3 seconds on Kill" is two stats; PoB reads the line whole as
+    // `ChaosDegen` while `KilledLast3Seconds`, the damage stat's W2 row. The
+    // duration changes no field.
+    ("deaths_oath_debuff_on_kill_duration_ms", "no-slice"),
     ("debuff_time_passed_+%", "ailment-on-self"),
     ("desecrate_maximum_number_of_corpses", "no-slice"),
     // P6-11cy: a support that cannot support melee attacks (which supports apply is the skill's types').
@@ -13249,7 +13254,12 @@ impl StatMapping for Poe1Mapping {
                     super::stacks::StackValue::Per(super::stacks::PerStack::MovementSpeed),
                 )
                 | Poe1Quantity::MovementReason(_)
-                | Poe1Quantity::CostReason(_),
+                | Poe1Quantity::CostReason(_)
+                // A degeneration's unsettled value: the degeneration and
+                // net regeneration fields' reason only (full coverage F4,
+                // batch 13, [`super::degen`]).
+                | Poe1Quantity::Degen(..)
+                | Poe1Quantity::PoolDegen(..),
             ) => true,
             _ => false,
         }

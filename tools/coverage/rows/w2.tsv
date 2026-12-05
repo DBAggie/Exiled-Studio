@@ -255,6 +255,7 @@ deal_no_non_physical_damage	8	ok	Poe1:DealNo(DamageType::Lightning)	Flag	1				De
 deal_no_non_physical_damage	8	ok	Poe1:DealNo(DamageType::Cold)	Flag	1				DealNoCold FLAG flags=0 kw=0 tags={}	line: Deal no Non-Physical Damage
 deal_no_non_physical_damage	8	ok	Poe1:DealNo(DamageType::Fire)	Flag	1				DealNoFire FLAG flags=0 kw=0 tags={}	line: Deal no Non-Physical Damage
 deal_no_non_physical_damage	8	ok	Poe1:DealNo(DamageType::Chaos)	Flag	1				DealNoChaos FLAG flags=0 kw=0 tags={}	line: Deal no Non-Physical Damage
+deaths_oath_debuff_on_kill_base_chaos_damage_to_deal_per_minute	13	ok	Poe1:Degen(DamageType::Chaos, DegenOf::Flat)	Base	60			KilledLast3Seconds	ChaosDegen BASE flags=0 kw=0 tags=[{"type":"Condition","var":"KilledLast3Seconds"}]	line: You take 450 Chaos Damage per second for 3 seconds on Kill (per_minute_to_per_second_0dp: divisor 60; the duration stat is NoEffect, PoB reads the line whole)
 defences_are_zero	4	skip								no quantity for Ward
 dexterity_accuracy_bonus_grants_accuracy_rating_+3_per_dexterity_instead	5	skip	Accuracy	Base	1				Accuracy BASE flags=0 kw=0 tags={}	Dexterity's accuracy bonus per point changed, a behaviour; the sample line is another stat's (F5)
 dot_multiplier_+_if_crit_in_past_8_seconds	7	ok	DotMultiplier	Base	1			CritInPast8Sec	DotMultiplier BASE flags=0 kw=0 tags=[{"type":"Condition","var":"CritInPast8Sec"}]	line: +60% to Damage over Time Multiplier if you've dealt a Critical Strike in the past 8 seconds
@@ -275,6 +276,7 @@ elemental_skills_deal_triple_damage	6	skip								tag {"skillTypeList": [30, 29,
 emberglow_ignite_duration_+%_final	7	ok	Poe1:AilmentDuration	More	1	IGNITE			EnemyIgniteDuration MORE flags=0 kw=0 tags={}	line: 50% less Duration of Ignites you inflict
 enchantment_boots_movement_speed_+%_when_not_hit_for_4_seconds	1	ok	Poe1:MovementSpeed	Increased	1			!BeenHitRecently	MovementSpeed INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"BeenHitRecently"}]	line: 12% increased Movement Speed if you haven't been Hit Recently
 enemy_zero_elemental_resistance_when_hit	9	skip								no quantity for Condition:HaveTrickstersSmile
+energy_shield_degeneration_%_per_minute_not_in_grace	13	ok	Poe1:PoolDegen(Pool::EnergyShield, true)	Base	60				EnergyShieldDegenPercent BASE flags=0 kw=0 tags={}	line: Lose 0.4% of Energy Shield per second (divisor from per_minute_to_per_second)
 energy_shield_delay_during_flask_effect_-%	8	ok	Poe1:EnergyShieldRechargeFaster	Increased	1			UsingFlask	EnergyShieldRechargeFaster INC flags=0 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 50% slower start of Energy Shield Recharge during any Flask Effect
 energy_shield_per_level	4	skip								tag {"type": "Multiplier", "var": "Level"}
 energy_shield_recharge_rate_during_flask_effect_+%	8	ok	Poe1:EnergyShieldRecharge	Increased	1			UsingFlask	EnergyShieldRecharge INC flags=0 kw=0 tags=[{"type":"Condition","var":"UsingFlask"}]	line: 200% increased Energy Shield Recharge Rate during any Flask Effect
@@ -356,10 +358,13 @@ keystone_tinctures_drain_life	9	skip								no quantity for Condition:WeepingWou
 life_and_energy_shield_recovery_rate_+%	6	ok	Poe1:RecoveryRate(Pool::Life)	Increased	1				LifeRecoveryRate INC flags=0 kw=0 tags={}	line: 30% reduced Recovery rate of Life and Energy Shield
 life_and_energy_shield_recovery_rate_+%	6	ok	Poe1:RecoveryRate(Pool::EnergyShield)	Increased	1				EnergyShieldRecoveryRate INC flags=0 kw=0 tags={}	line: 30% reduced Recovery rate of Life and Energy Shield
 life_and_energy_shield_recovery_rate_+%_per_power_charge	6	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
+life_degeneration_%_per_minute_not_in_grace	13	ok	Poe1:PoolDegen(Pool::Life, true)	Base	60				LifeDegenPercent BASE flags=0 kw=0 tags={}	line: Lose 0.4% of Life per second (divisor from per_minute_to_per_second_2dp_if_required)
+life_degeneration_per_minute_not_in_grace	13	ok	Poe1:PoolDegen(Pool::Life, false)	Base	60				LifeDegen BASE flags=0 kw=0 tags={}	line: Lose 16 Life per second (divisor from per_minute_to_per_second)
 life_leech_from_any_damage_permyriad_while_focused	6	ok	Poe1:DamageLeech(Pool::Life, LeechSource::Any)	Base	100			Focused	DamageLifeLeech BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Focused"}]	line: 10% of Damage Leeched as Life while Focused (divisor from divide_by_one_hundred)
 life_leech_from_attack_damage_permyriad_vs_maimed_enemies	6	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Maimed"}
 life_leech_from_fire_damage_while_ignited_permyriad	8	ok	Poe1:DamageLeech(Pool::Life, LeechSource::Type(DamageType::Fire))	Base	100			Ignited	FireDamageLifeLeech BASE flags=0 kw=0 tags=[{"type":"Condition","var":"Ignited"}]	line: 2% of Fire Damage Leeched as Life while Ignited (divisor from divide_by_one_hundred)
 life_leech_from_spell_damage_permyriad_while_you_have_arcane_surge	6	ok	Poe1:DamageLeech(Pool::Life, LeechSource::Any)	Base	100	SPELL		AffectedByArcaneSurge	DamageLifeLeech BASE flags=2 kw=0 tags=[{"type":"Condition","var":"AffectedByArcaneSurge"}]	line: 0.5% of Spell Damage Leeched as Life while you have Arcane Surge (divisor from divide_by_one_hundred)
+life_loss_%_per_minute_if_have_been_hit_recently	13	ok	Poe1:PoolDegen(Pool::Life, true)	Base	60			BeenHitRecently	LifeDegenPercent BASE flags=0 kw=0 tags=[{"type":"Condition","var":"BeenHitRecently"}]	line: Lose 2% of Life per second if you have been Hit Recently (divisor from per_minute_to_per_second)
 life_per_level	8	skip								tag {"type": "Multiplier", "var": "Level"}
 life_recovery_rate_+%_if_havent_killed_recently	6	ok	Poe1:RecoveryRate(Pool::Life)	Increased	1			!KilledRecently	LifeRecoveryRate INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"KilledRecently"}]	line: 10% increased Life Recovery Rate if you haven't Killed Recently
 life_regeneration_%_per_minute_if_detonated_mine_recently	5	skip	Poe1:RegenPercent(Pool::Life)	Base	60			DetonatedMinesRecently	LifeRegenPercent BASE flags=0 kw=0 tags=[{"type":"Condition","var":"DetonatedMinesRecently"}]	reads Condition:DetonatedMinesRecently, a named-only input (config::NAMED_ONLY): F5
@@ -425,6 +430,9 @@ mace_damage_+%	2	ok	Damage	Increased	1	HIT|MACE			Damage INC flags=1048580 kw=0 
 mace_elemental_damage_+%	2	ok	Damage	Increased	1	HIT|MACE	FIRE|COLD|LIGHTNING		ElementalDamage INC flags=1048580 kw=0 tags={}	line: 12% increased Elemental Damage with Maces or Sceptres
 mace_hit_and_ailment_damage_+%	2	ok	Damage	Increased	1	MACE	HIT|AILMENT		Damage INC flags=1048576 kw=786432 tags={}	line: Mace or Sceptre Attacks deal 10% increased Damage with Hits and Ailments
 mana_cost_+%_on_totemified_aura_skills	8	skip								tag {"skillType": 39, "type": "SkillType"}
+mana_degeneration_per_minute	13	ok	Poe1:PoolDegen(Pool::Mana, false)	Base	60				ManaDegen BASE flags=0 kw=0 tags={}	line: Lose 10 Mana per Second (divisor from per_minute_to_per_second)
+mana_degeneration_per_minute_%	13	ok	Poe1:PoolDegen(Pool::Mana, true)	Base	60				ManaDegenPercent BASE flags=0 kw=0 tags={}	line: Lose 7% of Mana per Second (divisor from per_minute_to_per_second)
+mana_degeneration_per_minute_not_in_grace	13	ok	Poe1:PoolDegen(Pool::Mana, false)	Base	60				ManaDegen BASE flags=0 kw=0 tags={}	line: Lose 5 Mana per second (divisor from per_minute_to_per_second)
 mana_leech_from_attack_damage_permyriad_per_power_charge	6	skip								tag {"type": "Multiplier", "var": "PowerCharge"}
 mana_leech_from_attack_damage_permyriad_vs_poisoned_enemies	6	skip								tag {"actor": "enemy", "type": "ActorCondition", "var": "Poisoned"}
 mana_recovery_rate_+%_if_havent_killed_recently	6	ok	Poe1:RecoveryRate(Pool::Mana)	Increased	1			!KilledRecently	ManaRecoveryRate INC flags=0 kw=0 tags=[{"neg":true,"type":"Condition","var":"KilledRecently"}]	line: 10% increased Mana Recovery Rate if you haven't Killed Recently

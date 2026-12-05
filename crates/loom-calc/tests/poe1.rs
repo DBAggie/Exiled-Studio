@@ -2919,3 +2919,74 @@ fn the_skill_counts_on_you_should_change_nothing_without_their_lines() {
     assert_eq!(state(&r, Field::Life), StateKind::Complete);
     assert_eq!(value(&r, Field::Life), value(&bare, Field::Life));
 }
+
+/// F4 batch 13: a pool's own degeneration takes from its net regeneration,
+/// and Death's Oath's chaos degeneration counts in the build's degeneration
+/// when its condition holds. As PoB's on the batch's fixtures (level 90
+/// Witch: life 1125, mana 590, mana regeneration 10.3, no energy shield).
+#[test]
+fn a_pools_own_degeneration_should_take_from_its_net_regeneration() {
+    let close = |a: f64, b: f64| (a - b).abs() < 0.05;
+    // Death's Oath, 27000 per minute; "Lose 7% of Mana per Second", 420
+    // per minute; "Lose 2% of Life per second if you have been Hit
+    // Recently", 120 per minute.
+    let armour = item(
+        1,
+        vec![modifier(vec![stat(
+            "deaths_oath_debuff_on_kill_base_chaos_damage_to_deal_per_minute",
+            27000,
+        )])],
+    );
+    let boots = item(
+        2,
+        vec![modifier(vec![stat("mana_degeneration_per_minute_%", 420)])],
+    );
+    let ring = item(
+        3,
+        vec![modifier(vec![stat(
+            "life_loss_%_per_minute_if_have_been_hit_recently",
+            120,
+        )])],
+    );
+    let b = with_items(
+        witch(90),
+        vec![armour, boots, ring],
+        &[
+            ("Body Armour", 1, false),
+            ("Boots", 2, false),
+            ("Ring 1", 3, false),
+        ],
+    );
+    let degen = Field::Poe1(Poe1Field::TotalBuildDegen);
+    let net = |r: &CalcResult, pool| value(r, Field::Poe1(Poe1Field::NetRegen(pool)));
+    // Without the kill, no build degeneration and no net fields.
+    let r = run(&b);
+    assert!(r.fields.get(&degen).and_then(|f| f.value).is_none());
+    // The kill: 450 per second, times the -60% chaos resistance, 720, all
+    // from life. Mana: 10.3 - 590 x 7% = -31.0. Life, not hit: -720.
+    let r = run(&with_inputs(
+        b.clone(),
+        &[("conditionKilledLast3Seconds", ConfigValue::Boolean(true))],
+    ));
+    assert!(close(value(&r, degen), 720.0), "{}", value(&r, degen));
+    assert!(close(net(&r, Pool::Mana), -31.0), "{}", net(&r, Pool::Mana));
+    assert!(
+        close(net(&r, Pool::Life), -720.0),
+        "{}",
+        net(&r, Pool::Life)
+    );
+    // Hit recently too: 1125 x 2% = 22.5 more off life.
+    let r = run(&with_inputs(
+        b,
+        &[
+            ("conditionKilledLast3Seconds", ConfigValue::Boolean(true)),
+            ("conditionBeenHitRecently", ConfigValue::Boolean(true)),
+        ],
+    ));
+    assert!(
+        close(net(&r, Pool::Life), -742.5),
+        "{}",
+        net(&r, Pool::Life)
+    );
+    assert!(close(net(&r, Pool::Mana), -31.0), "{}", net(&r, Pool::Mana));
+}

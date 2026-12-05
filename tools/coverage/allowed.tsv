@@ -1413,7 +1413,6 @@ mod	ModCorrupted:VitalitySkillCorrupted	unmapped-stat | local_display_grants_ski
 mod	ModCorrupted:VulnerabilitySkillCorrupted	unmapped-stat | local_display_grants_skill_vulnerability_level	W4 system	F9	
 mod	ModCorrupted:WrathSkillCorrupted	unmapped-stat | local_display_grants_skill_wrath_level	W4 system	F9	
 mod	ModDelve:AddedManaRegenerationDelve	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
-mod	ModDelve:AddedManaRegenerationDelveInverted	unmapped-stat | mana_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModDelve:AuraEffectOnEnemiesDelve_____	unmapped-stat | non_curse_aura_effect_+%_vs_enemies	W2 row	F4	
 mod	ModDelve:ChaosDamageLifeLeechDelveInverted	unmapped-stat | enemy_life_leech_from_chaos_damage_permyriad	W7 pob-partial	GC:enemy_life_leech_from_chaos_damage_permyriad	
 mod	ModDelve:ColdDamageLifeLeechDelveInverted	unmapped-stat | enemy_life_leech_from_cold_damage_permyriad	W7 pob-partial	GC:enemy_life_leech_from_cold_damage_permyriad	
@@ -5876,7 +5875,6 @@ mod	ModExplicit:IncreasedChillEffectSupportedUberMaven	unmapped-stat | local_dis
 mod	ModExplicit:IncreasedDurationBootsUber1	unmapped-stat | local_display_socketed_gems_supported_by_level_x_increased_duration	W4 system	F9	
 mod	ModExplicit:IncreasedDurationBootsUberMaven	unmapped-stat | local_display_socketed_gems_supported_by_level_x_increased_duration	W4 system	F9	
 mod	ModExplicit:IncreasedEnergyShieldEnhancedLevel50ModRegen	unsettled-value | base_energy_shield_regeneration_rate_per_minute_%		F11	
-mod	ModExplicit:IncreasedEnergyShieldEnhancedLevel50ModRegenInverted	unmapped-stat | energy_shield_degeneration_%_per_minute_not_in_grace	W2 row	F4	
 mod	ModExplicit:IncreasedEnergyShieldEnhancedModRegen_	unsettled-value | base_energy_shield_regeneration_rate_per_minute_%		F11	
 mod	ModExplicit:IncreasedEnergyShieldFromBodyArmourUber1_	unmapped-stat | maximum_energy_shield_from_body_armour_+%	W3 row+state	F5	
 mod	ModExplicit:IncreasedEnergyShieldFromBodyArmourUber2	unmapped-stat | maximum_energy_shield_from_body_armour_+%	W3 row+state	F5	
@@ -5884,7 +5882,6 @@ mod	ModExplicit:IncreasedExperienceGainInfluence1	unmapped-stat | experience_gai
 mod	ModExplicit:IncreasedExperienceGainUber1	unmapped-stat | experience_gain_+%	W7 pob-partial	GC:experience_gain_+%	
 mod	ModExplicit:IncreasedManaEnhancedLevel50ModCostNewInverted	unmapped-stat | base_mana_cost_+_with_non_channelling_skills	W2 row	F4	
 mod	ModExplicit:IncreasedManaEnhancedLevel50ModRegen	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
-mod	ModExplicit:IncreasedManaEnhancedLevel50ModRegenInverted	unmapped-stat | mana_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModExplicit:IncreasedManaEnhancedLevel50ModReservation_	unresolved-line | {"reason": "ambiguous"}		F11	
 mod	ModExplicit:IncreasedManaEnhancedModRegen	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
 mod	ModExplicit:IncreasedManaEnhancedModReservation	unresolved-line | {"reason": "ambiguous"}		F11	
@@ -5972,25 +5969,15 @@ mod	ModExplicit:LifeLeechPermyriadSuffixEssence7	unsettled-value | life_leech_fr
 mod	ModExplicit:LifeRegeneration1	unsettled-value | base_life_regeneration_rate_per_minute		F11	
 mod	ModExplicit:LifeRegeneration10__	unsettled-value | base_life_regeneration_rate_per_minute		F11	
 mod	ModExplicit:LifeRegeneration11____	unsettled-value | base_life_regeneration_rate_per_minute		F11	
-mod	ModExplicit:LifeRegeneration1Inverted	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModExplicit:LifeRegeneration2	unsettled-value | base_life_regeneration_rate_per_minute		F11	
-mod	ModExplicit:LifeRegeneration2Inverted	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModExplicit:LifeRegeneration3	unsettled-value | base_life_regeneration_rate_per_minute		F11	
-mod	ModExplicit:LifeRegeneration3Inverted	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModExplicit:LifeRegeneration4	unsettled-value | base_life_regeneration_rate_per_minute		F11	
-mod	ModExplicit:LifeRegeneration4Inverted	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModExplicit:LifeRegeneration5	unsettled-value | base_life_regeneration_rate_per_minute		F11	
-mod	ModExplicit:LifeRegeneration5Inverted	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModExplicit:LifeRegeneration6	unsettled-value | base_life_regeneration_rate_per_minute		F11	
-mod	ModExplicit:LifeRegeneration6Inverted	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModExplicit:LifeRegeneration7	unsettled-value | base_life_regeneration_rate_per_minute		F11	
-mod	ModExplicit:LifeRegeneration7Inverted	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
-mod	ModExplicit:LifeRegeneration8Inverted	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModExplicit:LifeRegeneration8_	unsettled-value | base_life_regeneration_rate_per_minute		F11	
 mod	ModExplicit:LifeRegeneration9	unsettled-value | base_life_regeneration_rate_per_minute		F11	
 mod	ModExplicit:LifeRegenerationEnhancedLevel50Mod	unsettled-value | base_life_regeneration_rate_per_minute		F11	
-mod	ModExplicit:LifeRegenerationEnhancedLevel50ModInverted	unmapped-stat | life_degeneration_%_per_minute_not_in_grace	W2 row	F4	
-mod	ModExplicit:LifeRegenerationEnhancedLevel50ModInverted	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModExplicit:LifeRegenerationEnhancedMod	unsettled-value | base_life_regeneration_rate_per_minute		F11	
 mod	ModExplicit:LifeRegenerationEssence2	unsettled-value | base_life_regeneration_rate_per_minute		F11	
 mod	ModExplicit:LifeRegenerationEssence7	unsettled-value | base_life_regeneration_rate_per_minute		F11	
@@ -8239,14 +8226,6 @@ mod	ModScourge:HellscapeDownsideFlaskManaRecoveryRate2_	unmapped-stat | flask_ma
 mod	ModScourge:HellscapeDownsideFlaskManaRecoveryRate3___	unmapped-stat | flask_mana_to_recover_+%	W2 row	F4	
 mod	ModScourge:HellscapeDownsideHinderedOnHitBySpells3__	unmapped-stat | chance_to_be_hindered_when_hit_by_spells_%	W6 pob-none	GC:chance_to_be_hindered_when_hit_by_spells_%	
 mod	ModScourge:HellscapeDownsideIncreasedChanceToBeCrit3__	unmapped-stat | enemy_additional_critical_strike_chance_against_self	W6 pob-none	GC:enemy_additional_critical_strike_chance_against_self	
-mod	ModScourge:HellscapeDownsideManaRegenFlat0________	unmapped-stat | mana_degeneration_per_minute	W2 row	F4	
-mod	ModScourge:HellscapeDownsideManaRegenFlat1	unmapped-stat | mana_degeneration_per_minute	W2 row	F4	
-mod	ModScourge:HellscapeDownsideManaRegenFlat1b_	unmapped-stat | mana_degeneration_per_minute	W2 row	F4	
-mod	ModScourge:HellscapeDownsideManaRegenFlat1c	unmapped-stat | mana_degeneration_per_minute	W2 row	F4	
-mod	ModScourge:HellscapeDownsideManaRegenFlat1d	unmapped-stat | mana_degeneration_per_minute	W2 row	F4	
-mod	ModScourge:HellscapeDownsideManaRegenFlat2	unmapped-stat | mana_degeneration_per_minute	W2 row	F4	
-mod	ModScourge:HellscapeDownsideManaRegenFlat2b	unmapped-stat | mana_degeneration_per_minute	W2 row	F4	
-mod	ModScourge:HellscapeDownsideManaRegenFlat3	unmapped-stat | mana_degeneration_per_minute	W2 row	F4	
 mod	ModScourge:HellscapeDownsideMovementSkillsAreDisabled1_	unmapped-stat | your_movement_skills_are_disabled	W6 pob-none	GC:your_movement_skills_are_disabled	
 mod	ModScourge:HellscapeDownsideNearbyEnemiesTakeReducedPhysicalDamage3	unmapped-stat | local_display_nearby_enemy_physical_damage_taken_+%	W4 system	F9	
 mod	ModScourge:HellscapeDownsideNoEnergyShieldRecharge1	unmapped-stat | cannot_recharge_energy_shield	W2 row	F4	
@@ -8747,9 +8726,7 @@ mod	ModVeiled:JunMasterVeiledAttackSpeedPercentIfRareOrUniqueEnemyNearby1h	unmap
 mod	ModVeiled:JunMasterVeiledAttackSpeedPercentIfRareOrUniqueEnemyNearby2h	unmapped-stat | attack_speed_+%_if_rare_or_unique_enemy_nearby	W7 pob-partial	GC:attack_speed_+%_if_rare_or_unique_enemy_nearby	
 mod	ModVeiled:JunMasterVeiledAvoidElementalDamageChanceDuringSoulGainPrevention	unmapped-stat | avoid_elemental_damage_chance_%_during_soul_gain_prevention	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledBannerEffect	unmapped-stat | banner_aura_effect_+%	W2 row	F4	
-mod	ModVeiled:JunMasterVeiledBaseLifeAndManaRegenInverted	unmapped-stat | mana_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledBaseLifeAndManaRegen_	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
-mod	ModVeiled:JunMasterVeiledBaseManaAndLifeRegenInverted	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledBaseManaAndLifeRegen__	unsettled-value | base_life_regeneration_rate_per_minute		F11	
 mod	ModVeiled:JunMasterVeiledBleedOnHitGained1h	unmapped-stat | global_maximum_added_physical_damage	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledBleedOnHitGained1h	unmapped-stat | global_minimum_added_physical_damage	W2 row	F4	
@@ -8771,7 +8748,6 @@ mod	ModVeiled:JunMasterVeiledGainVaalPactWhileFocused	unmapped-stat | gain_vaal_
 mod	ModVeiled:JunMasterVeiledImmuneToStatusAilmentsWhileFocused	unmapped-stat | focus_cooldown_speed_+%	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledImmuneToStatusAilmentsWhileFocused	unmapped-stat | immune_to_status_ailments_while_focused	W6 pob-none	GC:immune_to_status_ailments_while_focused	
 mod	ModVeiled:JunMasterVeiledIncreasedManaAndRegen	unsettled-value | base_mana_regeneration_rate_per_minute		F11	
-mod	ModVeiled:JunMasterVeiledIncreasedManaAndRegenInverted	unmapped-stat | mana_degeneration_per_minute_not_in_grace	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledIntelligenceAndLocalItemQuality	unmapped-stat | local_item_quality_+	W2 row	F4	
 mod	ModVeiled:JunMasterVeiledItemRarityFromRareAndUniqueEnemies_	unmapped-stat | rare_or_unique_monster_dropped_item_rarity_+%	W7 pob-partial	GC:rare_or_unique_monster_dropped_item_rarity_+%	
 mod	ModVeiled:JunMasterVeiledJewelAOEPerRepeat	unmapped-stat | final_repeat_of_spells_area_of_effect_+%	W3 row+state	F5	
@@ -11230,9 +11206,8 @@ unique	Death's Door	unresolved-line | {"reason": "only-shadowed"}		F11
 unique	Death's Hand (Current)	unmapped-stat | chance_to_gain_power_charge_on_stun_%	W7 pob-partial	GC:chance_to_gain_power_charge_on_stun_%	
 unique	Death's Hand (Current)	unmapped-stat | gain_unholy_might_for_4_seconds_on_crit	W3 row+state	F5	
 unique	Death's Oath (Current)	unmapped-stat | blood_footprints_from_item	W6 pob-none	GC:blood_footprints_from_item	
-unique	Death's Oath (Current)	unmapped-stat | deaths_oath_debuff_on_kill_base_chaos_damage_to_deal_per_minute	W2 row	F4	
-unique	Death's Oath (Current)	unmapped-stat | deaths_oath_debuff_on_kill_duration_ms	W2 row	F4	
 unique	Death's Oath (Current)	unmapped-stat | local_display_grants_skill_death_aura_level	W4 system	F9	
+unique	Death's Oath (Current)	unsettled-value | deaths_oath_debuff_on_kill_base_chaos_damage_to_deal_per_minute		F11	maintainer, 2026-12-05 (F4 batch 13, per-minute value)
 unique	Debeon's Dirge	unmapped-stat | warcries_knock_back_enemies	W6 pob-none	GC:warcries_knock_back_enemies	
 unique	Deerstalker (Current)	unmapped-stat | movement_speed_bonus_when_throwing_trap_ms	W2 row	F4	
 unique	Deidbell (Current)	unmapped-stat | chance_for_exerted_attacks_to_not_reduce_count_%	W6 pob-none	GC:chance_for_exerted_attacks_to_not_reduce_count_%	
@@ -12167,7 +12142,6 @@ unique	Olroth's Charge	unmapped-stat | ward_delay_recovery_+%	W2 row	F4
 unique	Omen on the Winds (Current)	unmapped-stat | local_unique_jewel_ice_shot_explosion_skill_area_of_effect_+%_with_50_dex_in_radius	W4 system	F9	
 unique	Omen on the Winds (Current)	unmapped-stat | local_unique_jewel_ice_shot_pierce_+_with_40_dex_in_radius	W4 system	F9	
 unique	Omeyocan (Current)	unmapped-stat | evasion_rating_+%_per_500_maximum_mana	W3 row+state	F5	
-unique	Omeyocan (Current)	unmapped-stat | mana_degeneration_per_minute_%	W2 row	F4	
 unique	Oni-Goroshi	unmapped-stat | %_maximum_es_and_life_taken_as_fire_damage_per_minute_per_level_while_in_her_embrace	W3 row+state	F5	
 unique	Oni-Goroshi	unmapped-stat | attack_maximum_added_physical_damage_per_level	W2 row	F4	
 unique	Oni-Goroshi	unmapped-stat | attack_minimum_added_physical_damage_per_level	W2 row	F4	
@@ -12310,7 +12284,6 @@ unique	Replica Allure	unmapped-stat | local_life_leech_from_physical_damage_perm
 unique	Replica Allure	unmapped-stat | taunted_enemies_damage_taken_+%	W4 system	F9	
 unique	Replica Alpha's Howl	unresolved-line | {"reason": "ambiguous"}		F11	
 unique	Replica Ambu's Charge	unmapped-stat | endurance_only_conduit	W6 pob-none	GC:endurance_only_conduit	
-unique	Replica Ambu's Charge	unmapped-stat | life_loss_%_per_minute_if_have_been_hit_recently	W2 row	F4	
 unique	Replica Atziri's Acuity	unmapped-stat | gain_perfect_agony_if_you_have_crit_recently	W4 system	F9	
 unique	Replica Atziri's Acuity	unresolved-line | {"reason": "no-template"}		F11	
 unique	Replica Atziri's Foible	unsettled-value | life_regeneration_rate_per_minute_%		F11	
@@ -12848,7 +12821,6 @@ unique	The Broken Elegy	unmapped-stat | local_display_grants_restless_dead_skill
 unique	The Broken Elegy	unmapped-stat | minion_life_%_to_gain_as_flesh_shield_on_nearby_minion_death	W6 pob-none	GC:minion_life_%_to_gain_as_flesh_shield_on_nearby_minion_death	
 unique	The Broken Elegy	unmapped-stat | minions_deal_%_of_physical_damage_as_additional_chaos_damage	W4 system	F9	
 unique	The Burden of Shadows (Current)	unmapped-stat | additional_chaos_damage_to_spells_equal_to_%_maximum_life	W3 row+state	F5	
-unique	The Burden of Shadows (Current)	unmapped-stat | life_degeneration_per_minute_not_in_grace	W2 row	F4	
 unique	The Burden of Truth	unmapped-stat | base_chaos_damage_damages_energy_shield_%	W2 row	F4	
 unique	The Burden of Truth	unmapped-stat | base_non_chaos_damage_bypass_energy_shield_%	W2 row	F4	
 unique	The Burden of Truth	unmapped-stat | keystone_emperors_heart	W4 system	F9	
